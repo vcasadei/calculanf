@@ -52,3 +52,51 @@ Ficam em `data/`, que não vai para o git.
 
 Dois bancos montados do mesmo commit não são idênticos byte a byte: alguns
 scripts da Receita gravam `datetime('now')` na tabela `VERSAO_BASE_DADO`.
+
+## Respostas de referência da API oficial
+
+O workflow [`references.yml`](../.github/workflows/references.yml) gera, para um
+commit da Receita, as respostas que o motor do CalculaNF precisa reproduzir. Ele
+roda em pull requests que mexem nos scripts de dados, à mão (Actions → References
+→ Run workflow, só depois de estar na `main`) e dentro da atualização automática.
+
+| Passo | O que faz |
+|---|---|
+| 1 | Baixa o repositório da Receita no commit e instala Java 25 |
+| 2 | Monta o banco com o Flyway oficial (`./mvnw flyway:migrate`) |
+| 3 | Compila a API (`./mvnw -DskipTests package`) |
+| 4 | Monta o banco com `npm run data:build` e compara os dois (`scripts/compare-dbs.ts`): qualquer diferença, fora as datas de montagem em `VERSAO_BASE_DADO`, falha o job |
+| 5 | Sobe a API com o perfil `offline`, em inglês e UTC, e espera ela responder (até 120 s) |
+| 6 | Envia cada JSON de `src/test/resources/entradas` (menos a pasta `xml`) e de `tests/parity/fixtures` para `POST /calculadora/regime-geral` |
+| 7 | Consulta os dados abertos listados em [`tests/parity/dados-abertos.json`](../tests/parity/dados-abertos.json) |
+| 8 | Publica como artefato do run: `references.zip`, os dois bancos e `version.json` |
+
+- A API não exige login (`permitAll`) e sobe em cerca de 10 s.
+- Cada referência guarda `request`, `upstreamCommit`, `status`, os cabeçalhos com
+  dados (`x-calc-app-version`, `x-calc-db-version`, `x-warning-dados-simulados`)
+  e `body`.
+- **A API oficial varia em algumas entradas.** Ela processa itens e tributos em
+  paralelo, então uma entrada com vários erros pode receber um erro diferente a
+  cada chamada. Por isso cada entrada é enviada 5 vezes; se aparecer mais de uma
+  resposta, mais 20 vezes. As respostas diferentes ficam em `alternatives`.
+- A ordem dos erros de validação (`Um ou mais campos são inválidos - [...]`)
+  também varia e não conta na comparação.
+- Respostas 404 nas consultas de alíquotas de 2027 em diante são esperadas: o
+  banco só tem as alíquotas de teste de 2026.
+- Uma resposta 5xx em qualquer entrada falha o job.
+
+### Gerar localmente (opcional, precisa de Java 25)
+
+```powershell
+cd <checkout-da-receita>
+mkdir calculadora\db
+.\mvnw.cmd flyway:migrate "-Dflyway.configFiles=flyway\flyway-pro.conf"
+.\mvnw.cmd -DskipTests package
+java -Duser.language=en -Duser.country=US -Dspring.profiles.active=offline -jar target\api-regime-geral.jar
+```
+
+Em outro terminal, na pasta do CalculaNF:
+
+```powershell
+node scripts/generate-references.ts http://localhost:8080/api <checkout-da-receita> <commit> references
+```

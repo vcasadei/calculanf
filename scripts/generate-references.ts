@@ -4,6 +4,8 @@ import { expandQueries, listFixtures, normalizeBody, queryFileName, toReference,
 
 /** Runs per fixture, to catch inputs the official API answers differently on each run. */
 const RUNS = 5;
+/** Extra runs for a fixture that showed more than one answer, to collect the other answers. */
+const EXTRA_RUNS_WHEN_VARYING = 20;
 
 /**
  * Sends every fixture to the official API and stores each full response as a reference.
@@ -33,7 +35,7 @@ for (const { root, path } of fixtures) {
     });
   const reference = await toReference(`${origin}/${path}`, commit, await post());
   const seen = new Set([JSON.stringify(normalizeBody(reference.body))]);
-  for (let run = 1; run < RUNS; run++) {
+  for (let run = 1; run < RUNS + (reference.alternatives === undefined ? 0 : EXTRA_RUNS_WHEN_VARYING); run++) {
     const other = await toReference(reference.request, commit, await post());
     const key = JSON.stringify(normalizeBody(other.body));
     if (!seen.has(key)) {

@@ -20,15 +20,15 @@
 
 ## 3. Reference responses from the official API (CI) (#6)
 
-- [ ] 3.1 Create `.github/workflows/references.yml` (manual dispatch, reusable by the refresh workflow) that checks out upstream at a commit, sets up Java 25, builds the API with `./mvnw -DskipTests package` and builds the database with upstream's Flyway Maven plugin; verify a manual run at the pinned commit succeeds
-- [ ] 3.2 Start the API with the `offline` profile against the Flyway database and wait for it to answer; if it needs authentication or other services, apply the minimal configuration from `application-testes.yml` and record what was needed in `docs/dados-oficiais.md`; verify the job logs a successful health check
-- [ ] 3.3 Write `scripts/compare-dbs.ts`, which compares two databases table by table and row by row, ignoring only the `VERSAO_BASE_DADO` cells filled by `datetime('now')`; unit test it with two small databases that differ in one cell; run it in the job between the Node and Flyway databases and verify it passes
-- [ ] 3.4 Write `scripts/generate-references.ts`: send every JSON file under `src/test/resources/entradas` (except `xml/`) and under `tests/parity/fixtures/` to `POST /calculadora/regime-geral`; store status, body and the data headers per fixture, tagged with the commit; verify the job produces one reference per fixture
-- [ ] 3.5 Capture open-data endpoint responses for the lookups in the `official-tax-data` spec on a fixed list of dates (including 2027-03-01); verify they are stored with the references
-- [ ] 3.6 Upload `references.zip` and both databases as workflow artifacts; verify they download from the run page
-- [ ] 3.7 Test scenario "Reference set generated": a run stores one reference per fixture, each tagged with the commit
+- [x] 3.1 Create `.github/workflows/references.yml` (manual dispatch, reusable by the refresh workflow) that checks out upstream at a commit, sets up Java 25, builds the API with `./mvnw -DskipTests package` and builds the database with upstream's Flyway Maven plugin; verify a manual run at the pinned commit succeeds
+- [x] 3.2 Start the API with the `offline` profile against the Flyway database and wait for it to answer; if it needs authentication or other services, apply the minimal configuration from `application-testes.yml` and record what was needed in `docs/dados-oficiais.md`; verify the job logs a successful health check
+- [x] 3.3 Write `scripts/compare-dbs.ts`, which compares two databases table by table and row by row, ignoring only the `VERSAO_BASE_DADO` cells filled by `datetime('now')`; unit test it with two small databases that differ in one cell; run it in the job between the Node and Flyway databases and verify it passes
+- [x] 3.4 Write `scripts/generate-references.ts`: send every JSON file under `src/test/resources/entradas` (except `xml/`) and under `tests/parity/fixtures/` to `POST /calculadora/regime-geral`; store status, body and the data headers per fixture, tagged with the commit; verify the job produces one reference per fixture
+- [x] 3.5 Capture open-data endpoint responses for the lookups in the `official-tax-data` spec on a fixed list of dates (including 2027-03-01); verify they are stored with the references
+- [x] 3.6 Upload `references.zip` and both databases as workflow artifacts; verify they download from the run page
+- [x] 3.7 Test scenario "Reference set generated": a run stores one reference per fixture, each tagged with the commit
 - [ ] 3.8 Test scenario "Official API fails to start": with a broken start command the job fails, uploads nothing, and the previous release is untouched
-- [ ] 3.9 Document the reference pipeline in `docs/dados-oficiais.md` (steps table, artifacts, how to rerun manually)
+- [x] 3.9 Document the reference pipeline in `docs/dados-oficiais.md` (steps table, artifacts, how to rerun manually)
 
 ## 4. Data layer (#7)
 

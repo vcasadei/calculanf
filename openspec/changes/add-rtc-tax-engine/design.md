@@ -189,7 +189,16 @@ lookups in the `official-tax-data` spec, for a fixed set of dates.
 `tests/parity/` loads each fixture and its reference, runs the engine and
 compares the body as parsed JSON, deep and ordered, plus the HTTP status and
 the data headers. The only field ignored is `timestamp` in error bodies, which
-is the current time by design. A difference reports fixture, JSON path,
+is the current time by design.
+
+Running the official API showed that it is not deterministic for some inputs:
+it processes items with `parallelStream` and the three taxes with
+`CompletableFuture`, so an input with several errors may report any of them,
+and Bean Validation lists violations in a different order on each run. The
+reference generator therefore sends each fixture 5 times and stores every
+distinct answer (`alternatives`), and the comparison sorts the violations of a
+validation `detail` before comparing. The engine itself is deterministic (spec:
+"Deterministic answer where the official API varies"). A difference reports fixture, JSON path,
 expected and actual, as the spec requires.
 
 ### 8. Engine API
