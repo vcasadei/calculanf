@@ -67,9 +67,8 @@ No **BREAKING** changes: first version of the site.
 - **New code:** the static site, its build, the Cloudflare Worker for forms and
   their deployment workflows (GitHub Pages and Cloudflare).
 - **Personal data (LGPD):** forms collect name, e-mail and message, sent only to
-  the owner's mailbox and kept there for a stated period (proposed: 12 months,
-  to confirm). Simulation values and the CNPJ stay in the browser and in share
-  links the visitor creates; nothing is stored on any server.
+  the owner's mailbox and kept there for 12 months (approved), then deleted.
+  Simulation values and the CNPJ stay in the browser and in share links the visitor creates; nothing is stored on any server.
 - **Public surface:** the Worker's form endpoint is public and must resist abuse
   (Turnstile, rate limiting, size limits).
 - **Secrets (by name only):** `TURNSTILE_SECRET_KEY` (Worker secret in
@@ -77,19 +76,19 @@ No **BREAKING** changes: first version of the site.
   Cloudflare Email Routing. No secret lives in the repository.
 - **Free-tier services:** GitHub Pages, Cloudflare (DNS, Workers, Turnstile,
   Email Routing).
-- **New dependencies — need approval before design:**
+- **New dependencies — approved in review:**
 
-  | Dependency | Purpose | Recommendation |
+  | Dependency | Purpose | Decision |
   |---|---|---|
-  | Static site generator | Pre-rendered pages with interactive simulators on top | Astro (static output, ships no JS to content pages, built on Vite, which is already approved) |
-  | UI library for the interactive parts | Forms, assistant, results | Preact (small) — or no library, plain TypeScript, if you prefer fewer dependencies |
-  | Wrangler | Develop, test and deploy the Cloudflare Worker | Required by Cloudflare |
-  | Playwright | End-to-end tests on mobile and desktop browsers | — |
-  | axe-core | Automated accessibility checks | — |
-  | Self-hosted font files | Brand typography without calling a font service | Chosen in `add-brand-identity` |
+  | Static site generator | Pre-rendered pages with interactive simulators on top | Astro (approved: static output, ships no JS to content pages, built on Vite) |
+  | UI library for the interactive parts | Forms, assistant, results | Preact (approved) |
+  | Wrangler | Develop, test and deploy the Cloudflare Worker | Approved (required by Cloudflare) |
+  | Playwright | End-to-end tests on mobile and desktop browsers | Approved |
+  | axe-core | Automated accessibility checks | Approved |
+  | Self-hosted font files | Brand typography without calling a font service | Approved; the families are chosen in `add-brand-identity` |
 
-## Open questions (answer before design)
+## Decisions taken in review
 
-1. Retention period for form messages in the owner's mailbox (proposed: 12
-   months).
-2. Approval of the dependencies above.
+1. Form messages are kept in the owner's mailbox for 12 months, then deleted.
+2. The dependencies above are approved: Astro, Preact, Wrangler, Playwright,
+   axe-core and self-hosted font files.

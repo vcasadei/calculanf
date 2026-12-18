@@ -83,7 +83,7 @@ Os formulários são a única parte com código de servidor, e ele é mínimo: u
 | Velocidade | Core Web Vitals verdes no celular: o parallax e os anúncios não podem atrasar o conteúdo nem fazer a página pular |
 | Ferramentas | Google Search Console e Bing Webmaster Tools (grátis) |
 
-O framework gerador de páginas estáticas é uma dependência nova e será proposto para aprovação na change 3.
+O gerador de páginas estáticas é o Astro, com Preact nas partes interativas (aprovados na change 3).
 
 ## Serviços gratuitos e seus limites
 

@@ -23,7 +23,7 @@ The terms of use MUST state that the site is informative and educational, that r
 - **THEN** they find the educational-use clause, the no-liability clause, the recommendation to consult an accountant and the last-update date
 
 ### Requirement: Privacy policy
-The privacy policy MUST list what is collected and what is not, for each feature: simulation values (never leave the browser), CNPJ lookup (sent to BrasilAPI only on click, never stored by CalculaNF), share links (carry values after `#`, not sent to servers), forms (name, e-mail and message, sent to the owner's mailbox, with purpose and retention period), anonymous analytics (what is measured), ads (what the ad network may collect, after consent). It MUST state the visitor's rights under LGPD and how to exercise them through the contact form, and show its last-update date.
+The privacy policy MUST list what is collected and what is not, for each feature: simulation values (never leave the browser), CNPJ lookup (sent to BrasilAPI only on click, never stored by CalculaNF), share links (carry values after `#`, not sent to servers), forms (name, e-mail and message, sent to the owner's mailbox, with purpose and the 12-month retention period), anonymous analytics (what is measured), ads (what the ad network may collect, after consent). It MUST state the visitor's rights under LGPD and how to exercise them through the contact form, and show its last-update date.
 
 #### Scenario: Visitor checks what is collected
 - **AS A** visitor
