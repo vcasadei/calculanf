@@ -1,0 +1,27 @@
+{
+  "id": "calculanf-0001",
+  "versao": "0.0.1",
+  "dhFatoGerador": "2026-06-01T10:00:00-03:00",
+  "municipio": 4314902,
+  "uf": "RS",
+  "itens": [
+    {
+      "numero": 1,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 200,
+      "quantidade": 1,
+      "unidade": "VN",
+      "aliquotasNominais": {
+        "cbs": 100.01,
+        "ibsEstadual": -1,
+        "ibsMunicipal": 1.23456,
+        "impostoSeletivo": {
+          "adValorem": 1000,
+          "adRem": -0.01
+        }
+      }
+    }
+  ]
+}
