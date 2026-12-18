@@ -109,6 +109,14 @@ describe('carregarDados', () => {
       await expect(carregarDados(fontes('v1'), ambiente(quebrado))).rejects.toMatchObject({ cause: 'connection reset' });
     });
 
+    it('describes a body interrupted with a non-Error reason', async () => {
+      const quebrado = vi.fn(() =>
+        // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- some runtimes reject with a string
+        Promise.resolve({ ok: true, status: 200, arrayBuffer: () => Promise.reject('aborted') } as unknown as Response),
+      );
+      await expect(carregarDados(fontes('v1'), ambiente(quebrado))).rejects.toMatchObject({ cause: 'aborted' });
+    });
+
     it('describes a non-Error rejection', async () => {
       // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- a fetch polyfill may reject with a string
       const estranho = vi.fn(() => Promise.reject('offline'));
@@ -140,8 +148,10 @@ describe('carregarDados', () => {
     it('uses the global fetch and caches by default', async () => {
       const fetch = servidor();
       vi.stubGlobal('fetch', fetch);
+      vi.stubGlobal('caches', new CachesFalsos());
       try {
         expect((await carregarDados(fontes('v1'))).banco).toEqual(new Uint8Array([1, 2, 3]));
+        expect((await carregarDados(fontes('v1'))).doCache).toBe(true);
         expect(fetch).toHaveBeenCalledTimes(2);
       } finally {
         vi.unstubAllGlobals();

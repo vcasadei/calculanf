@@ -143,6 +143,31 @@ describe('rocJson', () => {
 });
 
 describe('totais', () => {
+  it('totals monophase items whose groups are partly absent, and Imposto Seletivo items without a value', () => {
+    const is = itemVariosItens.tribCalc?.IS;
+    if (is == null) throw new Error('fixture without IS');
+    const itens: Objeto[] = [
+      {
+        nObj: 1,
+        calculoSimulado: false,
+        tribCalc: {
+          IS: { ...is, vIS: null },
+          IBSCBS: {
+            CST: '620', cClassTrib: '620001', gIBSCBS: null, memoriaCalculo: null,
+            gIBSCBSMono: { gMonoPadrao: null, gMonoReten: null, gMonoRet: null, gMonoDif: null, vTotIBSMonoItem: null, vTotCBSMonoItem: null },
+          },
+        },
+      },
+      { nObj: 2, calculoSimulado: false, tribCalc: { IS: is, IBSCBS: null } },
+    ];
+    const json = rocJson({ oper: null, objetos: itens });
+    expect(em(json, 'total.tribCalc.ISTot.vIS')).toBe('47.30');
+    expect(Object.values(em(json, 'total.tribCalc.IBSCBSTot.gMono') as object)).toEqual(['0.00', '0.00', '0.00', '0.00', '0.00', '0.00']);
+    expect(em(json, 'objetos.0.tribCalc.IBSCBS.gIBSCBSMono')).toEqual({ vTotIBSMonoItem: '0.00', vTotCBSMonoItem: '0.00' });
+    expect(em(json, 'objetos.1.tribCalc')).toHaveProperty('IS');
+    expect(em(json, 'objetos.1.tribCalc')).not.toHaveProperty('IBSCBS');
+  });
+
   it('has no tax totals for an empty list', () => {
     expect(totais([])).toEqual({ tribCalc: {} });
   });

@@ -207,16 +207,6 @@ export interface ROC {
 
 // ---------------------------------------------------------------- monofasia (from the three outputs)
 
-function mergeEtapa(g1: EtapaMonofasia | null, g2: EtapaMonofasia | null): EtapaMonofasia | null {
-  if (g1 === null) return g2;
-  if (g2 === null) return g1;
-  return {
-    quantidade: g1.quantidade ?? g2.quantidade,
-    aliquotaAdRem: g1.aliquotaAdRem ?? g2.aliquotaAdRem,
-    valor: (g1.valor ?? ZERO()).add(g2.valor ?? ZERO()),
-  };
-}
-
 function etapa(o: CbsIbsOutput | null, k: 'tributoMonofasico' | 'tributoSujeitoRetencao' | 'tributoRetido'): EtapaMonofasia | null {
   return o?.grupoMonofasia?.[k] ?? null;
 }
@@ -227,11 +217,11 @@ export function criarMonoPadrao(cbs: CbsIbsOutput | null, ibsUF: CbsIbsOutput | 
   let b: MonoPadrao | null = c === null ? null : { qBCMono: c.quantidade, adRemIBS: ZERO(), adRemCBS: c.aliquotaAdRem, vIBSMono: ZERO(), vCBSMono: c.valor };
   const uf = etapa(ibsUF, 'tributoMonofasico');
   if (uf !== null) {
-    const t = mergeEtapa(uf, null) as EtapaMonofasia;
+    // Upstream merges the IBS UF stage with an absent IBS Mun stage, which leaves it as is.
     b ??= { qBCMono: ZERO(), adRemIBS: ZERO(), adRemCBS: ZERO(), vIBSMono: ZERO(), vCBSMono: ZERO() };
-    b.qBCMono = t.quantidade;
-    b.adRemIBS = t.aliquotaAdRem;
-    b.vIBSMono = t.valor;
+    b.qBCMono = uf.quantidade;
+    b.adRemIBS = uf.aliquotaAdRem;
+    b.vIBSMono = uf.valor;
     return b;
   }
   return null;

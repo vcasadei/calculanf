@@ -104,10 +104,6 @@ export function valorImpostoSeletivoInformado(is: ImpostoSeletivoInput): BigDeci
   return is.impostoInformado ?? Big(0);
 }
 
-/** OperacaoInput.getTpEnteGov */
-export function tpEnteGov(op: OperacaoInput): number | null {
-  return op.gCompraGov === null ? null : op.gCompraGov.tpEnteGov;
-}
 
 // ---------------------------------------------------------------- reading (Jackson)
 
@@ -471,7 +467,3 @@ export function validarOperacao(op: OperacaoInput): Violacao[] {
   return v.violacoes;
 }
 
-/** OperacaoInput.getFatoGeradorAplicavel without the exception: the date, or null when absent. */
-export function fatoGeradorAplicavel(op: OperacaoInput): string | null {
-  return op.dhFatoGerador ?? op.dataHoraEmissao;
-}
