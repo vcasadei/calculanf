@@ -88,7 +88,7 @@ A scheduled job SHALL check the Receita repository for new commits, and for each
 - **AS A** the scheduled job
 - **WHEN** the parity suite fails for the new commit
 - **THEN** nothing is published, the site keeps the previous data
-- **AND** the job run is marked as failed so the repository owner is notified by GitHub
+- **AND** the job run is marked as failed and the owner is notified as in "Owner notified when a decision is needed"
 
 #### Scenario: Same commit processed twice
 - **AS A** the scheduled job
@@ -102,3 +102,29 @@ The published site MUST include the MIT license notice of the Receita repository
 - **AS A** visitor
 - **WHEN** they open the site's licenses page
 - **THEN** they find the Receita repository's MIT notice and the notices of the bundled libraries, including the GPL-2.0 with Classpath Exception notice of bigdecimal.js
+
+### Requirement: Runs that need a decision
+A refresh run SHALL be treated as needing a decision when the database build fails, the official API fails to build or start, the parity suite fails, or the parity suite passes but upstream changed Java files that the engine ports.
+
+#### Scenario: Parity fails after an upstream update
+- **AS A** repository owner
+- **WHEN** a refresh run fails the parity suite for a new upstream commit
+- **THEN** an issue assigned to them is opened with the failing fixtures and fields, the upstream Java files changed since the last published commit, and the note that the site keeps the previous data
+
+#### Scenario: Data published but ported code changed upstream
+- **AS A** repository owner
+- **WHEN** a refresh run publishes new data and upstream changed a Java file that the engine ports
+- **THEN** an issue assigned to them lists the changed files and asks whether the port needs updating for cases the fixtures do not cover
+
+### Requirement: Owner notified when a decision is needed
+When a refresh run needs the owner to decide or act, the pipeline SHALL open a GitHub issue assigned to the repository owner, so that GitHub e-mails them, stating what happened, the upstream commit, what was and was not published, and what the owner has to decide. Runs that need no decision MUST NOT open an issue.
+
+#### Scenario: Same problem on later runs
+- **AS A** repository owner with an open issue for an upstream commit
+- **WHEN** later runs fail for the same commit
+- **THEN** no new issue is opened and no new e-mail is sent for that commit
+
+#### Scenario: Problem solved
+- **AS A** repository owner with an open refresh issue
+- **WHEN** a later run publishes successfully
+- **THEN** the issue receives a comment with the published version and is closed
