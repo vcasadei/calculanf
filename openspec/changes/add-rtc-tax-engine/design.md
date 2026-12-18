@@ -23,10 +23,13 @@ code that shapes the approach. Upstream was studied at commit `0d4b073`
   published number once, with `HALF_EVEN`, and that rounded value is the one
   used in the next step; only non-terminating division uses 34 significant
   digits.
-- **The memória de cálculo mixes formats.** The same response holds
-  `R$ 200` (scale stripped), `R$ 247.30000000` (8 places) and `13.000000%`
-  (Java `String.format("%f")`, which rounds `HALF_UP` to 6 places). The port
-  must reproduce each call site, not a single formatting rule.
+- **The memória de cálculo uses Brazilian number formats.** `MemoriaCalculoService`
+  formats money with `DecimalFormat("#,##0.00")` and percentages with
+  `DecimalFormat("#,##0.00##")`, pt-BR symbols and `HALF_EVEN` ("1.234,56").
+  The only full sample response in upstream (`saidas/Teste_Varios_Itens.json`)
+  predates this and still shows the old format (`R$ 247.30000000`,
+  `13.000000%`), so references must come from running the API, never from that
+  file.
 - **Stored formulas are simple.** The 7 formula columns of
   `TRATAMENTO_TRIBUTARIO` hold 22 distinct expressions today, using only
   identifiers, decimal literals, `+ - * /` and parentheses, with no unary
@@ -124,8 +127,9 @@ monetary value or rate; a unit test scans `src/engine/` and fails on
 Two formatters are written once and used by the output layer:
 - the layout serializers (`TDec1302`, `TDec0302_04`, `TDec1104OpRTC`) as
   functions from `Big` to string;
-- `formatJavaPercentF(value)`, reproducing `String.format("%f")` (6 places,
-  `HALF_UP`) for the memória de cálculo.
+- `moedaMemoria` and `percentualMemoria`, reproducing the pt-BR
+  `DecimalFormat` patterns of the memória de cálculo, including Java's "-0,00"
+  for a negative value that rounds to zero.
 
 ### 4. Stored formulas: a small parser, never `eval`
 

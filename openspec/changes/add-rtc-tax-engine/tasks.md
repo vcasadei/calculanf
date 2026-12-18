@@ -44,12 +44,12 @@
 
 ## 5. Numeric policy and output formats (#8)
 
-- [ ] 5.1 Port `ArredondamentoUtils` to `src/engine/arredondamento.ts` with the same constants and functions (`HALF_EVEN`, 34-digit division, money with 2 places, rates with up to 4); verify with unit tests on values taken from the arredondamento references
-- [ ] 5.2 Port the layout serializers (`TDec1302`, `TDec0302_04`, `TDec1104OpRTC`) and the string serializers (`cClassTrib`, `CST`, `uTrib`) to `src/engine/formatos.ts`; verify with unit tests against reference strings
-- [ ] 5.3 Write `formatJavaPercentF` reproducing `String.format("%f")` (6 places, `HALF_UP`); verify with unit tests including exact ties
-- [ ] 5.4 Test scenario "Trailing zeros preserved": a rate of `0.9000` is output as `0.9000`
-- [ ] 5.5 Test scenario "Half-even rounding": an exact half-cent value rounds to the even neighbor
-- [ ] 5.6 Add a unit test that scans `src/engine/` and fails on `parseFloat`, `Number(` or `Math.`; verify it fails on a planted example
+- [x] 5.1 Port `ArredondamentoUtils` to `src/engine/arredondamento.ts` with the same constants and functions (`HALF_EVEN`, 34-digit division, money with 2 places, rates with up to 4); verify with unit tests on values taken from the arredondamento references
+- [x] 5.2 Port the layout serializers (`TDec1302`, `TDec0302_04`, `TDec1104OpRTC`) and the string serializers (`cClassTrib`, `CST`, `uTrib`) to `src/engine/formatos.ts`; verify with unit tests against reference strings
+- [x] 5.3 Write the memória number formats `moedaMemoria` and `percentualMemoria`, reproducing upstream's pt-BR `DecimalFormat` patterns `#,##0.00` and `#,##0.00##` with `HALF_EVEN`; verify with unit tests including grouping, exact ties and negative zero
+- [x] 5.4 Test scenario "Trailing zeros preserved": a rate of `0.9000` is output as `0.9000`
+- [x] 5.5 Test scenario "Half-even rounding": an exact half-cent value rounds to the even neighbor
+- [x] 5.6 Add a unit test that scans `src/engine/` and fails on `parseFloat`, `Number(` or `Math.`; verify it fails on a planted example
 
 ## 6. Stored formula evaluator (#9)
 
