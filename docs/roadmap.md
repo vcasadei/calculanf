@@ -41,7 +41,7 @@ As changes 1 e 2 não dependem uma da outra e podem andar em paralelo.
 | Ajuda em cada campo | Todo campo tem um ícone de ajuda com explicação curta em linguagem simples e exemplo. Toda pergunta tem a opção **"Não sei"**, que abre perguntas mais fáceis para descobrir a resposta (ex.: "Você paga todo mês um boleto de valor fixo, o DAS, de cerca de R$ 80?" → provavelmente MEI) ou ensina onde encontrar a informação (cartão CNPJ, Portal do Simples Nacional, pergunta para o contador). Quando a resposta foi deduzida, o resultado avisa que é uma suposição |
 | Glossário | Página com os termos (CNPJ, CNAE, MEI, Simples, anexo, fator R, pró-labore, CBS, IBS, crédito), linkada de cada ajuda |
 | Compartilhar | Todo resultado pode ser **impresso** (layout próprio para impressão/PDF), **copiado** como texto, enviado pelo **WhatsApp** e por **e-mail**. Tudo é montado no navegador; nada passa por servidor nosso. |
-| Visual | Moderno, cores sóbrias na interface e fundo colorido em tons pastéis. Tema claro e escuro, seguindo o sistema por padrão. |
+| Visual | Direção v2 "Caderneta & Recibo": papel, recortes e carimbos, sem atrapalhar a leitura. Tema claro, escuro (preto OLED) ou automático, seguindo o sistema por padrão. Regras em [docs/brand/guia.md](brand/guia.md). |
 | Fundo parallax | Símbolos de dinheiro e porcentagem ($, R$, %, ¢, +, −, ÷) e outros caracteres especiais, em tamanhos e tons pastéis diferentes, com desfoque variável para dar profundidade em camadas. Respeita `prefers-reduced-motion` e reduz camadas em aparelhos fracos; o conteúdo continua legível por cima. |
 | Dispositivos | Celular, tablet e desktop, do menor para o maior. Funciona com toque, mouse e teclado. |
 
@@ -183,7 +183,7 @@ Desenho proposto, em fases:
 - **Paridade:** para o regime novo, o resultado tem que bater com a API oficial para as mesmas entradas.
 - **Transparência:** toda simulação mostra de onde vêm os dados, como foi calculada e a base legal.
 - **Educativo:** é informação, não consultoria; o aviso aparece junto de todo resultado e nos termos de uso.
-- **Mobile first:** fluxo em etapas curtas, uma decisão por tela no celular.
+- **Mobile first:** fluxo em etapas curtas, poucas etapas, agrupando perguntas relacionadas; no computador, o formulário cabe numa folha só.
 - **Acessibilidade:** contraste adequado nos dois temas, navegação por teclado, compatível com leitor de tela e animação desligável.
 - **Anúncio não atrapalha:** anúncio nunca fica dentro do resultado nem colado em botões; o resultado aparece sem esperar anúncio carregar.
 
