@@ -4,7 +4,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const PASTA = 'LICENSES';
-const ler = (arquivo: string) => readFileSync(join(PASTA, arquivo), 'utf8');
+// Line endings depend on the git checkout, so compare text with LF only.
+const lf = (texto: string) => texto.replaceAll('\r\n', '\n');
+const ler = (arquivo: string) => lf(readFileSync(join(PASTA, arquivo), 'utf8'));
 const pacote = JSON.parse(readFileSync('package.json', 'utf8')) as { dependencies: Record<string, string> };
 
 describe('license notices', () => {
@@ -16,7 +18,7 @@ describe('license notices', () => {
 
   it.each(Object.keys(pacote.dependencies))('includes the notice of the bundled library %s, identical to the installed one', (nome) => {
     expect(existsSync(join(PASTA, `${nome}.txt`))).toBe(true);
-    expect(ler(`${nome}.txt`)).toBe(readFileSync(join('node_modules', nome, 'LICENSE'), 'utf8'));
+    expect(ler(`${nome}.txt`)).toBe(lf(readFileSync(join('node_modules', nome, 'LICENSE'), 'utf8')));
     expect(ler('README.md')).toContain(`${nome}.txt`);
   });
 
