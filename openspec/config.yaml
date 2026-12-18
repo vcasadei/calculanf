@@ -1,0 +1,19 @@
+schema: casadei
+context: |
+  Product: CalculaNF (calculanf.com.br), a tax calculator for Brazil's consumption tax reform aimed at lay users.
+  Static web app with no backend: everything runs in the browser and is hosted on GitHub Pages behind Cloudflare.
+  The only server code allowed is a Cloudflare Worker for the contact forms (Turnstile check + Email Routing).
+  It must work on mobile and desktop browsers. The user interface is in Brazilian Portuguese.
+  Only free-tier third-party services may be used (hosting, security, forms, analytics).
+  The site collects no personal data: values typed into simulations never leave the browser, and usage
+  measurement is anonymous and aggregated only. The one exception is an opt-in CNPJ lookup (BrasilAPI),
+  called only on the user's click, whose CNPJ is never stored on any server nor measured. Share links carry every filled value, CNPJ
+  included, after the `#` (never sent to servers); the user can uncheck "include CNPJ" before sharing.
+  Analytics must never record the URL fragment.
+  Everything is tested, including failure of every external service (BrasilAPI, Cloudflare Worker,
+  analytics, ads): the calculation keeps working when any of them is down. Forms ask for the minimum and state purpose and retention.
+  Every result shows where its data comes from, how it was calculated and its legal basis, and states that
+  the content is educational only, not tax advice.
+  The official calculation rules come from the Receita Federal repository
+  ReceitaFederal/calculadora-rtc-regime-regular (Java API + SQLite built from Flyway scripts);
+  results for the new regime must match that API for the same inputs.
