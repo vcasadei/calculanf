@@ -101,6 +101,7 @@ jobs:
       - name: Package
         run: |
           (cd references && zip -qr ../references.zip .)
+          zip -qr licenses.zip LICENSES
           cp upstream/calculadora/db/calculadora-pro.db calculadora-flyway.db
 
       - uses: actions/upload-artifact@v4
@@ -111,6 +112,7 @@ jobs:
             data/calculadora.db
             data/version.json
             calculadora-flyway.db
+            licenses.zip
           if-no-files-found: error
 
       - name: API log

@@ -139,3 +139,17 @@ conferir fora do Vitest:
 ```powershell
 node scripts/check-parity.ts data/references
 ```
+
+## Licenças
+
+O repositório da Receita é MIT ("Copyright (c) 2026 Receita Federal do Brasil"). O aviso
+dele, e o de cada biblioteca que vai junto com o site, fica em [`LICENSES/`](../LICENSES/README.md):
+
+- sql.js (MIT);
+- SQLite (domínio público);
+- bigdecimal.js (GPL-2.0 com Classpath Exception).
+
+O workflow de referências empacota essa pasta como `licenses.zip` junto com o banco, e a
+release de dados vai carregar o mesmo arquivo. O teste `scripts/lib/licenses.test.ts`
+falha quando uma dependência de produção não tem aviso, ou quando o aviso difere do pacote
+instalado. A página de licenças do site chega com a mudança `add-site-shell`.

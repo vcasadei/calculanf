@@ -101,9 +101,9 @@
 
 ## 10. License notices (#13)
 
-- [ ] 10.1 Add `LICENSES/` with the Receita repository's MIT notice and the notices of sql.js (MIT) and bigdecimal.js (GPL-2.0 with Classpath Exception), and include them in the data release; verify a unit test finds each notice
-- [ ] 10.2 Test scenario "Notices available" at the file level: the notices bundle lists the Receita MIT notice and every bundled library (the licenses page itself comes with `add-site-shell`)
-- [ ] 10.3 Mention the notices in `docs/dados-oficiais.md`
+- [x] 10.1 Add `LICENSES/` with the Receita repository's MIT notice and the notices of sql.js (MIT) and bigdecimal.js (GPL-2.0 with Classpath Exception), and include them in the data release; verify a unit test finds each notice (also SQLite, compiled into sql.js; `references.yml` packs them as `licenses.zip`, and `refresh.yml` will publish that file)
+- [x] 10.2 Test scenario "Notices available" at the file level: the notices bundle lists the Receita MIT notice and every bundled library (the licenses page itself comes with `add-site-shell`)
+- [x] 10.3 Mention the notices in `docs/dados-oficiais.md`
 
 ## 11. Quality gates (#14)
 
