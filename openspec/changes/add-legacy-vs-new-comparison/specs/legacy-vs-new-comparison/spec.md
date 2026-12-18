@@ -1,0 +1,52 @@
+# Spec Delta
+
+## Purpose
+
+Shows a visitor, in plain language, how their consumption taxes change from today's system to the new one, both as a today-versus-2033 conclusion and year by year through the transition.
+
+## ADDED Requirements
+
+### Requirement: Comparison inputs
+The comparison SHALL ask, in form or assistant mode, for: what the visitor sells (goods, services or both), the amount (one sale or monthly revenue), state and municipality, current regime, the profile or activity, and who the customers are (mostly companies, mixed or mostly consumers); the activity MUST let the visitor choose a reduced-rate category from the official tables when one applies.
+
+#### Scenario: Health service with reduction
+- **AS A** visitor offering a health service eligible for a rate reduction
+- **WHEN** they choose that activity
+- **THEN** the comparison applies the reduction from the official tables and says so
+
+### Requirement: Today vs 2033 conclusion
+The result SHALL start with one plain sentence and two amounts: what the visitor pays today and what they would pay in 2033 for the same situation, and the difference in reais and percent.
+
+#### Scenario: Taxes go up
+- **AS A** visitor whose taxes rise in the new system
+- **WHEN** the result appears
+- **THEN** it says, for example, "Em 2033 você pagaria R$ 320,00 a mais por mês (+12%)" followed by the two amounts
+
+### Requirement: Year-by-year view
+The result SHALL show the total consumption tax for every year from 2026 to 2033 as a chart and as an accessible table with each tax per year, and the chart MUST be understandable without color alone.
+
+#### Scenario: Reading the transition
+- **AS A** visitor
+- **WHEN** they look at the chart
+- **THEN** they see one value per year from 2026 to 2033, split by tax, and the table below lists the same numbers
+
+#### Scenario: Screen reader
+- **AS A** visitor using a screen reader
+- **WHEN** they reach the chart
+- **THEN** the screen reader reads a summary and offers the table
+
+### Requirement: Credits for business customers
+When the visitor's customers are companies, the result SHALL explain how much of the new-system tax the customer can recover as credit, and show the effective cost to the customer, today and in 2033.
+
+#### Scenario: B2B services
+- **AS A** visitor who sells services mostly to companies
+- **WHEN** the result appears
+- **THEN** it shows the credit the customer can take in 2033 and the customer's net cost compared with today
+
+### Requirement: Recalculate on any change
+Changing any input or assumption MUST update the conclusion, chart and table without reloading the page and without losing other inputs.
+
+#### Scenario: Editing an estimated rate
+- **AS A** visitor
+- **WHEN** they edit the estimated 2033 IBS rate
+- **THEN** the 2033 amounts, the chart and the table update immediately and the rate is flagged as their assumption

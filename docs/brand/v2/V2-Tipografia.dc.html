@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tipografia com serifa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@400;600&amp;family=Libre+Caslon+Display&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Libre+Franklin:wght@400;600;700&amp;family=Courier+Prime:wght@400;700&amp;family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&amp;family=Hanken+Grotesk:wght@400;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.label{font:600 12px/1.2 'Public Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.cut-rasgo-b{clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% calc(100% - 3px),90% calc(100% - 12px),84% calc(100% - 1px),77% calc(100% - 9px),71% 100%,64% calc(100% - 11px),58% calc(100% - 5px),51% calc(100% - 13px),45% calc(100% - 2px),38% calc(100% - 10px),31% 100%,25% calc(100% - 12px),18% calc(100% - 4px),12% calc(100% - 11px),6% calc(100% - 1px),0 calc(100% - 9px))}
+.hl{background:linear-gradient(transparent 55%,#D4FF3A 55%,#D4FF3A 92%,transparent 92%)}
+.tex{position:relative}
+.tex::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.34) 0,rgba(255,255,255,0) 38%,rgba(0,0,0,0) 60%,rgba(0,0,0,.22) 100%),radial-gradient(rgba(255,255,255,.32) .7px,transparent 1.1px) 0 0/5px 5px,radial-gradient(rgba(0,0,0,.2) .7px,transparent 1.1px) 2px 3px/7px 7px,radial-gradient(rgba(0,0,0,.12) .5px,transparent 1px) 1px 1px/3px 3px,repeating-linear-gradient(103deg,transparent 0 11px,rgba(255,255,255,.16) 11px 12px,transparent 12px 29px),repeating-linear-gradient(17deg,transparent 0 17px,rgba(0,0,0,.1) 17px 18px,transparent 18px 37px);opacity:var(--tx,.6)}
+.tex{isolation:isolate}.tex::after,.tx-forte::after{z-index:-1;opacity:var(--tx,.7);background:radial-gradient(ellipse 60% 45% at 22% 28%,rgba(255,255,255,.22),transparent 70%),radial-gradient(ellipse 55% 50% at 78% 70%,rgba(42,30,59,.07),transparent 70%),linear-gradient(117deg,transparent 44%,rgba(255,255,255,.16) 47.5%,rgba(42,30,59,.06) 49%,transparent 52%),linear-gradient(31deg,transparent 60%,rgba(42,30,59,.05) 63%,rgba(255,255,255,.12) 64.5%,transparent 67%),radial-gradient(rgba(42,30,59,.16) .7px,transparent 1.1px) 3px 7px/23px 19px,radial-gradient(rgba(140,100,60,.14) .9px,transparent 1.3px) 11px 2px/41px 33px,radial-gradient(rgba(255,255,255,.28) .6px,transparent 1px) 0 0/13px 17px}.tx-leve{--tx:.5}.tx-forte{--tx:1}
+.paper-bg{background-image:radial-gradient(rgba(42,30,59,.045) .6px,transparent 1px),radial-gradient(rgba(120,90,60,.04) .7px,transparent 1.2px),repeating-linear-gradient(97deg,transparent 0 37px,rgba(42,30,59,.012) 37px 38px,transparent 38px 83px)!important;background-size:53px 47px,89px 71px,auto!important;background-position:7px 11px,31px 5px,0 0!important}
+.cut-trap-a{clip-path:polygon(0 0px,100% 10px,calc(100.0% - 14.0px + 0.0px) calc(100% - 2px),calc(96.4% - 13.5px + 0.1px) calc(100% - 7px),calc(92.9% - 13.0px + 0.3px) calc(100% - 7px),calc(89.3% - 12.5px + 0.4px) calc(100% - 6px),calc(85.7% - 12.0px + 0.6px) calc(100% - 1px),calc(82.1% - 11.5px + 0.7px) calc(100% - 7px),calc(78.6% - 11.0px + 0.9px) calc(100% - 10px),calc(75.0% - 10.5px + 1.0px) calc(100% - 4px),calc(71.4% - 10.0px + 1.1px) calc(100% - 5px),calc(67.9% - 9.5px + 1.3px) calc(100% - 6px),calc(64.3% - 9.0px + 1.4px) calc(100% - 7px),calc(60.7% - 8.5px + 1.6px) calc(100% - 5px),calc(57.1% - 8.0px + 1.7px) calc(100% - 0px),calc(53.6% - 7.5px + 1.9px) calc(100% - 6px),calc(50.0% - 7.0px + 2.0px) calc(100% - 1px),calc(46.4% - 6.5px + 2.1px) calc(100% - 9px),calc(42.9% - 6.0px + 2.3px) calc(100% - 1px),calc(39.3% - 5.5px + 2.4px) calc(100% - 10px),calc(35.7% - 5.0px + 2.6px) calc(100% - 4px),calc(32.1% - 4.5px + 2.7px) calc(100% - 3px),calc(28.6% - 4.0px + 2.9px) calc(100% - 6px),calc(25.0% - 3.5px + 3.0px) calc(100% - 9px),calc(21.4% - 3.0px + 3.1px) calc(100% - 6px),calc(17.9% - 2.5px + 3.3px) calc(100% - 1px),calc(14.3% - 2.0px + 3.4px) calc(100% - 8px),calc(10.7% - 1.5px + 3.6px) calc(100% - 6px),calc(7.1% - 1.0px + 3.7px) calc(100% - 9px),calc(3.6% - 0.5px + 3.9px) calc(100% - 10px),calc(0.0% - 0.0px + 4.0px) calc(100% - 1px))}
+.cut-trap-b{clip-path:polygon(0 12px,100% 0px,calc(100.0% - 6.0px + 0.0px) calc(100% - 5px),calc(96.4% - 5.8px + 0.6px) calc(100% - 3px),calc(92.9% - 5.6px + 1.1px) calc(100% - 9px),calc(89.3% - 5.4px + 1.7px) calc(100% - 0px),calc(85.7% - 5.1px + 2.3px) calc(100% - 0px),calc(82.1% - 4.9px + 2.9px) calc(100% - 10px),calc(78.6% - 4.7px + 3.4px) calc(100% - 9px),calc(75.0% - 4.5px + 4.0px) calc(100% - 2px),calc(71.4% - 4.3px + 4.6px) calc(100% - 3px),calc(67.9% - 4.1px + 5.1px) calc(100% - 3px),calc(64.3% - 3.9px + 5.7px) calc(100% - 2px),calc(60.7% - 3.6px + 6.3px) calc(100% - 6px),calc(57.1% - 3.4px + 6.9px) calc(100% - 3px),calc(53.6% - 3.2px + 7.4px) calc(100% - 10px),calc(50.0% - 3.0px + 8.0px) calc(100% - 10px),calc(46.4% - 2.8px + 8.6px) calc(100% - 7px),calc(42.9% - 2.6px + 9.1px) calc(100% - 3px),calc(39.3% - 2.4px + 9.7px) calc(100% - 5px),calc(35.7% - 2.1px + 10.3px) calc(100% - 6px),calc(32.1% - 1.9px + 10.9px) calc(100% - 8px),calc(28.6% - 1.7px + 11.4px) calc(100% - 0px),calc(25.0% - 1.5px + 12.0px) calc(100% - 0px),calc(21.4% - 1.3px + 12.6px) calc(100% - 6px),calc(17.9% - 1.1px + 13.1px) calc(100% - 4px),calc(14.3% - 0.9px + 13.7px) calc(100% - 4px),calc(10.7% - 0.6px + 14.3px) calc(100% - 9px),calc(7.1% - 0.4px + 14.9px) calc(100% - 6px),calc(3.6% - 0.2px + 15.4px) calc(100% - 9px),calc(0.0% - 0.0px + 16.0px) calc(100% - 7px))}
+.cut-trap-c{clip-path:polygon(0 4px,100% 14px,calc(100.0% - 18.0px + 0.0px) calc(100% - 9px),calc(96.4% - 17.4px + 0.1px) calc(100% - 4px),calc(92.9% - 16.7px + 0.1px) calc(100% - 5px),calc(89.3% - 16.1px + 0.2px) calc(100% - 6px),calc(85.7% - 15.4px + 0.3px) calc(100% - 9px),calc(82.1% - 14.8px + 0.4px) calc(100% - 0px),calc(78.6% - 14.1px + 0.4px) calc(100% - 4px),calc(75.0% - 13.5px + 0.5px) calc(100% - 1px),calc(71.4% - 12.9px + 0.6px) calc(100% - 7px),calc(67.9% - 12.2px + 0.6px) calc(100% - 8px),calc(64.3% - 11.6px + 0.7px) calc(100% - 6px),calc(60.7% - 10.9px + 0.8px) calc(100% - 2px),calc(57.1% - 10.3px + 0.9px) calc(100% - 1px),calc(53.6% - 9.6px + 0.9px) calc(100% - 7px),calc(50.0% - 9.0px + 1.0px) calc(100% - 8px),calc(46.4% - 8.4px + 1.1px) calc(100% - 9px),calc(42.9% - 7.7px + 1.1px) calc(100% - 0px),calc(39.3% - 7.1px + 1.2px) calc(100% - 7px),calc(35.7% - 6.4px + 1.3px) calc(100% - 2px),calc(32.1% - 5.8px + 1.4px) calc(100% - 4px),calc(28.6% - 5.1px + 1.4px) calc(100% - 2px),calc(25.0% - 4.5px + 1.5px) calc(100% - 5px),calc(21.4% - 3.9px + 1.6px) calc(100% - 6px),calc(17.9% - 3.2px + 1.6px) calc(100% - 2px),calc(14.3% - 2.6px + 1.7px) calc(100% - 0px),calc(10.7% - 1.9px + 1.8px) calc(100% - 4px),calc(7.1% - 1.3px + 1.9px) calc(100% - 8px),calc(3.6% - 0.6px + 1.9px) calc(100% - 0px),calc(0.0% - 0.0px + 2.0px) calc(100% - 7px))}
+.linha-torta{border-bottom:0!important;background-image:linear-gradient(-.3deg,transparent calc(100% - 4px),var(--lc) calc(100% - 4px),var(--lc) calc(100% - 2.5px),transparent calc(100% - 2.5px)),linear-gradient(.2deg,transparent calc(100% - 3px),var(--lc) calc(100% - 3px),var(--lc) calc(100% - 2px),transparent calc(100% - 2px));background-size:62% 100%,40% 100%;background-position:0 0,100% 0;background-repeat:no-repeat}
+.tex::after,.tx-forte::after{background:radial-gradient(ellipse var(--w1,60%) var(--h1,45%) at var(--x1,22%) var(--y1,28%),rgba(255,255,255,calc(.24*var(--a1,1))),transparent 70%),radial-gradient(ellipse var(--w2,55%) var(--h2,50%) at var(--x2,78%) var(--y2,70%),rgba(42,30,59,calc(.08*var(--a2,1))),transparent 70%),linear-gradient(var(--r1,117deg),transparent calc(var(--p1,48%) - var(--k1,4%)),rgba(255,255,255,calc(.07*var(--v1,1))) calc(var(--p1,48%) - .4%),rgba(42,30,59,calc(.025*var(--v1,1))) var(--p1,48%),transparent calc(var(--p1,48%) + var(--k1,4%))),linear-gradient(var(--r2,31deg),transparent calc(var(--p2,63%) - var(--k2,3%)),rgba(42,30,59,calc(.02*var(--v2,1))) var(--p2,63%),rgba(255,255,255,calc(.05*var(--v2,1))) calc(var(--p2,63%) + .5%),transparent calc(var(--p2,63%) + var(--k2,3%))),radial-gradient(rgba(60,45,35,.14) .7px,transparent 1.3px) var(--s1,17px 29px)/97px 83px,radial-gradient(rgba(70,90,140,.11) .6px,transparent 1.1px) var(--s2,51px 8px)/131px 113px,radial-gradient(ellipse 2.2px .6px,rgba(60,45,35,.12),transparent) var(--s3,73px 61px)/157px 139px,radial-gradient(rgba(180,120,60,.10) .9px,transparent 1.4px) var(--s4,29px 101px)/173px 151px,radial-gradient(ellipse .6px 2.4px,rgba(120,60,70,.10),transparent) var(--s5,90px 40px)/211px 187px,radial-gradient(rgba(42,30,59,.08) .5px,transparent .9px) var(--s6,5px 12px)/61px 47px,radial-gradient(rgba(42,30,59,.14) .7px,transparent 1.1px) 3px 7px/23px 19px,radial-gradient(rgba(255,255,255,.28) .6px,transparent 1px) 0 0/13px 17px}
+.so-impressao{display:none}
+@media print{
+.tex::after,.tx-forte::after,.folha::before,.termico::after,.fita-papel::after,.tx-crepe::before,.tx-kraft::before,.tx-rasgo::before,.sym{display:none!important}
+.paper-bg{background-image:none!important}
+*{filter:none!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+[style*="rotate("]{transform:none!important}
+html,body,*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.so-impressao{display:block!important}
+}
+</style>
+</helmet>
+<div class="paper-bg" style="width:1440px;min-height:2300px;box-sizing:border-box;padding:72px;background:#F4EEE8;color:#2A1E3B;font-family:'Public Sans',sans-serif;display:flex;flex-direction:column;gap:40px">
+
+<header style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<span class="label" style="color:#B8432A">Tipografia · 3 trios para escolher</span>
+<h1 style="margin:0;font-family:Newsreader,serif;font-weight:500;font-size:64px;line-height:1">Serifa para falar, <em style="font-weight:400">máquina para contar.</em></h1>
+</div>
+<p style="margin:0;max-width:420px;font-size:15px;line-height:1.6;color:#54486A">Cada trio tem uma serifa para títulos e resultados, uma sem serifa discreta para botões e campos, e uma mono que imprime o recibo. Todas com licença livre (SIL OFL), hospedadas no próprio site.</p>
+</header>
+
+<section class="cut-trap-a tex tx-leve" style="--x1:46%;--y1:15%;--w1:51%;--h1:49%;--a1:0.95;--x2:6%;--y2:31%;--w2:58%;--h2:66%;--a2:0.95;--r1:90deg;--p1:48%;--k1:2.6%;--v1:0.00;--r2:44deg;--p2:26%;--k2:2.2%;--v2:0.00;--s1:142px 194px;--s2:145px 71px;--s3:21px 171px;--s4:149px 175px;--s5:78px 56px;--s6:16px 17px;background:#FFFDF8;padding:44px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:20px">
+<div class="linha-torta" style="grid-column:span 12;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #E2D8CF;padding-bottom:16px;--lc:#C9BDB2">
+<span style="font-family:Newsreader,serif;font-size:30px;font-weight:500">1 · Newsreader + Public Sans + IBM Plex Mono</span>
+<span class="label" style="background:#D4FF3A;padding:8px 12px">Escolhido</span>
+</div>
+<div style="grid-column:span 7;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:Newsreader,serif;font-size:60px;font-weight:500;line-height:1.02;letter-spacing:-.015em">Quanto você vai pagar <em style="font-weight:400">em 2033?</em></span>
+<span style="font-family:Newsreader,serif;font-size:20px;line-height:1.5;color:#54486A">Editorial, de jornal: sofisticada sem ser antiga. Tem tamanho ótico, então fica fina e elegante nos títulos e firme no texto pequeno.</span>
+<span style="font-family:Newsreader,serif;font-size:56px;font-weight:500;font-variant-numeric:lining-nums tabular-nums">R$ <span class="hl">1.234,56</span></span>
+</div>
+<div style="grid-column:span 5;display:flex;flex-direction:column;gap:16px">
+<span class="label" style="color:#6B5F7C">Interface · Public Sans</span>
+<span style="font-size:16px;line-height:1.5">Faturamento mensal · Atividade principal · Não sei, me ajude</span>
+<span style="display:inline-flex;align-self:flex-start;font-weight:700;font-size:15px;background:#2A1E3B;color:#FFFDF8;padding:14px 22px">Calcular agora</span>
+<span class="label" style="color:#6B5F7C">Recibo · IBM Plex Mono</span>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:1.7;background:#F4EEE8;padding:14px 16px">CBS 2033 .......... R$ 1.120,00<br>IBS 2033 .......... R$ 1.540,00<br>TOTAL ............. R$ 2.660,00</div>
+</div>
+</section>
+
+<section class="cut-trap-b tex tx-leve" style="--x1:27%;--y1:27%;--w1:77%;--h1:36%;--a1:0.21;--x2:87%;--y2:48%;--w2:47%;--h2:65%;--a2:0.63;--r1:130deg;--p1:46%;--k1:3.5%;--v1:0.94;--r2:72deg;--p2:36%;--k2:1.7%;--v2:0.10;--s1:148px 95px;--s2:121px 144px;--s3:5px 74px;--s4:8px 99px;--s5:74px 192px;--s6:126px 43px;background:#FFFDF8;padding:44px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:20px">
+<div class="linha-torta" style="grid-column:span 12;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #E2D8CF;padding-bottom:16px;--lc:#C9BDB2">
+<span style="font-family:'Libre Caslon Text',serif;font-size:30px">2 · Libre Caslon + Libre Franklin + Courier Prime</span>
+<span class="label" style="color:#6B5F7C">Clássico</span>
+</div>
+<div style="grid-column:span 7;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:'Libre Caslon Display',serif;font-size:66px;line-height:1.02">Quanto você vai pagar <em style="font-family:'Libre Caslon Text',serif;font-size:58px">em 2033?</em></span>
+<span style="font-family:'Libre Caslon Text',serif;font-size:19px;line-height:1.55;color:#54486A">Cara de livro-caixa e cartório antigo, a serifa da tradição. Muito sofisticada nos títulos; pede mais espaço entre linhas no texto.</span>
+<span style="font-family:'Libre Caslon Display',serif;font-size:60px">R$ <span class="hl">1.234,56</span></span>
+</div>
+<div style="grid-column:span 5;display:flex;flex-direction:column;gap:16px">
+<span class="label" style="color:#6B5F7C">Interface · Libre Franklin</span>
+<span style="font-family:'Libre Franklin',sans-serif;font-size:16px;line-height:1.5">Faturamento mensal · Atividade principal · Não sei, me ajude</span>
+<span style="display:inline-flex;align-self:flex-start;font-family:'Libre Franklin',sans-serif;font-weight:700;font-size:15px;background:#2A1E3B;color:#FFFDF8;padding:14px 22px">Calcular agora</span>
+<span class="label" style="color:#6B5F7C">Recibo · Courier Prime</span>
+<div style="font-family:'Courier Prime',monospace;font-size:15px;line-height:1.7;background:#F4EEE8;padding:14px 16px">CBS 2033 .......... R$ 1.120,00<br>IBS 2033 .......... R$ 1.540,00<br><b>TOTAL ............. R$ 2.660,00</b></div>
+</div>
+</section>
+
+<section class="cut-trap-c tex tx-forte" style="--x1:70%;--y1:37%;--w1:75%;--h1:41%;--a1:0.60;--x2:48%;--y2:87%;--w2:42%;--h2:46%;--a2:0.99;--r1:81deg;--p1:20%;--k1:0.7%;--v1:0.49;--r2:168deg;--p2:79%;--k2:3.1%;--v2:0.00;--s1:78px 19px;--s2:104px 190px;--s3:123px 178px;--s4:110px 71px;--s5:3px 7px;--s6:190px 97px;background:#2A1E3B;color:#FFFDF8;padding:44px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:20px">
+<div class="linha-torta" style="grid-column:span 12;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #4A3D5E;padding-bottom:16px;--lc:#6B5C82">
+<span style="font-family:'Bodoni Moda',serif;font-size:30px">3 · Bodoni Moda + Hanken Grotesk + Space Mono</span>
+<span class="label" style="color:#CFC3E0">Alto contraste</span>
+</div>
+<div style="grid-column:span 7;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:'Bodoni Moda',serif;font-size:60px;line-height:1.04">Quanto você vai pagar <em>em 2033?</em></span>
+<span style="font-family:'Hanken Grotesk',sans-serif;font-size:18px;line-height:1.6;color:#CFC3E0">Revista de moda, banco privado. A mais sofisticada e a mais delicada: só para títulos grandes e números; o texto corrido fica na sem serifa.</span>
+<span style="font-family:'Bodoni Moda',serif;font-size:58px">R$ <span style="background:#D4FF3A;color:#2A1E3B;padding:0 8px">1.234,56</span></span>
+</div>
+<div style="grid-column:span 5;display:flex;flex-direction:column;gap:16px">
+<span class="label" style="color:#CFC3E0">Interface · Hanken Grotesk</span>
+<span style="font-family:'Hanken Grotesk',sans-serif;font-size:16px;line-height:1.5">Faturamento mensal · Atividade principal · Não sei, me ajude</span>
+<span style="display:inline-flex;align-self:flex-start;font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:15px;background:#D4FF3A;color:#2A1E3B;padding:14px 22px">Calcular agora</span>
+<span class="label" style="color:#CFC3E0">Recibo · Space Mono</span>
+<div style="font-family:'Space Mono',monospace;font-size:14px;line-height:1.7;background:#FFFDF8;color:#2A1E3B;padding:14px 16px">CBS 2033 ......... R$ 1.120,00<br>IBS 2033 ......... R$ 1.540,00<br><b>TOTAL ............ R$ 2.660,00</b></div>
+</div>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div class="tex" style="--x1:75%;--y1:19%;--w1:76%;--h1:30%;--a1:1.25;--x2:94%;--y2:28%;--w2:60%;--h2:69%;--a2:1.38;--r1:143deg;--p1:27%;--k1:3.0%;--v1:0.66;--r2:67deg;--p2:50%;--k2:2.0%;--v2:0.31;--s1:40px 143px;--s2:183px 39px;--s3:123px 172px;--s4:111px 1px;--s5:95px 38px;--s6:24px 191px;background:#FFFDF8;padding:24px;display:flex;flex-direction:column;gap:8px"><span class="label" style="color:#B8432A">Escala</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.8;color:#54486A">Título 64–88 · Resultado 48–60<br>Seção 32–40 · Corpo 16–18<br>Rótulo 12 em caixa alta · Recibo 13–15</span></div>
+<div class="tex" style="--x1:80%;--y1:59%;--w1:49%;--h1:30%;--a1:0.83;--x2:32%;--y2:86%;--w2:70%;--h2:66%;--a2:0.74;--r1:169deg;--p1:81%;--k1:3.1%;--v1:0.98;--r2:13deg;--p2:28%;--k2:3.5%;--v2:0.50;--s1:91px 56px;--s2:131px 107px;--s3:82px 144px;--s4:10px 93px;--s5:40px 133px;--s6:89px 45px;background:#FFFDF8;padding:24px;display:flex;flex-direction:column;gap:8px"><span class="label" style="color:#B8432A">Itálico com função</span><span style="font-size:15px;line-height:1.55;color:#54486A">O itálico da serifa marca o que muda com o tempo: <em style="font-family:Newsreader,serif;font-size:17px;color:#2A1E3B">em 2027, na transição, depois da reforma.</em></span></div>
+<div class="tex" style="--x1:78%;--y1:94%;--w1:49%;--h1:61%;--a1:0.42;--x2:31%;--y2:20%;--w2:77%;--h2:43%;--a2:0.92;--r1:87deg;--p1:58%;--k1:4.4%;--v1:1.12;--r2:73deg;--p2:55%;--k2:1.6%;--v2:0.40;--s1:184px 151px;--s2:19px 151px;--s3:187px 140px;--s4:156px 168px;--s5:160px 20px;--s6:183px 8px;background:#FFFDF8;padding:24px;display:flex;flex-direction:column;gap:8px"><span class="label" style="color:#B8432A">Números</span><span style="font-size:15px;line-height:1.55;color:#54486A">Algarismos tabulares em tabelas e recibos; algarismos da serifa nos resultados grandes.</span></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

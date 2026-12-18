@@ -10,16 +10,16 @@ O trabalho é dividido em changes do OpenSpec (schema `casadei`). Cada change pa
 
 | # | Change | Entrega | Depende de | Status |
 |---|---|---|---|---|
-| 1 | `add-rtc-tax-engine` | Motor de cálculo CBS/IBS/IS no navegador (sql.js + bigdecimal.js) + banco oficial + paridade contra respostas geradas pela API da Receita | — | proposal |
-| 2 | `add-brand-identity` | Logo, paleta clara/escura, tipografia, tom de voz e guia de marca da CalculaNF | — | nome definido |
-| 3 | `add-site-shell` | Site publicado com o domínio: páginas pré-renderizadas para SEO, layout responsivo, tema claro/escuro, fundo em parallax, navegação, modo formulário x assistente, compartilhamento, páginas institucionais e formulários | 2 | a especificar |
-| 4 | `add-security-hardening` | Cloudflare grátis na frente do site (HTTPS, DDoS, firewall, limite de requisições), cabeçalhos de segurança, anti-robô nos formulários, varredura de dependências e de código no GitHub | 3 | a especificar |
-| 5 | `add-usage-analytics` | Medição anônima de acessos: páginas, origem (país/estado, site de onde veio), aparelho e navegador, perfis e telas mais usados | 3 | a especificar |
-| 6 | `add-legacy-vs-new-comparison` | Sistema atual (PIS/COFINS/ICMS/ISS/IPI) x novo (CBS/IBS/IS), com o ano a ano da transição 2026–2033 em gráfico | 1, 3 | a especificar |
-| 7 | `add-small-business-simulator` | Simples Nacional (normal ou com IBS/CBS "por fora") x regime regular, por perfil; mostra a opção de menor carga | 1, 3, 6 | a especificar |
-| 8 | `add-monetization` | Anúncios com consentimento LGPD, afiliados no resultado, páginas de conteúdo e aprovação no AdSense | 3, 5 | a especificar |
-| 9 | `add-company-simulator` | Lucro Presumido e Lucro Real, com créditos de entrada | 1, 6 | a especificar |
-| 10 | `add-invoice-item-calculator` | Cálculo item a item (NCM/NBS, cClassTrib), como o `POST /regime-geral` | 1, 3 | baixa prioridade |
+| 1 | `add-rtc-tax-engine` | Motor de cálculo CBS/IBS/IS no navegador (sql.js + bigdecimal.js) + banco oficial + paridade contra respostas geradas pela API da Receita | — | specs para revisão |
+| 2 | `add-brand-identity` | Logo, paleta clara/escura, tipografia, tom de voz e guia de marca da CalculaNF | — | direção v2 aprovada; guia de marca para revisão |
+| 3 | `add-site-shell` | Site publicado com o domínio: páginas pré-renderizadas para SEO, layout responsivo, tema claro/escuro, fundo em parallax, navegação, modo formulário x assistente, compartilhamento, páginas institucionais e formulários | 2 | specs para revisão |
+| 4 | `add-security-hardening` | Cloudflare grátis na frente do site (HTTPS, DDoS, firewall, limite de requisições), cabeçalhos de segurança, anti-robô nos formulários, varredura de dependências e de código no GitHub | 3 | specs para revisão |
+| 5 | `add-usage-analytics` | Medição anônima de acessos: páginas, origem (país/estado, site de onde veio), aparelho e navegador, perfis e telas mais usados | 3 | specs para revisão |
+| 6 | `add-legacy-vs-new-comparison` | Sistema atual (PIS/COFINS/ICMS/ISS/IPI) x novo (CBS/IBS/IS), com o ano a ano da transição 2026–2033 em gráfico | 1, 3 | specs para revisão |
+| 7 | `add-small-business-simulator` | Simples Nacional (normal ou com IBS/CBS "por fora") x regime regular, por perfil, incluindo IR e INSS do sócio e a melhor divisão entre pró-labore e lucro; mostra a opção de menor carga | 1, 3, 6 | specs para revisão |
+| 8 | `add-monetization` | Anúncios com consentimento LGPD, afiliados no resultado, páginas de conteúdo e aprovação no AdSense | 3, 5 | specs para revisão |
+| 9 | `add-company-simulator` | Lucro Presumido e Lucro Real, com créditos de entrada | 1, 6 | specs para revisão |
+| 10 | `add-invoice-item-calculator` | Cálculo item a item (NCM/NBS, cClassTrib), como o `POST /regime-geral` | 1, 3 | specs para revisão (baixa prioridade) |
 
 As changes 1 e 2 não dependem uma da outra e podem andar em paralelo.
 
@@ -41,7 +41,7 @@ As changes 1 e 2 não dependem uma da outra e podem andar em paralelo.
 | Ajuda em cada campo | Todo campo tem um ícone de ajuda com explicação curta em linguagem simples e exemplo. Toda pergunta tem a opção **"Não sei"**, que abre perguntas mais fáceis para descobrir a resposta (ex.: "Você paga todo mês um boleto de valor fixo, o DAS, de cerca de R$ 80?" → provavelmente MEI) ou ensina onde encontrar a informação (cartão CNPJ, Portal do Simples Nacional, pergunta para o contador). Quando a resposta foi deduzida, o resultado avisa que é uma suposição |
 | Glossário | Página com os termos (CNPJ, CNAE, MEI, Simples, anexo, fator R, pró-labore, CBS, IBS, crédito), linkada de cada ajuda |
 | Compartilhar | Todo resultado pode ser **impresso** (layout próprio para impressão/PDF), **copiado** como texto, enviado pelo **WhatsApp** e por **e-mail**. Tudo é montado no navegador; nada passa por servidor nosso. |
-| Visual | Moderno, cores sóbrias na interface e fundo colorido em tons pastéis. Tema claro e escuro, seguindo o sistema por padrão. |
+| Visual | Direção v2 "Caderneta & Recibo": papel, recortes e carimbos, sem atrapalhar a leitura. Tema claro, escuro (preto OLED) ou automático, seguindo o sistema por padrão. Regras em [docs/brand/guia.md](brand/guia.md). |
 | Fundo parallax | Símbolos de dinheiro e porcentagem ($, R$, %, ¢, +, −, ÷) e outros caracteres especiais, em tamanhos e tons pastéis diferentes, com desfoque variável para dar profundidade em camadas. Respeita `prefers-reduced-motion` e reduz camadas em aparelhos fracos; o conteúdo continua legível por cima. |
 | Dispositivos | Celular, tablet e desktop, do menor para o maior. Funciona com toque, mouse e teclado. |
 
@@ -83,7 +83,7 @@ Os formulários são a única parte com código de servidor, e ele é mínimo: u
 | Velocidade | Core Web Vitals verdes no celular: o parallax e os anúncios não podem atrasar o conteúdo nem fazer a página pular |
 | Ferramentas | Google Search Console e Bing Webmaster Tools (grátis) |
 
-O framework gerador de páginas estáticas é uma dependência nova e será proposto para aprovação na change 3.
+O gerador de páginas estáticas é o Astro, com Preact nas partes interativas (aprovados na change 3).
 
 ## Serviços gratuitos e seus limites
 
@@ -183,7 +183,7 @@ Desenho proposto, em fases:
 - **Paridade:** para o regime novo, o resultado tem que bater com a API oficial para as mesmas entradas.
 - **Transparência:** toda simulação mostra de onde vêm os dados, como foi calculada e a base legal.
 - **Educativo:** é informação, não consultoria; o aviso aparece junto de todo resultado e nos termos de uso.
-- **Mobile first:** fluxo em etapas curtas, uma decisão por tela no celular.
+- **Mobile first:** fluxo em poucas etapas curtas, agrupando perguntas relacionadas; no computador, o formulário cabe numa folha só.
 - **Acessibilidade:** contraste adequado nos dois temas, navegação por teclado, compatível com leitor de tela e animação desligável.
 - **Anúncio não atrapalha:** anúncio nunca fica dentro do resultado nem colado em botões; o resultado aparece sem esperar anúncio carregar.
 

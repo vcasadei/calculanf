@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sobreposições: dicas, avisos, modais e menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.label{font:600 11px/1.2 'Public Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.cut-ticket{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.cut-etiqueta{clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%)}
+.cut-trapezio{clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,10px 100%)}
+.cut-fita{clip-path:polygon(3% 0,97% 0,100% 13%,96% 27%,99% 42%,95% 57%,100% 71%,96% 86%,98% 100%,2% 100%,0 87%,4% 73%,1% 59%,5% 44%,0 30%,4% 15%)}
+.glass{background:rgba(255,253,248,.45);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}
+.glassd{background:rgba(0,0,0,.6);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+.ruled{background:linear-gradient(90deg,transparent 40px,#E0583A 40px,#E0583A 42px,transparent 42px),repeating-linear-gradient(#FFFDF8 0 35px,#C9D6EA 35px 36px)}
+.zz{-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.sym{position:absolute;line-height:1;font-family:Newsreader,serif;user-select:none;pointer-events:none}
+.hl{background:linear-gradient(transparent 55%,#D4FF3A 55%,#D4FF3A 92%,transparent 92%)}
+.cut-board{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 14px)}
+.wrap-madeira{filter:drop-shadow(0 16px 24px rgba(42,30,59,.22))}
+.wrap-acrilico{filter:none}
+.board-madeira{background:repeating-linear-gradient(91deg,rgba(80,45,20,0) 0 7px,rgba(80,45,20,.12) 7px 9px,rgba(80,45,20,0) 9px 23px,rgba(255,230,190,.10) 23px 26px,rgba(80,45,20,0) 26px 41px),#A8774F;box-shadow:inset 0 0 0 2px rgba(255,220,180,.28),inset 0 -6px 0 rgba(60,30,10,.22)}
+.board-acrilico{background:linear-gradient(125deg,rgba(255,255,255,.6) 0,rgba(255,255,255,.14) 30%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.32) 100%),rgba(205,190,240,.16);backdrop-filter:blur(8px) saturate(1.7);-webkit-backdrop-filter:blur(8px) saturate(1.7);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 0 4px rgba(42,30,59,.10),inset 0 -8px 0 rgba(42,30,59,.06)}
+.sheet{position:relative;box-shadow:0 2px 0 rgba(42,30,59,.06),0 10px 18px rgba(42,30,59,.2)}
+.metal{background:linear-gradient(180deg,#F4F4F7 0,#C9CAD1 45%,#9A9BA5 75%,#C4C5CC 100%)}
+.cut-rasgo-b{clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% calc(100% - 3px),90% calc(100% - 12px),84% calc(100% - 1px),77% calc(100% - 9px),71% 100%,64% calc(100% - 11px),58% calc(100% - 5px),51% calc(100% - 13px),45% calc(100% - 2px),38% calc(100% - 10px),31% 100%,25% calc(100% - 12px),18% calc(100% - 4px),12% calc(100% - 11px),6% calc(100% - 1px),0 calc(100% - 9px))}
+.tex{position:relative}
+.tex::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.34) 0,rgba(255,255,255,0) 38%,rgba(0,0,0,0) 60%,rgba(0,0,0,.22) 100%),radial-gradient(rgba(255,255,255,.32) .7px,transparent 1.1px) 0 0/5px 5px,radial-gradient(rgba(0,0,0,.2) .7px,transparent 1.1px) 2px 3px/7px 7px,radial-gradient(rgba(0,0,0,.12) .5px,transparent 1px) 1px 1px/3px 3px,repeating-linear-gradient(103deg,transparent 0 11px,rgba(255,255,255,.16) 11px 12px,transparent 12px 29px),repeating-linear-gradient(17deg,transparent 0 17px,rgba(0,0,0,.1) 17px 18px,transparent 18px 37px);opacity:var(--tx,.6)}
+.tex{isolation:isolate}.tex::after,.tx-forte::after{z-index:-1;opacity:var(--tx,.7);background:radial-gradient(ellipse 60% 45% at 22% 28%,rgba(255,255,255,.22),transparent 70%),radial-gradient(ellipse 55% 50% at 78% 70%,rgba(42,30,59,.07),transparent 70%),linear-gradient(117deg,transparent 44%,rgba(255,255,255,.16) 47.5%,rgba(42,30,59,.06) 49%,transparent 52%),linear-gradient(31deg,transparent 60%,rgba(42,30,59,.05) 63%,rgba(255,255,255,.12) 64.5%,transparent 67%),radial-gradient(rgba(42,30,59,.16) .7px,transparent 1.1px) 3px 7px/23px 19px,radial-gradient(rgba(140,100,60,.14) .9px,transparent 1.3px) 11px 2px/41px 33px,radial-gradient(rgba(255,255,255,.28) .6px,transparent 1px) 0 0/13px 17px}.tx-leve{--tx:.5}.tx-forte{--tx:1}
+.paper-bg{background-image:radial-gradient(rgba(42,30,59,.045) .6px,transparent 1px),radial-gradient(rgba(120,90,60,.04) .7px,transparent 1.2px),repeating-linear-gradient(97deg,transparent 0 37px,rgba(42,30,59,.012) 37px 38px,transparent 38px 83px)!important;background-size:53px 47px,89px 71px,auto!important;background-position:7px 11px,31px 5px,0 0!important}
+.paper-dark{background-image:radial-gradient(rgba(255,255,255,.03) .6px,transparent 1px)!important;background-size:53px 47px!important}
+.phone{position:relative;width:390px;height:844px;overflow:hidden;flex-shrink:0;box-shadow:0 30px 60px rgba(42,30,59,.25);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px))}
+.tex::after,.tx-forte::after{background:radial-gradient(ellipse var(--w1,60%) var(--h1,45%) at var(--x1,22%) var(--y1,28%),rgba(255,255,255,calc(.24*var(--a1,1))),transparent 70%),radial-gradient(ellipse var(--w2,55%) var(--h2,50%) at var(--x2,78%) var(--y2,70%),rgba(42,30,59,calc(.08*var(--a2,1))),transparent 70%),linear-gradient(var(--r1,117deg),transparent calc(var(--p1,48%) - var(--k1,4%)),rgba(255,255,255,calc(.07*var(--v1,1))) calc(var(--p1,48%) - .4%),rgba(42,30,59,calc(.025*var(--v1,1))) var(--p1,48%),transparent calc(var(--p1,48%) + var(--k1,4%))),linear-gradient(var(--r2,31deg),transparent calc(var(--p2,63%) - var(--k2,3%)),rgba(42,30,59,calc(.02*var(--v2,1))) var(--p2,63%),rgba(255,255,255,calc(.05*var(--v2,1))) calc(var(--p2,63%) + .5%),transparent calc(var(--p2,63%) + var(--k2,3%))),radial-gradient(rgba(60,45,35,.14) .7px,transparent 1.3px) var(--s1,17px 29px)/97px 83px,radial-gradient(rgba(70,90,140,.11) .6px,transparent 1.1px) var(--s2,51px 8px)/131px 113px,radial-gradient(ellipse 2.2px .6px,rgba(60,45,35,.12),transparent) var(--s3,73px 61px)/157px 139px,radial-gradient(rgba(180,120,60,.10) .9px,transparent 1.4px) var(--s4,29px 101px)/173px 151px,radial-gradient(ellipse .6px 2.4px,rgba(120,60,70,.10),transparent) var(--s5,90px 40px)/211px 187px,radial-gradient(rgba(42,30,59,.08) .5px,transparent .9px) var(--s6,5px 12px)/61px 47px,radial-gradient(rgba(42,30,59,.14) .7px,transparent 1.1px) 3px 7px/23px 19px,radial-gradient(rgba(255,255,255,.28) .6px,transparent 1px) 0 0/13px 17px}
+.so-impressao{display:none}
+@media print{
+.tex::after,.tx-forte::after,.folha::before,.termico::after,.fita-papel::after,.tx-crepe::before,.tx-kraft::before,.tx-rasgo::before,.sym{display:none!important}
+.paper-bg{background-image:none!important}
+*{filter:none!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+[style*="rotate("]{transform:none!important}
+html,body,*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.so-impressao{display:block!important}
+}
+.mesa-noite{background:radial-gradient(ellipse 120% 55% at 70% -8%,rgba(255,214,150,.13),transparent 60%),#000!important}
+.papel-noite{position:relative;isolation:isolate;background:#1C1727;color:#F3EEF8;box-shadow:inset 0 1px 0 rgba(255,230,190,.16),inset 0 -1px 0 rgba(0,0,0,.6)}
+.papel-noite::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(var(--r1,117deg),transparent calc(var(--p1,48%) - 3%),rgba(255,240,220,calc(.05*var(--v1,1))) var(--p1,48%),transparent calc(var(--p1,48%) + 3%)),radial-gradient(rgba(255,240,220,.10) .6px,transparent 1px) var(--s1,17px 29px)/47px 41px,radial-gradient(rgba(190,170,230,.09) .6px,transparent 1px) var(--s2,5px 8px)/61px 53px,radial-gradient(ellipse 2px .5px,rgba(255,240,220,.08),transparent) var(--s3,30px 20px)/83px 71px,linear-gradient(180deg,rgba(255,214,150,.06),transparent 40%)}
+.cartao-lima{background:#D4FF3A!important;color:#171221!important;box-shadow:0 0 0 1px rgba(212,255,58,.3),0 10px 30px rgba(212,255,58,.12)}
+.abas{display:flex;gap:4px;align-items:flex-end;border-bottom:1.5px solid #3A3248}
+.aba{flex:1;height:38px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;background:#15111D;color:#BFB3D1;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 100%,0 100%)}
+.aba-on{height:44px;background:#D4FF3A;color:#171221;font-weight:700}
+.kraft-noite{position:relative;isolation:isolate;background:#2E2618;color:#F1E6CC;box-shadow:inset 0 1px 0 rgba(255,230,190,.18)}
+.kraft-noite::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(93deg,transparent 0 5px,rgba(255,230,190,.03) 5px 6px,transparent 6px 13px),radial-gradient(rgba(255,230,190,.12) .6px,transparent 1px) 3px 5px/29px 23px,radial-gradient(rgba(0,0,0,.35) .7px,transparent 1.1px) 11px 2px/37px 31px}
+.durex{position:absolute;width:64px;height:18px;background:rgba(255,253,248,.16);backdrop-filter:blur(1px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+@media print{.papel-noite::after,.kraft-noite::after,.durex{display:none!important}}
+.termico{position:relative;isolation:isolate;color:#3A3342;text-shadow:0 0 .7px rgba(58,51,66,.5);background:linear-gradient(90deg,rgba(42,30,59,.08),rgba(42,30,59,0) 7%,rgba(42,30,59,0) 93%,rgba(42,30,59,.09)),linear-gradient(180deg,#F1EEE6 0,#FBF9F4 20%,#F8F5EE 56%,#ECE7DB 100%);clip-path:polygon(0.0% 5px,3.6% 4px,7.1% 1px,10.7% 7px,14.3% 3px,17.9% 1px,21.4% 1px,25.0% 1px,28.6% 4px,32.1% 4px,35.7% 3px,39.3% 6px,42.9% 1px,46.4% 0px,50.0% 4px,53.6% 7px,57.1% 7px,60.7% 4px,64.3% 5px,67.9% 5px,71.4% 2px,75.0% 1px,78.6% 4px,82.1% 3px,85.7% 4px,89.3% 1px,92.9% 0px,96.4% 7px,100.0% 4px,100.0% calc(100% - 7px),96.4% calc(100% - 6px),92.9% calc(100% - 2px),89.3% calc(100% - 1px),85.7% calc(100% - 2px),82.1% calc(100% - 1px),78.6% calc(100% - 4px),75.0% calc(100% - 6px),71.4% calc(100% - 4px),67.9% calc(100% - 3px),64.3% calc(100% - 1px),60.7% calc(100% - 3px),57.1% calc(100% - 0px),53.6% calc(100% - 0px),50.0% calc(100% - 1px),46.4% calc(100% - 1px),42.9% calc(100% - 5px),39.3% calc(100% - 3px),35.7% calc(100% - 4px),32.1% calc(100% - 3px),28.6% calc(100% - 5px),25.0% calc(100% - 0px),21.4% calc(100% - 2px),17.9% calc(100% - 3px),14.3% calc(100% - 6px),10.7% calc(100% - 5px),7.1% calc(100% - 1px),3.6% calc(100% - 3px),0.0% calc(100% - 2px))}
+.termico::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(rgba(58,51,66,.11) .5px,transparent .9px) 0 0/3px 3px,radial-gradient(rgba(255,255,255,.6) .5px,transparent .9px) 1px 2px/4px 4px,repeating-linear-gradient(90deg,transparent 0 23px,rgba(58,51,66,.035) 23px 24px),linear-gradient(var(--r1,180deg),transparent calc(var(--p1,48%) - var(--k1,3%)),rgba(42,30,59,calc(.04*var(--v1,1))) calc(var(--p1,48%) - .4%),rgba(255,255,255,calc(.35*var(--v1,1))) var(--p1,48%),transparent calc(var(--p1,48%) + var(--k1,3%))),linear-gradient(var(--r2,180deg),transparent calc(var(--p2,78%) - var(--k2,2%)),rgba(42,30,59,calc(.025*var(--v2,1))) var(--p2,78%),rgba(255,255,255,calc(.25*var(--v2,1))) calc(var(--p2,78%) + .5%),transparent calc(var(--p2,78%) + var(--k2,2%))),radial-gradient(rgba(60,45,35,.14) .7px,transparent 1.3px) var(--s1,17px 29px)/97px 83px,radial-gradient(rgba(70,90,140,.11) .6px,transparent 1.1px) var(--s2,51px 8px)/131px 113px,radial-gradient(ellipse 2.2px .6px,rgba(60,45,35,.12),transparent) var(--s3,73px 61px)/157px 139px,radial-gradient(rgba(180,120,60,.10) .9px,transparent 1.4px) var(--s4,29px 101px)/173px 151px,radial-gradient(ellipse .6px 2.4px,rgba(120,60,70,.10),transparent) var(--s5,90px 40px)/211px 187px,radial-gradient(rgba(42,30,59,.08) .5px,transparent .9px) var(--s6,5px 12px)/61px 47px}
+.postit{position:relative;background:#FFE98A;color:#2A1E3B;box-shadow:0 1px 0 rgba(42,30,59,.08),0 14px 20px -8px rgba(42,30,59,.35)}
+.ponta-baixo{position:absolute;left:28px;bottom:-11px;width:22px;height:12px;background:inherit;clip-path:polygon(0 0,100% 0,38% 100%)}
+.ponta-cima{position:absolute;left:24px;top:-11px;width:22px;height:12px;background:inherit;clip-path:polygon(30% 0,100% 100%,0 100%)}
+.ajuda{width:24px;height:24px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #2A1E3B;background:#FFFDF8;font:700 13px Newsreader,serif;color:#2A1E3B;clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px)}
+.ajuda-on{background:#2A1E3B;color:#D4FF3A}
+.campo{height:46px;box-sizing:border-box;border:0;border-bottom:2px solid #2A1E3B;background:transparent;font:500 20px 'IBM Plex Mono',monospace;color:#2A1E3B;display:flex;align-items:flex-end;padding:0 2px 6px}
+.ficha{position:relative;background:linear-gradient(#FFFDF8 0 34px,#E0583A 34px 35.5px,transparent 35.5px),repeating-linear-gradient(#FFFDF8 0 29px,#C9D6EA 29px 30px);background-color:#FFFDF8;box-shadow:0 2px 0 rgba(42,30,59,.06),0 18px 28px -10px rgba(42,30,59,.4)}
+.btn-pri{height:48px;padding:0 26px;border:0;background:#2A1E3B;color:#FFFDF8;font:700 15px 'Public Sans',sans-serif;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,8px 100%)}
+.btn-sec{height:48px;padding:0 20px;border:1.5px solid #2A1E3B;background:transparent;color:#2A1E3B;font:600 15px 'Public Sans',sans-serif}
+.btn-perigo{height:48px;padding:0 24px;border:0;background:#B8432A;color:#FFFDF8;font:700 15px 'Public Sans',sans-serif;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,8px 100%)}
+.fechar{width:40px;height:40px;border:1.5px solid #2A1E3B;background:transparent;display:inline-flex;align-items:center;justify-content:center;font:400 22px 'Public Sans',sans-serif;color:#2A1E3B}
+.rasgo-topo{clip-path:polygon(0 9px,4% 3px,9% 8px,15% 1px,22% 6px,28% 2px,33% 9px,40% 4px,47% 7px,53% 0,60% 6px,66% 3px,73% 9px,79% 2px,85% 7px,91% 1px,96% 6px,100% 2px,100% 100%,0 100%)}
+.picote{-webkit-mask:radial-gradient(circle 4px at 50% 0,transparent 96%,#000 100%) 0 0/18px 100%;mask:radial-gradient(circle 4px at 50% 0,transparent 96%,#000 100%) 0 0/18px 100%}
+.vidro-fundo{position:absolute;inset:0;background:rgba(42,30,59,.28);backdrop-filter:blur(6px) saturate(1.2);-webkit-backdrop-filter:blur(6px) saturate(1.2)}
+.vidro-fundo-noite{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fantasma{position:absolute;background:#FFFDF8;opacity:.9}
+.carimbo{display:inline-block;transform:rotate(-6deg);border:2.5px solid #B8432A;outline:1px solid #B8432A;outline-offset:3px;color:#B8432A;padding:4px 10px;font:600 16px Newsreader,serif;letter-spacing:.04em}
+.aba-ficha{position:absolute;left:-30px;width:30px;height:74px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font:600 10px 'Public Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(0 0,100% 8px,100% calc(100% - 8px),0 100%)}
+.item-menu{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1.5px dashed #C9BDB2}
+.item-menu b{font:500 12px 'IBM Plex Mono',monospace;color:#B8432A;width:22px}
+.item-menu span{font:500 26px/1.1 Newsreader,serif}
+.item-on span{background:linear-gradient(transparent 58%,#D4FF3A 58%,#D4FF3A 92%,transparent 92%)}
+.noite .item-menu{border-bottom-color:#3A3248}
+.noite .item-menu b{color:#FF7A57}
+.noite .item-on span{background:none;color:#D4FF3A}
+.burger{width:44px;height:44px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1.5px solid currentColor;background:transparent;color:inherit}
+.burger i{display:block;height:2px;background:currentColor}
+.fita-toast{position:relative;display:flex;align-items:center;gap:12px;padding:12px 18px;font:600 14px 'Public Sans',sans-serif;clip-path:polygon(1% 4%,99% 0,100% 30%,98.5% 55%,100% 82%,99% 100%,0 96%,1.5% 70%,0 45%,1.2% 20%)}
+.grabber{width:44px;height:4px;background:#C9BDB2;margin:0 auto}
+.opcao{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #E2D8CF}
+.opcao .q{width:20px;height:20px;flex-shrink:0;margin-top:2px;box-sizing:border-box;border:2px solid #2A1E3B}
+.nota-rodape{font:400 12px/1.45 'Public Sans',sans-serif;color:#54486A}
+</style>
+</helmet>
+<div class="paper-bg" style="width:1440px;height:1800px;box-sizing:border-box;padding:64px 72px;background:#F4EEE8;color:#2A1E3B;font-family:'Public Sans',sans-serif;display:flex;flex-direction:column;gap:40px;overflow:hidden">
+<header style="display:flex;justify-content:space-between;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:12px"><span class="label" style="color:#B8432A">Sobreposições · o que aparece por cima</span><h1 style="margin:0;font-family:Newsreader,serif;font-weight:500;font-size:56px;line-height:1">Bilhetes, fichas <em style="font-weight:400">e uma folha por cima.</em></h1></div>
+<span style="max-width:470px;font-size:15px;line-height:1.55;color:#54486A">Nada de caixa flutuante genérica. Dica é post-it colado no campo; escolha rápida é ficha pautada; modal é uma folha arrancada do bloco, posta sobre a prancheta com a mesa embaçada atrás; aviso rápido é um pedaço de fita. No celular, o menu é o sumário do caderno com abas de fichário.</span>
+</header>
+
+<div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;align-items:start">
+
+<section style="grid-column:span 4;display:flex;flex-direction:column;gap:18px">
+<span class="label">1 · Dica do campo (tooltip)</span>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600">Folha de pagamento por mês <button class="ajuda ajuda-on" aria-label="O que é isso?" aria-expanded="true">?</button></span>
+<div class="campo">5.200,00</div>
+</div>
+<div class="postit tex" role="tooltip" style="--x1:30%;--y1:20%;--a1:.8;--r1:96deg;--p1:63%;--v1:.6;--v2:0;--s1:40px 22px;--s2:120px 60px;transform:rotate(-1.2deg);padding:16px 18px 18px;margin-top:4px;display:flex;flex-direction:column;gap:8px">
+<span class="ponta-cima"></span>
+<span style="font:600 17px/1.3 Newsreader,serif">O que entra aqui?</span>
+<span style="font-size:13.5px;line-height:1.5">Salários, pró-labore e encargos (INSS, FGTS) pagos no mês. Serve para o <b>fator R</b>, que pode baixar seu imposto no Simples.</span>
+<span style="display:flex;gap:16px;font-size:13px;font-weight:600"><a href="#" style="border-bottom:2px solid #B8432A">Ver no glossário</a><a href="#" style="border-bottom:2px solid #B8432A">Não sei</a></span>
+</div>
+<div style="display:flex;align-items:center;gap:14px;margin-top:10px">
+<span class="nota-rodape" style="max-width:190px">Dica curta de botão de ícone: etiqueta pendurada.</span>
+<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:8px">
+<span class="cut-etiqueta" role="tooltip" style="display:inline-flex;align-items:center;height:28px;padding:0 12px 0 22px;background:#2A1E3B;color:#FFFDF8;font-size:12px;font-weight:600;transform:rotate(-2deg)">Tema escuro</span>
+<button aria-label="Trocar para tema escuro" style="width:44px;height:44px;border:1.5px solid #2A1E3B;background:transparent;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M13 11.5A6 6 0 0 1 6.5 5a6 6 0 1 0 6.5 6.5z" fill="#2A1E3B"/></svg></button>
+</div>
+</div>
+</section>
+
+<section style="grid-column:span 3;display:flex;flex-direction:column;gap:18px">
+<span class="label">2 · “Não sei” (popover)</span>
+<div class="ficha" style="transform:rotate(1deg);padding:8px 18px 16px">
+<div style="height:34px;display:flex;align-items:center;justify-content:space-between"><span style="font:600 16px Newsreader,serif">Sem esse número?</span><button class="fechar" style="width:28px;height:28px;font-size:16px;border-width:1px" aria-label="Fechar">×</button></div>
+<div style="display:flex;flex-direction:column;font-size:14px;line-height:30px">
+<a href="#" style="display:flex;justify-content:space-between"><span>Buscar pelo meu CNPJ</span><span style="color:#B8432A">→</span></a>
+<a href="#" style="display:flex;justify-content:space-between"><span>Usar a média do setor</span><span style="color:#B8432A">→</span></a>
+<a href="#" style="display:flex;justify-content:space-between"><span>Pular por enquanto</span><span style="color:#B8432A">→</span></a>
+<span class="nota-rodape" style="line-height:30px">Você pode corrigir depois.</span>
+</div>
+</div>
+</section>
+
+<section style="grid-column:span 5;display:flex;flex-direction:column;gap:18px">
+<span class="label">5 · Aviso rápido (toast)</span>
+<div style="display:flex;flex-direction:column;gap:16px;padding-top:4px">
+<div class="fita-toast" role="status" style="background:#D4FF3A;color:#171221;transform:rotate(-1deg);align-self:flex-start"><span style="font-family:'IBM Plex Mono',monospace">✓</span> Link copiado. Ele leva todos os dados, inclusive o CNPJ.</div>
+<div class="fita-toast kraft-noite" role="alert" style="transform:rotate(.8deg);align-self:flex-start;font-weight:500"><span style="font:600 14px 'IBM Plex Mono',monospace;color:#FFB59E">!</span><span>A consulta de CNPJ está fora do ar. <b>Preencha à mão</b>, o cálculo funciona igual.</span></div>
+<div class="fita-toast" role="status" style="background:#CDBEF0;color:#2A1E3B;transform:rotate(-.4deg);align-self:flex-start">Simulação salva neste aparelho. <a href="#" style="border-bottom:2px solid #2A1E3B;margin-left:4px">Desfazer</a></div>
+<span class="nota-rodape">Aparece embaixo, some em 5 segundos e nunca cobre o botão principal. Erros usam a fita kraft e dizem o que fazer em seguida.</span>
+</div>
+</section>
+
+<section style="grid-column:span 8;display:flex;flex-direction:column;gap:18px">
+<span class="label">3 · Modal: folha por cima da prancheta</span>
+<div style="position:relative;height:520px;overflow:hidden;background:#F4EEE8;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)">
+<div class="fantasma" style="left:40px;top:30px;width:420px;height:460px;background:#A8774F"></div>
+<div class="fantasma ruled" style="left:58px;top:70px;width:384px;height:400px"></div>
+<div class="fantasma" style="left:500px;top:60px;width:240px;height:300px;background:#FFFDF8"></div>
+<div class="vidro-fundo"></div>
+<div class="rasgo-topo tex" role="dialog" aria-modal="true" aria-labelledby="m1" style="--x1:70%;--y1:30%;--a1:.7;--r1:8deg;--p1:58%;--v1:.5;--v2:.3;--r2:101deg;--p2:35%;--s1:200px 40px;--s3:90px 220px;position:absolute;left:50%;top:44px;transform:translateX(-50%) rotate(-.6deg);width:470px;background:#FFFDF8;padding:34px 30px 26px;display:flex;flex-direction:column;gap:16px;box-shadow:0 30px 50px rgba(42,30,59,.35)">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px"><div style="display:flex;flex-direction:column;gap:6px"><span class="label" style="color:#B8432A">Atalho</span><span id="m1" style="font:500 30px/1.05 Newsreader,serif">Preencher com <em style="font-weight:400">meu CNPJ</em></span></div><button class="fechar" aria-label="Fechar">×</button></div>
+<span style="font-size:14px;line-height:1.5;color:#54486A">A gente busca a atividade e o porte da empresa nos dados públicos da Receita. Você confere tudo antes de calcular.</span>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600">CNPJ<span class="campo" style="border-bottom-color:#B8432A">12.345.678/0001-9<span style="width:2px;height:22px;background:#2A1E3B;margin-left:2px"></span></span></label>
+<label style="display:flex;gap:10px;align-items:center;font-size:14px"><span style="width:20px;height:20px;box-sizing:border-box;border:2px solid #2A1E3B;background:#2A1E3B;color:#D4FF3A;display:inline-flex;align-items:center;justify-content:center;font:600 12px 'IBM Plex Mono',monospace">✕</span>Incluir o CNPJ no link de compartilhar</label>
+<span class="nota-rodape" style="border-left:3px solid #D4FF3A;padding-left:10px">Consulta feita direto do seu navegador na BrasilAPI. Nada fica guardado com a gente.</span>
+<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px"><button class="btn-sec">Cancelar</button><button class="btn-pri">Buscar dados →</button></div>
+</div>
+</div>
+</section>
+
+<section style="grid-column:span 4;display:flex;flex-direction:column;gap:18px">
+<span class="label">4 · Confirmação</span>
+<div style="position:relative;height:520px;overflow:hidden;background:#2A1E3B;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)">
+<div class="vidro-fundo" style="background:rgba(23,18,33,.4)"></div>
+<div class="termico" role="alertdialog" aria-labelledby="m2" style="position:relative;width:300px;padding:34px 24px 30px;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.6;transform:rotate(1deg);display:flex;flex-direction:column;gap:10px">
+<span style="text-align:center"><span class="carimbo">ATENÇÃO</span></span>
+<span id="m2" style="font:500 22px/1.15 Newsreader,serif;color:#2A1E3B;text-align:center;margin-top:6px">Apagar a simulação salva?</span>
+<span style="text-align:center;color:#2A1E3B">PJ de tecnologia · 18/12<br>Fica só neste aparelho; depois de apagar, não tem volta.</span>
+<div style="border-top:1.5px dashed #3A3342;margin:4px 0"></div>
+<div style="display:flex;flex-direction:column;gap:8px"><button class="btn-perigo" style="width:100%">Apagar</button><button class="btn-sec" style="width:100%">Manter</button></div>
+</div>
+</div>
+</section>
+
+</div>
+
+<div style="display:flex;flex-direction:column;gap:18px">
+<span class="label">6 · Celular: menu, folha de baixo e menu no escuro</span>
+<div style="display:flex;gap:56px;align-items:flex-start">
+
+<div class="phone paper-bg" style="background:#F4EEE8">
+<div style="position:absolute;inset:0;padding:80px 18px 0;display:flex;flex-direction:column;gap:14px;opacity:.9"><span style="font:500 30px/1.1 Newsreader,serif">O que sua empresa faz?</span><div style="height:300px;background:#A8774F"></div></div>
+<div class="vidro-fundo"></div>
+<div class="tex" role="dialog" aria-label="Menu" style="--x1:20%;--y1:70%;--a1:.6;--r1:170deg;--p1:41%;--v1:.5;--v2:0;--s1:60px 300px;--s4:150px 90px;position:absolute;top:0;right:0;bottom:0;width:330px;background:#FFFDF8;box-shadow:-20px 0 40px rgba(42,30,59,.3);padding:0 24px 0 28px;display:flex;flex-direction:column">
+<span class="aba-ficha" style="top:120px;background:#D4FF3A;color:#171221">Calcular</span>
+<span class="aba-ficha" style="top:198px;background:#FFC9B5">Comparar</span>
+<span class="aba-ficha" style="top:276px;background:#9FC4F5">Guias</span>
+<div style="height:64px;display:flex;justify-content:space-between;align-items:center"><span style="display:inline-flex;align-items:center;gap:7px;font:500 20px Newsreader,serif"><svg width="25" height="25" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 4h25.5l6.5 6.5V44l-3.2-2.2-3.2 2.2-3.2-2.2-3.2 2.2-3.2-2.2-3.2 2.2-3.2-2.2-3.2 2.2-3.2-2.2L8 44z" fill="none" stroke="#2A1E3B" stroke-width="2.4"/><path d="M33.5 4v6.5H40" fill="none" stroke="#2A1E3B" stroke-width="2.4"/><rect x="13" y="20" width="22" height="9" fill="#D4FF3A"/><text x="24" y="28" text-anchor="middle" font-family="Newsreader,serif" font-size="13" font-weight="600" fill="#2A1E3B">R$</text><path d="M13 35h22" stroke="#2A1E3B" stroke-width="1.4" stroke-dasharray="2 2"/></svg>Calcula<span style="font-weight:700;color:#B8432A">NF</span></span><button class="fechar" aria-label="Fechar menu">×</button></div>
+<span class="label" style="color:#B8432A;margin:14px 0 4px">Sumário</span>
+<a href="#" class="item-menu item-on"><b>01</b><span>Calcular</span></a>
+<a href="#" class="item-menu"><b>02</b><span>Comparar antes e depois</span></a>
+<a href="#" class="item-menu"><b>03</b><span>Guias por profissão</span></a>
+<a href="#" class="item-menu"><b>04</b><span>Glossário</span></a>
+<a href="#" class="item-menu"><b>05</b><span>Sobre e fontes</span></a>
+<div style="margin-top:auto;padding:16px 0 26px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;border:1.5px solid #2A1E3B;font-size:13px;font-weight:600"><span style="flex:1;height:40px;display:flex;align-items:center;justify-content:center;background:#2A1E3B;color:#FFFDF8">Claro</span><span style="flex:1;height:40px;display:flex;align-items:center;justify-content:center">Escuro</span><span style="flex:1;height:40px;display:flex;align-items:center;justify-content:center">Auto</span></div>
+<span style="display:flex;gap:14px;font-size:13px;font-weight:600"><a href="#" style="border-bottom:2px solid #E0583A">Contato</a><a href="#" style="border-bottom:2px solid #E0583A">Privacidade</a><a href="#" style="border-bottom:2px solid #E0583A">Termos</a></span>
+<span class="nota-rodape">calculanf.com.br · sem cadastro, sem coleta de dados</span>
+</div>
+</div>
+</div>
+
+<div class="phone paper-bg" style="background:#F4EEE8">
+<div class="glass" style="position:relative;height:60px;display:flex;justify-content:space-between;align-items:center;padding:0 16px 0 20px;border-bottom:1px solid rgba(42,30,59,.12)"><span style="display:inline-flex;align-items:center;gap:7px;font:500 20px Newsreader,serif"><svg width="25" height="25" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 4h25.5l6.5 6.5V44l-3.2-2.2-3.2 2.2-3.2-2.2-3.2 2.2-3.2-2.2-3.2 2.2-3.2-2.2-3.2 2.2-3.2-2.2L8 44z" fill="none" stroke="#2A1E3B" stroke-width="2.4"/><path d="M33.5 4v6.5H40" fill="none" stroke="#2A1E3B" stroke-width="2.4"/><rect x="13" y="20" width="22" height="9" fill="#D4FF3A"/><text x="24" y="28" text-anchor="middle" font-family="Newsreader,serif" font-size="13" font-weight="600" fill="#2A1E3B">R$</text><path d="M13 35h22" stroke="#2A1E3B" stroke-width="1.4" stroke-dasharray="2 2"/></svg>Calcula<span style="font-weight:700;color:#B8432A">NF</span></span><button class="burger" aria-label="Abrir menu" style="color:#2A1E3B"><i style="width:22px;transform:rotate(-2deg)"></i><i style="width:16px;margin-left:6px"></i><i style="width:20px;transform:rotate(1.5deg)"></i></button></div>
+<div style="padding:22px 18px;display:flex;flex-direction:column;gap:10px">
+<span style="font:500 28px/1.1 Newsreader,serif">Qual a atividade <em style="font-weight:400">principal?</em></span>
+<span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600">CNAE <button class="ajuda" aria-label="O que é isso?">?</button></span>
+<div class="campo" style="color:#8C8197">0000-0/00</div>
+</div>
+<div class="vidro-fundo" style="top:0"></div>
+<div class="picote tex" role="dialog" aria-label="Não sei o CNAE" style="--x1:60%;--y1:20%;--a1:.6;--r1:4deg;--p1:46%;--v1:.45;--v2:0;--s2:200px 90px;position:absolute;left:0;right:0;bottom:0;background:#FFFDF8;padding:16px 22px 28px;display:flex;flex-direction:column;gap:6px;box-shadow:0 -20px 40px rgba(42,30,59,.25)">
+<div class="grabber" style="margin:6px auto 10px"></div>
+<span class="label" style="color:#B8432A">Não sei</span>
+<span style="font:500 26px/1.1 Newsreader,serif">Sem problema. <em style="font-weight:400">Escolha um caminho:</em></span>
+<div class="opcao"><span class="q" style="background:#2A1E3B"></span><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Buscar pelo CNPJ</b><span class="nota-rodape">A gente acha a atividade nos dados públicos.</span></span></div>
+<div class="opcao"><span class="q"></span><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Escolher pela descrição</b><span class="nota-rodape">“Desenvolvo sistemas”, “atendo pacientes”…</span></span></div>
+<div class="opcao" style="border-bottom:0"><span class="q"></span><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Pular por enquanto</b><span class="nota-rodape">Usamos o mais comum do seu perfil e avisamos no resultado.</span></span></div>
+<button class="btn-pri" style="width:100%;margin-top:8px">Continuar →</button>
+</div>
+</div>
+
+<div class="phone mesa-noite noite" style="color:#F3EEF8">
+<div style="position:absolute;inset:0;padding:80px 18px 0;display:flex;flex-direction:column;gap:14px"><span style="font:500 28px/1.1 Newsreader,serif">Seu imposto ano a ano</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="papel-noite" style="height:100px"></div><div class="papel-noite" style="height:100px"></div><div class="papel-noite" style="height:100px"></div><div class="cartao-lima" style="height:100px"></div></div></div>
+<div class="vidro-fundo-noite"></div>
+<div class="papel-noite" role="dialog" aria-label="Menu" style="--r1:160deg;--p1:38%;--v1:.8;--s1:80px 200px;position:absolute;top:0;right:0;bottom:0;width:330px;padding:0 24px 0 28px;display:flex;flex-direction:column;box-shadow:inset 1px 0 0 rgba(255,230,190,.14),-20px 0 40px rgba(0,0,0,.6)">
+<span class="aba-ficha" style="top:120px;background:#2B2438;color:#BFB3D1">Calcular</span>
+<span class="aba-ficha" style="top:198px;background:#D4FF3A;color:#171221">Comparar</span>
+<span class="aba-ficha" style="top:276px;background:#2B2438;color:#BFB3D1">Guias</span>
+<div style="height:64px;display:flex;justify-content:space-between;align-items:center"><span style="display:inline-flex;align-items:center;gap:7px;font:500 20px Newsreader,serif"><svg width="25" height="25" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 4h25.5l6.5 6.5V44l-3.2-2.2-3.2 2.2-3.2-2.2-3.2 2.2-3.2-2.2-3.2 2.2-3.2-2.2-3.2 2.2-3.2-2.2L8 44z" fill="none" stroke="#F3EEF8" stroke-width="2.4"/><path d="M33.5 4v6.5H40" fill="none" stroke="#F3EEF8" stroke-width="2.4"/><rect x="13" y="20" width="22" height="9" fill="#D4FF3A"/><text x="24" y="28" text-anchor="middle" font-family="Newsreader,serif" font-size="13" font-weight="600" fill="#2A1E3B">R$</text><path d="M13 35h22" stroke="#F3EEF8" stroke-width="1.4" stroke-dasharray="2 2"/></svg>Calcula<span style="font-weight:700;color:#FF7A57">NF</span></span><button class="fechar" aria-label="Fechar menu" style="border-color:#F3EEF8;color:#F3EEF8">×</button></div>
+<span class="label" style="color:#D4FF3A;margin:14px 0 4px">Sumário</span>
+<a href="#" class="item-menu"><b>01</b><span>Calcular</span></a>
+<a href="#" class="item-menu item-on"><b>02</b><span>Comparar antes e depois</span></a>
+<a href="#" class="item-menu"><b>03</b><span>Guias por profissão</span></a>
+<a href="#" class="item-menu"><b>04</b><span>Glossário</span></a>
+<a href="#" class="item-menu"><b>05</b><span>Sobre e fontes</span></a>
+<div style="margin-top:auto;padding:16px 0 26px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;border:1.5px solid #F3EEF8;font-size:13px;font-weight:600"><span style="flex:1;height:40px;display:flex;align-items:center;justify-content:center">Claro</span><span style="flex:1;height:40px;display:flex;align-items:center;justify-content:center;background:#D4FF3A;color:#171221">Escuro</span><span style="flex:1;height:40px;display:flex;align-items:center;justify-content:center">Auto</span></div>
+<span style="display:flex;gap:14px;font-size:13px;font-weight:600"><a href="#" style="border-bottom:2px solid #FF7A57">Contato</a><a href="#" style="border-bottom:2px solid #FF7A57">Privacidade</a><a href="#" style="border-bottom:2px solid #FF7A57">Termos</a></span>
+<span class="nota-rodape" style="color:#BFB3D1">calculanf.com.br · sem cadastro, sem coleta de dados</span>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
