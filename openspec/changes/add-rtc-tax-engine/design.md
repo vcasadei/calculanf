@@ -233,6 +233,30 @@ is red, so GitHub notifies the repository owner, and the job summary lists the
 upstream Java files changed since the last published commit, which is where a
 parity failure almost always comes from.
 
+### 11. Notifying the owner: a GitHub issue per upstream commit
+
+When a run needs a decision (spec: "Owner notified when a decision is
+needed"), the workflow uses the GitHub CLI to open an issue labeled
+`atualizacao-receita`, assigned to the repository owner and titled with the
+upstream commit. GitHub e-mails assigned issues, so no e-mail service or
+secret is needed. Before opening, the workflow searches open issues with the
+label and that commit in the title; if one exists, it does nothing, so repeated
+failures of the same commit send one e-mail. A successful publication comments
+on and closes every open issue with the label.
+
+The list of "Java files the engine ports" is kept in `scripts/ported-files.json`
+and checked by a unit test against the header comments of `src/engine/`
+(Decision 2), so it cannot drift from the code.
+
+The owner must keep e-mail notifications on for "Participating,  and
+custom" in their GitHub settings; the repository docs say so.
+
+*Alternatives considered:* relying on GitHub's e-mail for failed workflow runs
+(rejected: one e-mail per failed run, every day, with no explanation and no
+e-mail when data was published but ported code changed); an e-mail service
+such as Cloudflare Email Routing from the workflow (rejected: a new secret and
+service for what issues already do).
+
 ### Dependencies
 
 All were approved at proposal time: TypeScript, Vite, Vitest, sql.js and
@@ -246,7 +270,7 @@ generates references, from upstream's own Maven wrapper.
 
 - **No secrets.** The workflows use only the `GITHUB_TOKEN` that GitHub
   provides to each run, with `contents: write` only in the job that creates the
-  release.
+  release, and `issues: write` only in the job that notifies the owner.
 - **No personal data.** Fixtures and operation values are tax inputs, not
   personal data; nothing is logged or sent anywhere by the engine.
 - **Untrusted upstream code runs only in CI**, in an isolated job without write
