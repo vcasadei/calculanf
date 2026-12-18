@@ -1,0 +1,117 @@
+name: References
+
+# Builds the official API at an upstream commit, builds the database with upstream's
+# Flyway and with our Node script, checks both are equal, and stores the official
+# responses to every fixture as reference files. It never publishes anything.
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Upstream commit (empty = the one in data-source.json)
+        required: false
+        type: string
+      fail_api_start:
+        description: Test only - start the API with a broken profile to check the job fails
+        required: false
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      commit:
+        required: false
+        type: string
+    outputs:
+      commit:
+        description: Upstream commit the references were generated for
+        value: ${{ jobs.references.outputs.commit }}
+
+permissions:
+  contents: read
+
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      commit: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+
+      - name: Resolve upstream commit
+        id: commit
+        run: |
+          sha="${{ inputs.commit }}"
+          if [ -z "$sha" ]; then sha=$(node -p "require('./data-source.json').commit"); fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v5
+        with:
+          repository: ReceitaFederal/calculadora-rtc-regime-regular
+          ref: ${{ steps.commit.outputs.sha }}
+          path: upstream
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+          cache-dependency-path: upstream/pom.xml
+
+      - name: Build the database with upstream's Flyway
+        working-directory: upstream
+        run: |
+          mkdir -p calculadora/db
+          ./mvnw -q flyway:migrate -Dflyway.configFiles=./flyway/flyway-pro.conf --batch-mode --errors
+
+      - name: Build the official API
+        working-directory: upstream
+        run: ./mvnw -q -DskipTests package --batch-mode
+
+      - name: Build the database with our Node script and compare
+        run: |
+          npm run data:build -- "${{ steps.commit.outputs.sha }}"
+          node scripts/compare-dbs.ts upstream/calculadora/db/calculadora-pro.db data/calculadora.db
+
+      - name: Start the official API
+        working-directory: upstream
+        run: |
+          profile=offline
+          if [ "${{ inputs.fail_api_start }}" = "true" ]; then profile=perfil-inexistente; fi
+          nohup java -Duser.language=en -Duser.country=US -Duser.timezone=UTC \
+            -Dspring.profiles.active=$profile -jar target/api-regime-geral.jar > ../api.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:8080/api/calculadora/dados-abertos/ufs > /dev/null; then
+              echo "API respondeu em ${i}x2 s"; exit 0
+            fi
+            sleep 2
+          done
+          echo "A API oficial não respondeu em 120 s"; tail -50 ../api.log; exit 1
+
+      - name: Generate reference responses
+        run: node scripts/generate-references.ts http://localhost:8080/api upstream "${{ steps.commit.outputs.sha }}" references
+
+      - name: Package
+        run: |
+          (cd references && zip -qr ../references.zip .)
+          cp upstream/calculadora/db/calculadora-pro.db calculadora-flyway.db
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data-${{ steps.commit.outputs.sha }}
+          path: |
+            references.zip
+            data/calculadora.db
+            data/version.json
+            calculadora-flyway.db
+          if-no-files-found: error
+
+      - name: API log
+        if: failure()
+        run: tail -100 api.log || true
