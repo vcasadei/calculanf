@@ -45,6 +45,21 @@ export function lerJson(texto: string): ValorJson {
     while (i < texto.length && ' \t\n\r'.includes(texto.charAt(i))) i++;
   }
 
+  /** Jackson's "Unexpected character ('x' (code N))" prefix for the character at a position. */
+  function inesperado(pos: number, esperado: string): never {
+    const c = texto.charAt(pos);
+    const codigo = c.charCodeAt(0);
+    const descricao = codigo < 32 ? `(CTRL-CHAR, code ${String(codigo)})` : `'${c}' (code ${String(codigo)})`;
+    i = pos;
+    return erro(`Unexpected character (${descricao}): ${esperado}`);
+  }
+
+  /** Jackson's message for a word that is not true, false or null. */
+  function tokenDesconhecido(): never {
+    const palavra = /^[\p{L}\p{N}_$]+/u.exec(texto.slice(i))?.[0] ?? texto.charAt(i);
+    return erro(`Unrecognized token '${palavra}': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')`);
+  }
+
   function erro(mensagem: string): never {
     throw new JsonInvalidoError(mensagem, i);
   }
@@ -66,7 +81,8 @@ export function lerJson(texto: string): ValorJson {
         return v;
       }
     }
-    return erro(c === '' ? 'Unexpected end-of-input' : `Unexpected character ('${c}')`);
+    if (c === '') return erro('Unexpected end-of-input');
+    return /[\p{L}_$]/u.test(c) ? tokenDesconhecido() : inesperado(i, 'expected a value');
   }
 
   function numero(): NumeroJson {
@@ -117,7 +133,7 @@ export function lerJson(texto: string): ValorJson {
       espacos();
       const c = texto.charAt(i++);
       if (c === ']') return itens;
-      if (c !== ',') erro("Unexpected character: was expecting comma to separate Array entries");
+      if (c !== ',') inesperado(i - 1, 'was expecting comma to separate Array entries');
     }
   }
 
@@ -131,20 +147,24 @@ export function lerJson(texto: string): ValorJson {
     }
     for (;;) {
       espacos();
-      if (texto.charAt(i) !== '"') erro('Unexpected character: was expecting double-quote to start field name');
+      if (texto.charAt(i) !== '"') inesperado(i, 'was expecting double-quote to start field name');
       const chave = cadeia();
       espacos();
-      if (texto.charAt(i++) !== ':') erro("Unexpected character: was expecting a colon to separate field name and value");
+      if (texto.charAt(i++) !== ':') inesperado(i - 1, 'was expecting a colon to separate field name and value');
       Object.defineProperty(obj, chave, { value: valor(), enumerable: true, writable: true, configurable: true });
       espacos();
       const c = texto.charAt(i++);
       if (c === '}') return obj;
-      if (c !== ',') erro("Unexpected character: was expecting comma to separate Object entries");
+      if (c !== ',') inesperado(i - 1, 'was expecting comma to separate Object entries');
     }
   }
 
   const resultado = valor();
   espacos();
-  if (i < texto.length) erro('Trailing token');
+  // Jackson 3 fails on trailing tokens; a word that is no token fails earlier, in the tokenizer.
+  if (i < texto.length) {
+    if (/[\p{L}_$]/u.test(texto.charAt(i)) && !/^(true|false|null)\b/.test(texto.slice(i))) tokenDesconhecido();
+    erro('Trailing token');
+  }
   return resultado;
 }

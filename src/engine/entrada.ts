@@ -160,7 +160,8 @@ function lerInteiro(v: ValorJson | undefined, tipo: 'Integer' | 'Long'): number 
   const inteiro = Big(textoNumero).setScale(0, RoundingMode.DOWN).toBigInt();
   const limite = tipo === 'Integer' ? 2n ** 31n : 2n ** 63n;
   if (inteiro >= limite || inteiro < -limite) {
-    throw new LeituraJsonError(`Numeric value (${textoNumero}) out of range of ${tipo === 'Integer' ? 'int' : 'long'}`);
+    const faixa = tipo === 'Integer' ? '`int` (-2147483648 - 2147483647)' : '`long` (-9223372036854775808 - 9223372036854775807)';
+    throw new LeituraJsonError(`Numeric value (${textoNumero}) out of range of ${faixa}`);
   }
   return Number.parseInt(inteiro.toString(), 10);
 }
@@ -216,10 +217,29 @@ function lerDataHora(v: ValorJson | undefined, nome: string): string | null {
   return valor.slice(0, 10);
 }
 
+/**
+ * Jackson's message for a JSON value that cannot become the object `tipo`
+ * (`handleMissingInstantiator`, or the token message for an array).
+ */
+function semConstrutor(tipo: string, v: ValorJson): LeituraJsonError {
+  if (Array.isArray(v)) return new LeituraJsonError(`Cannot deserialize value of type \`${tipo}\` from ${tokenJson(v)}`);
+  const de = (argumento: string, origem: string, valor: string) =>
+    new LeituraJsonError(
+      `Cannot construct instance of \`${tipo}\` (although at least one Creator exists): no ${argumento} constructor/factory method to deserialize from ${origem} value (${valor})`,
+    );
+  if (typeof v === 'string') return de('String-argument', 'String', `'${v}'`);
+  if (typeof v === 'boolean') return de('boolean/Boolean-argument', 'Boolean', String(v));
+  const numero = v as NumeroJson;
+  if (!INTEIRO.test(numero.texto)) return de('double/Double-argument', 'Number', numero.texto);
+  const n = BigInt(numero.texto);
+  const argumento = n >= -(2n ** 31n) && n < 2n ** 31n ? 'int/Int-argument' : n >= -(2n ** 63n) && n < 2n ** 63n ? 'long/Long-argument' : 'BigInteger-argument';
+  return de(argumento, 'Number', numero.texto);
+}
+
 function lerObjeto<T>(v: ValorJson | undefined, ler: (o: Objeto) => T, tipo: string): T | null {
   if (v === undefined || v === null) return null;
   if (!ehObjeto(v)) {
-    throw new LeituraJsonError(`Cannot construct instance of \`${tipo}\` (although at least one Creator exists): no ${v instanceof NumeroJson ? 'int/Int-argument' : typeof v === 'string' ? 'String-argument' : 'array'} constructor/factory method to deserialize from ${v instanceof NumeroJson ? 'Number' : typeof v === 'string' ? 'String' : 'Array'} value`);
+    throw semConstrutor(tipo, v);
   }
   return ler(v);
 }
@@ -285,7 +305,7 @@ function lerItem(o: Objeto): ItemOperacaoInput {
  */
 export function lerOperacao(json: ValorJson): OperacaoInput {
   if (!ehObjeto(json)) {
-    throw new LeituraJsonError(`Cannot construct instance of \`${PACOTE}OperacaoInput\``);
+    throw semConstrutor(`${PACOTE}OperacaoInput`, json);
   }
   const itens = campo(json, 'itens');
   let listaItens: ItemOperacaoInput[] | null = null;

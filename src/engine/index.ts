@@ -74,7 +74,8 @@ export interface OpcoesEngine {
 }
 
 /** Spring's message when the request has no body. */
-const CORPO_AUSENTE = 'Required request body is missing';
+const CORPO_AUSENTE =
+  'Required request body is missing: public org.springframework.http.ResponseEntity<br.gov.serpro.rtc.api.model.roc.ROCDomain> br.gov.serpro.rtc.api.controller.CalculadoraTributoController.calcularTributos(br.gov.serpro.rtc.api.model.input.OperacaoInput)';
 
 /** AvisoDadosSimuladosService.getWarningDadosSimulados */
 export function avisoDadosSimulados(op: OperacaoInput, data: string): number | null {
