@@ -5,6 +5,12 @@ name: References
 # responses to every fixture as reference files. It never publishes anything.
 
 on:
+  pull_request:
+    paths:
+      - .github/workflows/references.yml
+      - scripts/**
+      - data-source.json
+      - tests/parity/**
   workflow_dispatch:
     inputs:
       commit:
