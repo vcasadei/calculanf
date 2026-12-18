@@ -87,7 +87,9 @@ export async function toReference(request: string, upstreamCommit: string, respo
   return { request, upstreamCommit, status: response.status, headers, body };
 }
 
-const VALIDATION_DETAIL = /^(Um ou mais campos são inválidos - )((?:\[[^\]]*\] )+)$/;
+/** One violation, "[path: message] "; paths such as "itens[0].cst" contain brackets. */
+const VIOLATION = /\[(?:[^\]]|\](?! ))*\] /g;
+const VALIDATION_DETAIL = /^(Um ou mais campos são inválidos - )((?:\[(?:[^\]]|\](?! ))*\] )+)$/;
 
 /**
  * Removes what legitimately varies between two runs of the official API on the same
@@ -104,7 +106,7 @@ export function normalizeBody(body: unknown): unknown {
   if (typeof detail === 'string') {
     const match = VALIDATION_DETAIL.exec(detail);
     if (match?.[1] !== undefined && match[2] !== undefined) {
-      const violations = match[2].match(/\[[^\]]*\] /g) ?? [];
+      const violations = match[2].match(VIOLATION) ?? [];
       copy['detail'] = match[1] + [...violations].sort().join('');
     }
   }
