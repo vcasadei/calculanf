@@ -46,8 +46,14 @@ No **BREAKING** changes.
 - **Personal data, database, queues, public API, secrets:** none.
 - **Dependencies:** none.
 
-## Decisions to take in review
+## Decisions taken in review
 
-1. Which identity option (or which mix of options) becomes the brand.
-2. Whether the symbol should work alone as the app icon and avatar on social
-   networks (recommended, since "CalculaNF" is long for small sizes).
+1. **Direction:** v2 "Caderneta & Recibo" (physical office objects on a desk); the three v1 options were discarded as too generic. Boards in `docs/brand/v2/`, guide in `docs/brand/guia.md`.
+2. **Symbol and wordmark:** the outlined receipt with "R$" on a lime highlight; "Calcula" + "NF" in bold (not italic), terracotta on light, light coral on dark. The symbol works alone as the app icon and social avatar.
+3. **Typography:** Newsreader + Public Sans + IBM Plex Mono, all SIL OFL, self-hosted.
+4. **Palette:** plum, terracotta, coral, lime highlight, paper and pastels; dark theme on pure black for OLED screens. Coral is never a background for small text in plum (contrast 4.2:1); small text on coral is black.
+5. **Shapes:** trapezoid, torn, chipped and tape cuts, no rounded corners; torn edges vary from sheet to sheet.
+6. **Paper detail:** subtle and behind the text; creases cross the whole sheet; sparse recycled-paper specks; almost plain page background; all of it left out of print.
+7. **Overlays and mobile menu:** help as a sticky note, "Não sei" as an index card (bottom sheet on phones), dialogs as a torn-off sheet, notices as tape, mobile menu as a notebook table of contents with file tabs.
+
+Still open: INPI check of the name and symbol before launch, and drawing the final symbol as SVG curves.

@@ -17,13 +17,20 @@ transparency, legal pages, forms) is specified once here.
   institutional pages. Simulators that are not built yet show a "coming soon"
   page.
 - Responsive layout for phone, tablet and desktop; light and dark themes
-  following the system by default, with a manual switch.
+  following the system by default ("Auto"), with a manual switch; the dark
+  theme on pure black for OLED screens.
+- The visual language of `add-brand-identity` (`docs/brand/guia.md`): paper
+  sheets, receipts and notes with subtle detail that never hurts contrast;
+  shared rules for help notes, quick-choice menus, dialogs and notices; and a
+  mobile menu shaped as a notebook table of contents.
 - The parallax background of money and percentage symbols in pastel tones and
   blurred depth layers, reduced or still when the visitor prefers less motion.
 - Two input modes for every simulator: **form** and **guided assistant**,
   sharing the same answers; profile selection (tech PJ, MEI, doctors and health
   professionals, other regulated professionals, retail, general services).
 - Help on every field, a "Não sei" path on every question, and a glossary.
+- Brand name and "calculanf.com.br" inside every result, so screenshots show
+  their origin.
 - Result sharing: print/PDF layout, copy as text, WhatsApp, e-mail, saving on
   the device and a share link carrying every filled value (CNPJ included, with
   an opt-out) after the `#`.

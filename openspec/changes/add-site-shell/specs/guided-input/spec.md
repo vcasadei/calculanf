@@ -7,12 +7,17 @@ Lets lay visitors give a simulator the right answers, either by filling a form o
 ## ADDED Requirements
 
 ### Requirement: Form and assistant modes
-Every simulator SHALL offer a form mode, which shows all questions at once, and an assistant mode, which asks one question per step in plain language. Both modes MUST produce the same answers for the same choices, and switching modes MUST keep every answer already given.
+Every simulator SHALL offer a form mode, which shows all questions at once, and an assistant mode, which asks one question per step in plain language. On screens wide enough, the form mode MUST fit on a single sheet without splitting it into pages, and the assistant MUST group closely related questions on one step so that it asks as few steps as possible. Both modes MUST produce the same answers for the same choices, and switching modes MUST keep every answer already given.
 
 #### Scenario: Switch from assistant to form
 - **AS A** visitor in assistant mode at step 4
 - **WHEN** they switch to form mode
 - **THEN** the form shows the answers from steps 1 to 4 already filled
+
+#### Scenario: Form on one sheet
+- **AS A** visitor on a 1440 px wide screen
+- **WHEN** they open a simulator in form mode
+- **THEN** every question is on one sheet, with the result preview beside it
 
 #### Scenario: Same result in both modes
 - **AS A** visitor
@@ -38,7 +43,7 @@ The site SHALL let the visitor choose a profile — tech PJ, MEI, doctors and he
 - **THEN** the change is kept and the result uses it
 
 ### Requirement: Help on every field
-Every question SHALL have help that explains it in plain Portuguese with an everyday example, reachable by touch, mouse and keyboard, and linking to the glossary for each technical term it uses.
+Every question SHALL have help that explains it in plain Portuguese with an everyday example, reachable by touch, mouse and keyboard, and linking to the glossary for each technical term it uses. The help MUST open next to its question without covering the field, and only one help MUST be open at a time.
 
 #### Scenario: Opening help
 - **AS A** visitor who does not understand "fator R"
@@ -46,7 +51,7 @@ Every question SHALL have help that explains it in plain Portuguese with an ever
 - **THEN** they see a short explanation with an example and a link to the glossary entry
 
 ### Requirement: "Não sei" path
-Every question SHALL offer a "Não sei" option that either asks simpler questions that lead to the answer or explains where to find it. When an answer is inferred this way, the result MUST state that it relied on an inferred answer and which one.
+Every question SHALL offer a "Não sei" option that either asks simpler questions that lead to the answer or explains where to find it. On a phone, the "Não sei" choices MUST open in a panel from the bottom of the screen; on larger screens, next to the question. When an answer is inferred this way, the result MUST state that it relied on an inferred answer and which one.
 
 #### Scenario: Inferring MEI
 - **AS A** visitor who does not know their company type

@@ -16,6 +16,8 @@ Refinamento a partir do retorno da v1: fugir do visual padrão, logo de recibo c
 | [6 · Celular](v2/V2-Celular.dc.html) | assistente, resultado e tema escuro (mesa à noite, fundo preto para OLED) |
 | [7 · Sobreposições](v2/V2-Sobreposicoes.dc.html) | tooltip (post-it), popover “Não sei” (ficha), modais (folha arrancada, recibo de confirmação), avisos (fita) e menu do celular (sumário com abas de fichário), claro e escuro |
 
+As definições para implementar (tokens, contraste medido, componentes, tema escuro e impressão) estão no [guia de marca e interface](guia.md).
+
 ### Princípios
 
 1. **Coisas que existem:** caderneta para preencher; recibo, fita e nota para sair; carimbo, etiqueta, post-it e canhoto como peças de interface.

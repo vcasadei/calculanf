@@ -39,7 +39,7 @@ Every screen MUST be fully usable from a 320 px wide phone to a wide desktop, wi
 - **THEN** the input and the result are shown side by side
 
 ### Requirement: Light and dark themes
-The site SHALL offer a light and a dark theme, start with the theme of the visitor's system and provide a visible switch; the visitor's manual choice MUST be remembered on the device and applied before the page is painted.
+The site SHALL offer a light and a dark theme and a theme switch with three options: "Claro", "Escuro" and "Auto", where "Auto" follows the visitor's system and is the default. The visitor's manual choice MUST be remembered on the device and applied before the page is painted. The dark theme MUST use a pure black page background, so OLED screens turn those pixels off, and MUST keep the paper-on-a-desk look of the light theme with dark paper sheets rather than flat panels.
 
 #### Scenario: System preference
 - **AS A** first-time visitor whose system uses dark mode
@@ -50,6 +50,16 @@ The site SHALL offer a light and a dark theme, start with the theme of the visit
 - **AS A** visitor who switched to light theme
 - **WHEN** they come back later on the same device
 - **THEN** the site opens in the light theme without first flashing the dark one
+
+#### Scenario: Back to the system theme
+- **AS A** visitor who had chosen "Escuro"
+- **WHEN** they choose "Auto"
+- **THEN** the site follows their system theme again, now and on later visits
+
+#### Scenario: Dark theme on an OLED phone
+- **AS A** visitor using the dark theme
+- **WHEN** any page is shown
+- **THEN** the page background is pure black (#000000) and the content sits on dark paper sheets
 
 ### Requirement: Parallax background
 The site SHALL show a decorative background of money and percentage symbols and other special characters, in several sizes and pastel tones, arranged in depth layers with different blur levels that move at different speeds as the page scrolls. The background MUST be invisible to screen readers, MUST NOT reduce text contrast below the accessibility thresholds, and MUST stay still when the visitor's system asks for reduced motion.
@@ -68,6 +78,55 @@ The site SHALL show a decorative background of money and percentage symbols and 
 - **AS A** visitor on a device that cannot keep the animation smooth
 - **WHEN** they scroll a page
 - **THEN** the background reduces its layers or stops moving rather than making scrolling stutter
+
+### Requirement: Paper look never gets in the way
+Surfaces that represent paper (sheets, receipts, notes, tags) SHALL show subtle paper detail: torn edges that vary from sheet to sheet, a faint crease that runs across the whole sheet rather than across each element inside it, and sparse recycled-paper specks. This detail is decorative: it MUST sit behind text, MUST NOT lower any text contrast below the accessibility thresholds, MUST be hidden from screen readers, and MUST be left out of the print layout. The page background behind the sheets MUST stay almost plain.
+
+#### Scenario: Text over a creased sheet
+- **AS A** visitor reading a result
+- **WHEN** a crease or speck passes under a number or a word
+- **THEN** the text keeps at least the WCAG AA contrast ratio with its background
+
+#### Scenario: Sheets look different from each other
+- **AS A** visitor looking at a screen with several torn sheets
+- **WHEN** they compare the torn edges
+- **THEN** the edges differ in shape and depth instead of repeating one pattern
+
+### Requirement: Overlays
+Help notes, quick-choice menus, dialogs and short notices SHALL follow these rules on every screen. A dialog MUST move keyboard focus into itself, keep focus inside while open, close with its close button, with Esc and, unless it asks to confirm a destructive action, by clicking or tapping outside, and return focus to the control that opened it; the page behind it MUST be inert and dimmed. A help note or quick-choice menu MUST open from its control by touch, mouse or keyboard, close with Esc or by activating the control again, and never cover the field it belongs to. A short notice MUST appear at the bottom of the screen without covering the main action button; a success notice MUST disappear by itself after 5 seconds or when dismissed, while an error notice MUST stay until dismissed and say what the visitor can do next. Notices MUST be announced to screen readers, errors as alerts.
+
+#### Scenario: Dialog and keyboard
+- **AS A** keyboard user who opens the "Preencher com meu CNPJ" dialog
+- **WHEN** they press Tab repeatedly and then Esc
+- **THEN** focus stays inside the dialog while it is open and returns to the "Preencher com meu CNPJ" button after it closes
+
+#### Scenario: Confirming a destructive action
+- **AS A** visitor who chose to delete a saved simulation
+- **WHEN** the confirmation dialog is open and they tap outside it
+- **THEN** the dialog stays open until they choose "Apagar" or "Manter"
+
+#### Scenario: Error notice stays
+- **AS A** visitor whose CNPJ lookup failed
+- **WHEN** the error notice appears
+- **THEN** it stays on screen until dismissed and says they can fill the fields by hand
+
+#### Scenario: Success notice leaves
+- **AS A** visitor who copied the share link
+- **WHEN** the "Link copiado" notice appears
+- **THEN** it disappears after 5 seconds without covering the main button
+
+### Requirement: Mobile menu
+On screens narrower than the desktop layout, the main navigation SHALL be a menu button that opens a full-height panel listing every screen as a numbered table of contents, with the current screen marked, the theme switch, and links to Contato, Privacidade and Termos. The panel MUST behave as a dialog under the Overlays rules and MUST close after a screen is chosen.
+
+#### Scenario: Opening the menu
+- **AS A** visitor on a phone
+- **WHEN** they tap the menu button
+- **THEN** the panel opens with every screen listed and the current one marked
+
+#### Scenario: Changing theme from the menu
+- **AS A** visitor on a phone with the menu open
+- **WHEN** they choose "Escuro"
+- **THEN** the site switches to the dark theme and the menu stays open
 
 ### Requirement: Accessibility baseline
 Every screen MUST meet WCAG 2.2 level AA in both themes: text contrast, visible keyboard focus, complete keyboard operation, labels for every field, and announcements of results and errors to screen readers.

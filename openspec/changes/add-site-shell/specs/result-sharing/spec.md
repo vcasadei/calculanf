@@ -7,13 +7,22 @@ Lets visitors keep and share any simulation result — printing, copying, sendin
 ## ADDED Requirements
 
 ### Requirement: Print and PDF
-Every result SHALL have a print action that produces a print layout with the result, the inputs, the transparency information, the data version, the date and the educational disclaimer, without navigation, background, ads or buttons, so that it can also be saved as PDF from the browser's print dialog.
+Every result SHALL have a print action that produces a print layout with the result, the inputs, the transparency information, the data version, the date and the educational disclaimer, without navigation, background, ads or buttons, so that it can also be saved as PDF from the browser's print dialog. The print layout MUST keep the brand identity (logo, colors, fonts and cut shapes) but MUST leave out decoration that only exists on screen: paper creases, specks and textures, shadows, tilted elements and glass effects. Every printed page MUST show where it came from: "calculanf.com.br", the print date and the data source.
 
 #### Scenario: Printing a result
 - **AS A** visitor
 - **WHEN** they choose "Imprimir"
 - **THEN** the browser's print dialog opens with the print layout
 - **AND** the layout contains no ads and no parallax background
+- **AND** the brand, "calculanf.com.br", the print date and the data source are printed, without paper creases or shadows
+
+### Requirement: Brand on every result
+Every result view (receipt, calculation tape and simulation note) SHALL show the CalculaNF name and "calculanf.com.br" inside the result itself, so that a screenshot of the result alone still shows where it came from.
+
+#### Scenario: Screenshot of a result
+- **AS A** visitor who takes a screenshot of only the result area
+- **WHEN** they send the image to someone
+- **THEN** the image shows the CalculaNF name and "calculanf.com.br"
 
 ### Requirement: Copy as text
 Every result SHALL have a copy action that puts a plain-text summary on the clipboard: the conclusion, the main values, the main inputs, the data version, the share link and the disclaimer.
