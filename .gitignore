@@ -6,6 +6,6 @@ dist/
 *.pem
 *.key
 .DS_Store
-data/
+/data/
 *.db
 coverage/
