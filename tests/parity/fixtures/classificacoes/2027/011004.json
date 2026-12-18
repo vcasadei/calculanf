@@ -1,0 +1,23 @@
+{
+  "id": "calculanf-011004",
+  "versao": "0.0.1",
+  "dhFatoGerador": "2027-06-01T10:00:00-03:00",
+  "municipio": 3550308,
+  "uf": "SP",
+  "itens": [
+    {
+      "numero": 1,
+      "nbs": "115022000",
+      "cst": "011",
+      "cClassTrib": "011004",
+      "baseCalculo": 1000,
+      "quantidade": 10,
+      "unidade": "UN",
+      "aliquotasNominais": {
+        "cbs": 8.8,
+        "ibsEstadual": 0.1,
+        "ibsMunicipal": 0.05
+      }
+    }
+  ]
+}
