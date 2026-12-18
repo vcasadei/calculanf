@@ -32,15 +32,15 @@
 
 ## 4. Data layer (#7)
 
-- [ ] 4.1 Write `src/data/db.ts`: open the database bytes with a caller-provided sql.js module, run `PRAGMA query_only = ON`, and expose only `select` helpers; verify by unit test
-- [ ] 4.2 Test scenario "Write attempt": any `INSERT`, `UPDATE` or `DELETE` through the data layer is rejected and the data is unchanged
-- [ ] 4.3 Port the upstream repository queries used by `POST /regime-geral` as functions in `src/data/lookups/` (CST and cClassTrib, NCM, NBS, fundamentations, reference rates for União, UF and município, and the tables the calculation services read), each with a header comment naming the upstream repository method; verify each with a unit test on the built database
-- [ ] 4.4 Test scenario "cClassTrib valid on a date": the lookup for 2027-03-01 returns exactly the records of the open-data reference for that date
-- [ ] 4.5 Test scenario "Date with no valid record": a reference-rate lookup on a date with no record returns an explicit not-found result
-- [ ] 4.6 Write `src/data/loader.ts`: download the runtime and the database for a data version, keep them in the browser Cache Storage keyed by version, reuse them on later calls and drop older versions; verify with unit tests using a fake `fetch` and `caches`
-- [ ] 4.7 Test scenario "Repeat visit": with an unchanged version, the second load makes no network request
-- [ ] 4.8 Test scenario "Download fails": a failed download returns an error the caller can show with a retry action, and a retry after recovery succeeds
-- [ ] 4.9 Document the data layer API in `docs/motor-de-calculo.md` (PT-BR: functions, parameters, return types, errors)
+- [x] 4.1 Write `src/data/db.ts`: open the database bytes with a caller-provided sql.js module, run `PRAGMA query_only = ON`, and expose only `select` helpers; verify by unit test
+- [x] 4.2 Test scenario "Write attempt": any `INSERT`, `UPDATE` or `DELETE` through the data layer is rejected and the data is unchanged
+- [x] 4.3 Port the upstream repository queries used by `POST /regime-geral` as functions in `src/data/lookups/` (CST and cClassTrib, NCM, NBS, fundamentations, reference rates for União, UF and município, and the tables the calculation services read), each with a header comment naming the upstream repository method; verify each with a unit test on the built database
+- [x] 4.4 Test scenario "cClassTrib valid on a date": the lookup for 2027-03-01 returns exactly the records of the open-data reference for that date
+- [x] 4.5 Test scenario "Date with no valid record": a reference-rate lookup on a date with no record returns an explicit not-found result
+- [x] 4.6 Write `src/data/loader.ts`: download the runtime and the database for a data version, keep them in the browser Cache Storage keyed by version, reuse them on later calls and drop older versions; verify with unit tests using a fake `fetch` and `caches`
+- [x] 4.7 Test scenario "Repeat visit": with an unchanged version, the second load makes no network request
+- [x] 4.8 Test scenario "Download fails": a failed download returns an error the caller can show with a retry action, and a retry after recovery succeeds
+- [x] 4.9 Document the data layer API in `docs/motor-de-calculo.md` (PT-BR: functions, parameters, return types, errors)
 
 ## 5. Numeric policy and output formats (#8)
 
@@ -60,30 +60,30 @@
 
 ## 7. Engine port (#10)
 
-- [ ] 7.1 Port the input model (`OperacaoInput`, `ItemOperacaoInput` and nested inputs) as TypeScript types plus a validator that reproduces the Bean Validation annotations and their messages; verify with unit tests on the `validacoes` fixtures' references
-- [ ] 7.2 Port the output model (`ROCDomain` and `api/model/roc`) with field order and null omission as serialized upstream; verify a hand-built object serializes to the shape of `saidas/Teste_Varios_Itens.json`
-- [ ] 7.3 Port the lookup services (`ClassificacaoTributariaService`, `AliquotaReferenciaService`, `TratamentoTributarioService` and the other services used by the calculation) as functions over the data layer; verify with unit tests
-- [ ] 7.4 Port `CalculoImpostoSeletivoService`; verify with the IS fixtures' references
-- [ ] 7.5 Port `CalculoCbsIbsService`; verify with the CBS/IBS fixtures' references
-- [ ] 7.6 Port `CalculoTributoService`, `ProcessamentoItemService` and `CalculadoraService` (item loop, totals, first-error stop); verify with the multi-item fixtures' references
-- [ ] 7.7 Port `MemoriaCalculoService` call site by call site; verify against the memória text of the references
-- [ ] 7.8 Port the error handling (`ValidacaoException`, `CampoInvalidoException`, `EntidadeNaoEncontradaException`, the internal error) to `ProblemDetail` bodies with the upstream `type`, `title`, `status` and `detail`; verify with the error fixtures' references
-- [ ] 7.9 Port `AvisoDadosSimuladosService` and the version headers into the result's `headers`; verify with the references' headers
-- [ ] 7.10 Expose `createEngine({ database, sqlJs })` and `calcularRegimeGeral(input)` returning `{ status, body, headers, dataVersion }` from `src/engine/index.ts`; verify with a unit test
-- [ ] 7.11 Test scenario "Single-item operation" and "Multi-item operation" against their references
-- [ ] 7.12 Test scenarios "Unknown cClassTrib" and "Malformed input": same error as the reference, no partial result, no thrown exception
-- [ ] 7.13 Test scenario "Offline calculation": with `fetch` replaced by a spy, a calculation makes no network request
-- [ ] 7.14 Test scenario "Version shown with the result": `dataVersion` carries commit, database version and build date, and the body is unchanged
-- [ ] 7.15 Add `scripts/ported-files.json` listing the upstream Java files ported, and a unit test that it matches the header comments in `src/engine/` and `src/data/`
-- [ ] 7.16 Document the engine API in `docs/motor-de-calculo.md` (`createEngine`, `calcularRegimeGeral`, result fields, error bodies, examples)
+- [x] 7.1 Port the input model (`OperacaoInput`, `ItemOperacaoInput` and nested inputs) as TypeScript types plus a validator that reproduces the Bean Validation annotations and their messages; verify with unit tests on the `validacoes` fixtures' references
+- [x] 7.2 Port the output model (`ROCDomain` and `api/model/roc`) with field order and null omission as serialized upstream; verify a hand-built object serializes to the shape of `saidas/Teste_Varios_Itens.json`
+- [x] 7.3 Port the lookup services (`ClassificacaoTributariaService`, `AliquotaReferenciaService`, `TratamentoTributarioService` and the other services used by the calculation) as functions over the data layer; verify with unit tests
+- [x] 7.4 Port `CalculoImpostoSeletivoService`; verify with the IS fixtures' references
+- [x] 7.5 Port `CalculoCbsIbsService`; verify with the CBS/IBS fixtures' references
+- [x] 7.6 Port `CalculoTributoService`, `ProcessamentoItemService` and `CalculadoraService` (item loop, totals, first-error stop); verify with the multi-item fixtures' references
+- [x] 7.7 Port `MemoriaCalculoService` call site by call site; verify against the memória text of the references
+- [x] 7.8 Port the error handling (`ValidacaoException`, `CampoInvalidoException`, `EntidadeNaoEncontradaException`, the internal error) to `ProblemDetail` bodies with the upstream `type`, `title`, `status` and `detail`; verify with the error fixtures' references
+- [x] 7.9 Port `AvisoDadosSimuladosService` and the version headers into the result's `headers`; verify with the references' headers
+- [x] 7.10 Expose `createEngine({ database, sqlJs })` and `calcularRegimeGeral(input)` returning `{ status, body, headers, dataVersion }` from `src/engine/index.ts`; verify with a unit test
+- [x] 7.11 Test scenario "Single-item operation" and "Multi-item operation" against their references
+- [x] 7.12 Test scenarios "Unknown cClassTrib" and "Malformed input": same error as the reference, no partial result, no thrown exception
+- [x] 7.13 Test scenario "Offline calculation": with `fetch` replaced by a spy, a calculation makes no network request
+- [x] 7.14 Test scenario "Version shown with the result": `dataVersion` carries commit, database version and build date, and the body is unchanged
+- [x] 7.15 Add `scripts/ported-files.json` listing the upstream Java files ported, and a unit test that it matches the header comments in `src/engine/` and `src/data/`
+- [x] 7.16 Document the engine API in `docs/motor-de-calculo.md` (`createEngine`, `calcularRegimeGeral`, result fields, error bodies, examples)
 
 ## 8. Parity gate (#11)
 
-- [ ] 8.1 Write `tests/parity/parity.test.ts`: for each reference, run the engine and compare status, data headers and body as ordered JSON, ignoring only `timestamp` in error bodies; report fixture, JSON path, expected and actual
-- [ ] 8.2 Test scenario "Any difference blocks the build": a reference altered in one field makes the suite fail with that fixture, path and both values
+- [x] 8.1 Write `tests/parity/parity.test.ts`: for each reference, run the engine and compare status, data headers and body as ordered JSON, ignoring only `timestamp` in error bodies; report fixture, JSON path, expected and actual
+- [x] 8.2 Test scenario "Any difference blocks the build": a reference altered in one field makes the suite fail with that fixture, path and both values
 - [ ] 8.3 Add `npm run data:fetch` to download the latest data release (database and references) for local and CI runs; verify it works with the GitHub CLI token
-- [ ] 8.4 Run the parity suite on every upstream fixture at the pinned commit and verify zero differences; record any fixture added under `tests/parity/fixtures/` with the reason in `docs/dados-oficiais.md`
-- [ ] 8.5 Add the parity suite to `ci.yml` using `data:fetch`; verify it runs on a pull request
+- [x] 8.4 Run the parity suite on every upstream fixture at the pinned commit and verify zero differences; record any fixture added under `tests/parity/fixtures/` with the reason in `docs/dados-oficiais.md`
+- [x] 8.5 Add the parity suite to `ci.yml` using `data:fetch`; verify it runs on a pull request (done without `data:fetch`: `ci.yml` calls `references.yml`, which builds the database and runs the official API, and the `parity` job runs `test:coverage` on its artifact; green on PR #15)
 
 ## 9. Publication, scheduled refresh and owner notification (#12)
 
