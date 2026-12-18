@@ -178,11 +178,13 @@ function lerDecimal(v: ValorJson | undefined): BigDecimal | null {
 
 function lerEnum(v: ValorJson | undefined, classe: string, valores: readonly number[]): number | null {
   if (v === undefined || v === null) return null;
-  const textoValor = v instanceof NumeroJson ? v.texto : typeof v === 'string' ? v : null;
+  const tipo = `br.gov.serpro.rtc.api.model.input.calculadora.enumeration.${classe}`;
+  if (!(v instanceof NumeroJson) && typeof v !== 'string') throw new LeituraJsonError(`Cannot deserialize value of type \`${tipo}\` from ${tokenJson(v)}`);
+  const textoValor = v instanceof NumeroJson ? v.texto : v;
   const encontrado = valores.find((c) => String(c) === textoValor);
   if (encontrado === undefined) {
     throw new LeituraJsonError(
-      `Cannot deserialize value of type \`br.gov.serpro.rtc.api.model.input.calculadora.enumeration.${classe}\` from String "${textoValor ?? ''}": not one of the values accepted for Enum class: [${valores.join(', ')}]`,
+      `Cannot deserialize value of type \`${tipo}\` from String "${textoValor}": not one of the values accepted for Enum class: [${valores.join(', ')}]`,
     );
   }
   return encontrado;

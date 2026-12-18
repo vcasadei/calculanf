@@ -21,7 +21,7 @@ describe('lerOperacao (Jackson binding)', () => {
   it.each([
     [', "versao": [1]', 'Cannot deserialize value of type `java.lang.String` from Array value (token `JsonToken.START_ARRAY`)'],
     [', "tpDoc": false', 'Cannot deserialize value of type `java.lang.Integer` from Boolean value (token `JsonToken.VALUE_FALSE`)'],
-    [', "gCompraGov": {"tpEnteGov": true}', `Cannot deserialize value of type \`${PACOTE}calculadora.enumeration.TipoEnteGovernamental\` from String "": not one of the values accepted for Enum class: [1, 2, 3, 4, 5, 6]`],
+    [', "gCompraGov": {"tpEnteGov": true}', `Cannot deserialize value of type \`${PACOTE}calculadora.enumeration.TipoEnteGovernamental\` from Boolean value (token \`JsonToken.VALUE_TRUE\`)`],
     [', "dhFatoGerador": 20260101', "Campo 'dhFatoGerador' [20260101] inválido."],
     [', "dhFatoGerador": true', "Campo 'dhFatoGerador' [true] inválido."],
     [', "dhFatoGerador": {"a": 1}', `Campo 'dhFatoGerador' [{"a":{"texto":"1"}}] inválido.`],
