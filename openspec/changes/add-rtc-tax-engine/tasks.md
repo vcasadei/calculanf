@@ -2,21 +2,21 @@
 
 ## 1. Project setup (#4)
 
-- [ ] 1.1 Create `package.json` (private, `"type": "module"`, Node 26 in `engines`) with the approved dependencies at exact versions: `sql.js`, `bigdecimal.js` (runtime) and `typescript`, `vite`, `vitest` (development); verify `npm ci` succeeds from a clean clone
-- [ ] 1.2 Add `tsconfig.json` with `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` and `erasableSyntaxOnly` (so Node 26 runs the scripts without a build step); verify `npm run typecheck` (`tsc --noEmit`) passes on an empty `src/`
-- [ ] 1.3 Add `vitest.config.ts` and the npm scripts `test`, `test:coverage`, `typecheck`, `lint`, `build`, `data:build`, `data:fetch`; verify each script runs (even with no tests yet)
-- [ ] 1.4 Add the dev tools that need approval: ESLint with typescript-eslint (linter) and `@vitest/coverage-v8` (coverage threshold); verify `npm run lint` and `npm run test:coverage` run
-- [ ] 1.5 Extend `.gitignore` with `node_modules/`, `data/`, `*.db`, `coverage/` and `.env*`; verify `git status` stays clean after `npm run data:build`
+- [x] 1.1 Create `package.json` (private, `"type": "module"`, Node 26 in `engines`) with the approved dependencies at exact versions: `sql.js`, `bigdecimal.js` (runtime) and `typescript`, `vite`, `vitest` (development); verify `npm ci` succeeds from a clean clone
+- [x] 1.2 Add `tsconfig.json` with `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` and `erasableSyntaxOnly` (so Node 26 runs the scripts without a build step); verify `npm run typecheck` (`tsc --noEmit`) passes on an empty `src/`
+- [x] 1.3 Add `vitest.config.ts` and the npm scripts `test`, `test:coverage`, `typecheck`, `lint`, `build`, `data:build`, `data:fetch`; verify each script runs (even with no tests yet)
+- [x] 1.4 Add the dev tools that need approval: ESLint with typescript-eslint (linter) and `@vitest/coverage-v8` (coverage threshold); verify `npm run lint` and `npm run test:coverage` run
+- [x] 1.5 Extend `.gitignore` with `node_modules/`, `data/`, `*.db`, `coverage/` and `.env*`; verify `git status` stays clean after `npm run data:build`
 - [ ] 1.6 Add `.github/workflows/ci.yml` running `npm ci`, `typecheck`, `lint` and `test` on pull requests; verify it passes on the setup PR
 
 ## 2. Official database build (#5)
 
-- [ ] 2.1 Write `scripts/build-db.ts`: clone the upstream repository at a given commit (default: pinned in `data-source.json`), apply `beforeMigrate`, `B0001`, every `V*` in numeric order and `afterMigrate`, each inside its own transaction except scripts containing `PRAGMA foreign_keys`; write `data/calculadora.db`; verify it builds the pinned commit with no error
-- [ ] 2.2 After applying, run `PRAGMA integrity_check` and `PRAGMA foreign_key_check` and fail on any finding; write `data/version.json` with upstream commit, latest `VERSAO_BASE_DADO`, build date and the database's SHA-256; verify the file matches the database
-- [ ] 2.3 Test scenario "Successful build": a build of a small fixture script set produces one database and a version record with commit, database version and date
-- [ ] 2.4 Test scenario "A script fails": a broken fixture script stops the build with an error naming the script and leaves no database file
-- [ ] 2.5 Test that a missing `flyway/sql` folder or missing baseline fails with a message naming the path
-- [ ] 2.6 Write `docs/dados-oficiais.md` (PT-BR): where the data comes from, how to build it locally (`npm run data:build`), the Flyway transaction rule and the files produced; verify the documented command runs as written
+- [x] 2.1 Write `scripts/build-db.ts`: clone the upstream repository at a given commit (default: pinned in `data-source.json`), apply `beforeMigrate`, `B0001`, every `V*` in numeric order and `afterMigrate`, each inside its own transaction except scripts containing `PRAGMA foreign_keys`; write `data/calculadora.db`; verify it builds the pinned commit with no error
+- [x] 2.2 After applying, run `PRAGMA integrity_check` and `PRAGMA foreign_key_check` and fail on any finding; write `data/version.json` with upstream commit, latest `VERSAO_BASE_DADO`, build date and the database's SHA-256; verify the file matches the database
+- [x] 2.3 Test scenario "Successful build": a build of a small fixture script set produces one database and a version record with commit, database version and date
+- [x] 2.4 Test scenario "A script fails": a broken fixture script stops the build with an error naming the script and leaves no database file
+- [x] 2.5 Test that a missing `flyway/sql` folder or missing baseline fails with a message naming the path
+- [x] 2.6 Write `docs/dados-oficiais.md` (PT-BR): where the data comes from, how to build it locally (`npm run data:build`), the Flyway transaction rule and the files produced; verify the documented command runs as written
 
 ## 3. Reference responses from the official API (CI) (#6)
 
