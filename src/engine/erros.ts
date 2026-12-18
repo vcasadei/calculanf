@@ -95,6 +95,12 @@ export class ErroCalculadora extends Error {
   }
 }
 
+/** Formats a moment as Java's `Instant.toString`: no fraction for whole seconds, else milliseconds. */
+export function instanteJava(agora: Date): string {
+  const iso = agora.toISOString();
+  return iso.endsWith('.000Z') ? `${iso.slice(0, -5)}Z` : iso;
+}
+
 /** A Spring ProblemDetail body, without the `timestamp` (added by {@link corpoProblema}). */
 export interface Problema {
   status: number;
@@ -133,7 +139,7 @@ export function corpoProblema(p: Problema, agora: Date): Record<string, unknown>
     status: p.status,
     title: p.title,
     type: p.type,
-    timestamp: agora.toISOString(),
+    timestamp: instanteJava(agora),
   };
 }
 

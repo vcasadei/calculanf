@@ -26,8 +26,24 @@ export interface RespostaCalculo {
   body: Record<string, unknown>;
   /** `x-calc-app-version`, `x-calc-db-version` and, when it applies, `x-warning-dados-simulados`. */
   headers: Record<string, string>;
-  /** Version of the official tables used, e.g. `V0074`. */
-  dataVersion: string | null;
+  /** Which official data produced the answer; not part of the official response. */
+  dataVersion: VersaoDados;
+}
+
+/** Identifies the official data an answer was calculated with. */
+export interface VersaoDados {
+  /** Commit of the Receita repository the database was built from (`version.json`). */
+  upstreamCommit: string | null;
+  /** Version of the official tables, read from the database, e.g. `V0074`. */
+  versaoBaseDado: string | null;
+  /** When the database was built, ISO 8601 (`version.json`). */
+  buildDate: string | null;
+}
+
+/** The fields of the published `version.json` the engine reads. */
+export interface RegistroVersao {
+  upstreamCommit?: string;
+  buildDate?: string;
 }
 
 /** The tax engine over one copy of the official database. */
@@ -53,7 +69,12 @@ export interface OpcoesEngine {
   agora?: () => Date;
   /** Value of `x-calc-app-version`; defaults to {@link VERSAO_APLICACAO_OFICIAL}. */
   versaoAplicacao?: string;
+  /** Content of the data release's `version.json`, shown in {@link RespostaCalculo.dataVersion}. */
+  versao?: RegistroVersao;
 }
+
+/** Spring's message when the request has no body. */
+const CORPO_AUSENTE = 'Required request body is missing';
 
 /** AvisoDadosSimuladosService.getWarningDadosSimulados */
 export function avisoDadosSimulados(op: OperacaoInput, data: string): number | null {
@@ -113,7 +134,12 @@ export function createEngine(opcoes: OpcoesEngine): Engine {
   const agora = opcoes.agora ?? (() => new Date());
   const versaoDados = repo.buscarUltimaVersaoBaseDados(db);
   const versaoAplicacao = opcoes.versaoAplicacao ?? VERSAO_APLICACAO_OFICIAL;
-  const erro = (p: Problema): RespostaCalculo => ({ status: p.status, body: corpoProblema(p, agora()), headers: {}, dataVersion: versaoDados });
+  const dataVersion: VersaoDados = {
+    upstreamCommit: opcoes.versao?.upstreamCommit ?? null,
+    versaoBaseDado: versaoDados,
+    buildDate: opcoes.versao?.buildDate ?? null,
+  };
+  const erro = (p: Problema): RespostaCalculo => ({ status: p.status, body: corpoProblema(p, agora()), headers: {}, dataVersion: { ...dataVersion } });
 
   return {
     versaoDados,
@@ -123,11 +149,13 @@ export function createEngine(opcoes: OpcoesEngine): Engine {
     calcularRegimeGeral(entrada) {
       let op: OperacaoInput;
       try {
-        op = lerOperacao(typeof entrada === 'string' ? lerJson(entrada) : lerJson(JSON.stringify(entrada)));
+        const texto = typeof entrada === 'string' ? entrada : JSON.stringify(entrada) as string | undefined;
+        if (texto === undefined || texto.trim() === '') return erro(problema('HttpMessageNotReadableException', 400, CORPO_AUSENTE));
+        op = lerOperacao(lerJson(texto));
       } catch (e) {
         if (e instanceof LeituraJsonError) return erro(problema('HttpMessageNotReadableException', 400, e.message));
         if (e instanceof JsonInvalidoError) return erro(problema('HttpMessageNotReadableException', 400, `JSON parse error: ${e.message}`));
-        throw e;
+        return erro(problemaInesperado(e));
       }
       const violacoes = validarOperacao(op);
       if (violacoes.length > 0) {
@@ -141,7 +169,7 @@ export function createEngine(opcoes: OpcoesEngine): Engine {
         if (versaoDados !== null) headers['x-calc-db-version'] = versaoDados;
         const aviso = avisoDadosSimulados(op, data);
         if (aviso !== null) headers['x-warning-dados-simulados'] = String(aviso);
-        return { status: 200, body: rocJson(roc), headers, dataVersion: versaoDados };
+        return { status: 200, body: rocJson(roc), headers, dataVersion: { ...dataVersion } };
       } catch (e) {
         return erro(e instanceof ErroCalculadora ? problemaDeErro(e) : problemaInesperado(e));
       }
