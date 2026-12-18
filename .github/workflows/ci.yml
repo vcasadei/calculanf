@@ -20,4 +20,33 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm test
+      - run: npm run build
+
+  # Runs the official API on every fixture of the pinned upstream commit.
+  references:
+    uses: ./.github/workflows/references.yml
+
+  # The parity gate: every official answer must be reproduced exactly, and the engine and
+  # data layer must keep 90% line and branch coverage.
+  parity:
+    needs: references
+    runs-on: ubuntu-latest
+    env:
+      CALCULANF_DB: data/calculadora.db
+      CALCULANF_REFERENCES: data/references
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: data-${{ needs.references.outputs.commit }}
+      - name: Unpack the references
+        run: |
+          mkdir -p data/references
+          unzip -q references.zip -d data/references
+          test -f data/calculadora.db
+      - run: npm run test:coverage

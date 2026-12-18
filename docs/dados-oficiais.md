@@ -57,7 +57,7 @@ scripts da Receita gravam `datetime('now')` na tabela `VERSAO_BASE_DADO`.
 
 O workflow [`references.yml`](../.github/workflows/references.yml) gera, para um
 commit da Receita, as respostas que o motor do CalculaNF precisa reproduzir. Ele
-roda em pull requests que mexem nos scripts de dados, à mão (Actions → References
+roda dentro do CI em todo pull request e push na `main`, à mão (Actions → References
 → Run workflow, só depois de estar na `main`) e dentro da atualização automática.
 
 | Passo | O que faz |
@@ -129,7 +129,11 @@ body.objetos[0].tribCalc.IBSCBS.gIBSCBS.gCBS.vCBS: "999.99" != "20.77"
 ```
 
 A suíte usa `data/calculadora.db` e `data/references/` (ou as variáveis
-`CALCULANF_DB` e `CALCULANF_REFERENCES`). Sem esses arquivos ela é pulada. Para
+`CALCULANF_DB` e `CALCULANF_REFERENCES`). Sem esses arquivos ela é pulada.
+No CI, o job `parity` de [`ci.yml`](../.github/workflows/ci.yml) baixa o banco e as
+referências que o job `references` acabou de gerar e roda `npm run test:coverage`:
+qualquer diferença, ou cobertura abaixo de 90% de linhas e ramos em `src/engine` e
+`src/data`, bloqueia o pull request. Para
 conferir fora do Vitest:
 
 ```powershell
