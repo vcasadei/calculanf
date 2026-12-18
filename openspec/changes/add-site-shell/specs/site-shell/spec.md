@@ -79,21 +79,34 @@ The site SHALL show a decorative background of money and percentage symbols and 
 - **WHEN** they scroll a page
 - **THEN** the background reduces its layers or stops moving rather than making scrolling stutter
 
-### Requirement: Paper look never gets in the way
-Surfaces that represent paper (sheets, receipts, notes, tags) SHALL show subtle paper detail: torn edges that vary from sheet to sheet, a faint crease that runs across the whole sheet rather than across each element inside it, and sparse recycled-paper specks. This detail is decorative: it MUST sit behind text, MUST NOT lower any text contrast below the accessibility thresholds, MUST be hidden from screen readers, and MUST be left out of the print layout. The page background behind the sheets MUST stay almost plain.
-
-#### Scenario: Text over a creased sheet
-- **AS A** visitor reading a result
-- **WHEN** a crease or speck passes under a number or a word
-- **THEN** the text keeps at least the WCAG AA contrast ratio with its background
+### Requirement: Paper look
+Surfaces that represent paper (sheets, receipts, notes, tags) SHALL show subtle paper detail: torn edges that vary from sheet to sheet, a faint crease that runs across the whole sheet rather than across each element inside it, and sparse recycled-paper specks. The page background behind the sheets MUST stay almost plain.
 
 #### Scenario: Sheets look different from each other
 - **AS A** visitor looking at a screen with several torn sheets
 - **WHEN** they compare the torn edges
 - **THEN** the edges differ in shape and depth instead of repeating one pattern
 
-### Requirement: Overlays
-Help notes, quick-choice menus, dialogs and short notices SHALL follow these rules on every screen. A dialog MUST move keyboard focus into itself, keep focus inside while open, close with its close button, with Esc and, unless it asks to confirm a destructive action, by clicking or tapping outside, and return focus to the control that opened it; the page behind it MUST be inert and dimmed. A help note or quick-choice menu MUST open from its control by touch, mouse or keyboard, close with Esc or by activating the control again, and never cover the field it belongs to. A short notice MUST appear at the bottom of the screen without covering the main action button; a success notice MUST disappear by itself after 5 seconds or when dismissed, while an error notice MUST stay until dismissed and say what the visitor can do next. Notices MUST be announced to screen readers, errors as alerts.
+#### Scenario: Crease crosses the whole sheet
+- **AS A** visitor looking at a sheet with several boxes on it
+- **WHEN** a crease is shown
+- **THEN** it runs across the sheet and passes under the boxes in its path, instead of appearing inside each box
+
+### Requirement: Paper look never gets in the way
+Paper detail is decorative: it MUST sit behind text, MUST NOT lower any text contrast below the WCAG AA thresholds, MUST be hidden from screen readers, and MUST be left out of the print layout.
+
+#### Scenario: Text over a creased sheet
+- **AS A** visitor reading a result
+- **WHEN** a crease or speck passes under a number or a word
+- **THEN** the text keeps at least the WCAG AA contrast ratio with its background
+
+#### Scenario: Screen reader skips decoration
+- **AS A** screen reader user
+- **WHEN** they move through a result sheet
+- **THEN** no crease, speck or torn edge is announced
+
+### Requirement: Dialogs
+A dialog MUST move keyboard focus into itself, keep focus inside while open, close with its close button, with Esc and, unless it asks to confirm a destructive action, by clicking or tapping outside, and return focus to the control that opened it. The page behind it MUST be inert and dimmed.
 
 #### Scenario: Dialog and keyboard
 - **AS A** keyboard user who opens the "Preencher com meu CNPJ" dialog
@@ -105,10 +118,21 @@ Help notes, quick-choice menus, dialogs and short notices SHALL follow these rul
 - **WHEN** the confirmation dialog is open and they tap outside it
 - **THEN** the dialog stays open until they choose "Apagar" or "Manter"
 
+### Requirement: Help notes and quick-choice menus
+A help note or quick-choice menu MUST open from its control by touch, mouse or keyboard, close with Esc or by activating the control again, and never cover the field it belongs to.
+
+#### Scenario: Help beside the field
+- **AS A** visitor who opens the help of a field
+- **WHEN** the help note appears
+- **THEN** the field stays visible and can still be typed in, and Esc closes the note
+
+### Requirement: Short notices
+A short notice MUST appear at the bottom of the screen without covering the main action button. A success notice MUST disappear by itself after 5 seconds or when dismissed; an error notice MUST stay until dismissed and say what the visitor can do next. Notices MUST be announced to screen readers, errors as alerts.
+
 #### Scenario: Error notice stays
 - **AS A** visitor whose CNPJ lookup failed
 - **WHEN** the error notice appears
-- **THEN** it stays on screen until dismissed and says they can fill the fields by hand
+- **THEN** it stays on screen until dismissed, says they can fill the fields by hand, and is announced as an alert
 
 #### Scenario: Success notice leaves
 - **AS A** visitor who copied the share link
@@ -116,7 +140,7 @@ Help notes, quick-choice menus, dialogs and short notices SHALL follow these rul
 - **THEN** it disappears after 5 seconds without covering the main button
 
 ### Requirement: Mobile menu
-On screens narrower than the desktop layout, the main navigation SHALL be a menu button that opens a full-height panel listing every screen as a numbered table of contents, with the current screen marked, the theme switch, and links to Contato, Privacidade and Termos. The panel MUST behave as a dialog under the Overlays rules and MUST close after a screen is chosen.
+On screens narrower than the desktop layout, the main navigation SHALL be a menu button that opens a full-height panel listing every screen as a numbered table of contents, with the current screen marked, the theme switch, and links to Contato, Privacidade and Termos. The panel MUST follow the Dialogs requirement and MUST close after a screen is chosen.
 
 #### Scenario: Opening the menu
 - **AS A** visitor on a phone

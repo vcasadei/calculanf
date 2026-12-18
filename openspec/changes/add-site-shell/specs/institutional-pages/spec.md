@@ -23,12 +23,41 @@ The terms of use MUST state that the site is informative and educational, that r
 - **THEN** they find the educational-use clause, the no-liability clause, the recommendation to consult an accountant and the last-update date
 
 ### Requirement: Privacy policy
-The privacy policy MUST list what is collected and what is not, for each feature: simulation values (never leave the browser), CNPJ lookup (sent to BrasilAPI only on click, never stored by CalculaNF), share links (carry values after `#`, not sent to servers), forms (name, e-mail and message, sent to the owner's mailbox, with purpose and the 12-month retention period), anonymous analytics (what is measured), ads (what the ad network may collect, after consent). It MUST state the visitor's rights under LGPD and how to exercise them through the contact form, and show its last-update date.
+The privacy policy MUST list, for each feature (simulations, CNPJ lookup, share links, forms, anonymous analytics and ads), what is collected and what is not, where it goes, why and for how long.
 
 #### Scenario: Visitor checks what is collected
 - **AS A** visitor
 - **WHEN** they open Privacidade
 - **THEN** they find, per feature, what is collected, where it goes and for how long
+
+#### Scenario: Simulation values and share links
+- **AS A** visitor reading the policy
+- **WHEN** they look for what happens to the values they type
+- **THEN** it says simulation values never leave the browser and share links carry them after `#`, which is not sent to servers
+
+#### Scenario: CNPJ lookup
+- **AS A** visitor reading the policy
+- **WHEN** they look for the CNPJ lookup
+- **THEN** it says the CNPJ is sent to BrasilAPI only when they click and is never stored by CalculaNF
+
+#### Scenario: Forms
+- **AS A** visitor reading the policy
+- **WHEN** they look for the forms
+- **THEN** it says name, e-mail and message go only to the owner's mailbox, for what purpose, and are deleted after 12 months
+
+#### Scenario: Analytics and ads
+- **AS A** visitor reading the policy
+- **WHEN** they look for measurement and ads
+- **THEN** it says what the anonymous analytics measure and what the ad network may collect after consent
+
+### Requirement: Privacy rights and updates
+The privacy policy MUST state the visitor's rights under LGPD, explain how to exercise them through the contact form, and show its last-update date.
+
+#### Scenario: Visitor wants to exercise a right
+- **AS A** visitor who wants to know what data the site holds about them
+- **WHEN** they read the rights section
+- **THEN** it lists their LGPD rights and links to the contact form to make the request
+- **AND** the page shows the date it was last updated
 
 ### Requirement: Cookies page
 The cookies page MUST list every cookie and browser storage item the site and its third parties use, with name, purpose, duration and whether it needs consent, and MUST offer a way to review or withdraw consent.

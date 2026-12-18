@@ -7,14 +7,26 @@ Lets visitors keep and share any simulation result — printing, copying, sendin
 ## ADDED Requirements
 
 ### Requirement: Print and PDF
-Every result SHALL have a print action that produces a print layout with the result, the inputs, the transparency information, the data version, the date and the educational disclaimer, without navigation, background, ads or buttons, so that it can also be saved as PDF from the browser's print dialog. The print layout MUST keep the brand identity (logo, colors, fonts and cut shapes) but MUST leave out decoration that only exists on screen: paper creases, specks and textures, shadows, tilted elements and glass effects. Every printed page MUST show where it came from: "calculanf.com.br", the print date and the data source.
+Every result SHALL have a print action that produces a print layout with the result, the inputs, the transparency information, the data version, the date and the educational disclaimer, without navigation, background, ads or buttons, so that it can also be saved as PDF from the browser's print dialog.
 
 #### Scenario: Printing a result
 - **AS A** visitor
 - **WHEN** they choose "Imprimir"
 - **THEN** the browser's print dialog opens with the print layout
 - **AND** the layout contains no ads and no parallax background
-- **AND** the brand, "calculanf.com.br", the print date and the data source are printed, without paper creases or shadows
+
+### Requirement: Printed brand and source
+The print layout MUST keep the brand identity (logo, colors, fonts and cut shapes) but MUST leave out decoration that only exists on screen: paper creases, specks and textures, shadows, tilted elements and glass effects. Every printed page MUST show "calculanf.com.br", the print date and the data source.
+
+#### Scenario: Brand without screen decoration
+- **AS A** visitor printing a result
+- **WHEN** the print layout is produced
+- **THEN** the logo, colors and fonts are kept, without paper creases, specks or shadows
+
+#### Scenario: Source on every page
+- **AS A** visitor printing a result that spans two pages
+- **WHEN** they read either page
+- **THEN** it shows "calculanf.com.br", the print date and the data source
 
 ### Requirement: Brand on every result
 Every result view (receipt, calculation tape and simulation note) SHALL show the CalculaNF name and "calculanf.com.br" inside the result itself, so that a screenshot of the result alone still shows where it came from.

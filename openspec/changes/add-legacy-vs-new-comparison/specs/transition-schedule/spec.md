@@ -7,12 +7,27 @@ Defines which consumption taxes apply in each year from 2026 to 2033 and at what
 ## ADDED Requirements
 
 ### Requirement: Year-by-year schedule from the law
-The site SHALL hold, for each year from 2026 to 2033, which of PIS, COFINS, IPI, ICMS, ISS, CBS, IBS and IS apply and in what proportion, transcribed from the Constitution and LC 214/2025 with the article for each rule, covering at least: 2026 as a test year with CBS and IBS at test rates; 2027 with CBS in full, PIS and COFINS extinct and IPI at zero except for Zona Franca de Manaus products; ICMS and ISS reduced progressively from 2029 to 2032 while IBS grows in the same proportion; and 2033 with ICMS and ISS extinct and IBS in full.
+The site SHALL hold, for each year from 2026 to 2033, which of PIS, COFINS, IPI, ICMS, ISS, CBS, IBS and IS apply and in what proportion, transcribed from the Constitution and LC 214/2025 with the legal article for each rule.
+
+#### Scenario: Year 2026
+- **AS A** simulator projecting a sale in 2026
+- **WHEN** it reads the schedule for 2026
+- **THEN** it gets the current taxes in full plus CBS and IBS at their test rates
+
+#### Scenario: Year 2027
+- **AS A** simulator projecting a sale in 2027
+- **WHEN** it reads the schedule for 2027
+- **THEN** it gets CBS in full, PIS and COFINS extinct, and IPI at zero except for Zona Franca de Manaus products
 
 #### Scenario: Year 2030
 - **AS A** simulator projecting a sale in 2030
 - **WHEN** it reads the schedule for 2030
 - **THEN** it gets the reduced share of ICMS and ISS for 2030, the matching IBS share, CBS in full and the legal article for each
+
+#### Scenario: Year 2033
+- **AS A** simulator projecting a sale in 2033
+- **WHEN** it reads the schedule for 2033
+- **THEN** it gets ICMS and ISS extinct and IBS in full
 
 #### Scenario: Year outside the range
 - **AS A** simulator

@@ -22,18 +22,21 @@ Requests to `www.calculanf.com.br`, `calculadoranf.com.br` and `www.calculadoran
 - **WHEN** the request arrives
 - **THEN** they are redirected permanently to `https://calculanf.com.br/glossario`
 
-### Requirement: Security headers
-Every HTML response MUST include a Content Security Policy that allows scripts, styles, fonts, images and connections only from the site itself and the approved third parties of each feature (analytics, ads after consent, anti-bot verification, CNPJ lookup, forms endpoint), and MUST include `X-Content-Type-Options: nosniff`, a `Referrer-Policy` that does not send full URLs to other sites, a `Permissions-Policy` that disables camera, microphone and geolocation, and protection against being framed by other sites.
+### Requirement: Content Security Policy
+Every HTML response MUST include a Content Security Policy that allows scripts, styles, fonts, images and connections only from the site itself and the approved third parties of each feature: analytics, ads after consent, anti-bot verification, CNPJ lookup and the forms endpoint.
 
 #### Scenario: Injected script blocked
 - **AS A** attacker who manages to inject a script tag pointing to another domain
 - **WHEN** a visitor's browser loads the page
 - **THEN** the browser refuses to run the script because of the Content Security Policy
 
+### Requirement: Security headers
+Every HTML response MUST include `X-Content-Type-Options: nosniff`, a `Referrer-Policy` that does not send full URLs to other sites, a `Permissions-Policy` that disables camera, microphone and geolocation, and protection against being framed by other sites.
+
 #### Scenario: Header check in CI
 - **AS A** CI check against the deployed site
 - **WHEN** it fetches the home page and a simulator page
-- **THEN** every required header is present with the expected value, and the check fails otherwise
+- **THEN** the Content Security Policy and every security header are present with the expected value, and the check fails otherwise
 
 #### Scenario: Framed by another site
 - **AS A** another website embedding CalculaNF in an iframe
