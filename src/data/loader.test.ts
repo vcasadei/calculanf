@@ -1,0 +1,151 @@
+import { describe, expect, it, vi } from 'vitest';
+import { carregarDados, FalhaDownloadDadosError, PREFIXO_CACHE, type AmbienteCarregamento, type FontesDados } from './loader.ts';
+
+/** In-memory Cache Storage with the methods the loader uses. */
+class CachesFalsos {
+  readonly lojas = new Map<string, Map<string, Uint8Array>>();
+  open(nome: string): Promise<Cache> {
+    let loja = this.lojas.get(nome);
+    if (loja === undefined) {
+      loja = new Map();
+      this.lojas.set(nome, loja);
+    }
+    const l = loja;
+    const cache = {
+      match: (url: string) => Promise.resolve(l.has(url) ? new Response(l.get(url)?.slice()) : undefined),
+      put: async (url: string, resposta: Response) => {
+        l.set(url, new Uint8Array(await resposta.arrayBuffer()));
+      },
+    };
+    return Promise.resolve(cache as unknown as Cache);
+  }
+  keys(): Promise<string[]> {
+    return Promise.resolve([...this.lojas.keys()]);
+  }
+  delete(nome: string): Promise<boolean> {
+    return Promise.resolve(this.lojas.delete(nome));
+  }
+}
+
+const ARQUIVOS: Record<string, Uint8Array> = {
+  '/dados/v1/calculadora.db': new Uint8Array([1, 2, 3]),
+  '/dados/v2/calculadora.db': new Uint8Array([4, 5, 6]),
+  '/dados/sql-wasm.wasm': new Uint8Array([0, 97, 115, 109]),
+};
+
+function fontes(versao: string): FontesDados {
+  return { versao, urlBanco: `/dados/${versao}/calculadora.db`, urlRuntime: '/dados/sql-wasm.wasm' };
+}
+
+function servidor() {
+  return vi.fn((entrada: string | URL | Request) => {
+    const url = typeof entrada === 'string' ? entrada : entrada instanceof URL ? entrada.href : entrada.url;
+    const corpo = ARQUIVOS[url];
+    return Promise.resolve(corpo === undefined ? new Response('não achei', { status: 404 }) : new Response(corpo.slice()));
+  });
+}
+
+function ambiente(fetch: AmbienteCarregamento['fetch'], caches: CachesFalsos | undefined = new CachesFalsos()): AmbienteCarregamento {
+  return { fetch, caches: caches as unknown as CacheStorage | undefined };
+}
+
+describe('carregarDados', () => {
+  it('downloads the database and the runtime on the first visit', async () => {
+    const fetch = servidor();
+    const dados = await carregarDados(fontes('v1'), ambiente(fetch));
+    expect(dados).toEqual({ versao: 'v1', banco: new Uint8Array([1, 2, 3]), runtime: new Uint8Array([0, 97, 115, 109]), doCache: false });
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('Repeat visit: with an unchanged version, the second load makes no network request', async () => {
+    const fetch = servidor();
+    const caches = new CachesFalsos();
+    await carregarDados(fontes('v1'), ambiente(fetch, caches));
+    fetch.mockClear();
+    const dados = await carregarDados(fontes('v1'), ambiente(fetch, caches));
+    expect(fetch).not.toHaveBeenCalled();
+    expect(dados.doCache).toBe(true);
+    expect(dados.banco).toEqual(new Uint8Array([1, 2, 3]));
+  });
+
+  it('downloads a new version and drops the cache of the older one', async () => {
+    const fetch = servidor();
+    const caches = new CachesFalsos();
+    caches.lojas.set('outro-site', new Map());
+    await carregarDados(fontes('v1'), ambiente(fetch, caches));
+    const dados = await carregarDados(fontes('v2'), ambiente(fetch, caches));
+    expect(dados.banco).toEqual(new Uint8Array([4, 5, 6]));
+    expect(dados.doCache).toBe(false);
+    expect([...caches.lojas.keys()].sort()).toEqual([`${PREFIXO_CACHE}v2`, 'outro-site']);
+  });
+
+  describe('Download fails', () => {
+    it('returns an error the caller can show with a retry action, and a retry after recovery succeeds', async () => {
+      const caches = new CachesFalsos();
+      const offline = vi.fn(() => Promise.reject(new TypeError('Failed to fetch')));
+      const erro = await carregarDados(fontes('v1'), ambiente(offline, caches)).catch((e: unknown) => e);
+      expect(erro).toBeInstanceOf(FalhaDownloadDadosError);
+      expect(erro).toMatchObject({
+        podeTentarNovamente: true,
+        message: 'Não foi possível baixar os dados oficiais da calculadora. Verifique sua conexão e tente de novo.',
+        cause: 'Failed to fetch',
+      });
+
+      const dados = await carregarDados(fontes('v1'), ambiente(servidor(), caches));
+      expect(dados.banco).toEqual(new Uint8Array([1, 2, 3]));
+    });
+
+    it('treats an HTTP error as a failed download and caches nothing', async () => {
+      const caches = new CachesFalsos();
+      const erro = await carregarDados(fontes('v9'), ambiente(servidor(), caches)).catch((e: unknown) => e);
+      expect(erro).toMatchObject({ name: 'FalhaDownloadDadosError', url: '/dados/v9/calculadora.db', cause: 'HTTP 404' });
+      expect(caches.lojas.get(`${PREFIXO_CACHE}v9`)?.has('/dados/v9/calculadora.db')).toBe(false);
+    });
+
+    it('treats a body interrupted mid-download as a failed download', async () => {
+      const quebrado = vi.fn(() =>
+        Promise.resolve({ ok: true, status: 200, arrayBuffer: () => Promise.reject(new Error('connection reset')) } as unknown as Response),
+      );
+      await expect(carregarDados(fontes('v1'), ambiente(quebrado))).rejects.toMatchObject({ cause: 'connection reset' });
+    });
+
+    it('describes a non-Error rejection', async () => {
+      // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- a fetch polyfill may reject with a string
+      const estranho = vi.fn(() => Promise.reject('offline'));
+      await expect(carregarDados(fontes('v1'), ambiente(estranho))).rejects.toMatchObject({ cause: 'offline' });
+    });
+  });
+
+  describe('without a usable cache', () => {
+    it('downloads every time when Cache Storage does not exist', async () => {
+      const fetch = servidor();
+      await carregarDados(fontes('v1'), ambiente(fetch, undefined));
+      await carregarDados(fontes('v1'), { fetch });
+      expect(fetch).toHaveBeenCalledTimes(4);
+    });
+
+    it('works when opening, writing or listing the cache fails', async () => {
+      const fetch = servidor();
+      const bloqueado = { open: () => Promise.reject(new Error('SecurityError')), keys: () => Promise.reject(new Error('x')) };
+      expect((await carregarDados(fontes('v1'), { fetch, caches: bloqueado as unknown as CacheStorage })).banco).toEqual(
+        new Uint8Array([1, 2, 3]),
+      );
+      const cheio = {
+        open: () => Promise.resolve({ match: () => Promise.resolve(undefined), put: () => Promise.reject(new Error('QuotaExceededError')) }),
+        keys: () => Promise.resolve([]),
+      };
+      expect((await carregarDados(fontes('v1'), { fetch, caches: cheio as unknown as CacheStorage })).doCache).toBe(false);
+    });
+
+    it('uses the global fetch and caches by default', async () => {
+      const fetch = servidor();
+      vi.stubGlobal('fetch', fetch);
+      try {
+        expect((await carregarDados(fontes('v1'))).banco).toEqual(new Uint8Array([1, 2, 3]));
+        expect(fetch).toHaveBeenCalledTimes(2);
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+  });
+});
