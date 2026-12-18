@@ -79,3 +79,18 @@ export function compareWithReference(
 export function relativeRequest(root: string, full: string): string {
   return relative(root, full).split(sep).join('/');
 }
+
+/**
+ * The request body of a regime-geral reference: its stored `input`, or, for references
+ * generated before they carried it, the fixture file read from an upstream checkout.
+ * @param reference - The reference.
+ * @param upstream - Upstream checkout, used only when the reference has no input.
+ * @throws Error when the reference has no input and no checkout is given.
+ */
+export function referenceInput(reference: Reference, upstream?: string): string {
+  if (reference.input !== undefined) return reference.input;
+  if (upstream === undefined) throw new Error(`A referência ${reference.request} não traz a entrada; informe o checkout da Receita.`);
+  const [origin = '', ...rest] = reference.request.split('/');
+  const root = origin === 'calculanf' ? join('tests', 'parity', 'fixtures') : join(upstream, 'src', 'test', 'resources', 'entradas');
+  return readFileSync(join(root, ...rest), 'utf8');
+}

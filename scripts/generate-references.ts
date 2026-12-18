@@ -44,6 +44,7 @@ for (const { root, path } of fixtures) {
     }
   }
   if (reference.status >= 500) failures++;
+  reference.input = input.toString('utf8');
   write(join(outDir, 'regime-geral', origin, path), reference);
 }
 

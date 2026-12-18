@@ -8,6 +8,8 @@ export const DATA_HEADERS = ['x-calc-app-version', 'x-calc-db-version', 'x-warni
 export interface Reference {
   /** Fixture path (regime-geral) or open-data query (dados-abertos). */
   request: string;
+  /** The request body sent (regime-geral only), so a reference can be replayed without the fixtures. */
+  input?: string;
   /** Upstream commit of the API that produced it. */
   upstreamCommit: string;
   status: number;
