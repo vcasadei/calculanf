@@ -1,6 +1,6 @@
 # Tasks
 
-## 1. Project setup
+## 1. Project setup (#4)
 
 - [ ] 1.1 Create `package.json` (private, `"type": "module"`, Node 26 in `engines`) with the approved dependencies at exact versions: `sql.js`, `bigdecimal.js` (runtime) and `typescript`, `vite`, `vitest` (development); verify `npm ci` succeeds from a clean clone
 - [ ] 1.2 Add `tsconfig.json` with `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` and `erasableSyntaxOnly` (so Node 26 runs the scripts without a build step); verify `npm run typecheck` (`tsc --noEmit`) passes on an empty `src/`
@@ -9,7 +9,7 @@
 - [ ] 1.5 Extend `.gitignore` with `node_modules/`, `data/`, `*.db`, `coverage/` and `.env*`; verify `git status` stays clean after `npm run data:build`
 - [ ] 1.6 Add `.github/workflows/ci.yml` running `npm ci`, `typecheck`, `lint` and `test` on pull requests; verify it passes on the setup PR
 
-## 2. Official database build
+## 2. Official database build (#5)
 
 - [ ] 2.1 Write `scripts/build-db.ts`: clone the upstream repository at a given commit (default: pinned in `data-source.json`), apply `beforeMigrate`, `B0001`, every `V*` in numeric order and `afterMigrate`, each inside its own transaction except scripts containing `PRAGMA foreign_keys`; write `data/calculadora.db`; verify it builds the pinned commit with no error
 - [ ] 2.2 After applying, run `PRAGMA integrity_check` and `PRAGMA foreign_key_check` and fail on any finding; write `data/version.json` with upstream commit, latest `VERSAO_BASE_DADO`, build date and the database's SHA-256; verify the file matches the database
@@ -18,7 +18,7 @@
 - [ ] 2.5 Test that a missing `flyway/sql` folder or missing baseline fails with a message naming the path
 - [ ] 2.6 Write `docs/dados-oficiais.md` (PT-BR): where the data comes from, how to build it locally (`npm run data:build`), the Flyway transaction rule and the files produced; verify the documented command runs as written
 
-## 3. Reference responses from the official API (CI)
+## 3. Reference responses from the official API (CI) (#6)
 
 - [ ] 3.1 Create `.github/workflows/references.yml` (manual dispatch, reusable by the refresh workflow) that checks out upstream at a commit, sets up Java 25, builds the API with `./mvnw -DskipTests package` and builds the database with upstream's Flyway Maven plugin; verify a manual run at the pinned commit succeeds
 - [ ] 3.2 Start the API with the `offline` profile against the Flyway database and wait for it to answer; if it needs authentication or other services, apply the minimal configuration from `application-testes.yml` and record what was needed in `docs/dados-oficiais.md`; verify the job logs a successful health check
@@ -30,7 +30,7 @@
 - [ ] 3.8 Test scenario "Official API fails to start": with a broken start command the job fails, uploads nothing, and the previous release is untouched
 - [ ] 3.9 Document the reference pipeline in `docs/dados-oficiais.md` (steps table, artifacts, how to rerun manually)
 
-## 4. Data layer
+## 4. Data layer (#7)
 
 - [ ] 4.1 Write `src/data/db.ts`: open the database bytes with a caller-provided sql.js module, run `PRAGMA query_only = ON`, and expose only `select` helpers; verify by unit test
 - [ ] 4.2 Test scenario "Write attempt": any `INSERT`, `UPDATE` or `DELETE` through the data layer is rejected and the data is unchanged
@@ -42,7 +42,7 @@
 - [ ] 4.8 Test scenario "Download fails": a failed download returns an error the caller can show with a retry action, and a retry after recovery succeeds
 - [ ] 4.9 Document the data layer API in `docs/motor-de-calculo.md` (PT-BR: functions, parameters, return types, errors)
 
-## 5. Numeric policy and output formats
+## 5. Numeric policy and output formats (#8)
 
 - [ ] 5.1 Port `ArredondamentoUtils` to `src/engine/arredondamento.ts` with the same constants and functions (`HALF_EVEN`, 34-digit division, money with 2 places, rates with up to 4); verify with unit tests on values taken from the arredondamento references
 - [ ] 5.2 Port the layout serializers (`TDec1302`, `TDec0302_04`, `TDec1104OpRTC`) and the string serializers (`cClassTrib`, `CST`, `uTrib`) to `src/engine/formatos.ts`; verify with unit tests against reference strings
@@ -51,14 +51,14 @@
 - [ ] 5.5 Test scenario "Half-even rounding": an exact half-cent value rounds to the even neighbor
 - [ ] 5.6 Add a unit test that scans `src/engine/` and fails on `parseFloat`, `Number(` or `Math.`; verify it fails on a planted example
 
-## 6. Stored formula evaluator
+## 6. Stored formula evaluator (#9)
 
 - [ ] 6.1 Write `src/engine/avaliadorExpressao.ts`: tokenizer and recursive-descent parser for numbers, identifiers, `+ - * /` and parentheses, evaluated with `Big`, with the bare-variable shortcut, division-by-zero error and a cache by formula text; verify with unit tests
 - [ ] 6.2 Test scenario "Valid stored formula": `(1-pBio)*aliquotaAdRemPrincipal+pBio*aliquotaAdRemSecundaria` gives the exact value computed by hand with `Big`
 - [ ] 6.3 Test scenario "Formula with an unknown variable or construct": an unknown variable, a function call, a property access and a string literal each fail with an error naming the formula, and nothing is executed
 - [ ] 6.4 Test that every distinct formula in the built database parses
 
-## 7. Engine port
+## 7. Engine port (#10)
 
 - [ ] 7.1 Port the input model (`OperacaoInput`, `ItemOperacaoInput` and nested inputs) as TypeScript types plus a validator that reproduces the Bean Validation annotations and their messages; verify with unit tests on the `validacoes` fixtures' references
 - [ ] 7.2 Port the output model (`ROCDomain` and `api/model/roc`) with field order and null omission as serialized upstream; verify a hand-built object serializes to the shape of `saidas/Teste_Varios_Itens.json`
@@ -77,7 +77,7 @@
 - [ ] 7.15 Add `scripts/ported-files.json` listing the upstream Java files ported, and a unit test that it matches the header comments in `src/engine/` and `src/data/`
 - [ ] 7.16 Document the engine API in `docs/motor-de-calculo.md` (`createEngine`, `calcularRegimeGeral`, result fields, error bodies, examples)
 
-## 8. Parity gate
+## 8. Parity gate (#11)
 
 - [ ] 8.1 Write `tests/parity/parity.test.ts`: for each reference, run the engine and compare status, data headers and body as ordered JSON, ignoring only `timestamp` in error bodies; report fixture, JSON path, expected and actual
 - [ ] 8.2 Test scenario "Any difference blocks the build": a reference altered in one field makes the suite fail with that fixture, path and both values
@@ -85,7 +85,7 @@
 - [ ] 8.4 Run the parity suite on every upstream fixture at the pinned commit and verify zero differences; record any fixture added under `tests/parity/fixtures/` with the reason in `docs/dados-oficiais.md`
 - [ ] 8.5 Add the parity suite to `ci.yml` using `data:fetch`; verify it runs on a pull request
 
-## 9. Publication, scheduled refresh and owner notification
+## 9. Publication, scheduled refresh and owner notification (#12)
 
 - [ ] 9.1 Create `.github/workflows/refresh.yml` (daily cron and manual dispatch): read the newest upstream commit; stop if release `data-<commit-12>` exists; otherwise call the build, references and test jobs and create the release with `calculadora.db`, `version.json` and `references.zip` only if all pass; verify a manual run publishes the pinned commit
 - [ ] 9.2 Give `contents: write` only to the release job and `issues: write` only to the notification job; verify in the workflow file and by a run
@@ -99,13 +99,13 @@
 - [ ] 9.10 Test scenario "Problem solved": a later successful run comments on and closes the open issue
 - [ ] 9.11 Document the refresh and the notifications in `docs/dados-oficiais.md`, including the GitHub setting the owner must keep on to receive the e-mails; verify by checking that a test issue reaches the owner's e-mail
 
-## 10. License notices
+## 10. License notices (#13)
 
 - [ ] 10.1 Add `LICENSES/` with the Receita repository's MIT notice and the notices of sql.js (MIT) and bigdecimal.js (GPL-2.0 with Classpath Exception), and include them in the data release; verify a unit test finds each notice
 - [ ] 10.2 Test scenario "Notices available" at the file level: the notices bundle lists the Receita MIT notice and every bundled library (the licenses page itself comes with `add-site-shell`)
 - [ ] 10.3 Mention the notices in `docs/dados-oficiais.md`
 
-## 11. Quality gates
+## 11. Quality gates (#14)
 
 - [ ] 11.1 Build compiles cleanly: `npm run build`
 - [ ] 11.2 Linter passes: `npm run lint`
