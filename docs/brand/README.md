@@ -1,38 +1,49 @@
-# Identidade visual — opções para escolha
+# Identidade visual
 
-Três direções para a marca **CalculaNF**, para revisão (change `add-brand-identity`). Cada opção mostra logo nos temas claro e escuro, ícone do app e favicon, paleta, tipografia, tom de voz, o fundo parallax e uma tela de exemplo no celular, clara e escura.
+Change `add-brand-identity`. As opções podem ser vistas no canvas "CalculaNF — opções de identidade visual" no Claude (link no PR). Os arquivos `.dc.html` são a fonte das pranchas do canvas, não código do site.
 
-- **Ver as opções:** canvas "CalculaNF — opções de identidade visual" no Claude (link no PR desta revisão).
-- **Fonte dos quadros:** [`opcoes/`](opcoes/) (formato do canvas de design; não é código do site).
+## v2 — Caderneta & Recibo (em revisão)
 
-## Resumo
+Refinamento a partir do retorno da v1: fugir do visual padrão, logo de recibo com R$, paleta do Troco com o lima de marca-texto, serifa sofisticada, formas geométricas com cantos cortados, vidro e grade estilo Metro, e objetos físicos.
 
-| | A — Conta Clara | B — Troco | C — Nota Digital |
-|---|---|---|---|
-| Ideia | Confiável como um extrato, leve como um recibo | Simpático e próximo, sem jargão | Moderno e preciso, cara de ferramenta |
-| Símbolo | Recibo com sinal de igual | % em bloco arredondado | Nota com canto dobrado e sinal de igual |
-| Cor da interface | Marinho `#13233F` | Ameixa `#2A1E3B` | Grafite `#0F1419` |
-| Destaque | Verde-dinheiro `#0F9D7A` | Coral `#E0583A` | Índigo `#4F46E5` + lima `#E4F9A8` |
-| Pastéis do fundo | Menta, pêssego, lavanda, manteiga, céu | Pêssego, céu, lilás, manteiga, menta | Lima, lilás, água, manteiga, rosa |
-| Tipografia | Plus Jakarta Sans | Bricolage Grotesque | Space Grotesk |
-| Público em que brilha | Leigo, MEI, quem desconfia de imposto | Leigo, autônomos, redes sociais | PJ de tecnologia, contadores |
-| Risco | Verde + marinho é comum em finanças | Coral pode lembrar "alerta" em valores | Pode parecer técnico demais para leigo |
-
-## Comum às três
-
-| Item | Regra |
+| Prancha | O que mostra |
 |---|---|
-| Fundo parallax | Símbolos R$, %, $, ¢, +, −, ÷, ×, = em 3 camadas: pequenos e nítidos na frente, grandes e desfocados atrás; cada camada se move numa velocidade; parado com "reduzir movimento" |
-| Tema escuro | Mesmos pastéis, mais escuros e mais transparentes, para não brigar com o texto |
-| Fontes | Licença livre (SIL OFL), hospedadas no próprio site; nenhuma chamada a serviço de fontes |
-| Contraste | Texto e botões escolhidos para passar 4,5:1 (WCAG AA) nos dois temas; a cor de destaque mais clara é usada só em elementos grandes |
-| Números | Algarismos tabulares para valores alinharem |
+| [1 · Fundamentos](v2/V2-Fundamentos.dc.html) | 3 princípios, 4 variações de símbolo (recibo com R$ ou $), 3 assinaturas, paleta, sistema de cortes |
+| [2 · Tipografia](v2/V2-Tipografia.dc.html) | 3 trios com serifa: Newsreader (recomendado), Libre Caslon, Bodoni Moda |
+| [3 · Elementos](v2/V2-Elementos.dc.html) | botões ticket, etiquetas de perfil, carimbo, campos de caderneta, post-it de ajuda, aviso de canto dobrado, ladrilhos Metro da transição, régua de progresso, chave antes/depois, comprovante de CNPJ, canhotos de compartilhar |
+| [4 · Caderneta](v2/V2-Caderneta.dc.html) | tela de preenchimento no desktop, com prévia do recibo imprimindo |
+| [5 · Saídas](v2/V2-Recibo.dc.html) | recibo de maquininha (resumo), fita de somar (memória de cálculo) e nota da simulação (para imprimir) |
+| [6 · Celular](v2/V2-Celular.dc.html) | assistente, resultado e tema escuro |
 
-Os valores da tela de exemplo (R$ 410 a menos por mês etc.) são ilustrativos.
+### Princípios
 
-## Próximos passos após a escolha
+1. **Coisas que existem:** caderneta para preencher; recibo, fita e nota para sair; carimbo, etiqueta, post-it e canhoto como peças de interface.
+2. **Cortes, não curvas:** nada arredondado. Cantos chanfrados com ângulos e tamanhos diferentes (Nota, Ticket, Etiqueta, Selo, Dobra).
+3. **Vidro sobre grade:** painéis de vidro fosco sobre o fundo de símbolos; ladrilhos chapados e tipografia grande, herança do Metro.
 
-1. Ajustes finos na opção escolhida (ou mistura de opções).
-2. Logo final em SVG (colorido, uma cor, claro e escuro), favicon, ícones de app e imagem de compartilhamento.
-3. Tokens de design (cores, tipografia, espaçamentos) para a change `add-site-shell`.
-4. Guia de marca completo nesta pasta.
+### Cores
+
+| Nome | Hex | Uso |
+|---|---|---|
+| Ameixa | `#2A1E3B` | texto, marca, botões |
+| Ameixa noite | `#171221` | fundo do tema escuro |
+| Coral | `#E0583A` | carimbos, margem da caderneta, áreas grandes |
+| Coral escuro | `#B8432A` | links e números pequenos (contraste AA) |
+| Lima | `#D4FF3A` | marca-texto e foco; nunca fundo de texto longo |
+| Papel | `#FFFDF8` / `#F4EEE8` | recibo e caderneta / fundo |
+| Pastéis do fundo | `#FFC9B5` `#CDBEF0` `#9FC4F5` `#FFE98A` `#B7EBD2` | símbolos do parallax, perfis, ladrilhos |
+
+### Fundo parallax
+
+Símbolos com serifa (R$, %, §, ¢, ½, ‰, №, =, ÷, ×), alternando redondo e itálico, nos pastéis e no lima, em 3 profundidades: pequenos e nítidos na frente, grandes e desfocados atrás. Ficam parados com "reduzir movimento".
+
+### Pontos para decidir
+
+- Qual símbolo (A, B, C ou D) e qual assinatura.
+- Qual trio de fontes.
+- Quais elementos físicos ficam: cada um custa manutenção e precisa funcionar bem no celular.
+- Os valores das telas são ilustrativos; o símbolo final será desenhado em curvas, sem depender de fonte.
+
+## v1 (descartada)
+
+[A — Conta Clara](v1/Opcao-A.dc.html), [B — Troco](v1/Opcao-B.dc.html), [C — Nota Digital](v1/Opcao-C.dc.html). Retorno: visual padrão demais. Da v1 ficaram a paleta do Troco e o lima da C.

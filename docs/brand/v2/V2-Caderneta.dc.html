@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tela de preenchimento: caderneta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2A1E3B;text-decoration:none}a:hover{color:#B8432A}
+.label{font:600 12px/1.2 'Public Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.cut-nota{clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.cut-ticket{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.cut-etiqueta{clip-path:polygon(20px 0,100% 0,100% 100%,20px 100%,0 50%)}
+.glass{background:rgba(255,253,248,.45);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.ruled{background:linear-gradient(90deg,transparent 64px,#E0583A 64px,#E0583A 66px,transparent 66px),repeating-linear-gradient(#FFFDF8 0 39px,#C9D6EA 39px 40px)}
+.zz{-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.sym{position:absolute;line-height:1;font-family:Newsreader,serif;user-select:none;pointer-events:none}
+.hl{background:linear-gradient(transparent 55%,#D4FF3A 55%,#D4FF3A 92%,transparent 92%)}
+</style>
+</helmet>
+<div style="position:relative;width:100%;min-height:1100px;box-sizing:border-box;background:#F4EEE8;color:#2A1E3B;font-family:'Public Sans',sans-serif;overflow:hidden">
+<sc-for list="{{syms}}" as="s" hint-placeholder-count="26"><span class="sym" aria-hidden="true" style="left:{{s.x}}%;top:{{s.y}}%;font-size:{{s.size}}px;color:{{s.color}};filter:blur({{s.blur}}px);font-style:{{s.it}}">{{s.ch}}</span></sc-for>
+
+<nav class="glass" style="position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:18px 48px;border-bottom:1px solid rgba(42,30,59,.12)">
+<a href="#" style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 3h27l7 7v35l-3.4-2.4-3.4 2.4-3.4-2.4-3.4 2.4-3.4-2.4-3.4 2.4-3.4-2.4-3.4 2.4-3.4-2.4-3.4 2.4z" fill="#2A1E3B"/><text x="24" y="29.5" text-anchor="middle" font-family="Newsreader,serif" font-size="15" font-weight="600" fill="#FFFDF8">R$</text><rect x="13" y="35" width="22" height="1.6" fill="#E0583A"/></svg><span style="font-family:Newsreader,serif;font-size:26px;font-weight:500">Calcula<em style="font-weight:400;color:#B8432A">NF</em></span></a>
+<div style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px;font-weight:600"><a href="#" style="border-bottom:2px solid #E0583A;padding-bottom:4px">Calcular</a><a href="#">Comparar antes e depois</a><a href="#">Guias</a><a href="#">Glossário</a><a href="#">Sobre</a></div>
+<button aria-label="Trocar para tema escuro" style="width:44px;height:44px;border:1.5px solid #2A1E3B;background:transparent;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M13 11.5A6 6 0 0 1 6.5 5a6 6 0 1 0 6.5 6.5z" fill="#2A1E3B"/></svg></button>
+</nav>
+
+<main style="position:relative;max-width:1280px;margin:0 auto;padding:48px 32px 64px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+
+<section style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<div style="display:flex;flex-direction:column;gap:10px"><span class="cut-etiqueta" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 26px;background:#CDBEF0;font-size:13px;font-weight:600"><span style="width:6px;height:6px;background:#F4EEE8;display:inline-block"></span>PJ de tecnologia</span><h1 style="margin:0;font-family:Newsreader,serif;font-weight:500;font-size:52px;line-height:1.02">Vamos anotar <em style="font-weight:400">seus números.</em></h1></div>
+<span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#54486A">pág. 3 de 5</span>
+</div>
+
+<div style="filter:drop-shadow(0 24px 40px rgba(42,30,59,.16))">
+<div style="height:34px;background:#2A1E3B;display:flex;align-items:center;gap:28px;padding-left:30px"><sc-for list="{{rings}}" as="r" hint-placeholder-count="16"><span style="width:12px;height:12px;background:#F4EEE8;display:inline-block"></span></sc-for></div>
+<form class="ruled" style="padding:0 40px 40px 92px;display:flex;flex-direction:column">
+<div style="height:80px;display:flex;align-items:flex-end;justify-content:space-between"><span class="label" style="color:#B8432A">3 · Valores do mês</span><span style="font-family:Newsreader,serif;font-style:italic;color:#6B5F7C">quinta, 18 de dezembro</span></div>
+
+<label for="fat" style="height:40px;display:flex;align-items:flex-end;justify-content:space-between;font-size:14px;font-weight:600;color:#54486A">Quanto entrou pelas notas que você emitiu? <a href="#" style="font-size:13px;color:#B8432A">? o que é isso</a></label>
+<div style="height:80px;display:flex;align-items:flex-end;gap:10px;padding-bottom:6px"><span style="font-family:Newsreader,serif;font-size:26px;color:#6B5F7C">R$</span><input id="fat" value="18.500,00" style="width:300px;border:0;border-bottom:2px solid #2A1E3B;background:transparent;font-family:Newsreader,serif;font-size:50px;font-weight:500;color:#2A1E3B;padding:0;line-height:1"><span class="hl" style="font-size:13px;font-weight:600;margin-left:12px">por mês</span></div>
+
+<label for="folha" style="height:40px;display:flex;align-items:flex-end;font-size:14px;font-weight:600;color:#54486A">Quanto você paga de salários e pró-labore?</label>
+<div style="height:80px;display:flex;align-items:flex-end;gap:10px;padding-bottom:6px"><span style="font-family:Newsreader,serif;font-size:26px;color:#6B5F7C">R$</span><input id="folha" value="5.200,00" style="width:240px;border:0;border-bottom:2px solid #2A1E3B;background:transparent;font-family:Newsreader,serif;font-size:40px;font-weight:500;color:#2A1E3B;padding:0;line-height:1"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#B8432A;margin-left:12px">fator R = 28,1%</span></div>
+
+<div style="height:40px;display:flex;align-items:flex-end;font-size:14px;font-weight:600;color:#54486A">Para quem você vende?</div>
+<div style="height:80px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px">
+<label style="display:flex;align-items:center;gap:10px;font-size:17px"><span style="width:24px;height:24px;background:#2A1E3B;color:#D4FF3A;display:inline-flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-weight:600">✕</span>Empresas</label>
+<label style="display:flex;align-items:center;gap:10px;font-size:17px"><span style="width:24px;height:24px;border:2px solid #2A1E3B;box-sizing:border-box;display:inline-block"></span>Pessoas</label>
+<label style="display:flex;align-items:center;gap:10px;font-size:17px"><span style="width:24px;height:24px;border:2px solid #2A1E3B;box-sizing:border-box;display:inline-block"></span>Exterior</label>
+</div>
+<div style="height:80px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<a href="#" style="font-weight:600;font-size:15px">← Voltar para atividade</a>
+<button type="button" class="cut-ticket" style="height:54px;padding:0 30px;border:0;background:#2A1E3B;color:#FFFDF8;font:700 16px 'Public Sans',sans-serif">Próxima página →</button>
+</div>
+</form>
+</div>
+</section>
+
+<aside style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:28px">
+<div class="glass cut-nota" style="padding:26px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="label" style="color:#6B5F7C">Prévia · imprimindo</span><span style="width:10px;height:10px;background:#D4FF3A;border:1.5px solid #2A1E3B;display:inline-block"></span></div>
+<div style="height:12px;background:#2A1E3B"></div>
+<div class="zz" style="margin:-16px 14px 0;background:#FFFDF8;padding:22px 20px 34px;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.75;color:#2A1E3B">
+<div style="text-align:center;font-weight:600">CALCULANF · PRÉVIA</div>
+<div style="text-align:center;color:#6B5F7C">simples nacional · anexo III</div>
+<div style="border-top:1.5px dashed #2A1E3B;margin:10px 0"></div>
+<div style="display:flex;justify-content:space-between"><span>Faturamento</span><span>18.500,00</span></div>
+<div style="display:flex;justify-content:space-between"><span>Folha</span><span>5.200,00</span></div>
+<div style="display:flex;justify-content:space-between"><span>Fator R</span><span>28,1%</span></div>
+<div style="border-top:1.5px dashed #2A1E3B;margin:10px 0"></div>
+<div style="display:flex;justify-content:space-between;color:#6B5F7C"><span>aguardando clientes</span><span>…</span></div>
+</div>
+</div>
+
+<div style="position:relative;transform:rotate(-1.6deg);background:#FFE98A;padding:32px 24px 24px;box-shadow:3px 6px 0 rgba(42,30,59,.12)">
+<span style="position:absolute;top:-12px;left:40%;width:96px;height:24px;background:rgba(255,253,248,.6);transform:rotate(4deg)"></span>
+<span class="label">Por que perguntamos?</span>
+<p style="margin:10px 0 0;font-family:Newsreader,serif;font-size:18px;line-height:1.5">Se a folha passa de <b>28%</b> do faturamento, sua atividade cai no Anexo III, que é mais barato. Você está <span class="hl">por pouco acima</span>.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<a href="#" style="height:110px;background:#2A1E3B;color:#FFFDF8;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between"><span class="label" style="color:#D4FF3A">Atalho</span><span style="font-family:Newsreader,serif;font-size:22px">Preencher com meu CNPJ</span></a>
+<a href="#" style="height:110px;background:#9FC4F5;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between"><span class="label">Modo</span><span style="font-family:Newsreader,serif;font-size:22px">Ver tudo numa folha só</span></a>
+</div>
+</aside>
+</main>
+
+<footer class="glass" style="position:relative;padding:20px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#54486A;border-top:1px solid rgba(42,30,59,.12)">
+<span>Simulação educativa, sem valor fiscal. Cálculo conforme a calculadora oficial da Receita Federal.</span>
+<span style="display:flex;gap:20px"><a href="#">Termos</a><a href="#">Privacidade</a><a href="#">Contato</a></span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const chars = ['R$', '%', '§', '¢', '½', '‰', '=', '$', '÷', '№', '+', '×', '%'];
+    const colors = ['#FFC9B5', '#CDBEF0', '#9FC4F5', '#FFE98A', '#B7EBD2', '#D4FF3A'];
+    const syms = [];
+    for (let i = 0; i < 26; i++) {
+      const layer = i % 3;
+      syms.push({ ch: chars[i % chars.length], x: (i * 43 + 9) % 96, y: (i * 31 + 6) % 96, size: [44, 110, 240][layer] + (i % 4) * 10, blur: [0, 3, 11][layer], color: colors[i % colors.length], it: i % 2 ? 'italic' : 'normal' });
+    }
+    return { syms, rings: Array.from({ length: 16 }, (_, i) => i) };
+  }
+}
+</script>
+</body>
+</html>

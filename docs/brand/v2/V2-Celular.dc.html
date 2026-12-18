@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Celular: claro e escuro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.label{font:600 11px/1.2 'Public Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.cut-ticket{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.cut-etiqueta{clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%)}
+.glass{background:rgba(255,253,248,.45);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}
+.glassd{background:rgba(42,30,59,.55);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+.ruled{background:linear-gradient(90deg,transparent 40px,#E0583A 40px,#E0583A 42px,transparent 42px),repeating-linear-gradient(#FFFDF8 0 35px,#C9D6EA 35px 36px)}
+.zz{-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.sym{position:absolute;line-height:1;font-family:Newsreader,serif;user-select:none;pointer-events:none}
+.hl{background:linear-gradient(transparent 55%,#D4FF3A 55%,#D4FF3A 92%,transparent 92%)}
+.phone{position:relative;width:390px;height:844px;overflow:hidden;flex-shrink:0;box-shadow:0 30px 60px rgba(42,30,59,.25);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px))}
+</style>
+</helmet>
+<div style="width:1440px;height:1180px;box-sizing:border-box;padding:64px 72px;background:linear-gradient(90deg,#F4EEE8 0 64%,#171221 64% 100%);color:#2A1E3B;font-family:'Public Sans',sans-serif;display:flex;flex-direction:column;gap:44px">
+<header style="display:flex;justify-content:space-between;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:12px"><span class="label" style="color:#B8432A">Celular · assistente, resultado e tema escuro</span><h1 style="margin:0;font-family:Newsreader,serif;font-weight:500;font-size:56px;line-height:1">No bolso, <em style="font-weight:400">o mesmo papel.</em></h1></div>
+<span style="font-size:14px;line-height:1.55;color:#CFC3E0;max-width:300px">O tema escuro é a mesa à noite: papel continua papel, o vidro escurece e o lima acende.</span>
+</header>
+
+<div style="display:flex;gap:56px;align-items:flex-start">
+
+<div class="phone" style="background:#F4EEE8">
+<sc-for list="{{symL}}" as="s" hint-placeholder-count="12"><span class="sym" aria-hidden="true" style="left:{{s.x}}%;top:{{s.y}}%;font-size:{{s.size}}px;color:{{s.color}};filter:blur({{s.blur}}px)">{{s.ch}}</span></sc-for>
+<div class="glass" style="position:relative;height:60px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;border-bottom:1px solid rgba(42,30,59,.12)">
+<span style="font-family:Newsreader,serif;font-size:22px;font-weight:500">Calcula<em style="font-weight:400;color:#B8432A">NF</em></span>
+<span style="font-family:'IBM Plex Mono',monospace;font-size:12px">pág. 2 de 5</span>
+</div>
+<div style="position:relative;height:6px;background:#FFE98A"><div style="width:40%;height:6px;background:#2A1E3B"></div></div>
+<div style="position:relative;padding:22px 18px 0;display:flex;flex-direction:column;gap:16px">
+<span class="cut-etiqueta" style="align-self:flex-start;display:inline-flex;align-items:center;height:30px;padding:0 12px 0 24px;background:#CDBEF0;font-size:12px;font-weight:600">PJ de tecnologia</span>
+<span style="font-family:Newsreader,serif;font-size:32px;font-weight:500;line-height:1.08">O que sua empresa <em style="font-weight:400">faz?</em></span>
+<div style="filter:drop-shadow(0 14px 20px rgba(42,30,59,.14))">
+<div style="height:24px;background:#2A1E3B;display:flex;align-items:center;gap:22px;padding-left:20px"><sc-for list="{{rings}}" as="r" hint-placeholder-count="10"><span style="width:9px;height:9px;background:#F4EEE8;display:inline-block"></span></sc-for></div>
+<div class="ruled" style="padding:0 16px 14px 54px;display:flex;flex-direction:column">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+<label style="height:54px;display:flex;align-items:flex-end;gap:12px;padding-bottom:6px;box-sizing:border-box"><span style="width:22px;height:22px;flex-shrink:0;box-sizing:border-box;border:2px solid #2A1E3B;background:{{o.bg}};color:#D4FF3A;display:inline-flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600">{{o.mark}}</span><span style="font-family:Newsreader,serif;font-size:18px;line-height:1.2">{{o.name}}</span></label>
+</sc-for>
+</div>
+</div>
+<div style="position:relative;transform:rotate(-1.5deg);background:#FFE98A;padding:22px 16px 16px;box-shadow:2px 4px 0 rgba(42,30,59,.12)">
+<span style="position:absolute;top:-10px;left:38%;width:70px;height:20px;background:rgba(255,253,248,.6);transform:rotate(3deg)"></span>
+<span style="font-family:Newsreader,serif;font-size:16px;line-height:1.4"><b>Não sabe?</b> Digite seu CNPJ e a gente procura a atividade para você.</span>
+</div>
+</div>
+<div class="glass" style="position:absolute;left:0;right:0;bottom:0;padding:14px 18px 24px;display:flex;gap:10px;border-top:1px solid rgba(42,30,59,.12)">
+<button style="height:52px;padding:0 16px;border:1.5px solid #2A1E3B;background:transparent;font:600 14px 'Public Sans',sans-serif;color:#2A1E3B">Voltar</button>
+<button class="cut-ticket" style="flex:1;height:52px;border:0;background:#2A1E3B;color:#FFFDF8;font:700 15px 'Public Sans',sans-serif">Próxima página →</button>
+</div>
+</div>
+
+<div class="phone" style="background:#F4EEE8">
+<sc-for list="{{symL}}" as="s" hint-placeholder-count="12"><span class="sym" aria-hidden="true" style="left:{{s.x}}%;top:{{s.y}}%;font-size:{{s.size}}px;color:{{s.color}};filter:blur({{s.blur}}px)">{{s.ch}}</span></sc-for>
+<div class="glass" style="position:relative;height:60px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;border-bottom:1px solid rgba(42,30,59,.12)">
+<span style="font-family:Newsreader,serif;font-size:22px;font-weight:500">Calcula<em style="font-weight:400;color:#B8432A">NF</em></span>
+<span class="label">Resultado</span>
+</div>
+<div style="position:relative;padding:18px 18px 0;display:flex;flex-direction:column;gap:10px">
+<span style="font-family:Newsreader,serif;font-size:28px;font-weight:500;line-height:1.1">Você paga menos no <span class="hl">Simples, com IBS/CBS por fora.</span></span>
+<div style="height:10px;background:#2A1E3B;margin-top:6px"></div>
+<div class="zz" style="margin:-14px 12px 0;background:#FFFDF8;padding:20px 16px 30px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:1.75;filter:drop-shadow(0 10px 16px rgba(42,30,59,.12))">
+<div style="text-align:center;font-weight:600;letter-spacing:.1em">CALCULANF · 2027</div>
+<div style="border-top:1.5px dashed #2A1E3B;margin:8px 0"></div>
+<div style="display:flex;justify-content:space-between"><span>Simples, IBS/CBS fora</span><span>1.520,00</span></div>
+<div style="display:flex;justify-content:space-between"><span>Simples, no DAS</span><span>1.640,00</span></div>
+<div style="display:flex;justify-content:space-between"><span>Lucro Presumido</span><span>2.480,00</span></div>
+<div style="border-top:1.5px dashed #2A1E3B;margin:8px 0"></div>
+<div style="display:flex;justify-content:space-between;font-size:17px;font-weight:600"><span>ECONOMIA/MÊS</span><span style="background:#D4FF3A;padding:0 4px">120,00</span></div>
+<div style="text-align:right;margin-top:8px"><span style="display:inline-block;transform:rotate(-7deg);border:2px solid #E0583A;color:#E0583A;padding:3px 8px;font-family:Newsreader,serif;font-weight:600;font-size:15px">MAIS BARATO</span></div>
+</div>
+<div style="display:flex;gap:14px;font-size:13px;font-weight:600;padding:6px 2px"><a href="#" style="border-bottom:2px solid #E0583A">Como foi calculado</a><a href="#" style="border-bottom:2px solid #E0583A">De onde vêm os dados</a></div>
+</div>
+<div class="glass" style="position:absolute;left:0;right:0;bottom:0;padding:12px 14px 22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(42,30,59,.12)">
+<sc-for list="{{share}}" as="s" hint-placeholder-count="4"><button style="height:58px;border:0;border-right:1.5px dashed #C9BDB2;background:transparent;color:#2A1E3B;font:600 11px 'Public Sans',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#B8432A">{{s.icon}}</span>{{s.name}}</button></sc-for>
+</div>
+</div>
+
+<div class="phone" style="background:#171221;color:#F3EEF8">
+<sc-for list="{{symD}}" as="s" hint-placeholder-count="12"><span class="sym" aria-hidden="true" style="left:{{s.x}}%;top:{{s.y}}%;font-size:{{s.size}}px;color:{{s.color}};filter:blur({{s.blur}}px);opacity:.5">{{s.ch}}</span></sc-for>
+<div class="glassd" style="position:relative;height:60px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;border-bottom:1px solid rgba(243,238,248,.12)">
+<span style="font-family:Newsreader,serif;font-size:22px;font-weight:500">Calcula<em style="font-weight:400;color:#FF8A6B">NF</em></span>
+<span class="label" style="color:#D4FF3A">Antes x depois</span>
+</div>
+<div style="position:relative;padding:20px 18px;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:Newsreader,serif;font-size:28px;font-weight:500;line-height:1.1">Seu imposto <em style="font-weight:400">ano a ano</em></span>
+<div style="display:flex;border:1.5px solid #F3EEF8"><span style="flex:1;height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">Hoje</span><span style="flex:1;height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#D4FF3A;color:#171221">Transição</span><span style="flex:1;height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">2033</span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+<sc-for list="{{years}}" as="y" hint-placeholder-count="6"><div style="height:100px;background:{{y.bg}};color:{{y.ink}};padding:12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600">{{y.year}}</span><span style="font-family:Newsreader,serif;font-size:26px;font-weight:500">{{y.v}}</span></div></sc-for>
+</div>
+<div class="glassd" style="padding:14px;display:flex;flex-direction:column;gap:6px;border:1px solid rgba(243,238,248,.14)">
+<span class="label" style="color:#D4FF3A">Leitura</span>
+<span style="font-size:14px;line-height:1.5;color:#E6DDF0">Em 2033 você paga R$ 348 a mais por mês do que hoje. Com clientes empresa, parte disso vira crédito para eles.</span>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  sy(colors) {
+    const chars = ['R$', '%', '§', '¢', '‰', '=', '$', '÷', '№', '½', '×', '%'];
+    return chars.map((ch, i) => ({ ch, x: (i * 37 + 4) % 90, y: (i * 23 + 8) % 92, size: [36, 80, 170][i % 3], blur: [0, 3, 9][i % 3], color: colors[i % colors.length] }));
+  }
+  renderVals() {
+    return {
+      symL: this.sy(['#FFC9B5', '#CDBEF0', '#9FC4F5', '#FFE98A', '#B7EBD2', '#D4FF3A']),
+      symD: this.sy(['#8E5A4C', '#6E5E9A', '#4F6F9C', '#8C7E3C', '#4C8069', '#9DBF2A']),
+      rings: Array.from({ length: 10 }, (_, i) => i),
+      opts: [
+        { name: 'Programas e sistemas', mark: '✕', bg: '#2A1E3B' },
+        { name: 'Consultoria em TI', mark: '', bg: 'transparent' },
+        { name: 'Suporte e manutenção', mark: '', bg: 'transparent' },
+        { name: 'Outra coisa', mark: '', bg: 'transparent' }
+      ],
+      share: [{ name: 'Imprimir', icon: '⎙' }, { name: 'Copiar', icon: '⧉' }, { name: 'WhatsApp', icon: '↗' }, { name: 'E-mail', icon: '✉' }],
+      years: [
+        { year: 'HOJE', v: '1.291', bg: '#2E2440', ink: '#F3EEF8' },
+        { year: '2027', v: '1.520', bg: '#2E2440', ink: '#F3EEF8' },
+        { year: '2029', v: '1.548', bg: '#2E2440', ink: '#F3EEF8' },
+        { year: '2031', v: '1.590', bg: '#2E2440', ink: '#F3EEF8' },
+        { year: '2032', v: '1.612', bg: '#2E2440', ink: '#F3EEF8' },
+        { year: '2033', v: '1.640', bg: '#D4FF3A', ink: '#171221' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

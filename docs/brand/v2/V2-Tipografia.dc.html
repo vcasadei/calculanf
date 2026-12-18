@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tipografia com serifa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@400;600&amp;family=Libre+Caslon+Display&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Libre+Franklin:wght@400;600;700&amp;family=Courier+Prime:wght@400;700&amp;family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&amp;family=Hanken+Grotesk:wght@400;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.label{font:600 12px/1.2 'Public Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.cut-nota{clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.hl{background:linear-gradient(transparent 55%,#D4FF3A 55%,#D4FF3A 92%,transparent 92%)}
+</style>
+</helmet>
+<div style="width:1440px;min-height:2300px;box-sizing:border-box;padding:72px;background:#F4EEE8;color:#2A1E3B;font-family:'Public Sans',sans-serif;display:flex;flex-direction:column;gap:40px">
+
+<header style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<span class="label" style="color:#B8432A">Tipografia · 3 trios para escolher</span>
+<h1 style="margin:0;font-family:Newsreader,serif;font-weight:500;font-size:64px;line-height:1">Serifa para falar, <em style="font-weight:400">máquina para contar.</em></h1>
+</div>
+<p style="margin:0;max-width:420px;font-size:15px;line-height:1.6;color:#54486A">Cada trio tem uma serifa para títulos e resultados, uma sem serifa discreta para botões e campos, e uma mono que imprime o recibo. Todas com licença livre (SIL OFL), hospedadas no próprio site.</p>
+</header>
+
+<section class="cut-nota" style="background:#FFFDF8;padding:44px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:20px">
+<div style="grid-column:span 12;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #E2D8CF;padding-bottom:16px">
+<span style="font-family:Newsreader,serif;font-size:30px;font-weight:500">1 · Newsreader + Public Sans + IBM Plex Mono</span>
+<span class="label" style="background:#D4FF3A;padding:8px 12px">Recomendado</span>
+</div>
+<div style="grid-column:span 7;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:Newsreader,serif;font-size:60px;font-weight:500;line-height:1.02;letter-spacing:-.015em">Quanto você vai pagar <em style="font-weight:400">em 2033?</em></span>
+<span style="font-family:Newsreader,serif;font-size:20px;line-height:1.5;color:#54486A">Editorial, de jornal: sofisticada sem ser antiga. Tem tamanho ótico, então fica fina e elegante nos títulos e firme no texto pequeno.</span>
+<span style="font-family:Newsreader,serif;font-size:56px;font-weight:500;font-variant-numeric:lining-nums tabular-nums">R$ <span class="hl">1.234,56</span></span>
+</div>
+<div style="grid-column:span 5;display:flex;flex-direction:column;gap:16px">
+<span class="label" style="color:#6B5F7C">Interface · Public Sans</span>
+<span style="font-size:16px;line-height:1.5">Faturamento mensal · Atividade principal · Não sei, me ajude</span>
+<span style="display:inline-flex;align-self:flex-start;font-weight:700;font-size:15px;background:#2A1E3B;color:#FFFDF8;padding:14px 22px">Calcular agora</span>
+<span class="label" style="color:#6B5F7C">Recibo · IBM Plex Mono</span>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:1.7;background:#F4EEE8;padding:14px 16px">CBS 2033 .......... R$ 1.120,00<br>IBS 2033 .......... R$ 1.540,00<br>TOTAL ............. R$ 2.660,00</div>
+</div>
+</section>
+
+<section class="cut-nota" style="background:#FFFDF8;padding:44px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:20px">
+<div style="grid-column:span 12;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #E2D8CF;padding-bottom:16px">
+<span style="font-family:'Libre Caslon Text',serif;font-size:30px">2 · Libre Caslon + Libre Franklin + Courier Prime</span>
+<span class="label" style="color:#6B5F7C">Clássico</span>
+</div>
+<div style="grid-column:span 7;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:'Libre Caslon Display',serif;font-size:66px;line-height:1.02">Quanto você vai pagar <em style="font-family:'Libre Caslon Text',serif;font-size:58px">em 2033?</em></span>
+<span style="font-family:'Libre Caslon Text',serif;font-size:19px;line-height:1.55;color:#54486A">Cara de livro-caixa e cartório antigo, a serifa da tradição. Muito sofisticada nos títulos; pede mais espaço entre linhas no texto.</span>
+<span style="font-family:'Libre Caslon Display',serif;font-size:60px">R$ <span class="hl">1.234,56</span></span>
+</div>
+<div style="grid-column:span 5;display:flex;flex-direction:column;gap:16px">
+<span class="label" style="color:#6B5F7C">Interface · Libre Franklin</span>
+<span style="font-family:'Libre Franklin',sans-serif;font-size:16px;line-height:1.5">Faturamento mensal · Atividade principal · Não sei, me ajude</span>
+<span style="display:inline-flex;align-self:flex-start;font-family:'Libre Franklin',sans-serif;font-weight:700;font-size:15px;background:#2A1E3B;color:#FFFDF8;padding:14px 22px">Calcular agora</span>
+<span class="label" style="color:#6B5F7C">Recibo · Courier Prime</span>
+<div style="font-family:'Courier Prime',monospace;font-size:15px;line-height:1.7;background:#F4EEE8;padding:14px 16px">CBS 2033 .......... R$ 1.120,00<br>IBS 2033 .......... R$ 1.540,00<br><b>TOTAL ............. R$ 2.660,00</b></div>
+</div>
+</section>
+
+<section class="cut-nota" style="background:#2A1E3B;color:#FFFDF8;padding:44px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:20px">
+<div style="grid-column:span 12;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #4A3D5E;padding-bottom:16px">
+<span style="font-family:'Bodoni Moda',serif;font-size:30px">3 · Bodoni Moda + Hanken Grotesk + Space Mono</span>
+<span class="label" style="color:#CFC3E0">Alto contraste</span>
+</div>
+<div style="grid-column:span 7;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:'Bodoni Moda',serif;font-size:60px;line-height:1.04">Quanto você vai pagar <em>em 2033?</em></span>
+<span style="font-family:'Hanken Grotesk',sans-serif;font-size:18px;line-height:1.6;color:#CFC3E0">Revista de moda, banco privado. A mais sofisticada e a mais delicada: só para títulos grandes e números; o texto corrido fica na sem serifa.</span>
+<span style="font-family:'Bodoni Moda',serif;font-size:58px">R$ <span style="background:#D4FF3A;color:#2A1E3B;padding:0 8px">1.234,56</span></span>
+</div>
+<div style="grid-column:span 5;display:flex;flex-direction:column;gap:16px">
+<span class="label" style="color:#CFC3E0">Interface · Hanken Grotesk</span>
+<span style="font-family:'Hanken Grotesk',sans-serif;font-size:16px;line-height:1.5">Faturamento mensal · Atividade principal · Não sei, me ajude</span>
+<span style="display:inline-flex;align-self:flex-start;font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:15px;background:#D4FF3A;color:#2A1E3B;padding:14px 22px">Calcular agora</span>
+<span class="label" style="color:#CFC3E0">Recibo · Space Mono</span>
+<div style="font-family:'Space Mono',monospace;font-size:14px;line-height:1.7;background:#FFFDF8;color:#2A1E3B;padding:14px 16px">CBS 2033 ......... R$ 1.120,00<br>IBS 2033 ......... R$ 1.540,00<br><b>TOTAL ............ R$ 2.660,00</b></div>
+</div>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div style="background:#FFFDF8;padding:24px;display:flex;flex-direction:column;gap:8px"><span class="label" style="color:#B8432A">Escala</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.8;color:#54486A">Título 64–88 · Resultado 48–60<br>Seção 32–40 · Corpo 16–18<br>Rótulo 12 em caixa alta · Recibo 13–15</span></div>
+<div style="background:#FFFDF8;padding:24px;display:flex;flex-direction:column;gap:8px"><span class="label" style="color:#B8432A">Itálico com função</span><span style="font-size:15px;line-height:1.55;color:#54486A">O itálico da serifa marca o que muda com o tempo: <em style="font-family:Newsreader,serif;font-size:17px;color:#2A1E3B">em 2027, na transição, depois da reforma.</em></span></div>
+<div style="background:#FFFDF8;padding:24px;display:flex;flex-direction:column;gap:8px"><span class="label" style="color:#B8432A">Números</span><span style="font-size:15px;line-height:1.55;color:#54486A">Algarismos tabulares em tabelas e recibos; algarismos da serifa nos resultados grandes.</span></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
