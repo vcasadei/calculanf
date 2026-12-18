@@ -7,7 +7,7 @@
 - [x] 1.3 Add `vitest.config.ts` and the npm scripts `test`, `test:coverage`, `typecheck`, `lint`, `build`, `data:build`, `data:fetch`; verify each script runs (even with no tests yet)
 - [x] 1.4 Add the dev tools that need approval: ESLint with typescript-eslint (linter) and `@vitest/coverage-v8` (coverage threshold); verify `npm run lint` and `npm run test:coverage` run
 - [x] 1.5 Extend `.gitignore` with `node_modules/`, `data/`, `*.db`, `coverage/` and `.env*`; verify `git status` stays clean after `npm run data:build`
-- [ ] 1.6 Add `.github/workflows/ci.yml` running `npm ci`, `typecheck`, `lint` and `test` on pull requests; verify it passes on the setup PR
+- [x] 1.6 Add `.github/workflows/ci.yml` running `npm ci`, `typecheck`, `lint` and `test` on pull requests; verify it passes on the setup PR
 
 ## 2. Official database build (#5)
 
