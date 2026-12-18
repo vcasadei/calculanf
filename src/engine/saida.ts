@@ -4,7 +4,7 @@
  * serializers.
  * Ports: src/main/java/br/gov/serpro/rtc/api/model/roc/*.java,
  * src/main/java/br/gov/serpro/rtc/api/model/roc/reduce/*.java,
- * src/main/java/br/gov/serpro/rtc/domain/service/calculotributo/model (CbsIbsOutput and groups)
+ * src/main/java/br/gov/serpro/rtc/domain/service/calculotributo/model/*.java (CbsIbsOutput and groups)
  */
 import { Big, type BigDecimal } from 'bigdecimal.js';
 import { tCST, tcClassTrib, tDec0302_04, tDec1104OpRTC, tDec1302, uTrib } from './formatos.ts';

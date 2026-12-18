@@ -1,0 +1,109 @@
+[
+  {
+    "source": "src/data/lookups/repositorios.ts",
+    "ports": [
+      "src/main/java/br/gov/serpro/rtc/domain/repository/*.java"
+    ]
+  },
+  {
+    "source": "src/engine/arredondamento.ts",
+    "ports": [
+      "src/main/java/br/gov/serpro/rtc/shared/util/ArredondamentoUtils.java"
+    ]
+  },
+  {
+    "source": "src/engine/avaliadorExpressao.ts",
+    "ports": [
+      "src/main/java/br/gov/serpro/rtc/domain/service/calculotributo/AvaliadorExpressaoAritmetica.java"
+    ]
+  },
+  {
+    "source": "src/engine/baseCalculo.ts",
+    "ports": [
+      "src/main/java/br/gov/serpro/rtc/domain/service/basecalculo/BaseCalculoUnificadaService.java",
+      "src/main/java/br/gov/serpro/rtc/api/model/input/basecalculo/enumeration/ElementoBaseCalculo.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/ProcessamentoItemService.java"
+    ]
+  },
+  {
+    "source": "src/engine/calculo.ts",
+    "ports": [
+      "src/main/java/br/gov/serpro/rtc/domain/service/calculotributo/CalculoTributoService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/calculotributo/CalculoCbsIbsService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/calculotributo/CalculoImpostoSeletivoService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/MemoriaCalculoService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/token/TokenizerService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/token/TemplateTokenizerService.java",
+      "src/main/java/br/gov/serpro/rtc/api/model/roc/TributacaoCompraGovernamentalDomain.java"
+    ]
+  },
+  {
+    "source": "src/engine/entrada.ts",
+    "ports": [
+      "src/main/java/br/gov/serpro/rtc/api/model/input/OperacaoInput.java",
+      "src/main/java/br/gov/serpro/rtc/api/model/input/ItemOperacaoInput.java",
+      "src/main/java/br/gov/serpro/rtc/api/model/input/ImpostoSeletivoInput.java",
+      "src/main/java/br/gov/serpro/rtc/api/model/input/TributacaoRegularInput.java",
+      "src/main/java/br/gov/serpro/rtc/api/model/input/AliquotasNominaisInput.java",
+      "src/main/java/br/gov/serpro/rtc/api/model/input/AliquotasNominaisImpostoSeletivo.java",
+      "src/main/java/br/gov/serpro/rtc/api/model/input/CompraGovernamentalInput.java",
+      "src/main/java/br/gov/serpro/rtc/api/model/input/calculadora/enumeration/TipoEnteGovernamental.java",
+      "src/main/java/br/gov/serpro/rtc/api/model/input/calculadora/enumeration/TipoOperacaoGovernamental.java",
+      "src/main/java/br/gov/serpro/rtc/config/serializer/GenericCustomDeserializer.java"
+    ]
+  },
+  {
+    "source": "src/engine/erros.ts",
+    "ports": [
+      "src/main/java/br/gov/serpro/rtc/domain/service/exception/*.java",
+      "src/main/java/br/gov/serpro/rtc/api/exceptionhandler/ApiExceptionHandler.java",
+      "src/main/java/br/gov/serpro/rtc/api/exceptionhandler/enumeration/ProblemType.java"
+    ]
+  },
+  {
+    "source": "src/engine/formatos.ts",
+    "ports": [
+      "src/main/java/br/gov/serpro/rtc/config/serializer/BigDecimalTDec1302Serializer.java",
+      "src/main/java/br/gov/serpro/rtc/config/serializer/BigDecimalTDec0302_04Serializer.java",
+      "src/main/java/br/gov/serpro/rtc/config/serializer/BigDecimalTDec1104OpRTCSerializer.java",
+      "src/main/java/br/gov/serpro/rtc/config/serializer/StringTCSTSerializer.java",
+      "src/main/java/br/gov/serpro/rtc/config/serializer/StringTcClassTribSerializer.java",
+      "src/main/java/br/gov/serpro/rtc/config/serializer/StringUTribSerializer.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/MemoriaCalculoService.java"
+    ]
+  },
+  {
+    "source": "src/engine/index.ts",
+    "ports": [
+      "src/main/java/br/gov/serpro/rtc/api/controller/CalculadoraTributoController.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/CalculadoraService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/AvisoDadosSimuladosService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/VersaoAplicacaoService.java",
+      "src/main/java/br/gov/serpro/rtc/api/exceptionhandler/ApiExceptionHandler.java"
+    ]
+  },
+  {
+    "source": "src/engine/processamento.ts",
+    "ports": [
+      "src/main/java/br/gov/serpro/rtc/domain/service/ProcessamentoItemService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/ValidacaoNomenclaturaService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/NomenclaturaService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/NcmAplicavelService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/NbsAplicavelService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/TipoDfeClassificacaoService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/SituacaoTributariaService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/ClassificacaoTributariaService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/TratamentoClassificacaoService.java",
+      "src/main/java/br/gov/serpro/rtc/domain/model/enumeration/SiglasDFeEnum.java",
+      "src/main/java/br/gov/serpro/rtc/api/model/input/ItemOperacaoInput.java"
+    ]
+  },
+  {
+    "source": "src/engine/saida.ts",
+    "ports": [
+      "src/main/java/br/gov/serpro/rtc/api/model/roc/*.java",
+      "src/main/java/br/gov/serpro/rtc/api/model/roc/reduce/*.java",
+      "src/main/java/br/gov/serpro/rtc/domain/service/calculotributo/model/*.java"
+    ]
+  }
+]

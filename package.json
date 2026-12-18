@@ -15,7 +15,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "data:build": "node scripts/build-db.ts",
-    "data:fetch": "node scripts/fetch-data.ts"
+    "data:fetch": "node scripts/fetch-data.ts",
+    "ported:update": "node scripts/update-ported-files.ts"
   },
   "dependencies": {
     "bigdecimal.js": "1.7.2",

@@ -4,7 +4,7 @@
  * Ports: src/main/java/br/gov/serpro/rtc/config/serializer/BigDecimalTDec1302Serializer.java,
  * BigDecimalTDec0302_04Serializer.java, BigDecimalTDec1104OpRTCSerializer.java,
  * StringTCSTSerializer.java, StringTcClassTribSerializer.java, StringUTribSerializer.java,
- * and the formatarMoeda/formatarPercentual helpers of MemoriaCalculoService.java.
+ * src/main/java/br/gov/serpro/rtc/domain/service/MemoriaCalculoService.java (formatarMoeda, formatarPercentual)
  */
 import { Big, type BigDecimal } from 'bigdecimal.js';
 import { formatarAliquota, formatarMoeda, formatarQuantidade, MODO } from './arredondamento.ts';

@@ -121,17 +121,28 @@ function campo(o: Objeto, nome: string): ValorJson | undefined {
   return Object.prototype.hasOwnProperty.call(o, nome) ? o[nome] : undefined;
 }
 
-function lerTexto(v: ValorJson | undefined, nome: string): string | null {
+/**
+ * Jackson's description of the JSON token a value starts with, as in its
+ * "Cannot deserialize value of type X from <token>" messages (Spring shows the original
+ * message, without the reference chain).
+ */
+function tokenJson(v: ValorJson): string {
+  if (typeof v === 'boolean') return `Boolean value (token \`JsonToken.VALUE_${v ? 'TRUE' : 'FALSE'}\`)`;
+  if (Array.isArray(v)) return 'Array value (token `JsonToken.START_ARRAY`)';
+  return 'Object value (token `JsonToken.START_OBJECT`)';
+}
+
+function lerTexto(v: ValorJson | undefined): string | null {
   if (v === undefined || v === null) return null;
   if (typeof v === 'string') return v;
   if (v instanceof NumeroJson) return v.texto;
   if (typeof v === 'boolean') return String(v);
-  throw new LeituraJsonError(`Cannot deserialize value of type \`java.lang.String\` from ${Array.isArray(v) ? 'Array' : 'Object'} value (token \`JsonToken.START_${Array.isArray(v) ? 'ARRAY' : 'OBJECT'}\`) (through reference chain: ${nome})`);
+  throw new LeituraJsonError(`Cannot deserialize value of type \`java.lang.String\` from ${tokenJson(v)}`);
 }
 
 const INTEIRO = /^[+-]?\d+$/;
 
-function lerInteiro(v: ValorJson | undefined, nome: string, tipo: 'Integer' | 'Long'): number | null {
+function lerInteiro(v: ValorJson | undefined, tipo: 'Integer' | 'Long'): number | null {
   if (v === undefined || v === null) return null;
   let textoNumero: string | null = null;
   if (v instanceof NumeroJson) textoNumero = v.texto;
@@ -144,7 +155,7 @@ function lerInteiro(v: ValorJson | undefined, nome: string, tipo: 'Integer' | 'L
     textoNumero = t;
   }
   if (textoNumero === null) {
-    throw new LeituraJsonError(`Cannot deserialize value of type \`java.lang.${tipo}\` from ${typeof v === 'boolean' ? 'Boolean' : Array.isArray(v) ? 'Array' : 'Object'} value (through reference chain: ${nome})`);
+    throw new LeituraJsonError(`Cannot deserialize value of type \`java.lang.${tipo}\` from ${tokenJson(v)}`);
   }
   const inteiro = Big(textoNumero).setScale(0, RoundingMode.DOWN).toBigInt();
   const limite = tipo === 'Integer' ? 2n ** 31n : 2n ** 63n;
@@ -165,7 +176,7 @@ function lerDecimal(v: ValorJson | undefined): BigDecimal | null {
     }
     return Big(t);
   }
-  throw new LeituraJsonError('Cannot deserialize value of type `java.math.BigDecimal`');
+  throw new LeituraJsonError(`Cannot deserialize value of type \`java.math.BigDecimal\` from ${tokenJson(v)}`);
 }
 
 function lerEnum(v: ValorJson | undefined, classe: string, valores: readonly number[]): number | null {
@@ -217,11 +228,11 @@ const PACOTE = 'br.gov.serpro.rtc.api.model.input.';
 
 function lerImpostoSeletivo(o: Objeto): ImpostoSeletivoInput {
   return {
-    cst: lerTexto(campo(o, 'cst'), 'cst'),
-    cClassTrib: lerTexto(campo(o, 'cClassTrib'), 'cClassTrib'),
+    cst: lerTexto(campo(o, 'cst')),
+    cClassTrib: lerTexto(campo(o, 'cClassTrib')),
     baseCalculo: lerDecimal(campo(o, 'baseCalculo')),
     quantidade: lerDecimal(campo(o, 'quantidade')),
-    unidade: lerTexto(campo(o, 'unidade'), 'unidade'),
+    unidade: lerTexto(campo(o, 'unidade')),
     impostoInformado: lerDecimal(campo(o, 'impostoInformado')),
   };
 }
@@ -241,18 +252,18 @@ function lerAliquotasNominais(o: Objeto): AliquotasNominaisInput {
 
 function lerItem(o: Objeto): ItemOperacaoInput {
   return {
-    numero: lerInteiro(campo(o, 'numero'), 'numero', 'Integer'),
-    ncm: lerTexto(campo(o, 'ncm'), 'ncm'),
-    nbs: lerTexto(campo(o, 'nbs'), 'nbs'),
-    cst: lerTexto(campo(o, 'cst'), 'cst'),
-    cClassTrib: lerTexto(campo(o, 'cClassTrib'), 'cClassTrib'),
+    numero: lerInteiro(campo(o, 'numero'), 'Integer'),
+    ncm: lerTexto(campo(o, 'ncm')),
+    nbs: lerTexto(campo(o, 'nbs')),
+    cst: lerTexto(campo(o, 'cst')),
+    cClassTrib: lerTexto(campo(o, 'cClassTrib')),
     baseCalculo: lerDecimal(campo(o, 'baseCalculo')),
     quantidade: lerDecimal(campo(o, 'quantidade')),
-    unidade: lerTexto(campo(o, 'unidade'), 'unidade'),
+    unidade: lerTexto(campo(o, 'unidade')),
     impostoSeletivo: lerObjeto(campo(o, 'impostoSeletivo'), lerImpostoSeletivo, PACOTE + 'ImpostoSeletivoInput'),
     tributacaoRegular: lerObjeto(
       campo(o, 'tributacaoRegular'),
-      (t) => ({ cst: lerTexto(campo(t, 'cst'), 'cst'), cClassTrib: lerTexto(campo(t, 'cClassTrib'), 'cClassTrib') }),
+      (t) => ({ cst: lerTexto(campo(t, 'cst')), cClassTrib: lerTexto(campo(t, 'cClassTrib')) }),
       PACOTE + 'TributacaoRegularInput',
     ),
     gComponentesBC: lerObjeto(
@@ -280,18 +291,18 @@ export function lerOperacao(json: ValorJson): OperacaoInput {
   let listaItens: ItemOperacaoInput[] | null = null;
   if (itens !== undefined && itens !== null) {
     if (!Array.isArray(itens)) {
-      throw new LeituraJsonError(`Cannot deserialize value of type \`java.util.ArrayList<${PACOTE}ItemOperacaoInput>\``);
+      throw new LeituraJsonError(`Cannot deserialize value of type \`java.util.ArrayList<${PACOTE}ItemOperacaoInput>\` from ${tokenJson(itens)}`);
     }
     listaItens = itens.map((i) => lerObjeto(i, lerItem, PACOTE + 'ItemOperacaoInput') as ItemOperacaoInput);
   }
   return {
-    id: lerTexto(campo(json, 'id'), 'id'),
-    versao: lerTexto(campo(json, 'versao'), 'versao'),
+    id: lerTexto(campo(json, 'id')),
+    versao: lerTexto(campo(json, 'versao')),
     dhFatoGerador: lerDataHora(campo(json, 'dhFatoGerador'), 'dhFatoGerador'),
     dataHoraEmissao: lerDataHora(campo(json, 'dataHoraEmissao'), 'dataHoraEmissao'),
-    municipio: lerInteiro(campo(json, 'municipio'), 'municipio', 'Long'),
-    uf: lerTexto(campo(json, 'uf'), 'uf'),
-    tpDoc: lerInteiro(campo(json, 'tpDoc'), 'tpDoc', 'Integer'),
+    municipio: lerInteiro(campo(json, 'municipio'), 'Long'),
+    uf: lerTexto(campo(json, 'uf')),
+    tpDoc: lerInteiro(campo(json, 'tpDoc'), 'Integer'),
     gCompraGov: lerObjeto(
       campo(json, 'gCompraGov'),
       (g) => ({
