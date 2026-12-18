@@ -183,7 +183,7 @@ Desenho proposto, em fases:
 - **Paridade:** para o regime novo, o resultado tem que bater com a API oficial para as mesmas entradas.
 - **Transparência:** toda simulação mostra de onde vêm os dados, como foi calculada e a base legal.
 - **Educativo:** é informação, não consultoria; o aviso aparece junto de todo resultado e nos termos de uso.
-- **Mobile first:** fluxo em etapas curtas, poucas etapas, agrupando perguntas relacionadas; no computador, o formulário cabe numa folha só.
+- **Mobile first:** fluxo em poucas etapas curtas, agrupando perguntas relacionadas; no computador, o formulário cabe numa folha só.
 - **Acessibilidade:** contraste adequado nos dois temas, navegação por teclado, compatível com leitor de tela e animação desligável.
 - **Anúncio não atrapalha:** anúncio nunca fica dentro do resultado nem colado em botões; o resultado aparece sem esperar anúncio carregar.
 
