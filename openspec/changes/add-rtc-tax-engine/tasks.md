@@ -53,10 +53,10 @@
 
 ## 6. Stored formula evaluator (#9)
 
-- [ ] 6.1 Write `src/engine/avaliadorExpressao.ts`: tokenizer and recursive-descent parser for numbers, identifiers, `+ - * /` and parentheses, evaluated with `Big`, with the bare-variable shortcut, division-by-zero error and a cache by formula text; verify with unit tests
-- [ ] 6.2 Test scenario "Valid stored formula": `(1-pBio)*aliquotaAdRemPrincipal+pBio*aliquotaAdRemSecundaria` gives the exact value computed by hand with `Big`
-- [ ] 6.3 Test scenario "Formula with an unknown variable or construct": an unknown variable, a function call, a property access and a string literal each fail with an error naming the formula, and nothing is executed
-- [ ] 6.4 Test that every distinct formula in the built database parses
+- [x] 6.1 Write `src/engine/avaliadorExpressao.ts`: tokenizer and recursive-descent parser for numbers, identifiers, `+ - * /` and parentheses, evaluated with `Big`, with the bare-variable shortcut, division-by-zero error and a cache by formula text; verify with unit tests
+- [x] 6.2 Test scenario "Valid stored formula": `(1-pBio)*aliquotaAdRemPrincipal+pBio*aliquotaAdRemSecundaria` gives the exact value computed by hand with `Big`
+- [x] 6.3 Test scenario "Formula with an unknown variable or construct": an unknown variable, a function call, a property access and a string literal each fail with an error naming the formula, and nothing is executed
+- [x] 6.4 Test that every distinct formula in the built database parses
 
 ## 7. Engine port (#10)
 
