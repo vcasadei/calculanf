@@ -103,8 +103,8 @@ The published site MUST include the MIT license notice of the Receita repository
 - **WHEN** they open the site's licenses page
 - **THEN** they find the Receita repository's MIT notice and the notices of the bundled libraries, including the GPL-2.0 with Classpath Exception notice of bigdecimal.js
 
-### Requirement: Owner notified when a decision is needed
-When a refresh run needs the owner to decide or act, the pipeline SHALL open a GitHub issue assigned to the repository owner, so that GitHub e-mails them, stating what happened, the upstream commit, what was and was not published, and what the owner has to decide. A run needs a decision when the database build fails, the official API fails to build or start, the parity suite fails, or the parity suite passes but upstream changed Java files that the engine ports. Runs that need no decision MUST NOT open an issue.
+### Requirement: Runs that need a decision
+A refresh run SHALL be treated as needing a decision when the database build fails, the official API fails to build or start, the parity suite fails, or the parity suite passes but upstream changed Java files that the engine ports.
 
 #### Scenario: Parity fails after an upstream update
 - **AS A** repository owner
@@ -115,6 +115,9 @@ When a refresh run needs the owner to decide or act, the pipeline SHALL open a G
 - **AS A** repository owner
 - **WHEN** a refresh run publishes new data and upstream changed a Java file that the engine ports
 - **THEN** an issue assigned to them lists the changed files and asks whether the port needs updating for cases the fixtures do not cover
+
+### Requirement: Owner notified when a decision is needed
+When a refresh run needs the owner to decide or act, the pipeline SHALL open a GitHub issue assigned to the repository owner, so that GitHub e-mails them, stating what happened, the upstream commit, what was and was not published, and what the owner has to decide. Runs that need no decision MUST NOT open an issue.
 
 #### Scenario: Same problem on later runs
 - **AS A** repository owner with an open issue for an upstream commit
