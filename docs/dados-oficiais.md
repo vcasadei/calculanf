@@ -73,8 +73,9 @@ roda em pull requests que mexem nos scripts de dados, à mão (Actions → Refer
 
 - A API não exige login (`permitAll`) e sobe em cerca de 10 s.
 - Cada referência guarda `request`, `upstreamCommit`, `status`, os cabeçalhos com
-  dados (`x-calc-app-version`, `x-calc-db-version`, `x-warning-dados-simulados`)
-  e `body`.
+  dados (`x-calc-app-version`, `x-calc-db-version`, `x-warning-dados-simulados`),
+  `body` e, nas de `regime-geral`, `input` (o JSON enviado). Com o `input`, a
+  suíte de paridade roda sem precisar do repositório da Receita.
 - **A API oficial varia em algumas entradas.** Ela processa itens e tributos em
   paralelo, então uma entrada com vários erros pode receber um erro diferente a
   cada chamada. Por isso cada entrada é enviada 5 vezes; se aparecer mais de uma
@@ -99,4 +100,38 @@ Em outro terminal, na pasta do CalculaNF:
 
 ```powershell
 node scripts/generate-references.ts http://localhost:8080/api <checkout-da-receita> <commit> references
+```
+
+## Entradas extras do CalculaNF (`tests/parity/fixtures`)
+
+As entradas de teste da Receita não passam por todos os caminhos do cálculo. As
+entradas abaixo também vão para a API oficial, e o motor precisa responder igual a ela.
+
+| Pasta | Por quê |
+|---|---|
+| `componentes/` | A base de cálculo a partir dos componentes da NF-e (`gComponentesBC`) não aparece em nenhuma entrada da Receita: base omitida, igual, divergente, negativa, NFC-e, tipo de documento inválido, Imposto Seletivo e 2033 |
+| `entrada/` | Mensagens de validação de campos (obrigatórios, limites, dígitos, alíquotas nominais, componentes, compra governamental) |
+| `json/` | Erros de leitura do JSON (tipos errados, enum, datas) e conversões aceitas (número em texto, campo desconhecido, data de emissão no lugar do fato gerador, município sem UF) |
+| `calculo/` | Alíquotas nominais, compras governamentais em 2026 e 2033, itens fora de ordem, redução e vários anos |
+| `classificacoes/2026`, `classificacoes/2027` | Uma entrada por classificação tributária válida na data, gerada por `node scripts/generate-fixtures.ts` a partir do banco, com um tipo de documento, NCM ou NBS e CST que a classificação aceita. Cobre monofasia, alíquotas fixas e setoriais, reduções, diferimento e as classificações ainda sem tratamento. Rodar de novo quando a Receita incluir classificações |
+
+## Paridade
+
+`npm test` inclui `tests/parity/parity.test.ts`, que roda o motor em todas as
+referências de `regime-geral` e compara status, cabeçalhos de dados e corpo, campo a
+campo e na ordem. Só o `timestamp` dos erros e a ordem das violações de validação
+ficam de fora. Uma diferença falha o teste e mostra a entrada, o caminho do campo e os
+dois valores, por exemplo:
+
+```text
+receita/calculoscorretos/varios_itens/Teste_Varios_Itens.json:
+body.objetos[0].tribCalc.IBSCBS.gIBSCBS.gCBS.vCBS: "999.99" != "20.77"
+```
+
+A suíte usa `data/calculadora.db` e `data/references/` (ou as variáveis
+`CALCULANF_DB` e `CALCULANF_REFERENCES`). Sem esses arquivos ela é pulada. Para
+conferir fora do Vitest:
+
+```powershell
+node scripts/check-parity.ts data/references
 ```
