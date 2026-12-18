@@ -23,10 +23,13 @@ code that shapes the approach. Upstream was studied at commit `0d4b073`
   published number once, with `HALF_EVEN`, and that rounded value is the one
   used in the next step; only non-terminating division uses 34 significant
   digits.
-- **The memória de cálculo mixes formats.** The same response holds
-  `R$ 200` (scale stripped), `R$ 247.30000000` (8 places) and `13.000000%`
-  (Java `String.format("%f")`, which rounds `HALF_UP` to 6 places). The port
-  must reproduce each call site, not a single formatting rule.
+- **The memória de cálculo uses Brazilian number formats.** `MemoriaCalculoService`
+  formats money with `DecimalFormat("#,##0.00")` and percentages with
+  `DecimalFormat("#,##0.00##")`, pt-BR symbols and `HALF_EVEN` ("1.234,56").
+  The only full sample response in upstream (`saidas/Teste_Varios_Itens.json`)
+  predates this and still shows the old format (`R$ 247.30000000`,
+  `13.000000%`), so references must come from running the API, never from that
+  file.
 - **Stored formulas are simple.** The 7 formula columns of
   `TRATAMENTO_TRIBUTARIO` hold 22 distinct expressions today, using only
   identifiers, decimal literals, `+ - * /` and parentheses, with no unary
@@ -124,8 +127,9 @@ monetary value or rate; a unit test scans `src/engine/` and fails on
 Two formatters are written once and used by the output layer:
 - the layout serializers (`TDec1302`, `TDec0302_04`, `TDec1104OpRTC`) as
   functions from `Big` to string;
-- `formatJavaPercentF(value)`, reproducing `String.format("%f")` (6 places,
-  `HALF_UP`) for the memória de cálculo.
+- `moedaMemoria` and `percentualMemoria`, reproducing the pt-BR
+  `DecimalFormat` patterns of the memória de cálculo, including Java's "-0,00"
+  for a negative value that rounds to zero.
 
 ### 4. Stored formulas: a small parser, never `eval`
 
@@ -185,7 +189,16 @@ lookups in the `official-tax-data` spec, for a fixed set of dates.
 `tests/parity/` loads each fixture and its reference, runs the engine and
 compares the body as parsed JSON, deep and ordered, plus the HTTP status and
 the data headers. The only field ignored is `timestamp` in error bodies, which
-is the current time by design. A difference reports fixture, JSON path,
+is the current time by design.
+
+Running the official API showed that it is not deterministic for some inputs:
+it processes items with `parallelStream` and the three taxes with
+`CompletableFuture`, so an input with several errors may report any of them,
+and Bean Validation lists violations in a different order on each run. The
+reference generator therefore sends each fixture 5 times and stores every
+distinct answer (`alternatives`), and the comparison sorts the violations of a
+validation `detail` before comparing. The engine itself is deterministic (spec:
+"Deterministic answer where the official API varies"). A difference reports fixture, JSON path,
 expected and actual, as the spec requires.
 
 ### 8. Engine API

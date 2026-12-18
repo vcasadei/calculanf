@@ -15,10 +15,10 @@ Every request to the site's domains MUST be served over HTTPS; plain HTTP reques
 - **THEN** it is redirected permanently to `https://calculanf.com.br`
 
 ### Requirement: Canonical domain
-Requests to `www.calculanf.com.br`, `calculadoranf.com.br` and `www.calculadoranf.com.br` MUST be redirected permanently to the same path on `https://calculanf.com.br`, keeping the query string.
+Requests to `www.calculanf.com.br` MUST be redirected permanently to the same path on `https://calculanf.com.br`, keeping the query string.
 
-#### Scenario: Alternate domain
-- **AS A** visitor opening `calculadoranf.com.br/glossario`
+#### Scenario: www subdomain
+- **AS A** visitor opening `www.calculanf.com.br/glossario`
 - **WHEN** the request arrives
 - **THEN** they are redirected permanently to `https://calculanf.com.br/glossario`
 

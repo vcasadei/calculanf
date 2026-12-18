@@ -1,0 +1,23 @@
+{
+  "id": "calculanf-regras",
+  "versao": "0.0.1",
+  "dhFatoGerador": "2026-06-01T10:00:00-03:00",
+  "municipio": 4314902,
+  "uf": "RS",
+  "itens": [
+    {
+      "numero": 1,
+      "ncm": "10063011",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 100,
+      "quantidade": 2,
+      "unidade": "KG",
+      "aliquotasNominais": {
+        "impostoSeletivo": {
+          "adValorem": 1
+        }
+      }
+    }
+  ]
+}

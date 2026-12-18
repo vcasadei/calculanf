@@ -1,0 +1,36 @@
+{
+  "id": "calculanf-0001",
+  "versao": "0.0.1",
+  "dhFatoGerador": "2026-06-01T10:00:00-03:00",
+  "municipio": 4314902,
+  "uf": "RS",
+  "itens": [
+    {
+      "numero": 3,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 200,
+      "quantidade": 1,
+      "unidade": "VN"
+    },
+    {
+      "numero": 1,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 0.01,
+      "quantidade": 1,
+      "unidade": "VN"
+    },
+    {
+      "numero": 2,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 99999.99,
+      "quantidade": 1,
+      "unidade": "VN"
+    }
+  ]
+}

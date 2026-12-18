@@ -216,5 +216,8 @@ As perguntas em aberto do roadmap foram respondidas:
 | 8 | Monetização inicial | **AdSense** + pesquisa de programas de afiliados (contabilidade online, emissores de nota, contas PJ) na change 8 |
 | 7 | Os scripts V0049–V0051 da Receita cobrem o Simples? | **Em parte** (verificado no repositório): trazem o catálogo oficial de atividades, o anexo de cada uma com e sem fator R e as regras de IBS/CBS no Simples. **Não** trazem as faixas, alíquotas nominais, parcelas a deduzir e repartição dos anexos I–V da LC 123, que serão transcritas da própria lei, com fonte |
 | 6 | O banco da Receita traz as alíquotas finais de 2027–2033? | **Não** (verificado): traz a alíquota de teste de 2026 e regras com vigência futura, mas não as alíquotas de referência definitivas, por isso a estimativa oficial acima |
+| 2 | Domínio | Só `calculanf.com.br`, registrado em 18/12/2026; `calculadoranf.com.br` não será registrado |
+| 2 | Marca no INPI | Busca por "CalculaNF" sem registro (18/12/2026): nome livre para usar; registro da marca fica para depois |
+| 3 | Repositório público ou privado | **Público**, a partir da change 3 (GitHub Pages grátis e Actions sem limite de minutos) |
 
 Novas perguntas que surgirem entram aqui antes da proposal da change correspondente.

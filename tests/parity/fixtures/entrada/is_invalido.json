@@ -1,0 +1,25 @@
+{
+  "id": "calculanf-0001",
+  "versao": "0.0.1",
+  "dhFatoGerador": "2027-03-01T10:00:00-03:00",
+  "municipio": 4314902,
+  "uf": "RS",
+  "itens": [
+    {
+      "numero": 1,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 200,
+      "quantidade": 1,
+      "unidade": "VN",
+      "impostoSeletivo": {
+        "cst": "x",
+        "baseCalculo": -5,
+        "quantidade": -1,
+        "impostoInformado": -1,
+        "cClassTrib": "1"
+      }
+    }
+  ]
+}
