@@ -1,6 +1,6 @@
 # Opções de nome e domínio
 
-> **Decisão (17/12/2026): CalculaNF** — `calculanf.com.br`, com `calculadoranf.com.br` redirecionando. Subtítulo sugerido: "calcule seu imposto e descubra como pagar menos". Pendente: registrar os domínios no Registro.br e consultar o INPI.
+> **Decisão (17/12/2026): CalculaNF** — `calculanf.com.br` (só esse domínio; `calculadoranf.com.br` não será registrado, decisão de 18/12/2026). Subtítulo sugerido: "calcule seu imposto e descubra como pagar menos". Pendente: registrar os domínios no Registro.br e consultar o INPI.
 
 Disponibilidade consultada no Registro.br em 17/12/2026. Domínio livre pode ser registrado por outra pessoa a qualquer momento, e disponibilidade de domínio não garante a marca: antes de registrar, consultar o INPI (classes 35, 36 e 42).
 

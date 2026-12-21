@@ -86,3 +86,16 @@ The engine SHALL expose, alongside each result and outside the official response
 - **WHEN** it receives a result
 - **THEN** it can read the upstream commit, database version and build date used for that result
 - **AND** the official response body itself is unchanged
+
+### Requirement: Deterministic answer where the official API varies
+When the official API answers the same input with different errors on different runs, because it processes items and taxes in parallel, the engine SHALL always return the same one of those answers: the error of the first item in input order and, within an item, of the first tax in the order CBS, IBS UF, IBS Mun, IS. Validation errors that list several fields MUST list the same fields as the official API, in any order.
+
+#### Scenario: Two items with errors
+- **AS A** parity test
+- **WHEN** an operation has two items whose cClassTrib are both invalid and the official API reported either error across runs
+- **THEN** the engine reports the first item's error on every run, and the parity suite accepts it because it is one of the official answers
+
+#### Scenario: Several invalid fields
+- **AS A** parity test
+- **WHEN** the input misses `id`, `versao`, `municipio` and `itens`
+- **THEN** the engine's validation detail lists the same four violations as the official API, possibly in another order

@@ -16,7 +16,7 @@ hardened at no cost.
   Policy limited to the site and the approved third parties, HSTS,
   `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and
   framing protection.
-- `calculadoranf.com.br` and `www` permanently redirecting to `calculanf.com.br`.
+- `www.calculanf.com.br` permanently redirecting to `calculanf.com.br`.
 - Repository protection: branch protection on `main`, Dependabot alerts and
   updates, CodeQL code scanning, secret scanning with push protection, and the
   gitleaks pre-commit hook and CI scan from the `casadei` schema (`--secrets

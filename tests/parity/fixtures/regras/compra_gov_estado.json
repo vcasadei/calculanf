@@ -1,0 +1,53 @@
+{
+  "id": "calculanf-regras",
+  "versao": "0.0.1",
+  "dhFatoGerador": "2027-03-01T10:00:00-03:00",
+  "municipio": 4314902,
+  "uf": "RS",
+  "gCompraGov": {
+    "tpEnteGov": 2,
+    "tpOperGov": 2
+  },
+  "itens": [
+    {
+      "numero": 1,
+      "ncm": "10063011",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 100,
+      "quantidade": 2,
+      "unidade": "KG",
+      "aliquotasNominais": {
+        "cbs": 8.8,
+        "ibsEstadual": 0.1,
+        "ibsMunicipal": 0.05
+      }
+    },
+    {
+      "numero": 2,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 200,
+      "quantidade": 1,
+      "unidade": "VN",
+      "impostoSeletivo": {
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": 200,
+        "quantidade": 1,
+        "unidade": "VN",
+        "impostoInformado": 0
+      },
+      "aliquotasNominais": {
+        "cbs": 8.8,
+        "ibsEstadual": 0.1,
+        "ibsMunicipal": 0.05,
+        "impostoSeletivo": {
+          "adValorem": 13,
+          "adRem": 21.3
+        }
+      }
+    }
+  ]
+}

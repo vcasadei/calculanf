@@ -56,4 +56,6 @@ No **BREAKING** changes.
 6. **Paper detail:** subtle and behind the text; creases cross the whole sheet; sparse recycled-paper specks; almost plain page background; all of it left out of print.
 7. **Overlays and mobile menu:** help as a sticky note, "Não sei" as an index card (bottom sheet on phones), dialogs as a torn-off sheet, notices as tape, mobile menu as a notebook table of contents with file tabs.
 
-Still open: INPI check of the name and symbol before launch, and drawing the final symbol as SVG curves.
+INPI (2026-12-18): the owner searched "CalculaNF" and found no registration, so the name is free to use; registering the trademark is optional and left for later.
+
+Still open: drawing the final symbol as SVG curves.
