@@ -1,2 +1,6 @@
-schema: casadei
+name: add-brand-identity
+title: Brand identity (logo, palette, typography, tone of voice)
 skip_specs: true
+# The brand direction v2 is already approved in docs/brand/.
+# This change only produces assets (SVG logo, fonts, favicon) and
+# the design-tokens file the site shell will consume.
