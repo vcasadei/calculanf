@@ -1,0 +1,44 @@
+---
+/**
+ * Licenças page.
+ * Task 9.5.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Licenças — CalculaNF';
+const description = 'Licenças de software e fontes usadas no CalculaNF.';
+---
+
+<BaseLayout title={title} description={description}>
+  <h1>Licenças</h1>
+
+  <p>O CalculaNF usa software e fontes de terceiros. Abaixo estão as licenças de cada um.</p>
+
+  <h2>Software</h2>
+  <ul>
+    <li><a href="/LICENSES/astro.txt">Astro</a> — MIT</li>
+    <li><a href="/LICENSES/preact.txt">Preact</a> — MIT</li>
+    <li><a href="/LICENSES/preact-render-to-string.txt">preact-render-to-string</a> — MIT</li>
+    <li><a href="/LICENSES/@astrojs/sitemap.txt">@astrojs/sitemap</a> — MIT</li>
+    <li><a href="/LICENSES/@astrojs/preact.txt">@astrojs/preact</a> — MIT</li>
+    <li><a href="/LICENSES/@types/react.txt">@types/react</a> — MIT</li>
+    <li><a href="/LICENSES/@types/react-dom.txt">@types/react-dom</a> — MIT</li>
+    <li><a href="/LICENSES/sql.js.txt">sql.js</a> — MIT</li>
+    <li><a href="/LICENSES/bigdecimal.js.txt">bigdecimal.js</a> — GPL-2.0 com Classpath Exception</li>
+    <li><a href="/LICENSES/receita-federal-calculadora-rtc.txt">Receita Federal calculadora-rtc</a> — MIT</li>
+  </ul>
+
+  <h2>Fontes</h2>
+  <p>Todas as fontes usam a SIL Open Font License.</p>
+  <ul>
+    <li><a href="https://fonts.google.com/specimen/Newsreader">Newsreader</a> by Google</li>
+    <li><a href="https://fonts.google.com/specimen/Public+Sans">Public Sans</a> by US Web Design Standards</li>
+    <li><a href="https://fonts.google.com/specimen/IBM+Plex+Mono">IBM Plex Mono</a> by IBM</li>
+  </ul>
+
+  <h2>Banco de dados</h2>
+  <p>O banco de dados e as regras de cálculo foram portadas do repositório oficial
+  <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener">
+    ReceitaFederal/calculadora-rtc-regime-regular
+  </a>.</p>
+</BaseLayout>

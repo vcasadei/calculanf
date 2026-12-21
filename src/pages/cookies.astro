@@ -1,0 +1,40 @@
+---
+/**
+ * Cookies page.
+ * Task 9.4.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Cookies — CalculaNF';
+const description = 'Política de cookies do CalculaNF. Apenas cookies essenciais.';
+---
+
+<BaseLayout title={title} description={description}>
+  <h1>Política de Cookies</h1>
+
+  <h2>1. O que são cookies</h2>
+  <p>Cookies são pequenos arquivos de texto armazenados no seu navegador.
+  O CalculaNF usa apenas cookies essenciais.</p>
+
+  <h2>2. Cookies usados</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Finalidade</th>
+        <th>Duração</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>calculanf-theme</code></td>
+        <td>Preferência de tema (claro/escuro)</td>
+        <td>Indefinida (<code>localStorage</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Desativar cookies</h2>
+  <p>Você pode desativar cookies nas configurações do seu navegador.
+  Note que isso pode afetar a funcionalidade do site.</p>
+</BaseLayout>

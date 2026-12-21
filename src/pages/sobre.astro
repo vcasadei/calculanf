@@ -1,0 +1,34 @@
+---
+/**
+ * Sobre page — project description, mission, and limitations.
+ * Task 9.1.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Sobre — CalculaNF';
+const description = 'Conheça o projeto CalculaNF: calculadora da reforma tributária que roda no navegador.';
+---
+
+<BaseLayout title={title} description={description}>
+  <h1>Sobre o CalculaNF</h1>
+
+  <p>O <strong>CalculaNF</strong> é uma calculadora da reforma tributária para leigos.
+  O motor roda 100% no navegador — nenhum valor sai do seu dispositivo.</p>
+
+  <h2>Missão</h2>
+  <p>Democratizar o acesso ao cálculo justo da reforma tributária, permitindo que
+  qualquer pessoa simule seu novo imposto sem depender de consultores ou softwares pagos.</p>
+
+  <h2>Limitações</h2>
+  <ul>
+    <li>Conteúdo educativo — não substitui orientação de profissional qualificado.</li>
+    <li>Não coletamos dados pessoais dos cálculos.</li>
+    <li>Medição de uso é só anônima e agregada.</li>
+  </ul>
+
+  <h2>Motor de cálculo</h2>
+  <p>O motor é baseado nas regras e tabelas do repositório oficial
+  <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener">
+    ReceitaFederal/calculadora-rtc-regime-regular
+  </a>.</p>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+/**
+ * Termos de Uso page.
+ * Task 9.2.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Termos de Uso — CalculaNF';
+const description = 'Termos de uso do CalculaNF. Conteúdo educativo, não substitui orientação profissional.';
+---
+
+<BaseLayout title={title} description={description}>
+  <h1>Termos de Uso</h1>
+
+  <h2>1. Natureza educativa</h2>
+  <p>Todo o conteúdo do CalculaNF tem caráter exclusivamente educativo.
+  Os resultados apresentados não constituem aconselhamento tributário,
+  jurídico ou financeiro.</p>
+
+  <h2>2. Responsabilidade</h2>
+  <p>O CalculaNF não se responsabiliza por decisões tomadas com base nos
+  resultados apresentados. Consulte sempre um profissional qualificado
+  para orientações específicas.</p>
+
+  <h2>3. Privacidade</h2>
+  <p>Os valores digitados na calculadora nunca saem do seu navegador.
+  Não coletamos dados pessoais dos cálculos.</p>
+
+  <h2>4. Alterações</h2>
+  <p>Estes termos podem ser atualizados a qualquer momento.
+  A versão mais recente estará sempre disponível nesta página.</p>
+</BaseLayout>

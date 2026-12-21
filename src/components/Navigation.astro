@@ -1,0 +1,20 @@
+---
+/**
+ * Navigation component — responsive top nav with hamburger menu.
+ * Task 2.2.
+ */
+import './Navigation.css';
+
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+const navItems: NavItem[] = [
+  { label: 'Simulador PME', href: '/simulador-pme' },
+  { label: 'Simulador Empresa', href: '/simulador-empresa' },
+  { label: 'Calculadora de Itens', href: '/calculadora-itens' },
+  { label: 'Guias', href: '/guias' },
+  { label: 'Glossário', href: '/glossario' },
+  { label: 'Sobre', href: '/sobre' },
+];

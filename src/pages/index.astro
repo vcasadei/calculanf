@@ -1,35 +1,36 @@
 ---
+/**
+ * Home page — CalculaNF landing page.
+ * Task 4.1-4.3.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
 const title = 'CalculaNF — Calculadora da Reforma Tributária';
 const description = 'Calcule seu novo imposto com a calculadora da reforma tributária. Simule IBS, CBS, IS e outros tributos no navegador.';
 ---
 
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.json" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://calculanf.com.br/og-image.png" />
-    <meta property="og:url" content="https://calculanf.com.br/" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://calculanf.com.br/og-image.png" />
-  </head>
-  <body>
-    <div class="home-hero">
-      <h1>CalculaNF</h1>
-      <p class="subtitle">Calculadora da Reforma Tributária</p>
-      <p class="tagline">Calcule seu novo imposto</p>
-      <a href="/simulador-pme" class="cta-button">Calcular</a>
-    </div>
-  </body>
-</html>
+<BaseLayout title={title} description={description}>
+  <div class="hero">
+    <h1>CalculaNF</h1>
+    <p class="subtitle">Calculadora da Reforma Tributária</p>
+    <p class="tagline">Calcule seu novo imposto</p>
+    <a href="/simulador-pme" class="cta-button">Calcular</a>
+  </div>
+
+  <script is:raw>{`
+    // JSON-LD structured data for WebApplication
+    var script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.text = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      'name': 'CalculaNF',
+      'description': 'Calculadora da Reforma Tributária para leigos.',
+      'url': 'https://calculanf.com.br',
+      'applicationCategory': 'FinanceApplication',
+      'operatingSystem': 'Web Browser',
+      'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'BRL' }
+    });
+    document.head.appendChild(script);
+  `}</script>
+</BaseLayout>

@@ -1,0 +1,22 @@
+/*
+ * CalculaNF — Theme toggle button styles
+ */
+
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--size-lg);
+  padding: var(--space-sm);
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.15);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-terracota);
+  outline-offset: 2px;
+}

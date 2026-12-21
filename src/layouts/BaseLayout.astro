@@ -1,0 +1,169 @@
+---
+/**
+ * BaseLayout — HTML shell with head, header, main, and footer.
+ * Consumes design tokens, fonts, parallax styles, and layout CSS.
+ * Task 2.1.
+ */
+import type { Props } from './BaseLayout';
+
+const props = Astro.props as Props;
+
+const defaultTitle = 'CalculaNF — Calculadora da Reforma Tributária';
+const defaultDescription = 'Calcule seu novo imposto com a calculadora da reforma tributária. Simule IBS, CBS, IS e outros tributos no navegador.';
+
+const title = props.title ?? defaultTitle;
+const description = props.description ?? defaultDescription;
+const ogImage = props.ogImage ?? 'https://calculanf.com.br/og-image.png';
+const canonicalUrl = props.canonicalUrl ?? Astro.url.href;
+
+// Render parallax background HTML at build time
+import { generateParallaxSymbols, renderParallaxHTML } from '../engine/parallax.js';
+const parallaxHTML = renderParallaxHTML(generateParallaxSymbols(42));
+---
+
+<!doctype html>
+<html lang="pt-BR" data-theme={Astro.locals.theme ?? 'auto'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#2A1E3B" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Canonical -->
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Design tokens & fonts -->
+    <link rel="stylesheet" href="/_astro/tokens.css" />
+    <link rel="stylesheet" href="/_astro/fonts.css" />
+    <link rel="stylesheet" href="/_astro/layout.css" />
+    <link rel="stylesheet" href="/_astro/parallax.css" />
+
+    {props.headSlots?.()}
+  </head>
+  <body>
+    {parallaxHTML}
+
+    <header class="nav" role="banner">
+      <nav class="nav__inner" aria-label="Navegação principal">
+        <a href="/" class="nav__brand" aria-label="CalculaNF — Página inicial">
+          <img src="/logo-symbol.svg" alt="" class="nav__logo" width="36" height="36" />
+          <span class="nav__title">CalculaNF</span>
+        </a>
+
+        <ul class="nav__links" role="list">
+          <li><a href="/simulador-pme">Simulador PME</a></li>
+          <li><a href="/simulador-empresa">Simulador Empresa</a></li>
+          <li><a href="/calculadora-itens">Calculadora de Itens</a></li>
+          <li><a href="/guias">Guias</a></li>
+          <li><a href="/glossario">Glossário</a></li>
+          <li><a href="/sobre">Sobre</a></li>
+        </ul>
+
+        <button
+          class="nav__hamburger"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          id="hamburger-btn"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+
+      <div class="nav__mobile" id="mobile-nav" role="navigation" aria-label="Menu mobile">
+        <ul class="nav__links" role="list">
+          <li><a href="/simulador-pme">Simulador PME</a></li>
+          <li><a href="/simulador-empresa">Simulador Empresa</a></li>
+          <li><a href="/calculadora-itens">Calculadora de Itens</a></li>
+          <li><a href="/guias">Guias</a></li>
+          <li><a href="/glossario">Glossário</a></li>
+          <li><a href="/sobre">Sobre</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="main-content" role="main">
+      {props.children}
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="footer__inner">
+        <a href="/" aria-label="CalculaNF">
+          <img
+            src="/logo-wordmark.svg"
+            alt="CalculaNF"
+            class="footer__wordmark"
+            width="180"
+            height="28"
+          />
+        </a>
+        <ul class="footer__links" role="list">
+          <li><a href="/sobre">Sobre</a></li>
+          <li><a href="/termos">Termos de Uso</a></li>
+          <li><a href="/privacidade">Privacidade</a></li>
+          <li><a href="/cookies">Cookies</a></li>
+          <li><a href="/licencas">Licenças</a></li>
+          <li><a href="/contato">Contato</a></li>
+        </ul>
+        <p class="footer__copy">Conteúdo educativo. Não substitui orientação profissional.</p>
+      </div>
+    </footer>
+
+    {props.scripts?.()}
+
+    <script is:raw>{`
+      document.addEventListener('DOMContentLoaded', function() {
+        var hamburger = document.getElementById('hamburger-btn');
+        var mobileNav = document.getElementById('mobile-nav');
+        if (!hamburger || !mobileNav) return;
+        hamburger.addEventListener('click', function() {
+          var isOpen = hamburger.getAttribute('aria-expanded') === 'true';
+          hamburger.setAttribute('aria-expanded', String(!isOpen));
+          hamburger.setAttribute('aria-label', isOpen ? 'Abrir menu' : 'Fechar menu');
+          mobileNav.classList.toggle('open', !isOpen);
+        });
+        mobileNav.addEventListener('click', function(e) {
+          if (e.target.tagName === 'A') {
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.setAttribute('aria-label', 'Abrir menu');
+            mobileNav.classList.remove('open');
+          }
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.setAttribute('aria-label', 'Abrir menu');
+            mobileNav.classList.remove('open');
+            hamburger.focus();
+          }
+        });
+      });
+    `}</script>
+  </body>
+</html>

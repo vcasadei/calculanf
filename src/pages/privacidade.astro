@@ -1,0 +1,37 @@
+---
+/**
+ * Privacidade page.
+ * Task 9.3.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Privacidade — CalculaNF';
+const description = 'Política de privacidade do CalculaNF. Sem coleta de dados pessoais.';
+---
+
+<BaseLayout title={title} description={description}>
+  <h1>Política de Privacidade</h1>
+
+  <h2>1. Dados dos cálculos</h2>
+  <p>Os valores digitados na calculadora <strong>nunca saem do seu navegador</strong>.
+  Nenhum dado pessoal é coletado, armazenado ou transmitido.</p>
+
+  <h2>2. Formulários de contato</h2>
+  <p>Os formulários de contato, sugestão e parceria enviam mensagens
+  para o e-mail do proprietário. Essas mensagens são retidas por
+  <strong>12 meses</strong> e depois deletadas.</p>
+
+  <h2>3. Cookies</h2>
+  <p>Usamos apenas cookies essenciais para:</p>
+  <ul>
+    <li>Preferência de tema (claro/escuro) — armazenada em <code>localStorage</code>.</li>
+  </ul>
+
+  <h2>4. Medição anônima</h2>
+  <p>Pode ser implementada medição de uso anônima e agregada no futuro.
+  Se implementada, será descrita nesta página.</p>
+
+  <h2>5. Contato</h2>
+  <p>Para dúvidas sobre privacidade, entre em contato pela página
+  <a href="/contato">Contato</a>.</p>
+</BaseLayout>
