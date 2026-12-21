@@ -29,11 +29,11 @@
 
 ## 5. Fonts (#21)
 
-- [ ] 5.1 Download Newsreader (regular, 500, italic) from the SIL OFL repository and save as WOFF2 in `public/fonts/newsreader/`; verify the files are valid WOFF2
-- [ ] 5.2 Download Public Sans (400, 500, 600, 700) and save as WOFF2 in `public/fonts/public-sans/`; verify
-- [ ] 5.3 Download IBM Plex Mono (400, 500, 600) and save as WOFF2 in `public/fonts/ibm-plex-mono/`; verify
-- [ ] 5.4 Create `src/styles/fonts.css` with `@font-face` declarations for each font, using `font-display: swap` and `unicode-range: U+0000-00FF` (Latin subset only); verify the font loads correctly and no external request is made
-- [ ] 5.5 Add a license file `public/fonts/LICENSE` with the SIL OFL notices for all three fonts; verify it is included in the data release (task 10.1 of add-rtc-tax-engine already packs licenses)
+- [x] 5.1 Download Newsreader (regular, 500, italic) from the SIL OFL repository and save as WOFF2 in `public/fonts/newsreader/`; verify the files are valid WOFF2
+- [x] 5.2 Download Public Sans (400, 500, 600, 700) and save as WOFF2 in `public/fonts/public-sans/`; verify
+- [x] 5.3 Download IBM Plex Mono (400, 500, 600) and save as WOFF2 in `public/fonts/ibm-plex-mono/`; verify
+- [x] 5.4 Create `src/styles/fonts.css` with `@font-face` declarations for each font, using `font-display: swap` and `unicode-range: U+0000-00FF` (Latin subset only); verify the font loads correctly and no external request is made
+- [x] 5.5 Add a license file `public/fonts/LICENSE` with the SIL OFL notices for all three fonts; verify it is included in the data release (task 10.1 of add-rtc-tax-engine already packs licenses)
 
 ## 6. Parallax Background (#22)
 
