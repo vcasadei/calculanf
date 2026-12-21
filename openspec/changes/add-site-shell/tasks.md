@@ -55,12 +55,12 @@
 
 ## 8. Interactive simulator shell (Preact) (#32)
 
-- [ ] 8.1 Create `src/components/SimulatorShell.tsx`: Preact component that wraps a simulator with profile selector, input mode toggle (form/guided), and the result display area; verify it renders empty initially
-- [ ] 8.2 Create `src/components/ProfileSelector.tsx`: Preact component with buttons for each profile (tech PJ, MEI, doctors, other regulated, retail, general services, general); verify selecting a profile pre-fills known defaults
-- [ ] 8.3 Create `src/components/InputModeToggle.tsx`: Preact component with two buttons (Form | Guided Assistant); verify toggling switches the view without losing entered values
-- [ ] 8.4 Create `src/components/FormField.tsx`: Preact component for a single form field with label, help icon (ⓘ), input element, and "Não sei" button; verify the help tooltip shows plain-PT-BR text
-- [ ] 8.5 Create `src/components/GuidedAssistant.tsx`: Preact component that shows one question at a time with "Anterior" and "Próximo" buttons; verify it shares the same answer store as form mode
-- [ ] 8.6 Create `src/components/ResultDisplay.tsx`: Preact component that renders the result with step-by-step calculation, legal basis citations, and the educational disclaimer; verify the output matches the engine's JSON output
+- [x] 8.1 Create `src/components/SimulatorShell.tsx`: Preact component that wraps a simulator with profile selector, input mode toggle (form/guided), and the result display area; verify it renders empty initially
+- [x] 8.2 Create `src/components/ProfileSelector.tsx`: Preact component with buttons for each profile (tech PJ, MEI, doctors, other regulated, retail, general services, general); verify selecting a profile pre-fills known defaults
+- [x] 8.3 Create `src/components/InputModeToggle.tsx`: Preact component with two buttons (Form | Guided Assistant); verify toggling switches the view without losing entered values
+- [x] 8.4 Create `src/components/FormField.tsx`: Preact component for a single form field with label, help icon (ⓘ), input element, and "Não sei" button; verify the help tooltip shows plain-PT-BR text
+- [x] 8.5 Create `src/components/GuidedAssistant.tsx`: Preact component that shows one question at a time with "Anterior" and "Próximo" buttons; verify it shares the same answer store as form mode
+- [x] 8.6 Create `src/components/ResultDisplay.tsx`: Preact component that renders the result with step-by-step calculation, legal basis citations, and the educational disclaimer; verify the output matches the engine's JSON output
 
 ## 9. Institutional pages (#33)
 
