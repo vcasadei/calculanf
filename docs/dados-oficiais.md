@@ -140,6 +140,53 @@ conferir fora do Vitest:
 node scripts/check-parity.ts data/references
 ```
 
+## Atualização automática de dados
+
+O workflow [`refresh.yml`](../.github/workflows/refresh.yml) roda todo dia às 06:00 UTC
+(03:00 de Brasília) e também pode ser disparado manualmente. Ele faz o seguinte:
+
+| Job | O que faz |
+|---|---|
+| `resolve` | Lê o commit mais recente do upstream (`ReceitaFederal/calculadora-rtc-regime-regular`) |
+| `check-existing` | Para se já existe release `data-<commit-12>` — evita duplicata |
+| `build-and-test` | Chama [`references.yml`](../.github/workflows/references.yml) para construir o banco, subir a API e gerar as referências |
+| `release` | Só se tudo passou: empacota `calculadora.db`, `version.json`, `references.zip` e `licenses.zip`, cria a release `data-<commit>` |
+| `notify` | Se a publicação falhou, abre issue com label `atualizacao-receita` listando o que mudou e o que falhou. Se publicou com sucesso, comenta e fecha issues abertas com esse label |
+
+### Como funciona a notificação
+
+O script [`scripts/notify-owner.ts`](../scripts/notify-owner.ts) cruza os arquivos Java
+do upstream com [`scripts/ported-files.json`](../scripts/ported-files.json) para dizer
+quais trechos do código do CalculaNF podem precisar de atualização. A issue inclui:
+
+- Commit processado e se foi publicado;
+- Fixtures e campos que falharam na paridade;
+- Arquivos Java portados que mudaram desde a última release;
+- Link para a release anterior (o site continua com os dados antigos até a próxima atualização).
+
+A issue é atribuída ao dono e só é aberta se não houver uma issue aberta para o mesmo
+commit (deduplicação por commit).
+
+### Receber os e-mails
+
+O GitHub envia e-mail de notificação de issues quando a configuração de e-mail do
+repositório está ativa. Para receber:
+
+1. Acesse **Settings → Email** no seu perfil GitHub;
+2. Em **Email notifications**, marque **I want to receive discussion notifications**;
+3. Mantenha o e-mail público ou selecione `noreply` — o GitHub usa o endereço
+   associado ao commit (`1724240+vcasadei@users.noreply.github.com`) para enviar.
+
+### Buscar dados localmente
+
+```powershell
+npm run data:fetch
+```
+
+Baixa a release `data-*` mais recente e extrai `calculadora.db`, `version.json`,
+`references/` e `LICENSES/` em `data/`. Também aceita um commit:
+`npm run data:fetch -- <commit>`.
+
 ## Licenças
 
 O repositório da Receita é MIT ("Copyright (c) 2026 Receita Federal do Brasil"). O aviso
