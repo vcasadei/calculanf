@@ -21,11 +21,11 @@
 
 ## 4. Design Tokens (#20)
 
-- [ ] 4.1 Create `src/styles/tokens.css` with all color tokens as CSS custom properties: `--color-ameixa`, `--color-ameixa-noite`, `--color-terracota`, `--color-coral`, `--color-coral-claro`, `--color-lima`, `--color-papel`, `--color-mesa`, `--color-tinta-suave`, `--color-pastel-rosa`, `--color-pastel-lilas`, `--color-pastel-azul`, `--color-pastel-amarelo`, `--color-pastel-verde`, `--color-preto`, `--color-cartao-noite`, `--color-kraft-noite`; verify each hex matches `docs/brand/guia.md`
-- [ ] 4.2 Add `:root` and `[data-theme="dark"]` blocks with the appropriate token values; verify the dark theme uses `--color-preto` as background
-- [ ] 4.3 Add typography tokens: `--font-heading`, `--font-ui`, `--font-mono`, with their font-family, weight, and size scale (12, 14, 16, 20, 26, 32, 44, 56); verify they match the brand guide
-- [ ] 4.4 Add shape tokens: `--cut-chamfer`, `--cut-trapezoid`, `--cut-torn` as `clip-path` values; verify they produce the expected shapes
-- [ ] 4.5 Add spacing and sizing tokens: `--space-xs` through `--space-xl`, `--btn-height`, `--field-height`; verify consistency with the brand guide's 48 px button height
+- [x] 4.1 Create `src/styles/tokens.css` with all color tokens as CSS custom properties: `--color-ameixa`, `--color-ameixa-noite`, `--color-terracota`, `--color-coral`, `--color-coral-claro`, `--color-lima`, `--color-papel`, `--color-mesa`, `--color-tinta-suave`, `--color-pastel-rosa`, `--color-pastel-lilas`, `--color-pastel-azul`, `--color-pastel-amarelo`, `--color-pastel-verde`, `--color-preto`, `--color-cartao-noite`, `--color-kraft-noite`; verify each hex matches `docs/brand/guia.md`
+- [x] 4.2 Add `:root` and `[data-theme="dark"]` blocks with the appropriate token values; verify the dark theme uses `--color-preto` as background
+- [x] 4.3 Add typography tokens: `--font-heading`, `--font-ui`, `--font-mono`, with their font-family, weight, and size scale (12, 14, 16, 20, 26, 32, 44, 56); verify they match the brand guide
+- [x] 4.4 Add shape tokens: `--cut-chamfer`, `--cut-trapezoid`, `--cut-torn` as `clip-path` values; verify they produce the expected shapes
+- [x] 4.5 Add spacing and sizing tokens: `--space-xs` through `--space-xl`, `--btn-height`, `--field-height`; verify consistency with the brand guide's 48 px button height
 
 ## 5. Fonts (#21)
 

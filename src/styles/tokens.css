@@ -1,0 +1,140 @@
+/*
+ * CalculaNF — Design Tokens
+ *
+ * Todas as cores, tipografia, cortes e espaçamentos da marca.
+ * Consumido pelo site shell (change 3).
+ *
+ * Cores extraídas de docs/brand/guia.md.
+ */
+
+/* ── Cores ─────────────────────────────────────────────────── */
+
+:root {
+  /* Primárias */
+  --color-ameixa: #2A1E3B;
+  --color-ameixa-noite: #171221;
+
+  /* Acento */
+  --color-terracota: #B8432A;
+  --color-coral: #E0583A;
+  --color-coral-claro: #FF7A57;
+
+  /* Destaque */
+  --color-lima: #D4FF3A;
+
+  /* Neutros */
+  --color-papel: #FFFDF8;
+  --color-mesa: #F4EEE8;
+  --color-tinta-suave: #54486A;
+
+  /* Pastéis (fundo parallax, etiquetas, ladrilhos) */
+  --color-pastel-rosa: #FFC9B5;
+  --color-pastel-lilas: #CDBEF0;
+  --color-pastel-azul: #9FC4F5;
+  --color-pastel-amarelo: #FFE98A;
+  --color-pastel-verde: #B7EBD2;
+
+  /* Escuro */
+  --color-preto: #000000;
+  --color-cartao-noite: #1C1727;
+  --color-kraft-noite: #2E2618;
+}
+
+/* Tema escuro — sobrescreve apenas o que precisa */
+[data-theme="dark"] {
+  --color-papel: var(--color-cartao-noite);
+  --color-mesa: var(--color-preto);
+  --color-ameixa: #F3EEF8;
+  --color-terracota: var(--color-coral-claro);
+}
+
+/* ── Tipografia ────────────────────────────────────────────── */
+
+:root {
+  /* Font families */
+  --font-heading: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  /* Size scale (base 12px) */
+  --size-xs: 12px;
+  --size-sm: 14px;
+  --size-base: 16px;
+  --size-md: 20px;
+  --size-lg: 26px;
+  --size-xl: 32px;
+  --size-2xl: 44px;
+  --size-3xl: 56px;
+
+  /* Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+}
+
+/* ── Cortes (clip-path) ────────────────────────────────────── */
+
+:root {
+  /* Cantos chanfrados (45-degree chamfer) */
+  --cut-chamfer: inset(0 0 0 0 round 0px);
+
+  /* Trapézio (botão principal, item ativo) */
+  --cut-trapezoid: polygon(
+    8% 0%,
+    100% 0%,
+    92% 100%,
+    0% 100%
+  );
+
+  /* Cantos cortados (lasca) */
+  --cut-chip-tl: polygon(
+    0% 12px,
+    12px 0%,
+    100% 0%,
+    100% 100%,
+    0% 100%
+  );
+  --cut-chip-tr: polygon(
+    0% 0%,
+    100% 0%,
+    100% 100%,
+    0% 100%,
+    0% 12px
+  );
+  --cut-chip-bl: polygon(
+    0% 0%,
+    100% 0%,
+    100% 100%,
+    12px 100%,
+    0% calc(100% - 12px)
+  );
+  --cut-chip-br: polygon(
+    0% 0%,
+    100% 0%,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0% 100%
+  );
+}
+
+/* ── Espaçamento ───────────────────────────────────────────── */
+
+:root {
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-base: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+}
+
+/* ── Tamanhos ──────────────────────────────────────────────── */
+
+:root {
+  --btn-height: 48px;
+  --field-height: 48px;
+  --field-border: 2px;
+}
