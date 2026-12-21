@@ -1,0 +1,164 @@
+#!/usr/bin/env node
+
+// Downloads the latest data-* GitHub Release and extracts the database,
+// version record, references and licenses into the local data/ directory.
+//
+// Usage: node scripts/fetch-data.ts [commit]
+//
+// If a commit argument is given, downloads that specific data-<commit> release.
+// Otherwise downloads the latest data-* release.
+
+import {
+  createWriteStream,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { join } from "node:path";
+import { pipeline } from "node:stream/promises";
+import { execSync } from "node:child_process";
+
+// ── Types ──────────────────────────────────────────────────────────────────
+
+interface ReleaseAsset {
+  name: string;
+  url: string;
+}
+
+// ── Helpers ────────────────────────────────────────────────────────────────
+
+/** Run a shell command and return its stdout (trimmed). */
+function run(cmd: string): string {
+  return execSync(cmd, { encoding: "utf-8" }).trim();
+}
+
+/** Extract a ZIP file using .NET ZipFile via PowerShell. */
+function unzip(zipPath: string, destDir: string): void {
+  const zip = zipPath.replace(/'/g, "''");
+  const dest = destDir.replace(/'/g, "''");
+  // Remove destination first (ExtractToDirectory fails if files exist).
+  rmSync(destDir, { recursive: true, force: true });
+  mkdirSync(destDir, { recursive: true });
+  run(
+    `powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('${zip}', '${dest}')"`
+  );
+}
+
+/** Download a URL to a local file using fetch + stream. */
+async function downloadUrl(url: string, dest: string): Promise<void> {
+  const res = await fetch(url, {
+    headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN ?? ""}` },
+  });
+  if (!res.ok || !res.body) {
+    throw new Error(`HTTP ${String(res.status)} for ${url}`);
+  }
+  const ws = createWriteStream(dest);
+  await pipeline(res.body as unknown as NodeJS.ReadableStream, ws);
+}
+
+// ── Main ───────────────────────────────────────────────────────────────────
+
+const targetCommit = process.argv[2] ?? null;
+const repo = process.env.GITHUB_REPOSITORY ?? "vcasadei/calculanf";
+
+// Resolve the release tag.
+let releaseTag: string;
+if (targetCommit) {
+  releaseTag = `data-${targetCommit}`;
+} else {
+  const latest = run('gh release list --limit 1 --json tagName -q ".[0].tagName"');
+  if (!latest || !latest.startsWith("data-")) {
+    console.error("No data-* release found.");
+    process.exit(1);
+  }
+  releaseTag = latest;
+}
+
+console.log(`Fetching release: ${releaseTag}`);
+
+// Create a temp directory for downloads.
+const tmpDir = join(process.cwd(), ".tmp-fetch");
+if (existsSync(tmpDir)) rmSync(tmpDir, { recursive: true, force: true });
+mkdirSync(tmpDir, { recursive: true });
+
+try {
+  // Get asset info via gh CLI.
+  const releaseJson = run(
+    `gh release view "${releaseTag}" --repo "${repo}" --json assets`
+  );
+  const parsed = JSON.parse(releaseJson) as { assets: ReleaseAsset[] };
+  const assetsRaw = parsed.assets;
+
+  const assetsMap = new Map<string, string>();
+  for (const a of assetsRaw) {
+    assetsMap.set(a.name, a.url);
+  }
+
+  const expectedAssets = [
+    "calculadora.db.zip",
+    "references.zip",
+    "licenses.zip",
+    "version.json",
+  ];
+  for (const name of expectedAssets) {
+    if (!assetsMap.has(name)) {
+      console.error(
+        `Asset "${name}" not found in release ${releaseTag}.`
+      );
+      process.exit(1);
+    }
+  }
+
+  // Download each asset.
+  for (const [name, url] of assetsMap) {
+    if (!expectedAssets.includes(name)) continue;
+    const dest = join(tmpDir, name);
+    if (!existsSync(dest)) {
+      console.log(`Downloading ${name}...`);
+      await downloadUrl(url, dest);
+    }
+  }
+
+  // Create the data/ directory.
+  const dataDir = join(process.cwd(), "data");
+  mkdirSync(dataDir, { recursive: true });
+
+  // Extract calculadora.db.
+  const dbZip = join(tmpDir, "calculadora.db.zip");
+  if (existsSync(dbZip)) {
+    unzip(dbZip, dataDir);
+    console.log("Extracted calculadora.db");
+  }
+
+  // Copy version.json.
+  const versionJson = join(tmpDir, "version.json");
+  if (existsSync(versionJson)) {
+    writeFileSync(join(dataDir, "version.json"), readFileSync(versionJson, "utf-8"));
+    console.log("Extracted version.json");
+  }
+
+  // Extract references.
+  const refsZip = join(tmpDir, "references.zip");
+  if (existsSync(refsZip)) {
+    const refsDir = join(dataDir, "references");
+    if (existsSync(refsDir)) rmSync(refsDir, { recursive: true, force: true });
+    unzip(refsZip, dataDir);
+    console.log("Extracted references");
+  }
+
+  // Extract licenses.
+  const licZip = join(tmpDir, "licenses.zip");
+  if (existsSync(licZip)) {
+    const licDir = join(dataDir, "LICENSES");
+    if (existsSync(licDir)) rmSync(licDir, { recursive: true, force: true });
+    unzip(licZip, dataDir);
+    console.log("Extracted licenses");
+  }
+
+  console.log(`Done. Release ${releaseTag} extracted to data/`);
+} finally {
+  // Clean up temp directory.
+  if (existsSync(tmpDir)) rmSync(tmpDir, { recursive: true, force: true });
+}

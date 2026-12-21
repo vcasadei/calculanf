@@ -121,7 +121,8 @@ jobs:
             --notes "Data published for upstream ${{ needs.resolve.outputs.commit }}." \
             calculadora.db.zip \
             references.zip \
-            licenses.zip
+            licenses.zip \
+            version.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
