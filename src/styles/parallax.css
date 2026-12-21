@@ -1,0 +1,65 @@
+/*
+ * CalculaNF — Parallax background
+ *
+ * Three depth layers with CSS transform for parallax scrolling.
+ * Respects `prefers-reduced-motion` (disables parallax, keeps symbols static).
+ */
+
+/* ── Container ─────────────────────────────────────────────── */
+
+.parallax {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+/* ── Depth layers ──────────────────────────────────────────── */
+
+.parallax-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.parallax-layer--far {
+  transform: translateZ(-1px) scale(1.001);
+}
+
+.parallax-layer--mid {
+  transform: translateZ(0px) scale(1);
+}
+
+.parallax-layer--near {
+  transform: translateZ(1px) scale(0.999);
+}
+
+/* ── Individual symbols ────────────────────────────────────── */
+
+.parallax-symbol {
+  position: absolute;
+  line-height: 1;
+}
+
+/* ── Reduced motion ────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-layer {
+    transform: none !important;
+  }
+
+  .parallax {
+    /* Keep symbols visible but static */
+    pointer-events: none;
+  }
+}
+
+/* ── Print ─────────────────────────────────────────────────── */
+
+@media print {
+  .parallax {
+    display: none;
+  }
+}
