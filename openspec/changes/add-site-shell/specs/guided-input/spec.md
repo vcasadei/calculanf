@@ -2,84 +2,60 @@
 
 ## Purpose
 
-Lets lay visitors give a simulator the right answers, either by filling a form or by following a guided assistant, with profiles, help on every field, a "Não sei" path and a glossary.
+Defines the guided-assistant input mode, profile selection, field help, and "Não sei" path for all simulators in CalculaNF.
 
 ## ADDED Requirements
 
-### Requirement: Form and assistant modes
-Every simulator SHALL offer a form mode, which shows all questions at once, and an assistant mode, which asks one question per step in plain language. On screens wide enough, the form mode MUST fit on a single sheet without splitting it into pages, and the assistant MUST group closely related questions on one step so that it asks as few steps as possible. Both modes MUST produce the same answers for the same choices, and switching modes MUST keep every answer already given.
+### Requirement: Profile selection
+Before starting any simulator, the user SHALL select a profile from the following options: tech PJ, MEI, doctors and health professionals, other regulated professionals, retail, general services, or general. Each profile SHALL pre-fill known defaults and hide irrelevant questions.
 
-#### Scenario: Switch from assistant to form
-- **AS A** visitor in assistant mode at step 4
-- **WHEN** they switch to form mode
-- **THEN** the form shows the answers from steps 1 to 4 already filled
+#### Scenario: MEI user starts the small-business simulator
+- **AS A** MEI (microempreendedor individual)
+- **WHEN** I select the MEI profile
+- **THEN** the simulator pre-fills my CNPJ type, revenue bracket, and activity code
+- **AND** questions about employee count and state of operation are hidden
 
-#### Scenario: Form on one sheet
-- **AS A** visitor on a 1440 px wide screen
-- **WHEN** they open a simulator in form mode
-- **THEN** every question is on one sheet, with the result preview beside it
+#### Scenario: General user starts the small-business simulator
+- **AS A** general user without a specific profile
+- **WHEN** I select the general profile
+- **THEN** the simulator asks all questions without pre-filling
 
-#### Scenario: Same result in both modes
-- **AS A** visitor
-- **WHEN** they give the same answers in form mode and in assistant mode
-- **THEN** both modes show the same result
+### Requirement: Form and guided-assistant modes
+Every simulator SHALL offer two input modes: **form** (all fields visible at once) and **guided assistant** (one question at a time). Both modes SHALL share the same answer store and produce identical results.
 
-#### Scenario: Leaving the assistant midway
-- **AS A** visitor who closes the tab in the middle of the assistant
-- **WHEN** they open the same simulator again on the same device
-- **THEN** they are offered to continue from where they stopped or to start over
+#### Scenario: User switches input modes mid-calculation
+- **AS A** user filling the form mode
+- **WHEN** I switch to guided-assistant mode
+- **THEN** the assistant shows the next unanswered question
+- **AND** all previously entered values are preserved
 
-### Requirement: Profiles
-The site SHALL let the visitor choose a profile — tech PJ, MEI, doctors and health professionals, other regulated professionals, retail, general services — and choosing a profile MUST pre-select that profile's usual answers and show only the questions that apply to it. Every pre-selected answer MUST stay editable.
+#### Scenario: User completes guided-assistant mode
+- **AS A** user in guided-assistant mode
+- **WHEN** I answer the last question
+- **THEN** the result page is displayed with the same output as form mode
 
-#### Scenario: Tech PJ profile
-- **AS A** software developer with a PJ
-- **WHEN** they choose the "PJ de tecnologia" profile
-- **THEN** the simulator shows the questions relevant to tech services (such as payroll for the fator R) and pre-selects services sold mostly to companies
+### Requirement: Field help
+Every input field SHALL have a help icon (ⓘ) that, when clicked or focused, displays a tooltip or inline explanation of what the field asks for and why it is needed. Help text SHALL be written in plain Portuguese for lay users.
 
-#### Scenario: Changing a pre-selected answer
-- **AS A** visitor with a profile chosen
-- **WHEN** they change a pre-selected answer
-- **THEN** the change is kept and the result uses it
-
-### Requirement: Help on every field
-Every question SHALL have help that explains it in plain Portuguese with an everyday example, reachable by touch, mouse and keyboard, and linking to the glossary for each technical term it uses. The help MUST open next to its question without covering the field, and only one help MUST be open at a time.
-
-#### Scenario: Opening help
-- **AS A** visitor who does not understand "fator R"
-- **WHEN** they open the help of that question
-- **THEN** they see a short explanation with an example and a link to the glossary entry
+#### Scenario: User hovers over a help icon
+- **AS A** user filling a form
+- **WHEN** I hover over or focus the help icon next to a field
+- **THEN** I see a tooltip explaining the field in plain language
 
 ### Requirement: "Não sei" path
-Every question SHALL offer a "Não sei" option that either asks simpler questions that lead to the answer or explains where to find it. On a phone, the "Não sei" choices MUST open in a panel from the bottom of the screen; on larger screens, next to the question. When an answer is inferred this way, the result MUST state that it relied on an inferred answer and which one.
+Every question SHALL have a "Não sei" (I don't know) button. Selecting "Não sei" SHALL use a reasonable default or skip the question, and the result SHALL include a note about the assumption made.
 
-#### Scenario: Inferring MEI
-- **AS A** visitor who does not know their company type
-- **WHEN** they choose "Não sei" and answer that they pay a fixed monthly DAS of about R$ 80
-- **THEN** the simulator suggests MEI and asks them to confirm
-
-#### Scenario: Inferred answer flagged in the result
-- **AS A** visitor who confirmed an inferred answer
-- **WHEN** they see the result
-- **THEN** the result says which answer was inferred and invites them to check it
-
-#### Scenario: No inference possible
-- **AS A** visitor who answers "Não sei" to the simpler questions too
-- **WHEN** no answer can be inferred
-- **THEN** the simulator explains where to find the information and lets them continue with the most common answer clearly marked as an assumption
-
-### Requirement: Input validation in plain language
-The simulators MUST validate answers as the visitor fills them and show errors in plain Portuguese next to the field, without discarding other answers.
-
-#### Scenario: Invalid revenue
-- **AS A** visitor
-- **WHEN** they type a negative or non-numeric revenue
-- **THEN** the field shows "Digite um valor em reais, por exemplo 8.500,00" and the other answers stay
+#### Scenario: User clicks "Não sei" on revenue question
+- **AS A** user who does not know their annual revenue
+- **WHEN** I click "Não sei" on the revenue question
+- **THEN** the simulator uses the MEI revenue bracket default
+- **AND** the result page shows a note: "Receita estimada com base no limite do MEI"
 
 ### Requirement: Glossary
-The site SHALL have a glossary page with plain-language entries for every technical term used on the site (at least CNPJ, CNAE, MEI, Simples Nacional, anexo, fator R, pró-labore, CBS, IBS, IS, crédito, alíquota, base de cálculo), each with its own anchor so help texts can link to it.
+The site SHALL include a glossary page accessible from the navigation bar. Every term in help text that appears in the glossary SHALL be a link to the glossary entry. The glossary SHALL be searchable.
 
-#### Scenario: Link from help to glossary
-- **AS A** visitor reading a help text
-- **WHEN** they follow the link on "CNAE"
-- **THEN** the glossary opens at the CNAE entry
+#### Scenario: User searches the glossary
+- **AS A** user
+- **WHEN** I type "IBS" in the glossary search box
+- **THEN** I see the glossary entry for IBS with a plain-language definition
+- **AND** the link in the help text navigates to the same entry

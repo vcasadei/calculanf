@@ -2,69 +2,54 @@
 
 ## Purpose
 
-Lets visitors reach the owner through three forms — general contact, feature request and partnerships — protected against bots and delivered by e-mail without any third party storing the messages.
+Defines the contact, feature-request, and partnership forms handled by a Cloudflare Worker with Turnstile anti-bot verification.
 
 ## ADDED Requirements
 
-### Requirement: Three forms
-The site SHALL provide a general contact form, a feature-request form and a partnership form. Each MUST ask only for name, e-mail and message, plus fields specific to its purpose (feature request: which screen it concerns; partnership: company and partnership type), and MUST state, next to the submit button, what the data is used for and how long it is kept.
+### Requirement: Contact form
+The "Contato" page SHALL include a form with fields for name, e-mail, and message. The form SHALL submit to a Cloudflare Worker endpoint that verifies a Turnstile token and forwards the message to the owner's e-mail via Cloudflare Email Routing.
 
-#### Scenario: Feature request
-- **AS A** visitor
-- **WHEN** they fill the feature-request form and submit it
-- **THEN** they see a confirmation and the owner receives an e-mail identifying it as a feature request
+#### Scenario: User submits the contact form
+- **AS A** user
+- **WHEN** I fill in my name, e-mail, and message, pass the Turnstile challenge, and click "Enviar"
+- **THEN** I see a success message confirming delivery
+- **AND** the owner receives the message via e-mail
 
-### Requirement: Mandatory anti-bot verification
-Every form submission MUST carry an anti-bot verification token, and the form endpoint MUST verify that token with the verification provider before doing anything else, rejecting submissions with a missing, invalid, expired or already-used token.
+#### Scenario: User submits the form without passing Turnstile
+- **AS A** automated bot
+- **WHEN** I submit the form without a valid Turnstile token
+- **THEN** the Cloudflare Worker returns a 400 error with an error message
 
-#### Scenario: Missing token
-- **AS A** a bot posting directly to the endpoint
-- **WHEN** it submits without a token
-- **THEN** the endpoint rejects the submission and sends no e-mail
+### Requirement: Feature-request form
+The site SHALL include a feature-request form (accessible from the navigation or footer) with fields for name, e-mail, and description of the requested feature. The form SHALL use the same Cloudflare Worker and Turnstile verification as the contact form.
 
-#### Scenario: Reused token
-- **AS A** a client resubmitting a token that was already verified
-- **WHEN** the endpoint receives it
-- **THEN** the endpoint rejects the submission and sends no e-mail
+#### Scenario: User submits a feature request
+- **AS A** user
+- **WHEN** I fill in my name, e-mail, describe a feature, pass Turnstile, and submit
+- **THEN** I see a success message
+- **AND** the owner receives the feature request via e-mail
 
-### Requirement: Endpoint abuse limits
-The form endpoint MUST accept only submissions from the site's own origin, MUST reject bodies above a size limit and fields above their length limits, and MUST limit the number of submissions per client in a time window.
+### Requirement: Partnership form
+The site SHALL include a partnership form (accessible from the "Contato" page) with fields for name, organization, e-mail, and message. The form SHALL use the same Cloudflare Worker and Turnstile verification.
 
-#### Scenario: Oversized message
-- **AS A** client
-- **WHEN** it submits a message longer than the allowed length
-- **THEN** the endpoint rejects it with an error the form shows as "Mensagem muito longa"
+#### Scenario: User submits a partnership request
+- **AS A** representative of an organization
+- **WHEN** I fill in my name, organization, e-mail, message, pass Turnstile, and submit
+- **THEN** I see a success message
+- **AND** the owner receives the partnership request via e-mail
 
-#### Scenario: Too many submissions
-- **AS A** client that exceeded the submission limit
-- **WHEN** it submits again within the window
-- **THEN** the endpoint rejects it and the form asks the visitor to try again later
+### Requirement: Form data retention
+Messages received through the forms SHALL be kept in the owner's mailbox for 12 months, then deleted. The privacy policy SHALL state this retention period.
 
-### Requirement: Delivery to the owner's mailbox only
-A verified submission SHALL be delivered as an e-mail to the owner's verified address, with the visitor's e-mail as reply-to, and MUST NOT be stored, logged with its content, or sent anywhere else.
+#### Scenario: User checks retention policy
+- **AS A** user
+- **WHEN** I read the privacy policy
+- **THEN** I see that form messages are retained for 12 months and then deleted
 
-#### Scenario: Reply to visitor
-- **AS A** owner reading a contact e-mail
-- **WHEN** they choose reply
-- **THEN** the reply goes to the visitor's e-mail address
+### Requirement: Rate limiting
+The Cloudflare Worker SHALL enforce rate limiting of 10 submissions per e-mail address per hour to prevent abuse.
 
-#### Scenario: Logs without personal data
-- **AS A** owner checking the endpoint logs
-- **WHEN** they read them
-- **THEN** they see outcomes and error types but no names, e-mails or message text
-
-### Requirement: Clear failure without losing the message
-When the endpoint, the verification provider or e-mail delivery fails, the form MUST show a clear error, keep everything the visitor typed, and offer the owner's public contact e-mail as an alternative.
-
-#### Scenario: Endpoint down
-- **AS A** visitor
-- **WHEN** they submit and the endpoint is unavailable
-- **THEN** the form shows that sending failed, keeps the text, and shows the alternative contact e-mail
-
-### Requirement: Accessible verification
-The anti-bot verification MUST NOT require a visual puzzle for most visitors and MUST be usable with keyboard and screen reader.
-
-#### Scenario: Screen reader user submits
-- **AS A** visitor using a screen reader
-- **WHEN** they fill and submit a form
-- **THEN** they complete the verification and receive the confirmation without needing to see the screen
+#### Scenario: User exceeds rate limit
+- **AS A** user who has already submitted 10 forms in the last hour
+- **WHEN** I try to submit another form
+- **THEN** I see an error message: "Limite de envios atingido. Tente novamente mais tarde."
