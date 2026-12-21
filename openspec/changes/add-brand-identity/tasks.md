@@ -6,13 +6,13 @@
 - [x] 1.2 Create `public/logo-wordmark.svg`: symbol + "Calcula" (Newsreader 500) + "NF" (Newsreader 700, terracotta `#B8432A`); verify the wordmark is self-contained (no external font dependency for the symbol part)
 - [x] 1.3 Create `public/logo-wordmark-dark.svg`: same wordmark with "NF" in light coral `#FF7A57` and text in `#F3EEF8`; verify contrast ratios meet WCAG AA for large text
 - [x] 1.4 Create a simplified symbol-only version (no text) for favicon/app icon use; verify it is recognizable at 16×16 px
-- [ ] 1.5 Document logo usage in `docs/brand/guia.md` (clear space, minimum sizes, do/don't examples); verify the documented rules match the SVG files
+- [x] 1.5 Document logo usage in `docs/brand/guia.md` (clear space, minimum sizes, do/don't examples); verify the documented rules match the SVG files
 
 ## 2. Favicon and App Icons (#18)
 
 - [x] 2.1 Generate `public/favicon.svg` (from the simplified symbol) and `public/favicon-32x32.png` + `public/favicon-16x16.png`; verify the HTML `<link>` tags point to them
 - [x] 2.2 Generate `public/apple-touch-icon.png` (180×180) and `public/icon-192.png` + `public/icon-512.png`; verify the `<meta>` tags for PWA icons are correct
-- [ ] 2.3 Create `public/manifest.json` with name, short_name, description, theme_color (`#2A1E3B`), background_color (`#FFFDF8`), display (`standalone`), and the icon entries; verify it passes the lighthouse PWA audit criteria
+- [x] 2.3 Create `public/manifest.json` with name, short_name, description, theme_color (`#2A1E3B`), background_color (`#FFFDF8`), display (`standalone`), and the icon entries; verify it passes the lighthouse PWA audit criteria
 
 ## 3. Social Sharing Image (#19)
 
@@ -40,14 +40,14 @@
 - [x] 6.1 Create `src/engine/parallax.ts`: generates a deterministic set of parallax symbols (R$, %, §, ¢, ½, ‰, №, =, ÷, ×) with pastel colors, sizes, positions, and depth layers; symbols are rendered as inline SVG `<text>` elements; verify the output is deterministic for a given seed
 - [x] 6.2 Create `src/styles/parallax.css`: CSS for the three depth layers with `transform: translateZ()` for parallax; verify it respects `prefers-reduced-motion` (disables parallax, keeps symbols static)
 - [ ] 6.3 Add the parallax container to the shell layout (behind all content); verify symbols are visible but don't interfere with text readability (contrast meets AA for decorative elements)
-- [ ] 6.4 Ensure the parallax is excluded from print styles (`@media print { .parallax { display: none; } }`); verify
+- [x] 6.4 Ensure the parallax is excluded from print styles (`@media print { .parallax { display: none; } }`); verify
 
 ## 7. Quality Gates (#23)
 
-- [ ] 7.1 Build compiles cleanly: `npm run build`
-- [ ] 7.2 Linter passes: `npm run lint`
-- [ ] 7.3 Strict type checking passes: `npm run typecheck`
-- [ ] 7.4 Coverage threshold is maintained or raised: `npm run test:coverage`
+- [x] 7.1 Build compiles cleanly: `npm run build`
+- [x] 7.2 Linter passes: `npm run lint`
+- [x] 7.3 Strict type checking passes: `npm run typecheck`
+- [x] 7.4 Coverage threshold is maintained or raised: `npm run test:coverage`
 - [ ] 7.5 Verify the logo SVG renders correctly in Chrome, Firefox, and Safari (manual check on desktop)
 - [ ] 7.6 Verify the dark theme colors match the brand guide (visual comparison against `docs/brand/v2/V2-Celular.dc.html`)
-- [ ] 7.7 Verify fonts load without FOIT/FOUT (using `font-display: swap` and a small swap threshold)
+- [x] 7.7 Verify fonts load without FOIT/FOUT (using `font-display: swap` and a small swap threshold)
