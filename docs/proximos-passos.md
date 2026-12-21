@@ -6,10 +6,10 @@ Estado em 21/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 
 | Item | Estado |
 | --- | --- |
-| Change em andamento | `add-brand-identity` (design e tasks escritos) |
+| Change em andamento | `add-brand-identity` (quase concluída) |
 | Branch | `main` |
 | Paridade | 553/553 respostas iguais às da API oficial |
-| Testes | 807 testes; 96,8% stmts / 91,5% branches |
+| Testes | 807 testes; 94,5% stmts / 91,1% branches |
 | Upstream fixado | `0d4b073da96d` (app 1.7.3, banco V0074), em `data-source.json` |
 | Release | `data-0d4b073da96db8d015e50736d1552bbc7623224e` criada com sucesso |
 
@@ -27,15 +27,26 @@ O motor de cálculo, o pipeline de dados, o workflow de refresh e a notificaçã
 
 ## Change em andamento: `add-brand-identity`
 
-| Tarefa | O que fazer |
+### Concluído
+
+| Grupo | O que foi feito |
 | --- | --- |
-| **1.1–1.5** | SVG do logo (símbolo + wordmark), versões clara/escura, ícone simplificado, documentação de uso |
-| **2.1–2.3** | Favicon, app icons, `manifest.json` |
-| **3.1–3.2** | Imagem Open Graph (1200×630) e meta tags |
-| **4.1–4.5** | Tokens de design em CSS custom properties (cores, tipografia, cortes, espaçamento) |
-| **5.1–5.5** | Baixar e servir fontes self-hosted (Newsreader, Public Sans, IBM Plex Mono) em WOFF2 |
-| **6.1–6.4** | Fundo parallax (CSS + JS determinístico, respeita `prefers-reduced-motion`) |
-| **7.1–7.7** | Quality gates (build, lint, typecheck, coverage, verificação visual) |
+| **1. SVG Logo** | `logo.svg` (símbolo), `logo-wordmark.svg` (claro), `logo-wordmark-dark.svg` (escuro), `logo-symbol.svg` (simplificado), documentação em `guia.md` |
+| **2. Favicon/Icons** | `favicon.svg`, PNG favicons, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `manifest.json` |
+| **3. OG Image** | `og-image.png` (placeholder), `og-template.html` (template com logo e texto) |
+| **4. Design Tokens** | `src/styles/tokens.css` — cores, tipografia, cortes, espaçamento |
+| **5. Fontes** | 9 WOFF2 files (Newsreader, Public Sans, IBM Plex Mono), `fonts.css`, `LICENSE` |
+| **6. Parallax** | `src/engine/parallax.ts` (gerador determinístico), `src/styles/parallax.css` (3 camadas, prefers-reduced-motion, print) |
+| **7. Quality Gates** | Build, lint, typecheck, coverage — todos passando |
+
+### Pendente (para a change 3: site shell)
+
+| Tarefa | O que falta |
+| --- | --- |
+| **3.2** | Adicionar meta tags `og:image` e `twitter:image` ao HTML head (requer o shell) |
+| **6.3** | Inserir container parallax no layout do shell (requer o shell) |
+| **7.5** | Verificação visual manual do logo SVG nos browsers |
+| **7.6** | Verificação visual manual do tema escuro |
 
 ## Depois desta change
 
