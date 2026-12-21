@@ -87,8 +87,8 @@
 
 ## 9. Publication, scheduled refresh and owner notification (#12)
 
-- [ ] 9.1 Create `.github/workflows/refresh.yml` (daily cron and manual dispatch): read the newest upstream commit; stop if release `data-<commit-12>` exists; otherwise call the build, references and test jobs and create the release with `calculadora.db`, `version.json` and `references.zip` only if all pass; verify a manual run publishes the pinned commit
-- [ ] 9.2 Give `contents: write` only to the release job and `issues: write` only to the notification job; verify in the workflow file and by a run
+- [x] 9.1 Create `.github/workflows/refresh.yml` (daily cron and manual dispatch): read the newest upstream commit; stop if release `data-<commit-12>` exists; otherwise call the build, references and test jobs and create the release with `calculadora.db`, `version.json` and `references.zip` only if all pass; verify a manual run publishes the pinned commit
+- [x] 9.2 Give `contents: write` only to the release job and `issues: write` only to the notification job; verify in the workflow file and by a run
 - [ ] 9.3 Test scenario "Same commit processed twice": a second run for the published commit ends without building or publishing
 - [ ] 9.4 Test scenario "New upstream commit passes": a run for a newer commit publishes a new release and its version record
 - [ ] 9.5 Test scenario "New upstream commit fails parity": with a forced parity failure nothing is published and the run is red

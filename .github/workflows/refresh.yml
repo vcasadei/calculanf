@@ -1,0 +1,157 @@
+name: Refresh data
+
+# Runs daily and on manual dispatch: reads the newest upstream commit,
+# generates references, runs parity tests, and publishes a GitHub Release
+# with the database, version record and references zip.  It never publishes
+# anything when the commit already has a release or when parity fails.
+
+on:
+  schedule:
+    # Daily at 06:00 UTC (early morning in Brasilia time).
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: 'Upstream commit (empty = the newest on main)'
+        required: false
+        type: string
+  workflow_call:
+    outputs:
+      published:
+        description: 'Whether a new release was created'
+        value: ${{ jobs.release.outputs.published }}
+      commit:
+        description: 'Upstream commit processed'
+        value: ${{ jobs.resolve.outputs.commit }}
+
+# Permissions are minimal: only the release job needs `contents: write`,
+# and only the notification job needs `issues: write`.  The resolve and
+# references jobs inherit `contents: read`.
+permissions:
+  contents: read
+
+jobs:
+  # ── 1. Resolve the upstream commit to process ──────────────────────
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      commit: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: ReceitaFederal/calculadora-rtc-regime-regular
+          ref: main
+          fetch-depth: 1
+      - name: Resolve commit
+        id: commit
+        run: |
+          sha="${{ inputs.commit }}"
+          if [ -z "$sha" ]; then sha=$(git rev-parse HEAD); fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+  # ── 2. Skip if a release for this commit already exists ────────────
+  check-existing:
+    needs: resolve
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check for existing release
+        id: check
+        run: |
+          tag="data-${{ needs.resolve.outputs.commit }}"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $tag already exists – skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ── 3. Build the database, generate references, run parity ─────────
+  build-and-test:
+    needs: [resolve, check-existing]
+    if: needs.check-existing.outputs.skip == 'false'
+    uses: ./.github/workflows/references.yml
+    with:
+      commit: ${{ needs.resolve.outputs.commit }}
+    secrets: inherit
+
+  # ── 4. Publish the release ─────────────────────────────────────────
+  release:
+    needs: [resolve, check-existing, build-and-test]
+    if: always() && needs.check-existing.outputs.skip == 'false' && needs.build-and-test.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      published: ${{ steps.publish.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: data-${{ needs.resolve.outputs.commit }}
+          path: release-artifacts
+
+      - name: Unpack and package
+        id: publish
+        run: |
+          mkdir -p release
+          cd release-artifacts
+          unzip -q references.zip -d release/references
+          cp calculadora.db release/
+          cp version.json release/
+          cp licenses.zip release/
+
+          cd release
+          zip -qr ../calculadora.db.zip calculadora.db
+          zip -qr ../references.zip references
+          zip -qr ../licenses.zip licenses.zip
+
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - name: Create release
+        run: |
+          tag="data-${{ needs.resolve.outputs.commit }}"
+          gh release create "$tag" \
+            --title "Data $tag" \
+            --notes "Data published for upstream ${{ needs.resolve.outputs.commit }}." \
+            calculadora.db.zip \
+            references.zip \
+            licenses.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ── 5. Notify the owner when something needs attention ─────────────
+  notify:
+    needs: [resolve, check-existing, build-and-test, release]
+    if: always() && needs.check-existing.outputs.skip == 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+
+      - name: Download artifacts for context
+        if: needs.build-and-test.result != 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: data-${{ needs.resolve.outputs.commit }}
+          path: release-artifacts
+
+      - name: Run notification script
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPSTREAM_COMMIT: ${{ needs.resolve.outputs.commit }}
+          PUBLISHED: ${{ needs.release.outputs.published == 'true' && 'true' || 'false' }}
+          PARITY_PASSED: ${{ needs.build-and-test.result == 'success' && 'true' || 'false' }}
+        run: node scripts/notify-owner.ts
