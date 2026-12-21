@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200, height=630">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1200px;
+      height: 630px;
+      background: #2A1E3B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Newsreader', Georgia, serif;
+      color: #FFFDF8;
+    }
+    .logo {
+      width: 200px;
+      height: 200px;
+      margin-bottom: 40px;
+    }
+    .tagline {
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      opacity: 0.9;
+    }
+    .subtitle {
+      font-size: 22px;
+      font-weight: 400;
+      opacity: 0.7;
+      margin-top: 12px;
+      font-family: system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <!-- Receipt symbol -->
+  <svg class="logo" viewBox="0 0 240 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="
+      M 60 30
+      L 180 30
+      L 196 46
+      L 196 250
+      L 188 258
+      L 180 250
+      L 172 258
+      L 164 250
+      L 156 258
+      L 148 250
+      L 140 258
+      L 132 250
+      L 124 258
+      L 116 250
+      L 108 258
+      L 100 250
+      L 92 258
+      L 84 250
+      L 76 258
+      L 68 250
+      L 60 258
+      L 52 250
+      L 52 46
+      Z
+    " stroke="#FFFDF8" stroke-width="4" stroke-linejoin="miter" fill="none"/>
+    <line x1="60" y1="70" x2="180" y2="70" stroke="#FFFDF8" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="52" y="118" width="136" height="52" fill="#D4FF3A" opacity="0.85"/>
+    <text x="120" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="36" font-weight="700" fill="#171221">R$</text>
+    <line x1="80" y1="190" x2="160" y2="190" stroke="#FFFDF8" stroke-width="2" stroke-dasharray="4 4"/>
+    <line x1="80" y1="210" x2="160" y2="210" stroke="#FFFDF8" stroke-width="2" opacity="0.3"/>
+    <line x1="80" y1="225" x2="140" y2="225" stroke="#FFFDF8" stroke-width="2" opacity="0.3"/>
+  </svg>
+
+  <div class="tagline">CalculaNF</div>
+  <div class="subtitle">Calcule seu novo imposto</div>
+</body>
+</html>
