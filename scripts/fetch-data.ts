@@ -9,10 +9,13 @@
 // Otherwise downloads the latest data-* release.
 
 import {
+  copyFileSync,
+  cpSync,
   createWriteStream,
   existsSync,
   mkdirSync,
   readFileSync,
+  readdirSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -41,9 +44,12 @@ function unzip(zipPath: string, destDir: string): void {
   // Remove destination first (ExtractToDirectory fails if files exist).
   rmSync(destDir, { recursive: true, force: true });
   mkdirSync(destDir, { recursive: true });
-  run(
+  const result = run(
     `powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('${zip}', '${dest}')"`
   );
+  if (result.trim()) {
+    console.log("unzip output:", result);
+  }
 }
 
 /** Download a URL to a local file using fetch + stream. */
@@ -125,10 +131,15 @@ try {
   const dataDir = join(process.cwd(), "data");
   mkdirSync(dataDir, { recursive: true });
 
-  // Extract calculadora.db.
+  // Extract calculadora.db (to a temp dir, then move).
   const dbZip = join(tmpDir, "calculadora.db.zip");
   if (existsSync(dbZip)) {
-    unzip(dbZip, dataDir);
+    const dbExtract = join(tmpDir, "extract-db");
+    unzip(dbZip, dbExtract);
+    for (const f of readdirSync(dbExtract)) {
+      copyFileSync(join(dbExtract, f), join(dataDir, f));
+    }
+    rmSync(dbExtract, { recursive: true, force: true });
     console.log("Extracted calculadora.db");
   }
 
@@ -139,21 +150,38 @@ try {
     console.log("Extracted version.json");
   }
 
-  // Extract references.
+  // Extract references (to a temp dir, then move, flattening one level).
   const refsZip = join(tmpDir, "references.zip");
   if (existsSync(refsZip)) {
-    const refsDir = join(dataDir, "references");
-    if (existsSync(refsDir)) rmSync(refsDir, { recursive: true, force: true });
-    unzip(refsZip, dataDir);
+    const refsExtract = join(tmpDir, "extract-refs");
+    unzip(refsZip, refsExtract);
+    const refsDest = join(dataDir, "references");
+    if (existsSync(refsDest)) rmSync(refsDest, { recursive: true, force: true });
+    mkdirSync(refsDest, { recursive: true });
+    // The zip may contain a top-level "references/" dir; flatten it.
+    const entries = readdirSync(refsExtract);
+    const sourceDir =
+      entries.length === 1 && readdirSync(join(refsExtract, entries[0])).length > 0
+        ? join(refsExtract, entries[0])
+        : refsExtract;
+    for (const f of readdirSync(sourceDir)) {
+      cpSync(join(sourceDir, f), join(refsDest, f), { recursive: true });
+    }
+    rmSync(refsExtract, { recursive: true, force: true });
     console.log("Extracted references");
   }
 
-  // Extract licenses.
+  // Extract licenses (to a temp dir, then move).
   const licZip = join(tmpDir, "licenses.zip");
   if (existsSync(licZip)) {
-    const licDir = join(dataDir, "LICENSES");
-    if (existsSync(licDir)) rmSync(licDir, { recursive: true, force: true });
-    unzip(licZip, dataDir);
+    const licExtract = join(tmpDir, "extract-lic");
+    unzip(licZip, licExtract);
+    const licDest = join(dataDir, "LICENSES");
+    if (existsSync(licDest)) rmSync(licDest, { recursive: true, force: true });
+    for (const f of readdirSync(licExtract)) {
+      cpSync(join(licExtract, f), join(licDest, f), { recursive: true });
+    }
+    rmSync(licExtract, { recursive: true, force: true });
     console.log("Extracted licenses");
   }
 
