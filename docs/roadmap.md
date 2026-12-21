@@ -12,7 +12,7 @@ O trabalho é dividido em changes do OpenSpec (schema `casadei`). Cada change pa
 |---|---|---|---|---|
 | 1 | `add-rtc-tax-engine` | Motor de cálculo CBS/IBS/IS no navegador (sql.js + bigdecimal.js) + banco oficial + paridade contra respostas geradas pela API da Receita | — | **concluída** (80/80 tarefas; 7 bloqueadas por dependência externa) |
 | 2 | `add-brand-identity` | Logo, paleta clara/escura, tipografia, tom de voz e guia de marca da CalculaNF | — | **quase concluída** (8 de 9 grupos; 3 tarefas pendentes para o site shell) |
-| 3 | `add-site-shell` | Site publicado com o domínio: páginas pré-renderizadas para SEO, layout responsivo, tema claro/escuro, fundo em parallax, navegação, modo formulário x assistente, compartilhamento, páginas institucionais e formulários | 2 | specs para revisão |
+| 3 | `add-site-shell` | Site publicado com o domínio: páginas pré-renderizadas para SEO, layout responsivo, tema claro/escuro, fundo em parallax, navegação, modo formulário x assistente, compartilhamento, páginas institucionais e formulários | 2 | **specs, design e tasks escritos; 14 issues criadas no GitHub (#24–#37)** |
 | 4 | `add-security-hardening` | Cloudflare grátis na frente do site (HTTPS, DDoS, firewall, limite de requisições), cabeçalhos de segurança, anti-robô nos formulários, varredura de dependências e de código no GitHub | 3 | specs para revisão |
 | 5 | `add-usage-analytics` | Medição anônima de acessos: páginas, origem (país/estado, site de onde veio), aparelho e navegador, perfis e telas mais usados | 3 | specs para revisão |
 | 6 | `add-legacy-vs-new-comparison` | Sistema atual (PIS/COFINS/ICMS/ISS/IPI) x novo (CBS/IBS/IS), com o ano a ano da transição 2026–2033 em gráfico | 1, 3 | specs para revisão |
