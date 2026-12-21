@@ -1,0 +1,62 @@
+/*
+ * CalculaNF — Share buttons styles
+ */
+
+.share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--color-mesa);
+  border-radius: 0;
+  background-color: var(--color-papel);
+  cursor: pointer;
+  font-size: var(--size-md);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  clip-path: var(--cut-chip-tl);
+}
+
+.share-btn:hover,
+.share-btn:focus-visible {
+  background-color: var(--color-mesa);
+  border-color: var(--color-terracota);
+}
+
+.share-cnpj-optout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: var(--color-mesa);
+  border: 1px solid var(--color-mesa);
+  margin-top: var(--space-sm);
+}
+
+.share-cnpj-optout label {
+  font-size: var(--size-sm);
+  cursor: pointer;
+}
+
+.share-cnpj-optout button {
+  font-family: var(--font-ui);
+  font-size: var(--size-sm);
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--color-terracota);
+  background-color: var(--color-terracota);
+  color: var(--color-papel);
+  cursor: pointer;
+}
+
+.share-cancel {
+  background-color: transparent !important;
+  color: var(--color-ameixa) !important;
+  border-color: var(--color-mesa) !important;
+}

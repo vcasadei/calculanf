@@ -1,0 +1,77 @@
+/*
+ * CalculaNF — Print styles for result pages
+ *
+ * Optimized for A4 paper. Includes result, calculation steps,
+ * legal basis, and branding.
+ */
+
+@media print {
+  /* Hide non-essential elements */
+  .nav,
+  .footer,
+  .parallax,
+  .theme-toggle,
+  .share-buttons,
+  .cta-button {
+    display: none !important;
+  }
+
+  /* Reset body for print */
+  body {
+    background: white;
+    color: black;
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  /* Main content takes full width */
+  .main-content {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  /* Ensure links show their URL */
+  a::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
+    color: #666;
+  }
+
+  /* Don't show links for internal navigation */
+  a[href^="/"]::after,
+  a[href^="#"]::after {
+    content: '';
+  }
+
+  /* Result section styling */
+  .result-section {
+    page-break-inside: avoid;
+    margin-bottom: 1.5cm;
+  }
+
+  /* Legal basis section */
+  .legal-section {
+    page-break-inside: avoid;
+  }
+
+  /* Footer branding */
+  .print-footer {
+    display: block !important;
+    margin-top: 2cm;
+    padding-top: 0.5cm;
+    border-top: 1px solid #ccc;
+    text-align: center;
+    font-size: 9pt;
+    color: #666;
+  }
+
+  /* Show print footer */
+  .print-footer {
+    display: block !important;
+  }
+}
+
+/* Print footer (hidden by default, shown in print) */
+.print-footer {
+  display: none;
+}

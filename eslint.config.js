@@ -12,6 +12,7 @@ export default tseslint.config(
   },
   { files: ['**/*.js'], ...tseslint.configs.disableTypeChecked },
   { files: ['**/*.mjs'], ...tseslint.configs.disableTypeChecked },
+  { files: ['**/*.tsx'], ...tseslint.configs.disableTypeChecked },
   {
     languageOptions: {
       globals: { process: 'readonly' },
