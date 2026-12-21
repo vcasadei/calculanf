@@ -9,37 +9,37 @@
 
 ## 2. Layout, navigation, and theme (#26)
 
-- [ ] 2.1 Create `src/layouts/BaseLayout.astro`: HTML shell with `<head>` (charset, viewport, tokens.css, fonts.css, favicon links, default OG tags), `<header>` with navigation, `<main>`, `<footer>` with institutional links; verify all pages use this layout
-- [ ] 2.2 Create `src/components/Navigation.astro`: responsive top nav with links to all pages; hamburger menu on mobile; verify the menu opens/closes with keyboard and mouse
-- [ ] 2.3 Create `src/components/Footer.astro`: institutional links (Sobre, Termos de Uso, Privacidade, Cookies, Licenças, Contato) and brand wordmark; verify all pages include the footer
-- [ ] 2.4 Create `src/components/ThemeToggle.tsx`: Preact component that toggles `data-theme` on `<html>` and persists in `localStorage`; verify the toggle works and survives page reload
-- [ ] 2.5 Create `src/styles/layout.css`: base styles for the layout grid, max-width 1200 px centered content, responsive breakpoints at 768 px and 1024 px; verify CLS stays under 0.05
+- [x] 2.1 Create `src/layouts/BaseLayout.astro`: HTML shell with `<head>` (charset, viewport, tokens.css, fonts.css, favicon links, default OG tags), `<header>` with navigation, `<main>`, `<footer>` with institutional links; verify all pages use this layout
+- [x] 2.2 Create `src/components/Navigation.astro`: responsive top nav with links to all pages; hamburger menu on mobile; verify the menu opens/closes with keyboard and mouse
+- [x] 2.3 Create `src/components/Footer.astro`: institutional links (Sobre, Termos de Uso, Privacidade, Cookies, Licenças, Contato) and brand wordmark; verify all pages include the footer
+- [x] 2.4 Create `src/components/ThemeToggle.tsx`: Preact component that toggles `data-theme` on `<html>` and persists in `localStorage`; verify the toggle works and survives page reload
+- [x] 2.5 Create `src/styles/layout.css`: base styles for the layout grid, max-width 1200 px centered content, responsive breakpoints at 768 px and 1024 px; verify CLS stays under 0.05
 
 ## 3. Parallax background integration (#27)
 
-- [ ] 3.1 Import `generateParallaxHTML` from `src/engine/parallax.ts` into the base layout and render the parallax container as the first child of `<main>`; verify symbols render in all three depth layers
-- [ ] 3.2 Import `src/styles/parallax.css` in the base layout; verify `prefers-reduced-motion` disables parallax movement and `@media print` hides it
-- [ ] 3.3 Verify the parallax does not interfere with text readability (symbols are behind content with `z-index: 0` and `pointer-events: none`)
+- [x] 3.1 Import `generateParallaxHTML` from `src/engine/parallax.ts` into the base layout and render the parallax container as the first child of `<main>`; verify symbols render in all three depth layers
+- [x] 3.2 Import `src/styles/parallax.css` in the base layout; verify `prefers-reduced-motion` disables parallax movement and `@media print` hides it
+- [x] 3.3 Verify the parallax does not interfere with text readability (symbols are behind content with `z-index: 0` and `pointer-events: none`)
 
 ## 4. Home page (#28)
 
-- [ ] 4.1 Create `src/pages/index.astro`: headline "CalculaNF — Calculadora da Reforma Tributária", subtitle "Calcule seu novo imposto", CTA button "Calcular" linking to the simulator; verify the page has unique `<title>` and `<meta description>`
-- [ ] 4.2 Add JSON-LD structured data (`WebApplication`) to the home page `<head>`; verify it passes Google's structured data test
-- [ ] 4.3 Add Open Graph and Twitter meta tags specific to the home page; verify the OG image URL is absolute
+- [x] 4.1 Create `src/pages/index.astro`: headline "CalculaNF — Calculadora da Reforma Tributária", subtitle "Calcule seu novo imposto", CTA button "Calcular" linking to the simulator; verify the page has unique `<title>` and `<meta description>`
+- [x] 4.2 Add JSON-LD structured data (`WebApplication`) to the home page `<head>`; verify it passes Google's structured data test
+- [x] 4.3 Add Open Graph and Twitter meta tags specific to the home page; verify the OG image URL is absolute
 
 ## 5. Simulator pages (coming soon) (#29)
 
-- [ ] 5.1 Create `src/pages/simulador-pme.astro`: "coming soon" page for the small-business simulator with a brief description and estimated release quarter; verify it links back to the home page
-- [ ] 5.2 Create `src/pages/simulador-empresa.astro`: "coming soon" page for the company simulator; verify
-- [ ] 5.3 Create `src/pages/calculadora-itens.astro`: "coming soon" page for the item calculator; verify
-- [ ] 5.4 Create `src/pages/comparativo.astro`: "coming soon" page for the legacy-vs-new comparison tool; verify
+- [x] 5.1 Create `src/pages/simulador-pme.astro`: "coming soon" page for the small-business simulator with a brief description and estimated release quarter; verify it links back to the home page
+- [x] 5.2 Create `src/pages/simulador-empresa.astro`: "coming soon" page for the company simulator; verify
+- [x] 5.3 Create `src/pages/calculadora-itens.astro`: "coming soon" page for the item calculator; verify
+- [x] 5.4 Create `src/pages/comparativo.astro`: "coming soon" page for the legacy-vs-new comparison tool; verify
 
 ## 6. Guides and glossary (#30)
 
-- [ ] 6.1 Create `src/content/guides/` directory with one `.md` file per guide (e.g., `reforma-tributaria.md`, `como-usar-a-calculadora.md`); verify Astro content collections render them
+- [x] 6.1 Create `src/content/guides/` directory with one `.md` file per guide (e.g., `reforma-tributaria.md`, `como-usar-a-calculadora.md`); verify Astro content collections render them
 - [ ] 6.2 Create `src/pages/guia/[slug].astro`: dynamic page for each guide, rendered from the content collection; verify navigation from the home page works
-- [ ] 6.3 Create `src/content/glossary/` directory with glossary entries as `.md` files (e.g., `ibs.md`, `cbs.md`, `ist.md`, `regime-perg`; verify content collections render them
-- [ ] 6.4 Create `src/pages/glossario.astro`: searchable glossary listing all entries; verify the search box filters entries in real time (client-side Preact component)
+- [x] 6.3 Create `src/content/glossary/` directory with glossary entries as `.md` files (e.g., `ibs.md`, `cbs.md`, `ist.md`, `regime-perg`; verify content collections render them
+- [x] 6.4 Create `src/pages/glossario.astro`: searchable glossary listing all entries; verify the search box filters entries in real time (client-side Preact component)
 - [ ] 6.5 Create `src/pages/glossario/[slug].astro`: dynamic page for each glossary entry; verify links in help text navigate to the correct entry
 
 ## 7. Result sharing components (#31)
@@ -64,12 +64,12 @@
 
 ## 9. Institutional pages (#33)
 
-- [ ] 9.1 Create `src/pages/sobre.astro`: project description, mission, and limitations; verify it links to the engine version and database version
-- [ ] 9.2 Create `src/pages/termos.astro`: terms of use stating the educational nature of the content; verify
-- [ ] 9.3 Create `src/pages/privacidade.astro`: privacy policy confirming no simulation data is collected, form message retention (12 months), and cookie usage; verify
-- [ ] 9.4 Create `src/pages/cookies.astro`: cookie policy describing theme preference cookie and any analytics cookies; verify
-- [ ] 9.5 Create `src/pages/licencas.astro`: licenses for all third-party dependencies (software and fonts); verify each license includes a link to the full text
-- [ ] 9.6 Create `src/pages/contato.astro`: contact information and the contact form (links to task group 10); verify
+- [x] 9.1 Create `src/pages/sobre.astro`: project description, mission, and limitations; verify it links to the engine version and database version
+- [x] 9.2 Create `src/pages/termos.astro`: terms of use stating the educational nature of the content; verify
+- [x] 9.3 Create `src/pages/privacidade.astro`: privacy policy confirming no simulation data is collected, form message retention (12 months), and cookie usage; verify
+- [x] 9.4 Create `src/pages/cookies.astro`: cookie policy describing theme preference cookie and any analytics cookies; verify
+- [x] 9.5 Create `src/pages/licencas.astro`: licenses for all third-party dependencies (software and fonts); verify each license includes a link to the full text
+- [x] 9.6 Create `src/pages/contato.astro`: contact information and the contact form (links to task group 10); verify
 
 ## 10. Contact forms (Cloudflare Worker) (#34)
 
