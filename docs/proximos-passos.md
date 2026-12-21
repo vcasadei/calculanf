@@ -27,10 +27,10 @@ seções 9, 10 e 11 do [`design.md`](../openspec/changes/add-rtc-tax-engine/desi
 
 | Tarefa | O que fazer | Bloqueio |
 | --- | --- | --- |
-| **9.1** | Criar `.github/workflows/refresh.yml`. Roda por cron diário e também manualmente. Passos: (1) ler o commit mais novo do upstream; (2) parar se a release `data-<commit-12>` já existe; (3) chamar `references.yml` (`workflow_call`, input `commit`) e os testes; (4) só se tudo passar, criar a release com `calculadora.db`, `version.json`, `references.zip` e `licenses.zip` | — |
-| 9.2 | `contents: write` só no job da release, `issues: write` só no job de aviso | — |
+| **9.1** | Criar `.github/workflows/refresh.yml`. Roda por cron diário e também manualmente. Passos: (1) ler o commit mais novo do upstream; (2) parar se a release `data-<commit-12>` já existe; (3) chamar `references.yml` (`workflow_call`, input `commit`) e os testes; (4) só se tudo passar, criar a release com `calculadora.db`, `version.json`, `references.zip` e `licenses.zip` | ✅ Feito |
+| 9.2 | `contents: write` só no job da release, `issues: write` só no job de aviso | ✅ Feito |
 | 9.3 a 9.5 | Cenários: mesmo commit duas vezes, commit novo que passa, commit novo que falha na paridade | Precisa do workflow na `main` |
-| **9.6** | `scripts/notify-owner.ts` com testes. Monta o texto da issue: o que houve, commit, o que foi ou não publicado, fixtures e campos que falharam, e arquivos Java portados que mudaram (cruzando com `scripts/ported-files.json`). Abre a issue com o label `atualizacao-receita`, atribuída ao dono, só se não houver issue aberta para o mesmo commit. Numa publicação bem-sucedida, comenta e fecha as issues abertas com esse label | — |
+| **9.6** | `scripts/notify-owner.ts` com testes. Monta o texto da issue: o que houve, commit, o que foi ou não publicado, fixtures e campos que falharam, e arquivos Java portados que mudaram (cruzando com `scripts/ported-files.json`). Abre a issue com o label `atualizacao-receita`, atribuída ao dono, só se não houver issue aberta para o mesmo commit. Numa publicação bem-sucedida, comenta e fecha as issues abertas com esse label | ✅ Feito |
 | 9.7 a 9.10 | Cenários do aviso: falha, código portado alterado, falha repetida sem nova issue, problema resolvido | 9.6; os de workflow precisam da `main` |
 | 9.11 | Documentar a atualização e os avisos em `docs/dados-oficiais.md`, incluindo a configuração de e-mail do GitHub que o dono deve manter ligada | Conferir que uma issue de teste chega ao e-mail |
 | **8.3** | Criar `scripts/fetch-data.ts`. O script `data:fetch` já está no `package.json`, mas o arquivo **não existe**. Ele baixa a última release `data-*` com o token do `gh` e extrai o conteúdo para `data/` | Precisa da primeira release (9.1) |
