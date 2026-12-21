@@ -9,17 +9,26 @@
     "node": ">=26"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "astro": "astro",
+    "build": "tsc -p tsconfig.build.json && astro build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "data:build": "node scripts/build-db.ts",
     "data:fetch": "node scripts/fetch-data.ts",
-    "ported:update": "node scripts/update-ported-files.ts"
+    "ported:update": "node scripts/update-ported-files.ts",
+    "dev": "astro dev"
   },
   "dependencies": {
+    "@astrojs/preact": "^6.1.7",
+    "@astrojs/sitemap": "^3.7.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.5.2",
     "bigdecimal.js": "1.7.2",
+    "preact": "^11.3.0",
+    "preact-render-to-string": "^6.8.4",
     "sql.js": "1.17.0"
   },
   "devDependencies": {
