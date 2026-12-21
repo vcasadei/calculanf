@@ -2,10 +2,10 @@
 
 ## 1. Astro project scaffold (#25)
 
-- [ ] 1.1 Initialize Astro project in the repo root (replace the current Vite setup for the site shell; keep the engine untouched); verify `npm run dev` starts a dev server on port 4321
-- [ ] 1.2 Configure `astro.config.mjs` with the site URL (`calculanf.com.br`), output `static`, and integrations: `@astrojs/preact`, `@astrojs/sitemap`
-- [ ] 1.3 Create `src/env.d.ts` with TypeScript types for Astro content collections; verify typecheck passes
-- [ ] 1.4 Add `.env.example` with `PUBLIC_SITE_URL=calculanf.com.br`; verify the real `.env` is gitignored
+- [x] 1.1 Initialize Astro project in the repo root (replace the current Vite setup for the site shell; keep the engine untouched); verify `npm run dev` starts a dev server on port 4321
+- [x] 1.2 Configure `astro.config.mjs` with the site URL (`calculanf.com.br`), output `static`, and integrations: `@astrojs/preact`, `@astrojs/sitemap`
+- [x] 1.3 Create `src/env.d.ts` with TypeScript types for Astro content collections; verify typecheck passes
+- [x] 1.4 Add `.env.example` with `PUBLIC_SITE_URL=calculanf.com.br`; verify the real `.env` is gitignored
 
 ## 2. Layout, navigation, and theme (#26)
 
