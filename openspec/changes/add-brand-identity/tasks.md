@@ -10,8 +10,8 @@
 
 ## 2. Favicon and App Icons (#18)
 
-- [ ] 2.1 Generate `public/favicon.svg` (from the simplified symbol) and `public/favicon-32x32.png` + `public/favicon-16x16.png`; verify the HTML `<link>` tags point to them
-- [ ] 2.2 Generate `public/apple-touch-icon.png` (180×180) and `public/icon-192.png` + `public/icon-512.png`; verify the `<meta>` tags for PWA icons are correct
+- [x] 2.1 Generate `public/favicon.svg` (from the simplified symbol) and `public/favicon-32x32.png` + `public/favicon-16x16.png`; verify the HTML `<link>` tags point to them
+- [x] 2.2 Generate `public/apple-touch-icon.png` (180×180) and `public/icon-192.png` + `public/icon-512.png`; verify the `<meta>` tags for PWA icons are correct
 - [ ] 2.3 Create `public/manifest.json` with name, short_name, description, theme_color (`#2A1E3B`), background_color (`#FFFDF8`), display (`standalone`), and the icon entries; verify it passes the lighthouse PWA audit criteria
 
 ## 3. Social Sharing Image (#19)

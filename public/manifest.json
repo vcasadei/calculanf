@@ -1,0 +1,38 @@
+{
+  "name": "CalculaNF — Calculadora da Reforma Tributária",
+  "short_name": "CalculaNF",
+  "description": "Calculadora da reforma tributária do consumo. Sem cadastro, sem coleta de dados.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#2A1E3B",
+  "background_color": "#FFFDF8",
+  "orientation": "any",
+  "categories": ["finance", "utilities"],
+  "icons": [
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
