@@ -84,24 +84,24 @@
 
 ## 11. SEO and metadata (#35)
 
-- [ ] 11.1 Create `public/sitemap.xml` (static, generated at build time by Astro's sitemap integration); verify it lists all public pages with `<lastmod>` dates
-- [ ] 11.2 Create `public/robots.txt` with `User-agent: *\nAllow: /`; verify
-- [ ] 11.3 Ensure every page has a unique `<title>` (max 60 chars) and `<meta name="description">` (max 160 chars); verify with a build-time check
-- [ ] 11.4 Ensure every page includes Open Graph and Twitter meta tags; verify the OG image is absolute
+- [x] 11.1 Create `public/sitemap.xml` (static, generated at build time by Astro's sitemap integration); verify it lists all public pages with `<lastmod>` dates
+- [x] 11.2 Create `public/robots.txt` with `User-agent: *\nAllow: /`; verify
+- [x] 11.3 Ensure every page has a unique `<title>` (max 60 chars) and `<meta name="description">` (max 160 chars); verify with a build-time check
+- [x] 11.4 Ensure every page includes Open Graph and Twitter meta tags; verify the OG image is absolute
 - [ ] 11.5 Verify Core Web Vitals targets on mobile (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1) using Lighthouse CI or manual testing
 
 ## 12. Accessibility (#36)
 
 - [ ] 12.1 Run `axe-core` automated accessibility checks on all pages; verify no WCAG 2.1 AA violations (contrast, keyboard navigation, heading hierarchy, accessible names); verify no contrast violations
 - [ ] 12.2 Verify all interactive elements are keyboard-navigable (tab order, focus visible, escape closes menus); verify
-- [ ] 12.3 Verify semantic HTML structure: proper `<header>`, `<nav>`, `<main>`, `<footer>`, heading hierarchy (h1 → h2 → h3); verify
+- [x] 12.3 Verify semantic HTML structure: proper `<header>`, `<nav>`, `<main>`, `<footer>`, heading hierarchy (h1 → h2 → h3); verified by built HTML tests
 
 ## 13. Quality Gates (#37)
 
-- [ ] 13.1 Build compiles cleanly: `npm run build`
-- [ ] 13.2 Linter passes: `npm run lint`
-- [ ] 13.3 Strict type checking passes: `npm run typecheck`
-- [ ] 13.4 Coverage threshold is maintained or raised: `npm run test:coverage`
+- [x] 13.1 Build compiles cleanly: `npm run build`
+- [x] 13.2 Linter passes: `npm run lint`
+- [x] 13.3 Strict type checking passes: `npm run typecheck`
+- [x] 13.4 Coverage threshold is maintained or raised: `npm run test:coverage`
 - [ ] 13.5 Verify the site renders correctly in Chrome, Firefox, and Safari (manual check on desktop and mobile)
 - [ ] 13.6 Verify the dark theme matches the brand guide (visual comparison against `docs/brand/v2/V2-Celular.dc.html`)
-- [ ] 13.7 Verify fonts load without FOIT/FOUT (using `font-display: swap`)
+- [x] 13.7 Verify fonts load without FOIT/FOUT (using `font-display: swap`)
