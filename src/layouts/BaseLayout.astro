@@ -65,7 +65,7 @@ const parallaxHTML = renderParallaxHTML(generateParallaxSymbols(42));
     {props.headSlots?.()}
   </head>
   <body>
-    {parallaxHTML}
+    <div set:html={parallaxHTML}></div>
 
     <header class="nav" role="banner">
       <nav class="nav__inner" aria-label="Navegação principal">
@@ -109,7 +109,7 @@ const parallaxHTML = renderParallaxHTML(generateParallaxSymbols(42));
     </header>
 
     <main class="main-content" role="main">
-      {props.children}
+      <slot />
     </main>
 
     <footer class="footer" role="contentinfo">
