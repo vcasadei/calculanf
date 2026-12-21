@@ -6,7 +6,7 @@ Estado em 21/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 
 | Item | Estado |
 | --- | --- |
-| Change em andamento | `add-rtc-tax-engine` (63 de 80 tarefas feitas) |
+| Change em andamento | `add-rtc-tax-engine` (71 de 80 tarefas feitas) |
 | Branch | `feat/3-rtc-tax-engine`, tudo enviado ao GitHub, nada pendente localmente |
 | PR | [#15](https://github.com/vcasadei/calculanf/pull/15) **mergeado na `main`** |
 | Paridade | 553/553 respostas iguais às da API oficial |
@@ -36,7 +36,7 @@ seções 9, 10 e 11 do [`design.md`](../openspec/changes/add-rtc-tax-engine/desi
 | 9.11 | Documentar a atualização e os avisos em `docs/dados-oficiais.md`, incluindo a configuração de e-mail do GitHub que o dono deve manter ligada | Conferir que uma issue de teste chega ao e-mail |
 | **8.3** | Criar `scripts/fetch-data.ts`. O script `data:fetch` já está no `package.json`, mas o arquivo **não existe**. Ele baixa a última release `data-*` com o token do `gh` e extrai o conteúdo para `data/` | ✅ Feito |
 | 3.8 | Cenário "API oficial não sobe": rodar `references.yml` manualmente com `fail_api_start: true`; o job deve falhar sem enviar nada | Precisa de push upstream |
-| 11.1 a 11.4 | Verificações finais. Hoje todas passam: marcar ao fim | — |
+| 11.1 a 11.4 | Verificações finais. Todas passaram: ✅ build, ✅ lint, ✅ typecheck, ✅ 807 testes com 96.8% stmts / 91.5% branches | — |
 | 11.5 | O refresh rodou verde na `main` e a release existe (`gh release list --limit 1`) | ✅ Feito |
 
 ### Ordem sugerida

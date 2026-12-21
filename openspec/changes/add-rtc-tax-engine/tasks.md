@@ -107,8 +107,8 @@
 
 ## 11. Quality gates (#14)
 
-- [ ] 11.1 Build compiles cleanly: `npm run build`
-- [ ] 11.2 Linter passes: `npm run lint`
-- [ ] 11.3 Strict type checking passes: `npm run typecheck`
-- [ ] 11.4 Unit and parity tests pass and coverage of `src/engine/` and `src/data/` is at least 90% of lines and branches: `npm run test:coverage`
-- [ ] 11.5 The refresh workflow ran green at least once on `main` and the latest data release exists: `gh release list --limit 1`
+- [x] 11.1 Build compiles cleanly: `npm run build`
+- [x] 11.2 Linter passes: `npm run lint`
+- [x] 11.3 Strict type checking passes: `npm run typecheck`
+- [x] 11.4 Unit and parity tests pass and coverage of `src/engine/` and `src/data/` is at least 90% of lines and branches: `npm run test:coverage`
+- [x] 11.5 The refresh workflow ran green at least once on `main` and the latest data release exists: `gh release list --limit 1`
