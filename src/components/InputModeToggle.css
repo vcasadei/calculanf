@@ -1,0 +1,43 @@
+/*
+ * CalculaNF — Input mode toggle styles
+ */
+
+.input-mode-toggle {
+  display: flex;
+  gap: 0;
+  border: 2px solid var(--color-mesa);
+  margin-bottom: var(--space-lg);
+}
+
+.mode-btn {
+  font-family: var(--font-ui);
+  font-size: var(--size-sm);
+  font-weight: var(--weight-medium);
+  padding: var(--space-sm) var(--space-lg);
+  border: none;
+  background-color: var(--color-papel);
+  color: var(--color-ameixa);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  flex: 1;
+  text-align: center;
+}
+
+.mode-btn:first-child {
+  border-right: 1px solid var(--color-mesa);
+}
+
+.mode-btn:hover,
+.mode-btn:focus-visible {
+  background-color: var(--color-mesa);
+}
+
+.mode-btn--active {
+  background-color: var(--color-terracota);
+  color: var(--color-papel);
+}
+
+.mode-btn--active:hover,
+.mode-btn--active:focus-visible {
+  background-color: var(--color-coral);
+}

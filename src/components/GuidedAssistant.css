@@ -1,0 +1,100 @@
+/*
+ * CalculaNF — Guided assistant styles
+ */
+
+.guided-assistant {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.guided-progress {
+  margin-bottom: var(--space-lg);
+}
+
+.guided-progress-label {
+  font-family: var(--font-ui);
+  font-size: var(--size-xs);
+  color: var(--color-ameixa);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.guided-progress-bar {
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-mesa);
+  overflow: hidden;
+}
+
+.guided-progress-fill {
+  height: 100%;
+  background-color: var(--color-terracota);
+  transition: width 0.3s ease;
+}
+
+.guided-assistant h3 {
+  font-size: var(--size-base);
+  margin-bottom: var(--space-sm);
+  color: var(--color-ameixa);
+}
+
+.guided-help {
+  font-size: var(--size-sm);
+  color: var(--color-ameixa);
+  opacity: 0.7;
+  margin-bottom: var(--space-md);
+}
+
+.guided-assistant input,
+.guided-assistant select {
+  width: 100%;
+  height: var(--field-height);
+  padding: 0 var(--space-md);
+  border: var(--field-border) solid var(--color-mesa);
+  background-color: var(--color-papel);
+  color: var(--color-ameixa);
+  font-family: var(--font-ui);
+  font-size: var(--size-base);
+  margin-bottom: var(--space-lg);
+}
+
+.guided-assistant input:focus,
+.guided-assistant select:focus {
+  border-color: var(--color-terracota);
+  outline: none;
+}
+
+.guided-actions {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.guided-btn {
+  font-family: var(--font-ui);
+  font-size: var(--size-sm);
+  font-weight: var(--weight-medium);
+  padding: var(--space-sm) var(--space-lg);
+  border: 2px solid var(--color-terracota);
+  background-color: var(--color-terracota);
+  color: var(--color-papel);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  flex: 1;
+  text-align: center;
+}
+
+.guided-btn:hover:not(:disabled),
+.guided-btn:focus-visible:not(:disabled) {
+  background-color: var(--color-coral);
+  border-color: var(--color-coral);
+}
+
+.guided-btn--prev {
+  background-color: var(--color-papel);
+  color: var(--color-terracota);
+}
+
+.guided-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

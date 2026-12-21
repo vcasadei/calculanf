@@ -1,0 +1,97 @@
+/*
+ * CalculaNF — Form field styles
+ */
+
+.form-field {
+  margin-bottom: var(--space-lg);
+  position: relative;
+}
+
+.form-field-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.form-field-header label {
+  font-family: var(--font-ui);
+  font-size: var(--size-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-ameixa);
+  flex: 1;
+}
+
+.help-icon {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-mesa);
+  border-radius: 50%;
+  background-color: var(--color-mesa);
+  color: var(--color-ameixa);
+  cursor: pointer;
+  font-size: var(--size-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+  padding: 0;
+}
+
+.help-icon:hover,
+.help-icon:focus-visible {
+  background-color: var(--color-terracota);
+  color: var(--color-papel);
+  border-color: var(--color-terracota);
+}
+
+.help-tooltip {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--color-ameixa);
+  color: var(--color-papel);
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--size-xs);
+  line-height: 1.4;
+  z-index: 10;
+  margin-top: var(--space-xs);
+  max-width: 300px;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  height: var(--field-height);
+  padding: 0 var(--space-md);
+  border: var(--field-border) solid var(--color-mesa);
+  background-color: var(--color-papel);
+  color: var(--color-ameixa);
+  font-family: var(--font-ui);
+  font-size: var(--size-base);
+  transition: border-color 0.2s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: var(--color-terracota);
+  outline: none;
+}
+
+.dont-know-btn {
+  font-family: var(--font-ui);
+  font-size: var(--size-xs);
+  color: var(--color-terracota);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-xs) 0;
+  margin-top: var(--space-xs);
+  text-decoration: underline;
+}
+
+.dont-know-btn:hover,
+.dont-know-btn:focus-visible {
+  color: var(--color-coral);
+}
