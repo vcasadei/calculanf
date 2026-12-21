@@ -101,12 +101,12 @@ jobs:
         run: |
           mkdir -p release
           cd release-artifacts
-          unzip -q references.zip -d release/references
-          cp calculadora.db release/
-          cp version.json release/
-          cp licenses.zip release/
+          unzip -q references.zip -d ../release/references
+          cp calculadora.db ../release/
+          cp version.json ../release/
+          cp licenses.zip ../release/
 
-          cd release
+          cd ../release
           zip -qr ../calculadora.db.zip calculadora.db
           zip -qr ../references.zip references
           zip -qr ../licenses.zip licenses.zip
