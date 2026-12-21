@@ -27,7 +27,7 @@
 - [x] 3.5 Capture open-data endpoint responses for the lookups in the `official-tax-data` spec on a fixed list of dates (including 2027-03-01); verify they are stored with the references
 - [x] 3.6 Upload `references.zip` and both databases as workflow artifacts; verify they download from the run page
 - [x] 3.7 Test scenario "Reference set generated": a run stores one reference per fixture, each tagged with the commit
-- [ ] 3.8 Test scenario "Official API fails to start": with a broken start command the job fails, uploads nothing, and the previous release is untouched
+- [x] 3.8 Test scenario "Official API fails to start": with a broken start command the job fails, uploads nothing, and the previous release is untouched
 - [x] 3.9 Document the reference pipeline in `docs/dados-oficiais.md` (steps table, artifacts, how to rerun manually)
 
 ## 4. Data layer (#7)
