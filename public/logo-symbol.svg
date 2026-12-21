@@ -1,0 +1,35 @@
+<!--
+  CalculaNF — Símbolo simplificado (para favicon e ícone de app)
+  Versão clara: usar com fundo escuro.
+  Versão escura: usar com fundo claro.
+  Estático, sem dependência de fonte.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Receipt outline -->
+  <path d="
+    M 12 8
+    L 52 8
+    L 56 12
+    L 56 52
+    L 52 56
+    L 48 52
+    L 44 56
+    L 40 52
+    L 36 56
+    L 32 52
+    L 28 56
+    L 24 52
+    L 20 56
+    L 16 52
+    L 12 56
+    L 8 52
+    L 8 12
+    Z
+  " stroke="currentColor" stroke-width="3" stroke-linejoin="miter"/>
+
+  <!-- Lime highlight bar -->
+  <rect x="16" y="24" width="32" height="16" fill="#D4FF3A" opacity="0.9"/>
+
+  <!-- R$ text -->
+  <text x="32" y="37" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#171221">R$</text>
+</svg>

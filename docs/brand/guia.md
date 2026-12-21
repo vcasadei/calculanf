@@ -14,12 +14,33 @@ Três regras:
 
 ## Logo e assinatura
 
-- **Símbolo:** o recibo vazado (contorno), com "R$" sobre uma faixa lima de marca-texto e um pontilhado embaixo. Funciona sozinho como ícone do app, favicon e avatar.
-- **Assinatura:** símbolo + "Calcula" em Newsreader 500 + "NF" em Newsreader 700, sem itálico.
+### Arquivos
+
+| Arquivo | Uso |
+|---|---|
+| [`public/logo.svg`](../public/logo.svg) | Símbolo puro (240×320). Usar em áreas grandes onde o símbolo é o foco. |
+| [`public/logo-wordmark.svg`](../public/logo-wordmark.svg) | Wordmark claro. Fundo claro (papel `#FFFDF8` ou mesa `#F4EEE8`). |
+| [`public/logo-wordmark-dark.svg`](../public/logo-wordmark-dark.svg) | Wordmark escuro. Fundo escuro (preto `#000000` ou cartão-noite `#1C1727`). |
+| [`public/logo-symbol.svg`](../public/logo-symbol.svg) | Símbolo simplificado (64×64 viewBox). Favicon, ícone de app, avatar. |
+
+### Regras de uso
+
+- **Espaço livre:** manter um espaço mínimo igual à altura do "NF" ao redor de todo o logo. Nada pode entrar nesse espaço.
+- **Tamanho mínimo:** 24 px de altura para o wordmark; 16×16 px para o símbolo puro.
+- **Fundo:** nunca sobre cores que confundam o contorno do recibo. Usar apenas papel, mesa, preto ou cartão-noite.
+- **Nunca:** distorcer (esticar ou comprimir), mudar as cores, adicionar sombra ou contorno externo, girar, ou usar sobre fotos sem contraste suficiente.
+- **Sempre:** manter as proporções originais e as cores documentadas nesta página.
+
+### Símbolo
+
+O recibo vazado (contorno), com "R$" sobre uma faixa lima de marca-texto e um pontilhado embaixo. Funciona sozinho como ícone do app, favicon e avatar.
+
+### Assinatura
+
+Símbolo + "Calcula" em Newsreader 500 + "NF" em Newsreader 700, sem itálico.
   - Claro: tinta ameixa `#2A1E3B`, "NF" em terracota `#B8432A`.
   - Escuro: tinta `#F3EEF8`, "NF" em coral claro `#FF7A57`. O terracota tem pouco contraste no preto.
 - **Subtítulo:** frase curta de ação, como "Calcule seu novo imposto".
-- O símbolo final será desenhado em curvas (SVG), sem depender da fonte instalada.
 
 ## Cores
 

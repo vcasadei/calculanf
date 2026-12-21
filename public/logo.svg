@@ -1,0 +1,57 @@
+<!--
+  CalculaNF — Logo símbolo (recibo vazado)
+  Versão clara: usar com fundo escuro ou sobre papel.
+  Versão escura: ver logo-wordmark-dark.svg.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" fill="none">
+  <defs>
+    <!-- Lime highlight for R$ -->
+    <clipPath id="highlight">
+      <rect x="52" y="118" width="136" height="52" rx="0"/>
+    </clipPath>
+  </defs>
+
+  <!-- Receipt outline (filled with paper color on light bg, transparent on dark) -->
+  <path d="
+    M 60 30
+    L 180 30
+    L 196 46
+    L 196 250
+    L 188 258
+    L 180 250
+    L 172 258
+    L 164 250
+    L 156 258
+    L 148 250
+    L 140 258
+    L 132 250
+    L 124 258
+    L 116 250
+    L 108 258
+    L 100 250
+    L 92 258
+    L 84 250
+    L 76 258
+    L 68 250
+    L 60 258
+    L 52 250
+    L 52 46
+    Z
+  " stroke="#2A1E3B" stroke-width="4" stroke-linejoin="miter" fill="none"/>
+
+  <!-- Top perforation line (dashed) -->
+  <line x1="60" y1="70" x2="180" y2="70" stroke="#2A1E3B" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <!-- Lime highlight bar -->
+  <rect x="52" y="118" width="136" height="52" fill="#D4FF3A" opacity="0.85"/>
+
+  <!-- R$ text on lime -->
+  <text x="120" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="36" font-weight="700" fill="#171221">R$</text>
+
+  <!-- Dotted line below R$ -->
+  <line x1="80" y1="190" x2="160" y2="190" stroke="#2A1E3B" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- Small receipt lines (simulating text) -->
+  <line x1="80" y1="210" x2="160" y2="210" stroke="#2A1E3B" stroke-width="2" opacity="0.3"/>
+  <line x1="80" y1="225" x2="140" y2="225" stroke="#2A1E3B" stroke-width="2" opacity="0.3"/>
+</svg>
