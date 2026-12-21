@@ -102,8 +102,8 @@ jobs:
           mkdir -p release
           cd release-artifacts
           unzip -q references.zip -d ../release/references
-          cp calculadora.db ../release/
-          cp version.json ../release/
+          cp data/calculadora.db ../release/
+          cp data/version.json ../release/
           cp licenses.zip ../release/
 
           cd ../release
