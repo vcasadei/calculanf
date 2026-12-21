@@ -45,21 +45,21 @@ const PASTEL_COLORS = [
   "#9FC4F5", // azul
   "#FFE98A", // amarelo
   "#B7EBD2", // verde
-];
+] as const;
 
 /**
  * Characters used as parallax symbols.
  */
-const SYMBOLS = ["R$", "%", "§", "¢", "½", "‰", "№", "=", "÷", "×"];
+const SYMBOLS = ["R$", "%", "§", "¢", "½", "‰", "№", "=", "÷", "×"] as const;
 
 /**
  * Depth layer configurations.
  */
-const LAYERS: Record<0 | 1 | 2, { count: number; sizeRange: [number, number]; opacityRange: [number, number] }> = {
-  0: { count: 18, sizeRange: [14, 22], opacityRange: [0.08, 0.15] },
-  1: { count: 12, sizeRange: [18, 28], opacityRange: [0.10, 0.18] },
-  2: { count: 8, sizeRange: [22, 36], opacityRange: [0.12, 0.22] },
-};
+const LAYERS = {
+  0: { count: 18, sizeRange: [14, 22] as [number, number], opacityRange: [0.08, 0.15] as [number, number] },
+  1: { count: 12, sizeRange: [18, 28] as [number, number], opacityRange: [0.10, 0.18] as [number, number] },
+  2: { count: 8, sizeRange: [22, 36] as [number, number], opacityRange: [0.12, 0.22] as [number, number] },
+} as const;
 
 /**
  * Simple mulberry32 PRNG (seeded).
@@ -86,11 +86,14 @@ export function generateParallaxSymbols(seed: number = 42): ParallaxSymbol[] {
   const rng = createRng(seed);
   const symbols: ParallaxSymbol[] = [];
 
-  for (let depth: 0 | 1 | 2 = 0; depth <= 2; depth++) {
+  const depths: Array<0 | 1 | 2> = [0, 1, 2];
+  for (const depth of depths) {
     const config = LAYERS[depth];
     for (let i = 0; i < config.count; i++) {
-      const char = SYMBOLS[Math.floor(rng() * SYMBOLS.length)];
-      const color = PASTEL_COLORS[Math.floor(rng() * PASTEL_COLORS.length)];
+      const idxChar = (rng() * SYMBOLS.length) | 0;
+      const idxColor = (rng() * PASTEL_COLORS.length) | 0;
+      const char = SYMBOLS[idxChar];
+      const color = PASTEL_COLORS[idxColor];
       const size = config.sizeRange[0] + rng() * (config.sizeRange[1] - config.sizeRange[0]);
       const x = rng() * 1000;
       const y = rng() * 1000;
@@ -114,22 +117,26 @@ export function renderParallaxHTML(symbols: ParallaxSymbol[]): string {
   const depthClasses = ["parallax-layer--far", "parallax-layer--mid", "parallax-layer--near"];
 
   // Group symbols by depth layer
-  const layers = [[], [], []] as ParallaxSymbol[][];
+  const layers: Array<ParallaxSymbol[]> = [[], [], []];
   for (const s of symbols) {
-    layers[s.depth].push(s);
+    const layer = layers[s.depth];
+    if (layer) {
+      layer.push(s);
+    }
   }
 
   const layerHTML = layers
     .map(
-      (layer, depth) =>
-        `<div class="parallax-layer ${depthClasses[depth]}">` +
-        layer
+      (layer, depth) => {
+        const depthClass = depthClasses[depth] ?? "";
+        const symbolsHTML = layer
           .map(
             (s) =>
-              `<svg class="parallax-symbol" style="left:${s.x}%;top:${s.y}%;transform:rotate(${s.rotation}deg)" width="${s.size}" height="${s.size}" viewBox="0 0 ${s.size} ${s.size}"><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="${s.color}" font-size="${s.size}" font-family="system-ui,sans-serif" opacity="${s.opacity}">${s.char}</text></svg>`
+              `<svg class="parallax-symbol" style="left:${String(s.x)}%;top:${String(s.y)}%;transform:rotate(${String(s.rotation)}deg)" width="${String(s.size)}" height="${String(s.size)}" viewBox="0 0 ${String(s.size)} ${String(s.size)}"><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="${s.color}" font-size="${String(s.size)}" font-family="system-ui,sans-serif" opacity="${String(s.opacity)}">${s.char}</text></svg>`
           )
-          .join("") +
-        "</div>"
+          .join("");
+        return `<div class="parallax-layer ${depthClass}">${symbolsHTML}</div>`;
+      }
     )
     .join("");
 
