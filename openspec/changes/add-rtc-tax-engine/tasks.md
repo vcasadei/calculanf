@@ -81,7 +81,7 @@
 
 - [x] 8.1 Write `tests/parity/parity.test.ts`: for each reference, run the engine and compare status, data headers and body as ordered JSON, ignoring only `timestamp` in error bodies; report fixture, JSON path, expected and actual
 - [x] 8.2 Test scenario "Any difference blocks the build": a reference altered in one field makes the suite fail with that fixture, path and both values
-- [ ] 8.3 Add `npm run data:fetch` to download the latest data release (database and references) for local and CI runs; verify it works with the GitHub CLI token
+- [x] 8.3 Add `npm run data:fetch` to download the latest data release (database and references) for local and CI runs; verify it works with the GitHub CLI token
 - [x] 8.4 Run the parity suite on every upstream fixture at the pinned commit and verify zero differences; record any fixture added under `tests/parity/fixtures/` with the reason in `docs/dados-oficiais.md`
 - [x] 8.5 Add the parity suite to `ci.yml` using `data:fetch`; verify it runs on a pull request (done without `data:fetch`: `ci.yml` calls `references.yml`, which builds the database and runs the official API, and the `parity` job runs `test:coverage` on its artifact; green on PR #15)
 
