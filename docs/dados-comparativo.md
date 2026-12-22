@@ -36,3 +36,22 @@ Este é o grupo 1 da change `add-legacy-vs-new-comparison` (issue #46). Todo val
 | D6 | O teto de ISS na 5ª faixa dos Anexos III e IV e o deslocamento de um mês no RBT12 a partir de 2027 | Implementar os dois como a lei manda (já transcritos em `simples.md`) |
 
 Quando você aprovar, ou corrigir, essas propostas, os valores viram os arquivos `src/comparativo/dados/*.json` (grupo 2).
+
+## Decisões do dono (22/12/2026)
+
+Regra geral, que vale também para os outros simuladores:
+
+| Situação | O que o site faz |
+| --- | --- |
+| A lei ainda não fixou o valor de um ano futuro | Repete o valor atual e avisa: "este valor pode mudar; usamos o atual como referência" |
+| Não temos o valor (por exemplo, o ICMS de MT) | O visitante informa o valor num campo |
+| Qualquer alíquota usada | Aparece num campo editável, já preenchido com o valor da lei, para o visitante alterar se quiser |
+
+| # | Decisão |
+| --- | --- |
+| D1 | A CBS de 2028 a 2033 repete a de 2027 (10,5%), com o aviso. O IBS de 2029 a 2033 segue a mesma regra (ver a pergunta em aberto abaixo) |
+| D2 | O ICMS e o ISS de 2029 a 2032 incidem sobre a alíquota de hoje, repetida até 2028, com o aviso |
+| D3 | O ICMS de MT fica sem valor: o visitante informa |
+| D4 | O ICMS de cada estado vem preenchido, já com o adicional geral de fundo de pobreza do RJ, de AL e de SE, num campo editável |
+| D5 | O acréscimo de presunção do Lucro Presumido fica fora do comparativo e entra no simulador PME |
+| D6 | O teto de ISS da 5ª faixa e o deslocamento do RBT12 a partir de 2027 seguem a lei |
