@@ -48,12 +48,12 @@ The legal survey is done and approved (`docs/dados-pme.md`, decisions of 22/12/2
 
 ## 8. Screen (#74)
 
-- [ ] 8.1 Create the Web Worker and the island in `src/components/pme/`, on the clipboard, as in the comparison
-- [ ] 8.2 Result: disclaimer, recommendation, ranking, exclusions, "Ver outras divisões", customer credits, year by year, steps, sources and share buttons
-- [ ] 8.3 Replace the "Em breve" page `src/pages/simulador-pme.astro` and mark the tool available
+- [x] 8.1 Create the Web Worker and the island in `src/components/pme/`, on the clipboard, as in the comparison
+- [x] 8.2 Result: disclaimer, recommendation, ranking, exclusions, "Ver outras divisões", customer credits, year by year, steps, sources and share buttons
+- [x] 8.3 Replace the "Em breve" page `src/pages/simulador-pme.astro` and mark the tool available
 
 ## 9. Quality gates (#75)
 
-- [ ] 9.1 Playwright: form and assistant give the same answer, the CNPJ flow with a mocked BrasilAPI (no partner name on the page or in storage), axe in both themes, print
-- [ ] 9.2 `docs/simulador-pme.md` (formulas, worked example) and `docs/proximos-passos.md`
+- [x] 9.1 Playwright: form and assistant give the same answer, the CNPJ flow with a mocked BrasilAPI (no partner name on the page or in storage), axe in both themes, print
+- [x] 9.2 `docs/simulador-pme.md` (formulas, worked example) and `docs/proximos-passos.md`
 - [ ] 9.3 Owner checks phone and desktop in both themes
