@@ -17,7 +17,8 @@ const AVISOS: Record<AvisoLegado, string> = {
   'iss-fora-da-faixa': 'A alíquota de ISS informada está fora da faixa da lei (2% a 5%). Confira.',
   'iss-digitado': 'A alíquota de ISS é a que você informou.',
   'icms-digitado': 'A alíquota de ICMS é a que você informou.',
-  'valor-repetido': 'Algum valor legal ainda não foi definido para um ano futuro; repetimos o último valor conhecido até a lei fixar o novo.',
+  'valor-repetido': 'Algumas alíquotas de hoje (como a do ICMS do estado) ainda não estão definidas para os próximos anos. Usamos a atual como referência, e ela pode mudar.',
+  'aliquota-referencia': 'A CBS a partir de 2028 e o IBS a partir de 2029 ainda não foram fixados. Usamos a CBS atual e o teto de 26,5% da LC 214 como referência, e eles podem mudar. Você pode alterar esses valores nas perguntas.',
 };
 
 interface Props {

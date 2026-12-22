@@ -1,0 +1,324 @@
+{
+  "AC": [
+    {
+      "valor": "0.19",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "LC 55/1997 (Acre)",
+        "artigo": "art. 18, I",
+        "url": "https://www.legis.ac.gov.br/detalhar/191"
+      }
+    }
+  ],
+  "AL": [
+    {
+      "valor": "0.2",
+      "inicio": "2026-01-01",
+      "fim": "2026-03-31",
+      "fonte": {
+        "norma": "Lei 5.900/1996 (Alagoas) e Lei 6.558/2004 (FECOEP)",
+        "artigo": "art. 17, I, \"b\" (19%) mais FECOEP geral de 1% (art. 2º)",
+        "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2023/2831/lei_no_9.127_de_22_de_dezembro_de_2023_1.pdf"
+      }
+    },
+    {
+      "valor": "0.215",
+      "inicio": "2026-04-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 5.900/1996 (Alagoas), com a Lei 9.776/2025, e Lei 6.558/2004 (FECOEP)",
+        "artigo": "art. 17, I, \"b\" (20,5%) mais FECOEP geral de 1% (art. 2º)",
+        "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2025/3699/lei_no_9.776_de_22_de_dezembro_de_2025.pdf"
+      }
+    }
+  ],
+  "AM": [
+    {
+      "valor": "0.2",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "LC 19/1997 (Amazonas)",
+        "artigo": "art. 12, I, \"b\"",
+        "url": "https://sistemas.sefaz.am.gov.br/get/Normas.do?metodo=viewDoc&uuidDoc=ac5497ab-4fbd-4bc8-a51b-32405f61dc30"
+      }
+    }
+  ],
+  "AP": [
+    {
+      "valor": "0.18",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 400/1997 (Amapá)",
+        "artigo": "art. 37, III, \"i\"",
+        "url": "https://elegis.al.ap.leg.br/portal/legislacao/2012"
+      }
+    }
+  ],
+  "BA": [
+    {
+      "valor": "0.205",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 7.014/1996 (Bahia)",
+        "artigo": "art. 15, I, \"a\"",
+        "url": "https://mbusca.sefaz.ba.gov.br/DITRI/leis/leis_estaduais/legest_1996_7014_icmscomnotas.pdf"
+      }
+    }
+  ],
+  "CE": [
+    {
+      "valor": "0.2",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 12.670/1996 (Ceará)",
+        "artigo": "art. 44, I, \"c\"",
+        "url": "https://www2.al.ce.gov.br/legislativo/legislacao5/leis2023/9033"
+      }
+    }
+  ],
+  "DF": [
+    {
+      "valor": "0.2",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 1.254/1996 (Distrito Federal)",
+        "artigo": "art. 18, II, \"c\"",
+        "url": "https://www.sinj.df.gov.br/sinj/Norma/49208/Lei_1254_08_11_1996.html"
+      }
+    }
+  ],
+  "ES": [
+    {
+      "valor": "0.17",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 7.000/2001 (Espírito Santo)",
+        "artigo": "art. 20, I, \"a\"",
+        "url": "https://sefaz.es.gov.br/media/Legisla%C3%A7%C3%A3o/Destaques/document-send-php-7.pdf"
+      }
+    }
+  ],
+  "GO": [
+    {
+      "valor": "0.19",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 11.651/1991 (Goiás)",
+        "artigo": "art. 27, I",
+        "url": "https://appasp.economia.go.gov.br/legislacao/arquivos/cte/cte.htm"
+      }
+    }
+  ],
+  "MA": [
+    {
+      "valor": "0.23",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 7.799/2002 (Maranhão)",
+        "artigo": "art. 23, III",
+        "url": "https://arquivos.al.ma.leg.br:8443/ged/legislacao/LEI_12426"
+      }
+    }
+  ],
+  "MG": [
+    {
+      "valor": "0.18",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 6.763/1975 (Minas Gerais)",
+        "artigo": "art. 12, I, \"d\", \"d.1\"",
+        "url": "https://www.fazenda.mg.gov.br/export/sites/fazenda/empresas/legislacao_tributaria/leis/lei_6763_1975.pdf"
+      }
+    }
+  ],
+  "MS": [
+    {
+      "valor": "0.17",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 1.810/1997 (Mato Grosso do Sul)",
+        "artigo": "art. 41, III, \"a\"",
+        "url": "https://aacpdappls.net.ms.gov.br/appls/legislacao/serc/legato.nsf/23b657614c182061042579c80053770d/9b9e5fd2565751de042579cf004d33a6"
+      }
+    }
+  ],
+  "PA": [
+    {
+      "valor": "0.19",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 5.530/1989 (Pará)",
+        "artigo": "art. 12, VII",
+        "url": "https://bancodeleis.alepa.pa.gov.br/arquivos/lei9755_2022_29351.pdf"
+      }
+    }
+  ],
+  "PB": [
+    {
+      "valor": "0.2",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 6.379/1996 (Paraíba)",
+        "artigo": "art. 11, I",
+        "url": "https://sapl.al.pb.leg.br/media/sapl/public/normajuridica/2023/16327/16327_texto_integral.pdf"
+      }
+    }
+  ],
+  "PE": [
+    {
+      "valor": "0.205",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 15.730/2016 (Pernambuco)",
+        "artigo": "art. 15, VII",
+        "url": "https://legis.alepe.pe.gov.br/texto.aspx?id=19413&tipo=TEXTOATUALIZADO"
+      }
+    }
+  ],
+  "PI": [
+    {
+      "valor": "0.225",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 4.257/1989 (Piauí)",
+        "artigo": "art. 23, I, \"c\"",
+        "url": "https://www.diario.pi.gov.br/doe/files/diarios/anexo/f784c39b-3443-4a43-9b80-275dd09b08ae/DOEPI_250_2024.pdf"
+      }
+    }
+  ],
+  "PR": [
+    {
+      "valor": "0.195",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 11.580/1996 (Paraná)",
+        "artigo": "art. 14, VIII",
+        "url": "https://www.sefanet.pr.gov.br/dados/sefadocumentos/7199611580.pdf"
+      }
+    }
+  ],
+  "RJ": [
+    {
+      "valor": "0.22",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 2.657/1996 (Rio de Janeiro) e LC 210/2023 (FECP)",
+        "artigo": "art. 14, I (20%) mais FECP geral de 2% (art. 2º, I)",
+        "url": "https://alerjln1.alerj.rj.gov.br/contlei.nsf/a99e317a9cfec383032568620071f5d2/1769d26d18823fea03258a5300625f7f?OpenDocument"
+      }
+    }
+  ],
+  "RN": [
+    {
+      "valor": "0.2",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 6.968/1996 (Rio Grande do Norte)",
+        "artigo": "art. 27, I, \"a\"",
+        "url": "https://www.al.rn.leg.br/storage/legislacao/2025/stqpzaxnkhj8e1efdy6wnsk815m85v.pdf"
+      }
+    }
+  ],
+  "RO": [
+    {
+      "valor": "0.195",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 688/1996 (Rondônia)",
+        "artigo": "art. 27, I, \"c\"",
+        "url": "https://sapl.al.ro.leg.br/media/sapl/public/normajuridica/2023/11744/l5634.pdf"
+      }
+    }
+  ],
+  "RR": [
+    {
+      "valor": "0.2",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 59/1993 (Roraima)",
+        "artigo": "art. 32, I, \"d\"",
+        "url": "https://sapl.al.rr.leg.br/media/sapl/public/normajuridica/2022/4147/lei_no_1767_de_30_de_dezembro_de_2022.pdf"
+      }
+    }
+  ],
+  "RS": [
+    {
+      "valor": "0.17",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "RICMS/RS (Decreto 37.699/1997), base na Lei 8.820/1989",
+        "artigo": "Livro I, art. 27, X",
+        "url": "https://legislacao.sefaz.rs.gov.br/Site/Document.aspx?inpKey=109362"
+      }
+    }
+  ],
+  "SC": [
+    {
+      "valor": "0.17",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 10.297/1996 (Santa Catarina)",
+        "artigo": "art. 19, I",
+        "url": "https://legislacao.sef.sc.gov.br/html/leis/1996/lei_96_10297.htm"
+      }
+    }
+  ],
+  "SE": [
+    {
+      "valor": "0.2",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 3.796/1996 (Sergipe) e Lei 4.731/2002 (FECOEP)",
+        "artigo": "art. 18, I, \"j\" (19%) mais FECOEP geral de 1% (art. 2º-A, § 2º)",
+        "url": "https://al.se.leg.br/Legislacao/Ordinaria/2023/O91772023.pdf"
+      }
+    }
+  ],
+  "SP": [
+    {
+      "valor": "0.18",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 6.374/1989 (São Paulo)",
+        "artigo": "art. 34, I",
+        "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1989/compilacao-lei-6374-01.03.1989.html"
+      }
+    }
+  ],
+  "TO": [
+    {
+      "valor": "0.2",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Lei 1.287/2001 (Tocantins)",
+        "artigo": "art. 27, II",
+        "url": "https://www.al.to.leg.br/arquivo/62676"
+      }
+    }
+  ]
+}

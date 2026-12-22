@@ -1,12 +1,17 @@
 ---
 /**
- * /comparativo: the tool's "em breve" page. Task group 5.
+ * /comparativo: the legacy vs new comparison (change add-legacy-vs-new-comparison, group 10).
  */
-import EmBreve from '../components/EmBreve.astro';
-import { FERRAMENTAS } from '../lib/ferramentas.ts';
-
-const ferramenta = FERRAMENTAS.find((f) => f.href === '/comparativo');
-if (!ferramenta) throw new Error('Ferramenta /comparativo não cadastrada');
+import Comparativo from '../components/comparativo/Comparativo.tsx';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<EmBreve ferramenta={ferramenta} />
+<BaseLayout
+  title="Antes e depois da reforma: quanto muda o meu imposto? — CalculaNF"
+  description="Compare os impostos de hoje (PIS, Cofins, ICMS, ISS, IPI ou DAS) com a CBS e o IBS, ano a ano de 2026 a 2033, com o motor oficial da Receita rodando no seu navegador."
+>
+  <span class="rotulo">Calculadora</span>
+  <h1>Antes e depois: <em>quanto muda o meu imposto?</em></h1>
+  <p>Responda algumas perguntas sobre a sua empresa. O cálculo roda no seu navegador: os valores que você digita não saem do seu computador.</p>
+  <Comparativo client:load />
+</BaseLayout>

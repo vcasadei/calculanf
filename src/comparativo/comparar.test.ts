@@ -115,4 +115,10 @@ describe('Simples Nacional in the comparison', () => {
     const instavel: CalcularNovo = (e) => ({ ...novoFalso(e), total: centavos(e.valor.multiply(Big(n++ % 2 === 0 ? '0.3' : '0.1'))) });
     expect(() => comparar(dados, instavel, entrada())).toThrow(SemConvergenciaError);
   });
+
+  it('warns when a year uses a reference rate (not fixed by law yet)', () => {
+    expect(comparar(dados, novoFalso, entrada()).avisos).not.toContain('aliquota-referencia');
+    const ref = { ...dados, transicao: dados.transicao.map((t) => (t.ano === 2033 && t.cbs !== null ? { ...t, cbs: { ...t.cbs, tipo: 'referencia' as const } } : t)) };
+    expect(comparar(ref, novoFalso, entrada()).avisos).toContain('aliquota-referencia');
+  });
 });

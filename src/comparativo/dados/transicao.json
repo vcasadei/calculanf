@@ -1,0 +1,420 @@
+[
+  {
+    "ano": 2026,
+    "pisCofins": true,
+    "ipi": true,
+    "fatorIcmsIss": {
+      "valor": "1",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 128 (ICMS e ISS integrais até 2028)",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    },
+    "cbs": null,
+    "ibsEstadual": null,
+    "ibsMunicipal": null,
+    "testeInformativo": true,
+    "fundamentos": [
+      {
+        "norma": "LC 214/2025",
+        "artigo": "arts. 343, 346 e 348 (ano de teste, compensado com PIS/Cofins)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      }
+    ]
+  },
+  {
+    "ano": 2027,
+    "pisCofins": false,
+    "ipi": false,
+    "fatorIcmsIss": {
+      "valor": "1",
+      "inicio": "2027-01-01",
+      "fim": "2027-12-31",
+      "fonte": {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 128 (ICMS e ISS integrais até 2028)",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    },
+    "cbs": {
+      "tipo": "lei",
+      "valor": "0.104",
+      "fonte": {
+        "norma": "Resolução do Senado nº 61/2026 e LC 214/2025",
+        "artigo": "art. 1º da resolução (10,5%) e art. 347 da LC (menos 0,1 ponto)",
+        "url": "https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html"
+      },
+      "inicio": "2027-01-01",
+      "fim": "2027-12-31"
+    },
+    "ibsEstadual": {
+      "tipo": "lei",
+      "valor": "0.0005",
+      "fonte": {
+        "norma": "LC 214/2025",
+        "artigo": "art. 344 (IBS estadual de 0,05%)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      },
+      "inicio": "2027-01-01",
+      "fim": "2027-12-31"
+    },
+    "ibsMunicipal": {
+      "tipo": "lei",
+      "valor": "0.0005",
+      "fonte": {
+        "norma": "LC 214/2025",
+        "artigo": "art. 344 (IBS municipal de 0,05%)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      },
+      "inicio": "2027-01-01",
+      "fim": "2027-12-31"
+    },
+    "testeInformativo": false,
+    "fundamentos": [
+      {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 126, II e III, \"a\" (PIS/Cofins extintos e IPI zerado a partir de 2027)",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    ]
+  },
+  {
+    "ano": 2028,
+    "pisCofins": false,
+    "ipi": false,
+    "fatorIcmsIss": {
+      "valor": "1",
+      "inicio": "2028-01-01",
+      "fim": "2028-12-31",
+      "fonte": {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 128 (ICMS e ISS integrais até 2028)",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    },
+    "cbs": {
+      "tipo": "referencia",
+      "valor": "0.104",
+      "fonte": {
+        "norma": "Resolução do Senado nº 61/2026 e LC 214/2025",
+        "artigo": "valor de 2027 repetido até o Senado fixar o de 2028 (art. 1º da resolução; art. 347 da LC)",
+        "url": "https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html"
+      },
+      "inicio": "2028-01-01",
+      "fim": "2028-12-31"
+    },
+    "ibsEstadual": {
+      "tipo": "lei",
+      "valor": "0.0005",
+      "fonte": {
+        "norma": "LC 214/2025",
+        "artigo": "art. 344 (IBS estadual de 0,05%)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      },
+      "inicio": "2028-01-01",
+      "fim": "2028-12-31"
+    },
+    "ibsMunicipal": {
+      "tipo": "lei",
+      "valor": "0.0005",
+      "fonte": {
+        "norma": "LC 214/2025",
+        "artigo": "art. 344 (IBS municipal de 0,05%)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      },
+      "inicio": "2028-01-01",
+      "fim": "2028-12-31"
+    },
+    "testeInformativo": false,
+    "fundamentos": [
+      {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 126, II e III, \"a\" (PIS/Cofins extintos e IPI zerado a partir de 2027)",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    ]
+  },
+  {
+    "ano": 2029,
+    "pisCofins": false,
+    "ipi": false,
+    "fatorIcmsIss": {
+      "valor": "0.9",
+      "inicio": "2029-01-01",
+      "fim": "2029-12-31",
+      "fonte": {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 128, I",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    },
+    "cbs": {
+      "tipo": "referencia",
+      "valor": "0.105",
+      "fonte": {
+        "norma": "Resolução do Senado nº 61/2026",
+        "artigo": "art. 1º: alíquota de referência de 2027 (10,5%) repetida até o Senado fixar a do ano",
+        "url": "https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html"
+      },
+      "inicio": "2029-01-01",
+      "fim": "2029-12-31"
+    },
+    "ibsEstadual": {
+      "tipo": "referencia",
+      "valor": "0.008",
+      "fonte": {
+        "norma": "LC 214/2025",
+        "artigo": "art. 475, § 11: teto de 26,5% para CBS e IBS somados, menos a CBS de 10,5% = IBS de 16% em 2033, à proporção de 10% em 2029; metade estadual",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      },
+      "inicio": "2029-01-01",
+      "fim": "2029-12-31"
+    },
+    "ibsMunicipal": {
+      "tipo": "referencia",
+      "valor": "0.008",
+      "fonte": {
+        "norma": "LC 214/2025",
+        "artigo": "art. 475, § 11: teto de 26,5% para CBS e IBS somados, menos a CBS de 10,5% = IBS de 16% em 2033, à proporção de 10% em 2029; metade municipal",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      },
+      "inicio": "2029-01-01",
+      "fim": "2029-12-31"
+    },
+    "testeInformativo": false,
+    "fundamentos": [
+      {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 126, II e III, \"a\" (PIS/Cofins extintos e IPI zerado a partir de 2027)",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    ]
+  },
+  {
+    "ano": 2030,
+    "pisCofins": false,
+    "ipi": false,
+    "fatorIcmsIss": {
+      "valor": "0.8",
+      "inicio": "2030-01-01",
+      "fim": "2030-12-31",
+      "fonte": {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 128, II",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    },
+    "cbs": {
+      "tipo": "referencia",
+      "valor": "0.105",
+      "fonte": {
+        "norma": "Resolução do Senado nº 61/2026",
+        "artigo": "art. 1º: alíquota de referência de 2027 (10,5%) repetida até o Senado fixar a do ano",
+        "url": "https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html"
+      },
+      "inicio": "2030-01-01",
+      "fim": "2030-12-31"
+    },
+    "ibsEstadual": {
+      "tipo": "referencia",
+      "valor": "0.016",
+      "fonte": {
+        "norma": "LC 214/2025",
+        "artigo": "art. 475, § 11: teto de 26,5% para CBS e IBS somados, menos a CBS de 10,5% = IBS de 16% em 2033, à proporção de 20% em 2030; metade estadual",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      },
+      "inicio": "2030-01-01",
+      "fim": "2030-12-31"
+    },
+    "ibsMunicipal": {
+      "tipo": "referencia",
+      "valor": "0.016",
+      "fonte": {
+        "norma": "LC 214/2025",
+        "artigo": "art. 475, § 11: teto de 26,5% para CBS e IBS somados, menos a CBS de 10,5% = IBS de 16% em 2033, à proporção de 20% em 2030; metade municipal",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      },
+      "inicio": "2030-01-01",
+      "fim": "2030-12-31"
+    },
+    "testeInformativo": false,
+    "fundamentos": [
+      {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 126, II e III, \"a\" (PIS/Cofins extintos e IPI zerado a partir de 2027)",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    ]
+  },
+  {
+    "ano": 2031,
+    "pisCofins": false,
+    "ipi": false,
+    "fatorIcmsIss": {
+      "valor": "0.7",
+      "inicio": "2031-01-01",
+      "fim": "2031-12-31",
+      "fonte": {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 128, III",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    },
+    "cbs": {
+      "tipo": "referencia",
+      "valor": "0.105",
+      "fonte": {
+        "norma": "Resolução do Senado nº 61/2026",
+        "artigo": "art. 1º: alíquota de referência de 2027 (10,5%) repetida até o Senado fixar a do ano",
+        "url": "https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html"
+      },
+      "inicio": "2031-01-01",
+      "fim": "2031-12-31"
+    },
+    "ibsEstadual": {
+      "tipo": "referencia",
+      "valor": "0.024",
+      "fonte": {
+        "norma": "LC 214/2025",
+        "artigo": "art. 475, § 11: teto de 26,5% para CBS e IBS somados, menos a CBS de 10,5% = IBS de 16% em 2033, à proporção de 30% em 2031; metade estadual",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      },
+      "inicio": "2031-01-01",
+      "fim": "2031-12-31"
+    },
+    "ibsMunicipal": {
+      "tipo": "referencia",
+      "valor": "0.024",
+      "fonte": {
+        "norma": "LC 214/2025",
+        "artigo": "art. 475, § 11: teto de 26,5% para CBS e IBS somados, menos a CBS de 10,5% = IBS de 16% em 2033, à proporção de 30% em 2031; metade municipal",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      },
+      "inicio": "2031-01-01",
+      "fim": "2031-12-31"
+    },
+    "testeInformativo": false,
+    "fundamentos": [
+      {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 126, II e III, \"a\" (PIS/Cofins extintos e IPI zerado a partir de 2027)",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    ]
+  },
+  {
+    "ano": 2032,
+    "pisCofins": false,
+    "ipi": false,
+    "fatorIcmsIss": {
+      "valor": "0.6",
+      "inicio": "2032-01-01",
+      "fim": "2032-12-31",
+      "fonte": {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 128, IV",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    },
+    "cbs": {
+      "tipo": "referencia",
+      "valor": "0.105",
+      "fonte": {
+        "norma": "Resolução do Senado nº 61/2026",
+        "artigo": "art. 1º: alíquota de referência de 2027 (10,5%) repetida até o Senado fixar a do ano",
+        "url": "https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html"
+      },
+      "inicio": "2032-01-01",
+      "fim": "2032-12-31"
+    },
+    "ibsEstadual": {
+      "tipo": "referencia",
+      "valor": "0.032",
+      "fonte": {
+        "norma": "LC 214/2025",
+        "artigo": "art. 475, § 11: teto de 26,5% para CBS e IBS somados, menos a CBS de 10,5% = IBS de 16% em 2033, à proporção de 40% em 2032; metade estadual",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      },
+      "inicio": "2032-01-01",
+      "fim": "2032-12-31"
+    },
+    "ibsMunicipal": {
+      "tipo": "referencia",
+      "valor": "0.032",
+      "fonte": {
+        "norma": "LC 214/2025",
+        "artigo": "art. 475, § 11: teto de 26,5% para CBS e IBS somados, menos a CBS de 10,5% = IBS de 16% em 2033, à proporção de 40% em 2032; metade municipal",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      },
+      "inicio": "2032-01-01",
+      "fim": "2032-12-31"
+    },
+    "testeInformativo": false,
+    "fundamentos": [
+      {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 126, II e III, \"a\" (PIS/Cofins extintos e IPI zerado a partir de 2027)",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    ]
+  },
+  {
+    "ano": 2033,
+    "pisCofins": false,
+    "ipi": false,
+    "fatorIcmsIss": {
+      "valor": "0",
+      "inicio": "2033-01-01",
+      "fim": "2033-12-31",
+      "fonte": {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 129",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    },
+    "cbs": {
+      "tipo": "referencia",
+      "valor": "0.105",
+      "fonte": {
+        "norma": "Resolução do Senado nº 61/2026",
+        "artigo": "art. 1º: alíquota de referência de 2027 (10,5%) repetida até o Senado fixar a do ano",
+        "url": "https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html"
+      },
+      "inicio": "2033-01-01",
+      "fim": "2033-12-31"
+    },
+    "ibsEstadual": {
+      "tipo": "referencia",
+      "valor": "0.08",
+      "fonte": {
+        "norma": "LC 214/2025",
+        "artigo": "art. 475, § 11: teto de 26,5% para CBS e IBS somados, menos a CBS de 10,5% = IBS de 16% em 2033; metade estadual",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      },
+      "inicio": "2033-01-01",
+      "fim": "2033-12-31"
+    },
+    "ibsMunicipal": {
+      "tipo": "referencia",
+      "valor": "0.08",
+      "fonte": {
+        "norma": "LC 214/2025",
+        "artigo": "art. 475, § 11: teto de 26,5% para CBS e IBS somados, menos a CBS de 10,5% = IBS de 16% em 2033; metade municipal",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+      },
+      "inicio": "2033-01-01",
+      "fim": "2033-12-31"
+    },
+    "testeInformativo": false,
+    "fundamentos": [
+      {
+        "norma": "EC 132/2023",
+        "artigo": "ADCT, art. 126, II e III, \"a\" (PIS/Cofins extintos e IPI zerado a partir de 2027)",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    ]
+  }
+]

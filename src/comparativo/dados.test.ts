@@ -56,7 +56,7 @@ describe('validarDados', () => {
     expect(invalido((b) => { b.legado = null; })).toContain('esperado um objeto');
     expect(invalido((b) => { at(b, 'transicao', 0).pisCofins = 'sim'; })).toContain('true ou false');
     expect(invalido((b) => { at(b, 'transicao', 0).ano = '2026'; })).toContain('ano inteiro');
-    expect(invalido((b) => { at(b, 'transicao', 1, 'cbs').tipo = 'chute'; })).toContain('lei, teste ou estimativa');
+    expect(invalido((b) => { at(b, 'transicao', 1, 'cbs').tipo = 'chute'; })).toContain('lei, teste, estimativa ou referencia');
     expect(invalido((b) => { at(b, 'transicao', 1, 'cbs', 'fonte').data = 'ontem'; })).toContain('AAAA-MM-DD');
     expect(invalido((b) => { at(b, 'icms').sp = at(b, 'icms').SP; })).toContain('sigla da UF');
   });

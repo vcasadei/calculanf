@@ -5,8 +5,10 @@
 import { Big, type BigDecimal } from 'bigdecimal.js';
 import { lerDinheiro, lerPercentual, NAO_SEI, type Opcao, type Pergunta, type Respostas } from '../lib/simulador.ts';
 import type { EntradaComparacao } from './comparar.ts';
+import { valorEm, type DadosComparativo } from './dados.ts';
 import type { Regime } from './legado.ts';
 import { ATIVIDADES, atividadePorId } from './novo.ts';
+import { aliquotasDasReferencias, PRIMEIRO_ANO, referenciasPadrao } from './transicao.ts';
 
 /** States with the IBGE code of their capital, the default municipality. */
 export const UFS: readonly { uf: string; nome: string; capital: number }[] = [
@@ -34,12 +36,37 @@ const REGIMES: Opcao[] = [
 const SIM_NAO: Opcao[] = [{ valor: 'nao', rotulo: 'Não' }, { valor: 'sim', rotulo: 'Sim' }];
 const tipoDe = (r: Respostas): string | undefined => ATIVIDADES.find((a) => a.id === r.atividade)?.tipo;
 
+/** "Today" for the default values: the middle of the first transition year. */
+const HOJE = `${String(PRIMEIRO_ANO)}-07-01`;
+
+/**
+ * A percentage in Brazilian format.
+ * @param pontos - Percentage points (20.5).
+ * @returns For example "20,5".
+ */
+export function formatarPontos(pontos: BigDecimal): string {
+  return pontos.stripTrailingZeros().toPlainString().replace('.', ',');
+}
+
+/**
+ * The state's general ICMS rate today, as percentage points.
+ * @param dados - The comparison data.
+ * @param uf - The state.
+ * @returns The rate and its law, or null when the data has no rate for the state.
+ */
+export function icmsPadrao(dados: DadosComparativo, uf: string): { pontos: BigDecimal; norma: string } | null {
+  const v = valorEm(dados.icms[uf] ?? [], HOJE);
+  return v === null ? null : { pontos: v.valor.movePointRight(2), norma: v.fonte.norma };
+}
+
 /**
  * The comparison's questions.
  * @param municipios - Municipalities of a state (from the official database), for the municipality question.
+ * @param dados - The comparison data, for the values shown in the editable rate fields.
  * @returns The questions, in the order the assistant asks them.
  */
-export function perguntasComparativo(municipios: (uf: string) => Opcao[]): Pergunta[] {
+export function perguntasComparativo(municipios: (uf: string) => Opcao[], dados: DadosComparativo): Pergunta[] {
+  const ref = referenciasPadrao(dados);
   return [
     {
       id: 'atividade', rotulo: 'O que você vende?', tipo: 'escolha',
@@ -103,6 +130,16 @@ export function perguntasComparativo(municipios: (uf: string) => Opcao[]): Pergu
       naoSei: { ondeEncontrar: 'Some as notas fiscais de compra de um mês típico.', suposicao: 'Compras supostas: nenhuma, então sem créditos.' },
     },
     {
+      id: 'icms', rotulo: 'Alíquota de ICMS do seu produto (%)', tipo: 'percentual',
+      visivel: (r) => tipoDe(r) === 'mercadorias' && r.regime !== 'simples' && (r.uf ?? '') !== '',
+      opcional: (r) => icmsPadrao(dados, r.uf ?? '') !== null,
+      padrao: (r) => {
+        const p = icmsPadrao(dados, r.uf ?? '');
+        return p === null ? null : { valor: formatarPontos(p.pontos), origem: `alíquota geral do estado (${p.norma})` };
+      },
+      ajuda: 'Já vem preenchida com a alíquota geral do seu estado. Se o seu produto tem outra alíquota, digite a dela.',
+    },
+    {
       id: 'ipi', rotulo: 'Seu produto paga IPI? Se sim, qual a alíquota (%)?', tipo: 'percentual', opcional: true,
       visivel: (r) => tipoDe(r) === 'mercadorias' && r.regime !== 'simples',
       ajuda: 'O IPI vale para produtos industrializados. Deixe em branco se a empresa só revende.',
@@ -117,6 +154,16 @@ export function perguntasComparativo(municipios: (uf: string) => Opcao[]): Pergu
       visivel: (r) => r.clientes === 'empresas' || r.clientes === 'misto',
       ajuda: 'Hoje, o crédito que o cliente recupera depende do regime dele.',
       naoSei: { ondeEncontrar: 'Pergunte a um cliente frequente ou ao seu contador.', suposicao: 'Regime dos clientes suposto: Lucro Presumido, o caso mais comum.' },
+    },
+    {
+      id: 'cbsRef', rotulo: 'Alíquota da CBS a partir de 2029 (%)', tipo: 'percentual', opcional: true,
+      padrao: () => ({ valor: formatarPontos(ref.cbs), origem: 'a de 2027, fixada pelo Senado, repetida: pode mudar' }),
+      ajuda: 'O Senado fixou a CBS de 2027. Para os anos seguintes ainda não há valor, então repetimos o atual. Você pode digitar outro valor para simular.',
+    },
+    {
+      id: 'ibsRef', rotulo: 'Alíquota do IBS em 2033 (%)', tipo: 'percentual', opcional: true,
+      padrao: () => ({ valor: formatarPontos(ref.ibs), origem: 'teto de 26,5% da LC 214 menos a CBS: pode mudar' }),
+      ajuda: 'Ainda não há valor para o IBS a partir de 2029. Usamos o teto de 26,5% da LC 214 para CBS e IBS somados, menos a CBS. De 2029 a 2032, o IBS cresce na mesma proporção em que o ICMS e o ISS caem.',
     },
   ];
 }
@@ -141,9 +188,10 @@ const fracao = (v: string | undefined): BigDecimal | null => {
  * Turns the answers into the comparison input, applying the "Não sei" assumptions.
  * @param perguntas - The questions (for the assumption texts).
  * @param r - The answers.
+ * @param dados - The comparison data (ICMS of the state, reference rates).
  * @returns The input, or null while a required answer is missing or invalid, and the assumptions.
  */
-export function converterRespostas(perguntas: readonly Pergunta[], r: Respostas): Conversao {
+export function converterRespostas(perguntas: readonly Pergunta[], r: Respostas, dados: DadosComparativo): Conversao {
   const suposicoes: string[] = [];
   const supor = (id: string): void => {
     const s = perguntas.find((p) => p.id === id)?.naoSei?.suposicao;
@@ -186,6 +234,17 @@ export function converterRespostas(perguntas: readonly Pergunta[], r: Respostas)
       supor('iss');
     }
   }
+  let aliquotaIcms: BigDecimal | null = null;
+  if (atividade.tipo === 'mercadorias' && regime !== 'simples') {
+    aliquotaIcms = fracao(r.icms);
+    if (aliquotaIcms === null && ((r.icms ?? '') !== '' || icmsPadrao(dados, uf.uf) === null)) return { entrada: null, suposicoes };
+  }
+  const cbsRef = lerPercentual(r.cbsRef ?? '');
+  const ibsRef = lerPercentual(r.ibsRef ?? '');
+  if ((cbsRef === null && (r.cbsRef ?? '') !== '') || (ibsRef === null && (r.ibsRef ?? '') !== '')) return { entrada: null, suposicoes };
+  const editadas = cbsRef === null && ibsRef === null ? undefined : aliquotasDasReferencias(dados, {
+    ...(cbsRef === null ? {} : { cbs: Big(cbsRef) }), ...(ibsRef === null ? {} : { ibs: Big(ibsRef) }),
+  });
   let compras = Big(0);
   if (regime !== 'simples' && (atividade.tipo === 'mercadorias' || regime === 'real')) {
     const c = dinheiro(r.compras);
@@ -205,8 +264,9 @@ export function converterRespostas(perguntas: readonly Pergunta[], r: Respostas)
   const municipio = /^\d{7}$/.test(r.municipio ?? '') ? Number.parseInt(r.municipio as string, 10) : uf.capital;
   return {
     entrada: {
-      regime, uf: uf.uf, municipio, atividade, valor, compras, aliquotaIss, aliquotaIcms: null,
+      regime, uf: uf.uf, municipio, atividade, valor, compras, aliquotaIss, aliquotaIcms,
       aliquotaIpi: atividade.tipo === 'mercadorias' ? fracao(r.ipi) : null, simples, clientes, regimeCliente,
+      ...(editadas === undefined ? {} : { aliquotasEditadas: editadas }),
     },
     suposicoes,
   };

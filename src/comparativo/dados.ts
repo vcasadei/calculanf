@@ -34,8 +34,12 @@ export interface ValorLegal extends Vigente {
   fonte: Fonte;
 }
 
-/** Whether a rate is fixed by law, a test rate, or an official estimate. */
-export type TipoAliquota = 'lei' | 'teste' | 'estimativa';
+/**
+ * Whether a rate is fixed by law, a test rate, an official estimate, or a reference: a value the
+ * law has not fixed yet for that year, repeated from the current one or taken from a legal ceiling
+ * (owner decision of 22/12/2026), shown with a notice that it may change.
+ */
+export type TipoAliquota = 'lei' | 'teste' | 'estimativa' | 'referencia';
 
 /** A CBS or IBS rate for a year, as a fraction. */
 export interface AliquotaAno extends ValorLegal {
@@ -206,7 +210,7 @@ function lerAliquota(v: unknown, caminho: string): AliquotaAno | null {
   if (v === null) return null;
   const o = objeto(v, caminho);
   const tipo = texto(o.tipo, `${caminho}.tipo`);
-  if (tipo !== 'lei' && tipo !== 'teste' && tipo !== 'estimativa') throw new DadosInvalidosError(`${caminho}.tipo`, 'use lei, teste ou estimativa');
+  if (tipo !== 'lei' && tipo !== 'teste' && tipo !== 'estimativa' && tipo !== 'referencia') throw new DadosInvalidosError(`${caminho}.tipo`, 'use lei, teste, estimativa ou referencia');
   const valor = lerValor(o, caminho);
   if (tipo === 'estimativa' && (valor.fonte.publicador === undefined || valor.fonte.data === undefined)) {
     throw new DadosInvalidosError(`${caminho}.fonte`, 'uma estimativa precisa de publicador e data');
