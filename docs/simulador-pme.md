@@ -28,6 +28,15 @@ O código está em `src/pme/`, e a tela em `src/components/pme/`. Os dados legai
 | Empate | Diferença menor que 1% do total da mais barata |
 | Ano principal | 2027 (P1); a tabela ano a ano vai de 2026 a 2033 |
 
+## Pró-labore ideal
+
+O resultado abre com um destaque: o pró-labore que deixa mais dinheiro com o sócio na opção mais barata, quanto ele fica por mês e por ano, e quanto perde com o pró-labore atual.
+
+| Pergunta | Resposta |
+| --- | --- |
+| Por que "mais dinheiro" é o mesmo que "menos imposto"? | O que fica = receita − folha − custos − total de impostos. Receita, folha e custos são iguais em todas as divisões |
+| E se o melhor estiver entre duas divisões testadas? | Não está, dentro das regras do simulador: o INSS e o IR crescem com o pró-labore, então o ótimo é o mínimo permitido (salário mínimo) ou o ponto em que o fator R chega a 28% e o Simples passa do Anexo V para o III |
+
 ## Exemplo resolvido (2027)
 
 PJ de tecnologia em São Paulo, R$ 20.000,00 por mês, sem empregados, R$ 2.000,00 de custos, ISS 2%, clientes empresa.

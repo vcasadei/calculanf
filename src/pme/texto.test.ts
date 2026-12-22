@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Divisao } from './divisao.ts';
 import { contextoExemplo, entradaExemplo } from './exemplo.fixture.ts';
 import { simular } from './simular.ts';
-import { AVISOS_PME, explicarDivisao, MOTIVOS_LINHA, resumoTextoPme, textoExclusao } from './texto.ts';
+import { AVISOS_PME, destaqueProlabore, explicarDivisao, fraseDestaque, MOTIVOS_LINHA, resumoTextoPme, textoExclusao } from './texto.ts';
 
 const ctx = contextoExemplo();
 const versoes = { dados: 'pme-2026.12.1', banco: null };
@@ -49,5 +49,39 @@ describe('texts of the small business result', () => {
     expect(explicarDivisao({ ...simples, explicacao: 'salario-minimo' })).toContain('salário mínimo');
     expect(explicarDivisao({ ...simples, explicacao: 'atual' })).toContain('atual');
     expect(explicarDivisao({ ...simples, explicacao: 'sem-prolabore' })).toContain('MEI');
+  });
+});
+
+describe('the pró-labore that leaves the most money', () => {
+  it('the cheapest option’s split, what the owner keeps and the loss with the current pró-labore', () => {
+    const r = simular(ctx, entradaExemplo({ prolaboreAtual: Big(1621) }));
+    const rec = r.principal.recomendacao;
+    if (rec === null) throw new Error('sem recomendação');
+    const d = destaqueProlabore(rec);
+    const m = rec.melhor.divisao.melhor;
+    expect(d.prolabore?.compareTo(m.prolabore)).toBe(0);
+    expect(d.ficaAno.compareTo(m.rendaLiquida.multiply(Big(12)))).toBe(0);
+    // Keeping the most is paying the least: no other tested split keeps more.
+    for (const l of rec.melhor.divisao.linhas) expect(l.avaliacao.rendaLiquida.compareTo(d.ficaMes)).toBeLessThanOrEqual(0);
+    expect(d.atual?.perdeMes.signum()).toBe(1);
+    expect(fraseDestaque(d)).toMatch(/^Pró-labore que deixa mais dinheiro com você: R\$ .+ Com o seu pró-labore atual \(R\$ 1\.621,00\)/);
+    expect(resumoTextoPme(r, [], versoes, 'l')).toContain('Pró-labore que deixa mais dinheiro com você');
+  });
+
+  it('no current pró-labore, or the current one already best: no loss line; the MEI has no pró-labore', () => {
+    const rec = simular(ctx, entradaExemplo({ prolaboreAtual: null })).principal.recomendacao;
+    if (rec === null) throw new Error('sem recomendação');
+    expect(destaqueProlabore(rec).atual).toBeNull();
+    const melhor = rec.melhor.divisao.melhor.prolabore;
+    const igual = simular(ctx, entradaExemplo({ prolaboreAtual: melhor })).principal.recomendacao;
+    if (igual === null) throw new Error('sem recomendação');
+    expect(destaqueProlabore(igual).atual).toBeNull();
+    const mei = simular(ctx, entradaExemplo({ receitaMes: Big(5000), podeMei: true, rbt12: null })).principal.recomendacao;
+    if (mei === null) throw new Error('sem recomendação');
+    const d = destaqueProlabore(mei);
+    if (mei.melhor.opcao === 'mei') {
+      expect(d.prolabore).toBeNull();
+      expect(fraseDestaque(d)).toMatch(/^No MEI não há pró-labore/);
+    }
   });
 });
