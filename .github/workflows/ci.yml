@@ -38,6 +38,9 @@ jobs:
       - name: Build database for tests
         run: npm run data:build
 
+      - name: Verify database exists
+        run: ls -la data/calculadora.db
+
       - name: Test with coverage
         run: npm run test:coverage
 
