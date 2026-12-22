@@ -137,3 +137,20 @@ HTTPS, redirecionamento de `www` e Cloudflare na frente já funcionam; viram tar
 - IPI zero exceto Zona Franca (ADCT, art. 92-B): [Suframa, nota técnica nº 14/2025](https://www.gov.br/suframa/pt-br/centrais-de-conteudo/estudos/nota-tecnica-no-14-2025-novo-marco-regulatorio-da-zona-franca-de-manaus-e-areas-de-livre-comercio-com-a-reforma-tributaria).
 - Crédito de CBS/IBS igual no Lucro Presumido e no Real: [InfoMoney](https://www.infomoney.com.br/business/recolhimento-de-ibs-e-cbs-lucro-presumido/), [Omie](https://www.omie.com.br/blog/veja-impactos-da-reforma-tributaria-no-lucro-presumido-saiba-como-funcionam-o-iva-dual-as-novas-aliquotas-e-o-aproveitamento-de-creditos-em-2026/). Conferir no texto da LC 214 antes do design.
 - Banco oficial: tabelas `ATIVIDADE_SIMPLES_NACIONAL`, `NCM`, `NBS` e `ALIQUOTA_REFERENCIA` (esta só tem 2026).
+
+## Respostas do dono (22/12/2026) e o que mudou
+
+| # | Resposta | Aplicado em |
+| --- | --- | --- |
+| P1 | (a) CNPJ entra no link, com caixa para tirar | `add-site-shell/design.md` (decisão 7) |
+| P2 | Rascunho assistido, revisado e aprovado pelo dono | `add-site-shell/design.md`, `add-monetization/proposal.md` |
+| P3 | Em aberto | Pergunta 2 de `add-small-business-simulator/proposal.md` |
+| P4 | Em aberto (ICMS/ISS). PIS/Cofins não é escolha: segue o regime, como a lei manda | `legacy-tax-estimation` |
+| P5 | Carnê-Leão entra; empate de 1% segue em aberto | `small-business-simulator` |
+| P6 | Lucro é perguntado; prejuízo fiscal é opcional (limite legal de 30%) | `add-company-simulator` |
+| P7 | Worker publicado pelo CI | `add-security-hardening` |
+| P8 | Umami aprovado se custo zero: o plano Hobby é grátis | `add-usage-analytics/proposal.md` |
+| P9 | Só anúncios por enquanto, no máximo 2 por página; afiliados depois | `add-monetization`, nova `add-partner-offers` |
+| P10 | Simples entra no comparativo | `simples-nacional-calculation` movida para `add-legacy-vs-new-comparison` |
+
+Correções sem decisão de negócio também aplicadas: 1.1–1.3, 1.5–1.11, 1.13, 2.1, 3.1–3.3, 3.5, 4.1, 4.3, 4.5, 4.6, 5.1, 5.2, 6.1, 7.1, 7.2, 8.1, 8.2 e o roadmap. `openspec validate --all` passa.

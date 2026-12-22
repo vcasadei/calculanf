@@ -18,10 +18,10 @@ whether their customers are companies that can use tax credits.
   - Simples Nacional, with IBS/CBS paid outside the DAS in the regular regime
     (the option created by LC 214/2025, from 2027);
   - Lucro Presumido.
-- Simples Nacional calculation from the LC 123/2006 annexes (brackets, nominal
-  rates, deductions, tax split), including the fator R that moves services
-  between Annex III and Annex V; the annex tables are transcribed from the law
-  with their source, since the Receita database does not contain them.
+  - Carnê-Leão as a self-employed person (pessoa física), without a CNPJ.
+- The Simples Nacional calculation, the legacy taxes and the transition
+  schedule come from `add-legacy-vs-new-comparison` (change 6), which must be
+  archived first.
 - IRPJ, CSLL, INSS (pró-labore and employer contribution) and the legacy and
   new consumption taxes for the Lucro Presumido option.
 - The share of revenue from business customers (asked in plain language),
@@ -43,7 +43,6 @@ No **BREAKING** changes.
 
 ### New Capabilities
 - `small-business-simulator`: Compares and ranks the tax options a small business or self-employed professional can choose, by profile, and recommends the cheapest.
-- `simples-nacional-calculation`: Calculates the Simples Nacional DAS and the MEI contribution from the LC 123/2006 rules, including the fator R and the IBS/CBS-outside-the-DAS option.
 - `direct-taxes-calculation`: Calculates IRPJ, CSLL and INSS for the Lucro Presumido option and the pró-labore.
 - `owner-income`: Calculates the owner's income tax and INSS on pró-labore and the rules on distributed profits, and finds the best split between pró-labore and profit.
 - `cnpj-prefill`: Optional lookup of public CNPJ data to prefill the simulator, with confirmation and failure handling.
@@ -53,8 +52,8 @@ No **BREAKING** changes.
 
 ## Impact
 
-- **Data:** a new versioned data file with the LC 123/2006 annex tables, MEI
-  values and Lucro Presumido presumption percentages, each with its legal
+- **Data:** Lucro Presumido presumption percentages (with the changes of
+  LC 224/2025), INSS rates and ceiling, and the personal income tax tables, each with its legal
   source; maintained by hand and reviewed when the law changes.
 - **Personal data:** the CNPJ is sent to BrasilAPI only when the visitor
   clicks; partners' names, address and phone returned by the lookup are
@@ -72,10 +71,17 @@ No **BREAKING** changes.
    minimum that reaches 28% when the fator R applies) and also accepts the
    visitor's own value to compare.
 
+3. Carnê-Leão as a self-employed person is one of the options (owner,
+   22/12/2026).
+
 ## Open questions (answer before design)
 
-1. Do the options include **Carnê-Leão as a self-employed person (pessoa
-   física)**, without a CNPJ? Many doctors and tech professionals compare
-   "PJ vs autônomo PF". Including it means also calculating personal income tax.
-2. Below which difference are two options a "practical tie"? The spec proposes
+1. Below which difference are two options a "practical tie"? The spec proposes
    1% of the total; confirm or change.
+2. A legal parameter has no value for the simulated year (INSS ceiling,
+   minimum wage, income tax table): stop with a message, or repeat the last
+   value marked "repetido até atualizar"? The spec has both today.
+3. Fixed ISS for professional societies (médicos, advogados, contadores) in
+   Lucro Presumido: calculate it, or list it as not considered?
+4. Whether IBS/CBS apply to a self-employed person without a CNPJ (LC 214/2025
+   rules on individuals and the nanoempreendedor): researched in design.

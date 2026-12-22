@@ -11,14 +11,15 @@ O trabalho é dividido em changes do OpenSpec (schema `casadei`). Cada change pa
 | # | Change | Entrega | Depende de | Status |
 |---|---|---|---|---|
 | 1 | `add-rtc-tax-engine` | Motor de cálculo CBS/IBS/IS no navegador (sql.js + bigdecimal.js) + banco oficial + paridade contra respostas geradas pela API da Receita | — | **concluída** (80/80 tarefas; 7 bloqueadas por dependência externa) |
-| 2 | `add-brand-identity` | Logo, paleta clara/escura, tipografia, tom de voz e guia de marca da CalculaNF | — | **concluída** (9 de 9 grupos; tudo em main) |
-| 3 | `add-site-shell` | Site publicado com o domínio: páginas pré-renderizadas para SEO, layout responsivo, tema claro/escuro, fundo em parallax, navegação, modo formulário x assistente, compartilhamento, páginas institucionais e formulários | 2 | **13 páginas estáticas; Groups 1-9 completos, 11 e 12 parciais (Done no GitHub)** |
+| 2 | `add-brand-identity` | Logo, paleta clara/escura, tipografia, tom de voz e guia de marca da CalculaNF | — | implementada; falta a conferência visual (tarefas 7.5 e 7.6) |
+| 3 | `add-site-shell` | Site publicado com o domínio: páginas pré-renderizadas para SEO, layout responsivo, tema claro/escuro, fundo em parallax, navegação, modo formulário x assistente, compartilhamento, páginas institucionais e formulários | 2 | em andamento: páginas no ar; faltam a página "Como calculamos", as versões na página Sobre, a busca do glossário e os testes de acessibilidade. Os grupos 7 e 8 (compartilhamento e tela do simulador) ficam para o primeiro simulador |
 | 4 | `add-security-hardening` | Cloudflare grátis na frente do site (HTTPS, DDoS, firewall, limite de requisições), cabeçalhos de segurança, anti-robô nos formulários, varredura de dependências e de código no GitHub | 3 | specs para revisão |
 | 5 | `add-usage-analytics` | Medição anônima de acessos: páginas, origem (país/estado, site de onde veio), aparelho e navegador, perfis e telas mais usados | 3 | specs para revisão |
-| 6 | `add-legacy-vs-new-comparison` | Sistema atual (PIS/COFINS/ICMS/ISS/IPI) x novo (CBS/IBS/IS), com o ano a ano da transição 2026–2033 em gráfico | 1, 3 | specs para revisão |
-| 7 | `add-small-business-simulator` | Simples Nacional (normal ou com IBS/CBS "por fora") x regime regular, por perfil, incluindo IR e INSS do sócio e a melhor divisão entre pró-labore e lucro; mostra a opção de menor carga | 1, 3, 6 | specs para revisão |
-| 8 | `add-monetization` | Anúncios com consentimento LGPD, afiliados no resultado, páginas de conteúdo e aprovação no AdSense | 3, 5 | specs para revisão |
-| 9 | `add-company-simulator` | Lucro Presumido e Lucro Real, com créditos de entrada | 1, 6 | specs para revisão |
+| 6 | `add-legacy-vs-new-comparison` | Sistema atual (PIS/COFINS/ICMS/ISS/IPI) x novo (CBS/IBS/IS), com o ano a ano da transição 2026–2033 em gráfico; inclui o cálculo do Simples Nacional e do MEI | 1, 3 | specs revisadas; falta a fonte do ICMS e do ISS |
+| 7 | `add-small-business-simulator` | Simples Nacional (normal ou com IBS/CBS "por fora") x regime regular, por perfil, incluindo Carnê-Leão (autônomo pessoa física), IR e INSS do sócio e a melhor divisão entre pró-labore e lucro; mostra a opção de menor carga | 1, 3, 6 | specs revisadas; 3 perguntas abertas |
+| 8 | `add-monetization` | Anúncios com consentimento LGPD (no máximo 2 por página), páginas de conteúdo e aprovação no AdSense | 3, 5 | specs revisadas |
+| 8b | `add-partner-offers` | Afiliados no resultado (contabilidades online, emissores de nota, contas PJ) | 8 | proposta; programas a pesquisar |
+| 9 | `add-company-simulator` | Lucro Presumido e Lucro Real (o crédito de CBS/IBS é igual nos dois; a diferença está no IRPJ e na CSLL) | 1, 6, 7 | specs revisadas; 2 perguntas abertas |
 | 10 | `add-invoice-item-calculator` | Cálculo item a item (NCM/NBS, cClassTrib), como o `POST /regime-geral` | 1, 3 | specs para revisão (baixa prioridade) |
 
 As changes 1 e 2 não dependem uma da outra e podem andar em paralelo.

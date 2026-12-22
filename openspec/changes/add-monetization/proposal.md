@@ -18,9 +18,6 @@ personal data collected by CalculaNF, and ads only with consent.
 - Google AdSense ads in fixed, reserved slots: top and bottom of screens,
   between sections of guides, and an anchored banner at the bottom on phones;
   never inside results, wizard questions or next to buttons.
-- Partner offers shown after a result, contextual to it (for example "talk to an
-  online accounting firm" when a regime change is recommended), always labeled
-  as partner content and never changing the calculation or the recommendation.
 - A guides section with original, plain-language content (per profile, per
   common question, per activity), built as static pages, needed both for search
   traffic and for AdSense approval.
@@ -32,7 +29,6 @@ No **BREAKING** changes.
 ### New Capabilities
 - `consent-management`: Asking, storing, honoring and withdrawing consent for advertising cookies.
 - `ad-placements`: Where and how ads may appear, and how the site behaves when they fail or are blocked.
-- `partner-offers`: Contextual, clearly labeled affiliate offers after results that never influence calculations.
 - `guides-content`: Original plain-language guide pages per profile, question and activity, with editorial and update rules.
 
 ### Modified Capabilities
@@ -43,8 +39,8 @@ No **BREAKING** changes.
 - **Personal data (LGPD):** the ad network may use cookies and identifiers
   after consent; CalculaNF still collects nothing itself. Privacy and cookies
   pages must list the ad network's cookies and link to its policy.
-- **Third-party services:** Google AdSense and its consent tool (free); affiliate
-  programs to be chosen (researched during design, each needing approval).
+- **Third-party services:** Google AdSense and its consent tool (free).
+  Affiliate offers come later, in `add-partner-offers`.
 - **Content Security Policy:** ad and consent domains added, loaded only after
   consent.
 - **Performance:** ad slots reserve their space so the layout does not shift;
@@ -54,12 +50,16 @@ No **BREAKING** changes.
   account and receives the payments.
 - **Dependencies:** none in code (external scripts).
 
+## Decisions taken in review
+
+1. Ads first; affiliate offers move to a later change, `add-partner-offers`
+   (owner, 22/12/2026).
+2. At most two ads per page, only where they do not get in the way (owner,
+   22/12/2026).
+3. Guides are assisted drafts reviewed and approved by the owner before
+   publication (owner, 22/12/2026).
+
 ## Open questions (answer before design)
 
-1. Which affiliate programs to join (online accounting firms, invoice issuers,
-   ERPs, digital certificates, PJ bank accounts)? A researched shortlist with
-   commissions and rules will be prepared for approval.
-2. How many guides before applying to AdSense (proposed: at least 20 original
+1. How many guides before applying to AdSense (proposed: at least 20 original
    guides plus the simulators)?
-3. Who writes and reviews the guides (owner, accountant reviewer, AI-assisted
-   drafts reviewed by the owner)?

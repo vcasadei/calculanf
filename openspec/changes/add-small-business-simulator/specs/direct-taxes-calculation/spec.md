@@ -7,7 +7,7 @@ Calculates IRPJ, CSLL and the INSS contributions on pró-labore and payroll, so 
 ## ADDED Requirements
 
 ### Requirement: IRPJ and CSLL in Lucro Presumido
-The calculation SHALL compute IRPJ and CSLL in Lucro Presumido by applying the presumption percentage of the activity to revenue, then the IRPJ rate, the IRPJ additional on the part of the presumed profit above the legal threshold, and the CSLL rate, using the percentages and thresholds of the legislation in force on the simulated date, each with its source.
+The calculation SHALL compute IRPJ and CSLL in Lucro Presumido by applying the presumption percentage of the activity to revenue, then the IRPJ rate, the IRPJ additional on the part of the presumed profit above the legal threshold, and the CSLL rate, using the percentages and thresholds of the legislation in force on the simulated date (including the changes of LC 224/2025), each with its source.
 
 #### Scenario: Services company
 - **AS A** the calculation
@@ -31,6 +31,11 @@ The calculation SHALL compute, outside the Simples Nacional, the employer contri
 - **AS A** the calculation
 - **WHEN** a Simples Nacional company in Annex III pays a pró-labore
 - **THEN** no separate employer contribution is added, because Annex III includes it, and the partner's own contribution is still shown
+
+#### Scenario: Annex IV company
+- **AS A** the calculation
+- **WHEN** a Simples Nacional company in Annex IV (for example a law firm or a construction company) pays payroll or pró-labore
+- **THEN** it adds the 20% employer contribution outside the DAS, because Annex IV does not include it (LC 123/2006, art. 18, § 5-C), shown as a separate step
 
 ### Requirement: Sourced and dated parameters
 Every percentage, rate, threshold and ceiling MUST carry its legal source and validity dates, and a missing parameter for the simulated date MUST stop the calculation with an explicit message instead of using another period's value.

@@ -42,8 +42,10 @@ No **BREAKING** changes.
   or use it to identify people; this is disclosed on the privacy and cookies
   pages. Aggregated reports with suppression of small groups are anonymous data
   (LGPD art. 12).
-- **Third-party services:** Cloudflare Web Analytics and Umami Cloud, free
-  plans. Umami's free-plan event limit must be confirmed in design; if traffic
+- **Third-party services:** Cloudflare Web Analytics and Umami Cloud, both on
+  free plans; approved by the owner on the condition of zero cost (22/12/2026).
+  Umami's free Hobby plan is reported as 100,000 events a month, one site and
+  six months of data (to confirm on umami.is/pricing in design); if traffic
   exceeds it, events are sampled rather than paid for.
 - **Content Security Policy:** both providers' script and collection domains
   are added to the allow-list in `edge-security`.

@@ -7,7 +7,7 @@ Shows companies outside the Simples Nacional whether Lucro Presumido or Lucro Re
 ## ADDED Requirements
 
 ### Requirement: Inputs in plain language
-The simulator SHALL ask for revenue, sales split by customer type (companies or consumers) and by rate category, purchases and expenses split by supplier type (regular regime, Simples with IBS/CBS inside the DAS, Simples with IBS/CBS outside, without credit), payroll and pró-labore, and profit margin, each with help and the "Não sei" path.
+The simulator SHALL ask for revenue, sales split by customer type (companies or consumers) and by rate category, purchases and expenses split by supplier type (regular regime, Simples with IBS/CBS inside the DAS, Simples with IBS/CBS outside, without credit), payroll and pró-labore, profit, and optionally the tax loss to carry forward, each with help and the "Não sei" path.
 
 #### Scenario: Visitor does not know the supplier split
 - **AS A** visitor who does not know their suppliers' regimes
@@ -15,12 +15,12 @@ The simulator SHALL ask for revenue, sales split by customer type (companies or 
 - **THEN** the simulator offers typical splits for their profile, marked as assumptions
 
 ### Requirement: Compare Lucro Presumido and Lucro Real
-The simulator SHALL calculate, for a chosen year, the total tax of Lucro Presumido and of Lucro Real — consumption taxes in force that year net of credits where the regime allows them, IRPJ, CSLL and INSS — and rank them, starting the result with the cheaper option and the monthly and yearly difference.
+The simulator SHALL calculate, for a chosen year, the total tax of Lucro Presumido and of Lucro Real — consumption taxes in force that year net of credits (CBS and IBS give the same credits in both regimes; until 2026 PIS and COFINS give credits only in Lucro Real), IRPJ, CSLL and INSS — and rank them, starting the result with the cheaper option and the monthly and yearly difference.
 
 #### Scenario: Industry with many purchases
 - **AS A** manufacturer whose purchases are 60% of revenue, mostly from regular-regime suppliers
 - **WHEN** they run the simulator for 2033
-- **THEN** the result shows Lucro Real's CBS/IBS net of credits on those purchases and states which regime is cheaper and by how much
+- **THEN** the result shows CBS/IBS net of credits on those purchases, equal in both regimes, and states which regime is cheaper and by how much, explaining that the difference comes from IRPJ and CSLL
 
 #### Scenario: Revenue above the Lucro Presumido limit
 - **AS A** company with revenue above the Lucro Presumido limit
