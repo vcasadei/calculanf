@@ -1,0 +1,16 @@
+# Tasks
+
+## 1. Allow-list and events
+
+- [ ] 1.1 `src/lib/medicao.ts`: allow-list, `registrar`, sampling rate, debounce; unit tests for dropped values
+- [ ] 1.2 Send the events of design decision 4 from the comparison, the PME, the CNPJ box, the share buttons and the forms
+
+## 2. Providers
+
+- [ ] 2.1 Cloudflare Web Analytics on and Umami script in `BaseLayout.astro` (with `data-auto-track="false"`); CSP sources added
+- [ ] 2.2 e2e: no cookie or storage from analytics, no request with typed values or the fragment, site works with the providers blocked
+
+## 3. Reports
+
+- [ ] 3.1 `scripts/check-umami.ts` (monthly projection, sampling) and `scripts/relatorio-mensal.ts` (groups below 20 merged) with tests
+- [ ] 3.2 Privacy and cookies pages, `docs/medicao.md`, `docs/proximos-passos.md`

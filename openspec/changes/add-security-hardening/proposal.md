@@ -64,3 +64,4 @@ No **BREAKING** changes.
 4. The forms worker is deployed by CI, with a `CLOUDFLARE_API_TOKEN` secret
    limited to that worker, instead of from the owner's computer (owner,
    22/12/2026).
+5. The owner approved the proposal and both specs as written, including the protected `main` (22/12/2026).
