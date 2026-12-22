@@ -19,6 +19,14 @@ The site SHALL estimate PIS, COFINS, ICMS, ISS and IPI for a given amount (one s
 - **WHEN** they ask for today's estimate
 - **THEN** the consumption taxes are shown as the share of the DAS that corresponds to them, calculated by the Simples Nacional rules
 
+### Requirement: PIS and COFINS follow the regime
+The estimate SHALL use the PIS and COFINS system that the law sets for the regime: cumulative at 0.65% and 3% in Lucro Presumido (Lei 9.718/1998), non-cumulative at 1.65% and 7.6% with credits in Lucro Real (Lei 10.637/2002 and Lei 10.833/2003), and the share of the DAS in the Simples Nacional.
+
+#### Scenario: Lucro Real with purchases
+- **AS A** visitor in Lucro Real
+- **WHEN** they ask for today's estimate with purchases that give credit
+- **THEN** PIS and COFINS are shown at 9.25% on revenue minus the credits on those purchases, each step shown
+
 ### Requirement: Every assumption sourced and editable
 Every rate used in the estimate MUST show its source (law, state or municipal publication, or "average used by CalculaNF" with how it was obtained) and MUST be editable by the visitor; an edited rate MUST be marked as the visitor's assumption in the result and in shares.
 

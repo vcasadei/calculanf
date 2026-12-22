@@ -36,12 +36,12 @@ Every ad slot MUST reserve its space before the ad loads, and an empty, blocked 
 - **THEN** the content does not jump and no error is shown
 
 ### Requirement: Ad density limit
-A screen MUST NOT show more ads than the limit set per screen type (proposed: two on simulator screens on phones including the anchored banner, three on guides), and the assistant MUST show at most one ad per step, outside the question area.
+A page MUST NOT show more than two ads, the anchored banner on phones included, and only in slots where they do not get in the way of reading or using the page; the assistant MUST show at most one ad per step, outside the question area.
 
 #### Scenario: Long guide
 - **AS A** visitor reading a long guide
 - **WHEN** they scroll to the end
-- **THEN** they have seen no more ads than the guide limit
+- **THEN** they have seen at most two ads
 
 ### Requirement: No simulation data to ads
 Ad requests MUST NOT contain simulation values, the CNPJ, the URL fragment or any form content.

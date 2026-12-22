@@ -7,7 +7,7 @@ Defines the guided-assistant input mode, profile selection, field help, and "Nã
 ## ADDED Requirements
 
 ### Requirement: Profile selection
-Before starting any simulator, the user SHALL select a profile from the following options: tech PJ, MEI, doctors and health professionals, other regulated professionals, retail, general services, or general. Each profile SHALL pre-fill known defaults and hide irrelevant questions.
+Before starting the small business or the company simulator, the user SHALL select a profile (the comparison and the item calculator do not ask for one) from the following options: tech PJ, MEI, doctors and health professionals, other regulated professionals, retail, general services, or general. Each profile SHALL pre-fill known defaults and hide irrelevant questions.
 
 #### Scenario: MEI user starts the small-business simulator
 - **AS A** MEI (microempreendedor individual)
@@ -21,7 +21,7 @@ Before starting any simulator, the user SHALL select a profile from the followin
 - **THEN** the simulator asks all questions without pre-filling
 
 ### Requirement: Form and guided-assistant modes
-Every simulator SHALL offer two input modes: **form** (all fields visible at once) and **guided assistant** (one question at a time). Both modes SHALL share the same answer store and produce identical results.
+The small business and company simulators and the comparison SHALL offer two input modes (the item calculator, made for accountants, offers the form only): **form** (all fields visible at once) and **guided assistant** (one question at a time). Both modes SHALL share the same answer store and produce identical results.
 
 #### Scenario: User switches input modes mid-calculation
 - **AS A** user filling the form mode
@@ -43,13 +43,13 @@ Every input field SHALL have a help icon (ⓘ) that, when clicked or focused, di
 - **THEN** I see a tooltip explaining the field in plain language
 
 ### Requirement: "Não sei" path
-Every question SHALL have a "Não sei" (I don't know) button. Selecting "Não sei" SHALL use a reasonable default or skip the question, and the result SHALL include a note about the assumption made.
+Every question SHALL have a "Não sei" (I don't know) button. Selecting "Não sei" SHALL first offer easier questions that lead to the answer, or show where to find it (cartão CNPJ, Portal do Simples Nacional, the accountant); only when the visitor still cannot answer SHALL a default be used, and the result SHALL include a note about every assumption made.
 
 #### Scenario: User clicks "Não sei" on revenue question
 - **AS A** user who does not know their annual revenue
 - **WHEN** I click "Não sei" on the revenue question
-- **THEN** the simulator uses the MEI revenue bracket default
-- **AND** the result page shows a note: "Receita estimada com base no limite do MEI"
+- **THEN** the simulator asks easier questions (for example whether they pay a fixed monthly DAS of about R$ 80)
+- **AND** if the answer is deduced, the result page shows a note saying it is an assumption
 
 ### Requirement: Glossary
 The site SHALL include a glossary page accessible from the navigation bar. Every term in help text that appears in the glossary SHALL be a link to the glossary entry. The glossary SHALL be searchable.

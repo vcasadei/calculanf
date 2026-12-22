@@ -58,3 +58,11 @@ The site MUST publish `/.well-known/security.txt` with a contact and expiry date
 - **AS A** security researcher
 - **WHEN** they request `/.well-known/security.txt`
 - **THEN** they receive the contact for reports and the file's expiry date
+
+### Requirement: Worker deployed only by CI
+The forms worker MUST be deployed by the CI workflow from `main` after the checks pass, with a Cloudflare API token stored as a repository secret and limited to editing that worker; no deployment from a personal computer.
+
+#### Scenario: Change to the worker merged
+- **AS A** maintainer
+- **WHEN** a change to `workers/` is merged into `main` with green checks
+- **THEN** CI deploys the worker and the deployed version appears in the workflow log

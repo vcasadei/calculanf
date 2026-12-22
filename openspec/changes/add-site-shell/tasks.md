@@ -74,6 +74,7 @@
 - [x] 9.4 Create `src/pages/cookies.astro`: cookie policy describing theme preference cookie and any analytics cookies; verify
 - [x] 9.5 Create `src/pages/licencas.astro`: licenses for all third-party dependencies (software and fonts); verify each license includes a link to the full text
 - [x] 9.6 Create `src/pages/contato.astro`: contact information and the contact form (links to task group 10); verify
+- [ ] 9.7 Create `src/pages/como-calculamos.astro` (spec calculation-transparency): methodology, data sources, engine and database versions, how to report a problem; link it from the footer; verify
 
 ## 10. Contact forms (Cloudflare Worker) (#34)
 

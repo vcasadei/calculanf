@@ -4,9 +4,12 @@
 
 Businesses above the Simples Nacional limit, or that already chose Lucro
 Presumido or Lucro Real, also need to know what the reform does to them. For
-them the reform's big change is the broad, non-cumulative credit of CBS/IBS on
-purchases, which can make Lucro Real cheaper than it is today. The small
-business simulator does not cover Lucro Real or input credits.
+them the reform changes the consumption taxes, but not in the same way it does
+for the Simples: CBS and IBS are non-cumulative, with the same credits, in both
+Lucro Presumido and Lucro Real. From 2027 the difference between the two
+regimes is IRPJ and CSLL only (until 2026 it also includes PIS and COFINS,
+cumulative in Presumido and non-cumulative in Real). The small business
+simulator does not cover Lucro Real.
 
 ## What Changes
 
@@ -32,7 +35,7 @@ No **BREAKING** changes.
 - `company-simulator`: Compares Lucro Presumido and Lucro Real for a company, with CBS/IBS input credits by supplier type, today and through the transition.
 
 ### Modified Capabilities
-- `direct-taxes-calculation`: adds IRPJ and CSLL in Lucro Real (on accounting profit), which the small business change does not cover.
+- `direct-taxes-calculation`: adds IRPJ and CSLL in Lucro Real (on accounting profit), which the small business change does not cover. The capability is created by `add-small-business-simulator`, which must be archived first; until then this delta is written as ADDED.
 
 ## Impact
 
@@ -41,9 +44,14 @@ No **BREAKING** changes.
 - **Personal data:** none; inputs stay in the browser.
 - **Dependencies:** none new expected.
 
+## Decisions taken in review
+
+1. The visitor's profit is asked (owner, 22/12/2026).
+2. Loss carry-forward (compensação de prejuízos) is an optional field, limited
+   to 30% of the period's profit (Lei 9.065/1995, art. 15) (owner, 22/12/2026).
+
 ## Open questions (answer before design)
 
-1. Is the visitor's profit asked directly (a margin) or derived from revenue
-   minus the expenses they enter? Lay users rarely know their accounting profit.
-2. Should IRPJ/CSLL tax incentives and loss carry-forward (compensação de
-   prejuízos) be in scope, or listed as "not considered"?
+1. When the visitor does not know the profit: show the margin at which both
+   regimes cost the same, or suggest a margin?
+2. IRPJ/CSLL tax incentives: in scope, or listed as "not considered"?

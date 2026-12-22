@@ -43,7 +43,7 @@ The site is hosted on GitHub Pages behind Cloudflare. It is a static site genera
 
 **Decision:** Use Preact for all interactive components. Preact is a 3 KB drop-in React replacement, already approved.
 
-**Rationale:** The engine's existing UI layer uses Preact. Reusing it avoids introducing a new framework. Preact's small bundle size helps Core Web Vitals.
+**Rationale:** Preact was already approved, and its API is React's, so no new framework is introduced. Preact's small bundle size helps Core Web Vitals.
 
 **Alternatives considered:**
 - Vanilla JS + alpine.js: lighter but no component model for complex simulators.
@@ -57,13 +57,13 @@ The site is hosted on GitHub Pages behind Cloudflare. It is a static site genera
 
 ### 4. Theme system: CSS custom properties + `localStorage`
 
-**Decision:** Light and dark themes use CSS custom properties (already defined in `tokens.css` from the brand change). A small Preact component toggles `data-theme="dark"` on `<html>` and persists the choice in `localStorage`.
+**Decision:** Light and dark themes use CSS custom properties (already defined in `tokens.css` from the brand change). A small script (`src/components/tema.ts`) offers Claro, Escuro and Auto: Claro and Escuro set `data-theme` on `<html>` and persist in `localStorage`; Auto removes the key and follows `prefers-color-scheme`. An inline script in the layout applies the choice before the first paint.
 
 **Rationale:** No framework dependency for theme switching. The brand tokens already define both `:root` and `[data-theme="dark"]` scopes.
 
-### 5. Parallax: CSS `translateZ` + deterministic JS generation
+### 5. Parallax: three layers moved by scroll
 
-**Decision:** The parallax background uses the `src/engine/parallax.ts` module (already created in the brand change) to generate symbols deterministically. CSS `transform: translateZ()` creates three depth layers. A small JS module renders the SVG text elements on page load.
+**Decision:** `src/lib/parallax.ts` generates the symbols deterministically at build time in three layers: far (240–280 px, blur 11 px), middle (110–140 px, blur 3 px) and near (44–64 px, sharp), in the brand pastels plus lime, upright and italic. `src/components/parallax-scroll.ts` moves each layer with `translate3d` at its own speed (0.06, 0.14, 0.28) on `requestAnimationFrame`, and stays still under `prefers-reduced-motion`.
 
 **Rationale:** The parallax code is already implemented. It respects `prefers-reduced-motion` and excludes from print styles.
 
@@ -77,7 +77,7 @@ The site is hosted on GitHub Pages behind Cloudflare. It is a static site genera
 
 ### 7. Share links: hash-fragment encoding
 
-**Decision:** Shareable URLs encode all filled values as query parameters after the `#` hash. The CNPJ is included only with explicit opt-in. The client-side router reads the hash fragment on page load and pre-fills fields.
+**Decision:** Shareable URLs encode all filled values as query parameters after the `#` hash. The CNPJ is included when provided, with a checkbox to remove it before sharing (owner, 22/12/2026). The client-side router reads the hash fragment on page load and pre-fills fields.
 
 **Rationale:** Hash-fragment URLs are fully client-side — no server routing needed. They are shareable and bookmarkable. The CNPJ opt-out respects user privacy.
 
@@ -112,6 +112,8 @@ The site is hosted on GitHub Pages behind Cloudflare. It is a static site genera
 
 ## Open Questions
 
-1. **Domain DNS:** Should `calculanf.com.br` DNS be managed in Cloudflare or kept with the current registrar? (Cloudflare is preferred for the free tier.)
-2. **Sitemap generation:** Should the sitemap be static (generated at build time) or dynamic (served by a Worker)? Static is simpler and sufficient for a small site.
-3. **Glossary content:** Who writes the glossary entries? The engine has legal references, but the glossary needs plain-PT-BR definitions.
+Resolved:
+
+1. **Domain DNS:** managed in Cloudflare.
+2. **Sitemap generation:** static, at build time (`@astrojs/sitemap`).
+3. **Glossary and guide content:** assisted drafts, reviewed and approved by the owner before publication (owner, 22/12/2026).

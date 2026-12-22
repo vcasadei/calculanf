@@ -52,8 +52,15 @@ No **BREAKING** changes.
 - **Dependencies:** none in the site's code; pre-commit and gitleaks as
   development tools (already part of the schema's `--secrets medium` option).
 
-## Open questions (answer before design)
+## Decisions taken in review
 
-1. When will the repository become public? On a free account, CodeQL, secret
-   scanning, branch protection rules and GitHub Pages all require a public
-   repository.
+1. The repository is public, so CodeQL, secret scanning and branch protection
+   can be turned on now.
+2. Cloudflare in front, HTTPS and the `www` redirect already work; their tasks
+   only verify them.
+3. The Content Security Policy allows the Turnstile script and frame
+   (`challenges.cloudflare.com`), the `/api/forms` endpoint, and the inline
+   theme and JSON-LD scripts by hash.
+4. The forms worker is deployed by CI, with a `CLOUDFLARE_API_TOKEN` secret
+   limited to that worker, instead of from the owner's computer (owner,
+   22/12/2026).

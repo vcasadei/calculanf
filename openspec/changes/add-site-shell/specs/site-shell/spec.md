@@ -18,10 +18,10 @@ The site SHALL consist of the following pages: home, legacy-vs-new comparison, s
 #### Scenario: User navigates to a "coming soon" simulator
 - **AS A** visitor
 - **WHEN** I click on a simulator link that is not yet built
-- **THEN** I see a "coming soon" page with a brief description and an estimated release quarter
+- **THEN** I see a "coming soon" page with a brief description, without a release date unless one was decided
 
 ### Requirement: Responsive layout
-The site SHALL render correctly on phones (≥320 px width), tablets (≥768 px), and desktops (≥1024 px). The navigation collapses to a hamburger menu below 768 px. Layout shifts (CLS) SHALL be under 0.05.
+The site SHALL render correctly on phones (≥320 px width), tablets (≥768 px), and desktops (≥1024 px). The navigation collapses to the "Sumário" menu whenever its links do not fit on one line (below 1100 px with the current seven links). Layout shifts (CLS) SHALL be under 0.05.
 
 #### Scenario: View on a 360×640 phone
 - **AS A** mobile user
@@ -36,7 +36,7 @@ The site SHALL render correctly on phones (≥320 px width), tablets (≥768 px)
 - **AND** the full navigation bar is visible
 
 ### Requirement: Theme system
-The site SHALL support light and dark themes. The default theme SHALL follow the system preference (`prefers-color-scheme`). A manual toggle SHALL persist the user's choice in `localStorage`. The dark theme SHALL use pure black (`#000000`) as the background for OLED screens.
+The site SHALL support light and dark themes. The default theme SHALL follow the system preference (`prefers-color-scheme`). A three-way choice (Claro, Escuro, Auto) SHALL persist Claro and Escuro in `localStorage`; Auto SHALL follow the system. The dark theme SHALL use pure black (`#000000`) as the background for OLED screens.
 
 #### Scenario: User opens the site with a dark system theme
 - **AS A** visitor with `prefers-color-scheme: dark`
@@ -49,7 +49,7 @@ The site SHALL support light and dark themes. The default theme SHALL follow the
 - **THEN** the theme switches and the choice persists across page reloads
 
 ### Requirement: Parallax background
-The site SHALL display a parallax background of monetary symbols (R$, %, §, ¢, ½, ‰, №, =, ÷, ×) in pastel colors across three depth layers. The parallax effect SHALL respect `prefers-reduced-motion` by disabling movement and keeping symbols static. The parallax SHALL be excluded from print styles.
+The site SHALL display a parallax background of monetary symbols (R$, %, §, ¢, ½, ‰, №, =, ÷, ×) in the brand pastels plus lime across three depth layers that differ in size, blur and speed: far (240–280 px, blurred), middle (110–140 px, lightly blurred) and near (44–64 px, sharp), mixing upright and italic glyphs. The parallax effect SHALL respect `prefers-reduced-motion` by disabling movement and keeping symbols static. The parallax SHALL be excluded from print styles.
 
 #### Scenario: User scrolls on a desktop
 - **AS A** visitor
@@ -78,3 +78,16 @@ Every public page SHALL have a unique `<title>` and `<meta name="description">`.
 - **WHEN** I request `calculanf.com.br/sitemap.xml`
 - **THEN** I receive a valid sitemap listing all public pages
 - **AND** each page has unique title and description meta tags
+
+### Requirement: Components follow the brand guide
+Every page component SHALL use the shapes of `docs/brand/guia.md`: paper sheets with a torn edge and texture, chamfered and trapezoid shapes instead of rounded cards, glass bars, Metro tiles, tape notices, stamps, and the "Sumário" menu with binder tabs.
+
+#### Scenario: Notice on a page
+- **AS A** visitor
+- **WHEN** a page shows a notice
+- **THEN** it appears as a tape strip with the cut from the brand tokens, not as a rounded box
+
+#### Scenario: Field help in a simulator
+- **AS A** visitor
+- **WHEN** they open the help of a field
+- **THEN** it appears as the post-it note of the brand guide, and "Não sei" opens the index card of the guide

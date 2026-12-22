@@ -7,7 +7,7 @@ Measures who visits CalculaNF and what they use it for, anonymously and without 
 ## ADDED Requirements
 
 ### Requirement: Anonymous page analytics
-The site SHALL record page views with the page path, referrer site, country, device type, operating system and browser, without cookies or any other storage on the visitor's device, and without recording the query string's personal values or the URL fragment.
+The site SHALL record page views with the page path, referrer site, country and state (region), device type, operating system and browser, without cookies or any other storage on the visitor's device, and without recording the query string's personal values or the URL fragment.
 
 #### Scenario: Page view recorded
 - **AS A** visitor arriving from a Google search

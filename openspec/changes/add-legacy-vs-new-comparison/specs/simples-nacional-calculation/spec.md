@@ -25,6 +25,14 @@ The calculation SHALL find the bracket of the annex that applies to the activity
 - **WHEN** the 12-month revenue is above the Simples Nacional limit
 - **THEN** it reports the business as not eligible instead of calculating a DAS
 
+### Requirement: Annex from the official table
+For dates on which the Receita database has a valid row in `ATIVIDADE_SIMPLES_NACIONAL` (from 2027), the annex for each kind of revenue, with and without the fator R, MUST come from that table; the brackets, nominal rates, deductions and split percentages, which the database does not contain, MUST be transcribed from LC 123/2006 with their source.
+
+#### Scenario: Annex chosen from the official table
+- **AS A** the calculation
+- **WHEN** it simulates 2027 for a kind of revenue that the official table maps to Annex III with the fator R
+- **THEN** it uses the annex from the official table and shows the table as the source
+
 ### Requirement: Fator R
 For activities subject to the fator R, the calculation MUST compute payroll of the last 12 months (including pró-labore and the charges the law counts) divided by revenue of the last 12 months, and MUST use Annex III when the ratio is at least 28% and Annex V otherwise, showing the ratio and the annex chosen.
 
