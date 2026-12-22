@@ -27,6 +27,26 @@ Estado em 22/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Envio de ponta a ponta | Testado em 22/12/2026: mensagem enviada pelo formulário de Contato chegou no Gmail do dono (aba Promoções) |
 | Tarefas dos grupos 7 e 8 de `add-site-shell` marcadas sem verificação | Desmarcadas: os componentes existem, mas nenhuma página os usa e nada os testa |
 
+## Comparativo no ar (22/12/2026)
+
+O `/comparativo` está publicado, com os dados legais aprovados (PR #59) e o motor oficial rodando no navegador (PR #62). A segunda visita usa o banco guardado no cache, sem baixar de novo (conferido no site publicado).
+
+| Tarefa de `add-legacy-vs-new-comparison` | Por que está aberta |
+| --- | --- |
+| 5.1 e 5.2 | Falta escolher o anexo pela tabela `ATIVIDADE_SIMPLES_NACIONAL` (hoje o visitante escolhe). Faltam também o sublimite estadual de R$ 1,8 milhão, a CPP fora do DAS no Anexo IV, o limite proporcional do MEI no primeiro ano e o método do CGSN para os primeiros meses |
+| 5.3 | O teste do Simples dentro da estimativa de hoje usa dados de exemplo, não o banco |
+| 7.2 | Os passos do cálculo estão no componente do resultado. Falta separar em `passos.ts` com teste |
+| 9.x | Os componentes novos (`src/components/simulador/`) substituem os antigos. Faltam os testes de componente e a remoção dos antigos (`FormField`, `GuidedAssistant` etc.) e do `ProfileSelector` |
+| 10.3, 10.4 e 10.6 | Testes de componente do gráfico e Playwright com axe. A medição do atraso ao digitar também falta. Playwright está aprovado, mas ainda não está instalado no projeto |
+| 11.3 | Conferir a impressão em A4 nos dois temas |
+| 12.6 | Conferência do dono no celular e no computador |
+
+| Valor | Situação |
+| --- | --- |
+| ICMS de MT | Fora dos dados: o visitante digita. Precisa de conferência manual da Lei 7.098/1998, art. 14, I |
+| ICMS de MS em 2027 (19%) | Não entrou: só há fonte de imprensa. Até lá, repete 17% com o aviso |
+| IBS de 2029 em diante | Teto de 26,5% da LC 214 (art. 475) menos a CBS, decidido pelo dono |
+
 ## Pendências
 
 A revisão completa das specs, com erros, lacunas e as perguntas P1 a P10, está em [`revisao-specs.md`](revisao-specs.md). Nenhuma spec muda antes das respostas.
