@@ -12,7 +12,7 @@ Estado em 22/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Paridade | 553/553 respostas iguais às da API oficial |
 | Dados | Release `data-0d4b073da96db8d015e50736d1552bbc7623224e`; upstream sem commit novo desde então |
 | Formulários | Worker `calculanf-forms` em `/api/forms`: Turnstile, limite de 10 envios por hora por e-mail (KV `calculanf-forms-limites`) e envio pelo binding `send_email` |
-| Calculadoras | Nenhuma tem tela ainda. O motor está pronto; as changes dos simuladores estão só com proposal e specs, esperando revisão do dono |
+| Calculadoras | `/comparativo` no ar; `/simulador-pme` com tela no PR #76. Simulador empresa e itens da nota ainda "em breve" |
 
 ## O que mudou em 22/12/2026 (segunda rodada)
 
@@ -64,6 +64,15 @@ Os componentes antigos do simulador e do compartilhamento (`SimulatorShell`, `Fo
 | ICMS de MT | Fora dos dados: o visitante digita. Precisa de conferência manual da Lei 7.098/1998, art. 14, I |
 | ICMS de MS em 2027 (19%) | Não entrou: só há fonte de imprensa. Até lá, repete 17% com o aviso |
 | IBS de 2029 em diante | Teto de 26,5% da LC 214 (art. 475) menos a CBS, decidido pelo dono |
+
+## Simulador PME (22/12/2026)
+
+O `/simulador-pme` tem tela, e o cálculo e a consulta de CNPJ estão em `src/pme/` (ver [`simulador-pme.md`](simulador-pme.md)). Os grupos 1 a 8 de `add-small-business-simulator` estão concluídos.
+
+| Tarefa | Por que está aberta |
+| --- | --- |
+| 7.2 | O site não tem cabeçalho CSP no repositório (GitHub Pages não envia um). Falta o dono conferir se o Cloudflare adiciona algum; se adicionar, incluir `https://brasilapi.com.br` em `connect-src` |
+| 9.3 | Conferência do dono no celular e no computador, nos dois temas |
 
 ## Pendências
 
