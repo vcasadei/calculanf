@@ -1,19 +1,12 @@
 ---
 /**
- * Company Simulator — coming soon page.
- * Task 5.2.
+ * /simulador-empresa: the tool's "em breve" page. Task group 5.
  */
-import BaseLayout from '../layouts/BaseLayout.astro';
+import EmBreve from '../components/EmBreve.astro';
+import { FERRAMENTAS } from '../lib/ferramentas.ts';
 
-const title = 'Simulador Empresa — CalculaNF';
-const description = 'Simulador para empresas de médio e grande porte. Em breve.';
+const ferramenta = FERRAMENTAS.find((f) => f.href === '/simulador-empresa');
+if (!ferramenta) throw new Error('Ferramenta /simulador-empresa não cadastrada');
 ---
 
-<BaseLayout title={title} description={description}>
-  <div class="hero">
-    <h1>Simulador Empresa</h1>
-    <p class="subtitle">Simulador para Empresas</p>
-    <p class="tagline">Em breve — Q2 2027</p>
-    <a href="/" class="cta-button">Voltar ao início</a>
-  </div>
-</BaseLayout>
+<EmBreve ferramenta={ferramenta} />

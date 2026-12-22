@@ -1,12 +1,14 @@
 ---
 /**
- * Footer: wordmark, institutional links and the educational-content notice. Task 2.3.
+ * Footer: a plum strip torn at the top, with the signature, the institutional links, the
+ * source of the data and the educational-content notice. Task 2.3.
  */
 import './Footer.css';
+import Logo from './Logo.astro';
 
 const links = [
   { label: 'Sobre', href: '/sobre' },
-  { label: 'Termos de Uso', href: '/termos' },
+  { label: 'Termos de uso', href: '/termos' },
   { label: 'Privacidade', href: '/privacidade' },
   { label: 'Cookies', href: '/cookies' },
   { label: 'Licenças', href: '/licencas' },
@@ -16,12 +18,18 @@ const links = [
 
 <footer class="footer">
   <div class="footer__inner">
-    <a href="/" aria-label="CalculaNF — Página inicial">
-      <img src="/logo-wordmark-dark.svg" alt="CalculaNF" class="footer__wordmark" width="180" height="28" />
-    </a>
-    <ul class="footer__links" role="list">
-      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-    </ul>
-    <p class="footer__copy">Conteúdo educativo. Não substitui orientação profissional.</p>
+    <div class="footer__marca">
+      <a href="/" aria-label="CalculaNF, página inicial"><Logo tamanho={30} /></a>
+      <p>Simulação educativa, sem valor fiscal. Confirme com um contador antes de decidir.</p>
+    </div>
+    <nav aria-label="Institucional">
+      <ul class="footer__links" role="list">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <p class="footer__fonte">
+      Cálculos com as tabelas oficiais da <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" rel="noopener">calculadora RTC da Receita Federal</a>.
+      calculanf.com.br · sem cadastro, sem coleta de dados.
+    </p>
   </div>
 </footer>

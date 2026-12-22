@@ -1,11 +1,7 @@
 /*
- * CalculaNF — Parallax background
- *
- * Three depth layers with CSS transform for parallax scrolling.
- * Respects `prefers-reduced-motion` (disables parallax, keeps symbols static).
+ * CalculaNF — background of serif symbols (docs/brand/guia.md, "Fundo parallax"). The layers
+ * are moved by `src/components/parallax-scroll.ts`; with reduced motion they stay still.
  */
-
-/* ── Container ─────────────────────────────────────────────── */
 
 .parallax {
   position: fixed;
@@ -13,57 +9,49 @@
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  contain: strict;
+  opacity: var(--opacidade-simbolos);
 }
 
-/* Page content sits above the fixed background (the sticky .nav has its own z-index). */
+.parallax-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 200vh;
+  will-change: transform;
+}
+
+.parallax-symbol {
+  position: absolute;
+  line-height: 1;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Phones: drop the middle layer and shrink the back one, so the text keeps the room. */
+@media (max-width: 767px) {
+  .parallax-layer--mid {
+    display: none;
+  }
+
+  .parallax-layer--far .parallax-symbol {
+    scale: 0.6;
+  }
+}
+
+/* Everything else is drawn above the background. */
+.nav,
 .main-content,
 .footer {
   position: relative;
   z-index: 1;
 }
 
-/* ── Depth layers ──────────────────────────────────────────── */
-
-.parallax-layer {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
+.nav {
+  z-index: 100;
 }
-
-.parallax-layer--far {
-  transform: translateZ(-1px) scale(1.001);
-}
-
-.parallax-layer--mid {
-  transform: translateZ(0px) scale(1);
-}
-
-.parallax-layer--near {
-  transform: translateZ(1px) scale(0.999);
-}
-
-/* ── Individual symbols ────────────────────────────────────── */
-
-.parallax-symbol {
-  position: absolute;
-  line-height: 1;
-}
-
-/* ── Reduced motion ────────────────────────────────────────── */
-
-@media (prefers-reduced-motion: reduce) {
-  .parallax-layer {
-    transform: none !important;
-  }
-
-  .parallax {
-    /* Keep symbols visible but static */
-    pointer-events: none;
-  }
-}
-
-/* ── Print ─────────────────────────────────────────────────── */
 
 @media print {
   .parallax {

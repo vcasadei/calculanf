@@ -1,31 +1,26 @@
 ---
 /**
- * Contato page.
- * Task 9.6.
+ * Contato: the owner's address and the three forms. Task 9.6.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactForm from '../components/ContactForm.tsx';
-import FeatureRequestForm from '../components/FeatureRequestForm.tsx';
-import PartnershipForm from '../components/PartnershipForm.tsx';
+import MessageForm from '../components/MessageForm.tsx';
 
 const title = 'Contato — CalculaNF';
-const description = 'Entre em contato com a equipe do CalculaNF.';
+const description = 'Fale com o CalculaNF: dúvidas, sugestões de funcionalidade e parcerias.';
 ---
 
 <BaseLayout title={title} description={description}>
   <h1>Contato</h1>
 
-  <p>Para dúvidas, sugestões ou parcerias, preencha o formulário abaixo.</p>
+  <p>Escreva direto para <a href="mailto:contato@calculanf.com.br">contato@calculanf.com.br</a> ou use um
+  dos formulários. Pedimos só o necessário para responder: nome, e-mail e a mensagem. Veja a <a href="/privacidade">política de privacidade</a>.</p>
 
-  <h2>E-mail</h2>
-  <p>Contato direto: <a href="mailto:contato@calculanf.com.br">contato@calculanf.com.br</a></p>
+  <h2>Fale conosco</h2>
+  <MessageForm client:visible acao="contato" />
 
-  <h2>Formulário de contato</h2>
-  <ContactForm />
-
-  <h2>Sugestões de funcionalidades</h2>
-  <FeatureRequestForm />
+  <h2>Sugerir uma funcionalidade</h2>
+  <MessageForm client:visible acao="sugestao" rotuloMensagem="O que você gostaria de ver no site?" botao="Enviar sugestão" />
 
   <h2>Parcerias</h2>
-  <PartnershipForm />
+  <MessageForm client:visible acao="parceria" organizacao rotuloMensagem="Sua proposta" botao="Enviar proposta" />
 </BaseLayout>

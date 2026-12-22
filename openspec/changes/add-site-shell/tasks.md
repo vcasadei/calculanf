@@ -29,7 +29,7 @@
 
 ## 5. Simulator pages (coming soon) (#29)
 
-- [x] 5.1 Create `src/pages/simulador-pme.astro`: "coming soon" page for the small-business simulator with a brief description and estimated release quarter; verify it links back to the home page
+- [x] 5.1 Create `src/pages/simulador-pme.astro`: "coming soon" page for the small-business simulator with a brief description and estimated release quarter; verify it links back to the home page (no release quarter shown: none was decided)
 - [x] 5.2 Create `src/pages/simulador-empresa.astro`: "coming soon" page for the company simulator; verify
 - [x] 5.3 Create `src/pages/calculadora-itens.astro`: "coming soon" page for the item calculator; verify
 - [x] 5.4 Create `src/pages/comparativo.astro`: "coming soon" page for the legacy-vs-new comparison tool; verify
@@ -44,23 +44,27 @@
 
 ## 7. Result sharing components (#31)
 
-- [x] 7.1 Create `src/components/ShareButtons.tsx`: Preact component with buttons for print, copy, WhatsApp, e-mail, and share link; verify each button triggers the correct action
-- [x] 7.2 Implement the print action: call `window.print()` with a print-specific CSS class on the result container; verify the `@media print` styles produce a clean A4 layout
-- [x] 7.3 Implement the copy action: use the Clipboard API to copy a plain-text summary including the brand name and educational disclaimer; verify the clipboard content is correct
-- [x] 7.4 Implement the WhatsApp share: open `https://wa.me/?text=<encoded-message>` with the result summary and site URL; verify the message includes the educational disclaimer
-- [x] 7.5 Implement the e-mail share: open `mailto:<>?subject=Cálculo CalculaNF&body=<encoded-message>`; verify
-- [x] 7.6 Implement the share link: encode all form values as hash-fragment query parameters; generate a URL like `calculanf.com.br/simulador-pme#ibs=1.5&cbs=1.5&...`; verify the client reads the hash on page load and pre-fills fields
-- [x] 7.7 Implement the CNPJ opt-out checkbox in the share link flow; verify the CNPJ is excluded when the user unchecks
-- [x] 7.8 Implement the save action: generate a `calculanf-<YYYY-MM-DD>.txt` file download with the result summary, calculation steps, and legal basis; verify the file content is correct
+> Reopened: the components exist but no page renders them and nothing tests them. They are verified when the first simulator uses them.
+
+- [ ] 7.1 Create `src/components/ShareButtons.tsx`: Preact component with buttons for print, copy, WhatsApp, e-mail, and share link; verify each button triggers the correct action
+- [ ] 7.2 Implement the print action: call `window.print()` with a print-specific CSS class on the result container; verify the `@media print` styles produce a clean A4 layout
+- [ ] 7.3 Implement the copy action: use the Clipboard API to copy a plain-text summary including the brand name and educational disclaimer; verify the clipboard content is correct
+- [ ] 7.4 Implement the WhatsApp share: open `https://wa.me/?text=<encoded-message>` with the result summary and site URL; verify the message includes the educational disclaimer
+- [ ] 7.5 Implement the e-mail share: open `mailto:<>?subject=Cálculo CalculaNF&body=<encoded-message>`; verify
+- [ ] 7.6 Implement the share link: encode all form values as hash-fragment query parameters; generate a URL like `calculanf.com.br/simulador-pme#ibs=1.5&cbs=1.5&...`; verify the client reads the hash on page load and pre-fills fields
+- [ ] 7.7 Implement the CNPJ opt-out checkbox in the share link flow; verify the CNPJ is excluded when the user unchecks
+- [ ] 7.8 Implement the save action: generate a `calculanf-<YYYY-MM-DD>.txt` file download with the result summary, calculation steps, and legal basis; verify the file content is correct
 
 ## 8. Interactive simulator shell (Preact) (#32)
 
-- [x] 8.1 Create `src/components/SimulatorShell.tsx`: Preact component that wraps a simulator with profile selector, input mode toggle (form/guided), and the result display area; verify it renders empty initially
-- [x] 8.2 Create `src/components/ProfileSelector.tsx`: Preact component with buttons for each profile (tech PJ, MEI, doctors, other regulated, retail, general services, general); verify selecting a profile pre-fills known defaults
-- [x] 8.3 Create `src/components/InputModeToggle.tsx`: Preact component with two buttons (Form | Guided Assistant); verify toggling switches the view without losing entered values
-- [x] 8.4 Create `src/components/FormField.tsx`: Preact component for a single form field with label, help icon (ⓘ), input element, and "Não sei" button; verify the help tooltip shows plain-PT-BR text
-- [x] 8.5 Create `src/components/GuidedAssistant.tsx`: Preact component that shows one question at a time with "Anterior" and "Próximo" buttons; verify it shares the same answer store as form mode
-- [x] 8.6 Create `src/components/ResultDisplay.tsx`: Preact component that renders the result with step-by-step calculation, legal basis citations, and the educational disclaimer; verify the output matches the engine's JSON output
+> Reopened for the same reason as group 7.
+
+- [ ] 8.1 Create `src/components/SimulatorShell.tsx`: Preact component that wraps a simulator with profile selector, input mode toggle (form/guided), and the result display area; verify it renders empty initially
+- [ ] 8.2 Create `src/components/ProfileSelector.tsx`: Preact component with buttons for each profile (tech PJ, MEI, doctors, other regulated, retail, general services, general); verify selecting a profile pre-fills known defaults
+- [ ] 8.3 Create `src/components/InputModeToggle.tsx`: Preact component with two buttons (Form | Guided Assistant); verify toggling switches the view without losing entered values
+- [ ] 8.4 Create `src/components/FormField.tsx`: Preact component for a single form field with label, help icon (ⓘ), input element, and "Não sei" button; verify the help tooltip shows plain-PT-BR text
+- [ ] 8.5 Create `src/components/GuidedAssistant.tsx`: Preact component that shows one question at a time with "Anterior" and "Próximo" buttons; verify it shares the same answer store as form mode
+- [ ] 8.6 Create `src/components/ResultDisplay.tsx`: Preact component that renders the result with step-by-step calculation, legal basis citations, and the educational disclaimer; verify the output matches the engine's JSON output
 
 ## 9. Institutional pages (#33)
 

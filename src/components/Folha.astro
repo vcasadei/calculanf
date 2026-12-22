@@ -1,0 +1,22 @@
+---
+/**
+ * A sheet of paper with its own torn edge, crease and specks, drawn from `semente` (the page
+ * path by default). See `src/lib/folha.ts`.
+ */
+import { folha } from '../lib/folha.ts';
+
+interface Props {
+  /** Stable text that picks this sheet's tear and texture. */
+  semente?: string;
+  /** Extra classes for the sheet. */
+  class?: string;
+}
+const { semente = Astro.url.pathname, class: classe = '' } = Astro.props;
+const { estilo } = folha(semente);
+---
+
+<div class="folha-sombra">
+  <div class:list={['folha', classe]} style={estilo}>
+    <slot />
+  </div>
+</div>

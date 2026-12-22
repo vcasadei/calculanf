@@ -1,19 +1,12 @@
 ---
 /**
- * Small Business Simulator — coming soon page.
- * Task 5.1.
+ * /simulador-pme: the tool's "em breve" page. Task group 5.
  */
-import BaseLayout from '../layouts/BaseLayout.astro';
+import EmBreve from '../components/EmBreve.astro';
+import { FERRAMENTAS } from '../lib/ferramentas.ts';
 
-const title = 'Simulador PME — CalculaNF';
-const description = 'Simulador de pequeno e micro empresário. Em breve.';
+const ferramenta = FERRAMENTAS.find((f) => f.href === '/simulador-pme');
+if (!ferramenta) throw new Error('Ferramenta /simulador-pme não cadastrada');
 ---
 
-<BaseLayout title={title} description={description}>
-  <div class="hero">
-    <h1>Simulador PME</h1>
-    <p class="subtitle">Simulador de Pequeno e Micro Empresário</p>
-    <p class="tagline">Em breve — Q1 2027</p>
-    <a href="/" class="cta-button">Voltar ao início</a>
-  </div>
-</BaseLayout>
+<EmBreve ferramenta={ferramenta} />

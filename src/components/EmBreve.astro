@@ -1,0 +1,39 @@
+---
+/**
+ * Page of a tool that is not ready yet: what it will answer, a stamp, and where to read
+ * meanwhile. Task group 5.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Ferramenta } from '../lib/ferramentas.ts';
+
+interface Props {
+  ferramenta: Ferramenta;
+}
+const { ferramenta: f } = Astro.props;
+---
+
+<BaseLayout title={`${f.titulo} — CalculaNF`} description={`${f.pergunta} ${f.descricao}`}>
+  <span class="rotulo">Calculadora</span>
+  <h1>{f.titulo}: <em>{f.pergunta.toLowerCase()}</em></h1>
+  <p class="em-breve__carimbo"><span class="carimbo">Em breve</span></p>
+  <p>{f.descricao}</p>
+  <p class="fita">Esta calculadora ainda está sendo construída. O motor de cálculo, que reproduz a
+  calculadora oficial da Receita Federal, já está pronto e testado; falta a tela para você
+  preencher.</p>
+  <p class="em-breve__acoes">
+    <a class="botao" href="/guias">Ler os guias</a>
+    <a class="botao-sec" href="/contato">Pedir aviso ou sugerir</a>
+  </p>
+</BaseLayout>
+
+<style>
+  .em-breve__carimbo {
+    margin: var(--space-lg) 0;
+  }
+  .em-breve__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+  }
+</style>

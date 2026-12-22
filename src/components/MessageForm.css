@@ -1,0 +1,70 @@
+/* Message forms of the Contato page: notebook fields on a paper sheet (docs/brand/guia.md, "Campo"). */
+
+.mensagem-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-width: 560px;
+  margin-block-end: var(--space-2xl);
+}
+
+.mensagem-form label {
+  font: 600 12px/1.2 var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-tinta-suave);
+  margin-block-start: var(--space-base);
+}
+
+.mensagem-form input,
+.mensagem-form textarea {
+  border: 0;
+  border-bottom: var(--field-border) solid var(--color-ameixa);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ameixa);
+  font: 400 17px/1.5 var(--font-ui);
+  padding: 6px 2px;
+}
+
+.mensagem-form textarea {
+  resize: vertical;
+  min-height: 7.5em;
+  /* Ruled lines, like a notebook page. */
+  background: repeating-linear-gradient(transparent 0 calc(1.5em - 1px), var(--color-linha) calc(1.5em - 1px) 1.5em);
+  background-attachment: local;
+  line-height: 1.5em;
+}
+
+.mensagem-form input:focus-visible,
+.mensagem-form textarea:focus-visible {
+  outline: none;
+  border-bottom-color: var(--color-terracota);
+  box-shadow: 0 2px 0 var(--color-lima);
+}
+
+.mensagem-form__robo {
+  margin-block: var(--space-base);
+  min-height: 65px;
+}
+
+.mensagem-form__aviso {
+  margin: 0 0 var(--space-base);
+  padding: var(--space-sm) var(--space-base);
+  font-weight: 600;
+  clip-path: var(--cut-fita);
+}
+
+.mensagem-form__aviso--ok {
+  background: var(--color-lima);
+  color: var(--color-ameixa-noite);
+}
+
+.mensagem-form__aviso--erro {
+  background: #F1E6CC;
+  color: #2E2618;
+}
+
+.mensagem-form .botao {
+  align-self: flex-start;
+}

@@ -43,3 +43,10 @@ describe.skipIf(!existsSync(DIST))('built site', () => {
     for (const s of scripts) expect(s.trimStart().startsWith('{`')).toBe(false);
   });
 });
+
+describe.skipIf(!existsSync(DIST))('built text', () => {
+  it.each(paginas(DIST))('%s keeps the space between a word and a link', (pagina) => {
+    const html = readFileSync(pagina, 'utf8');
+    expect(html.match(/[\p{L},]<a [^>]*>[^<]{0,30}/gu) ?? []).toEqual([]);
+  });
+});

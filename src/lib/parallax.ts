@@ -1,144 +1,112 @@
 /**
- * Parallax background — deterministic symbol generator.
+ * Background of serif symbols (docs/brand/guia.md, "Fundo parallax"): R$, %, §, ¢, ½, ‰, №, =,
+ * ÷ and ×, alternating roman and italic, in the pastels and the lime, in three depths. The front
+ * layer has small, sharp symbols; the back layer large, blurred ones. Each layer scrolls at its
+ * own speed (see `src/components/parallax-scroll.ts`) and stays still with reduced motion.
  *
- * Generates a reproducible set of decorative symbols for the
- * site's parallax background. Symbols are Unicode text characters
- * rendered in pastel colors across three depth layers.
- *
- * The output is deterministic for a given seed, allowing the same
- * layout on every page load (cached in sessionStorage).
- *
- * Respects `prefers-reduced-motion` — when set, parallax is
- * disabled and symbols stay static.
- *
- * @module parallax
+ * The set is deterministic for a seed, so the static HTML is the same on every build.
  */
 
-/**
- * A single parallax symbol instance.
- */
+/** One symbol of the background. */
 export interface ParallaxSymbol {
-  /** Unicode character to render (e.g. "R$", "%", "§"). */
+  /** The character(s) drawn. */
   char: string;
-  /** Pastel color in hex. */
+  /** Hex color: a pastel or the lime. */
   color: string;
   /** Font size in px. */
   size: number;
-  /** Horizontal position in px (0–1000 scale). */
+  /** Left position, in % of the viewport width (0–100). */
   x: number;
-  /** Vertical position in px (0–1000 scale). */
+  /** Top position, in % of the viewport height (0–100). */
   y: number;
-  /** Rotation in degrees. */
+  /** Rotation in degrees (−18 to 18). */
   rotation: number;
-  /** Depth layer: 0 = far (slowest), 1 = mid, 2 = near (fastest). */
+  /** 0 = back (large, blurred, slow), 1 = middle, 2 = front (small, sharp, fast). */
   depth: 0 | 1 | 2;
-  /** Opacity (0–1). */
-  opacity: number;
+  /** Blur in px. */
+  blur: number;
+  /** Italic or roman. */
+  italic: boolean;
 }
 
-/**
- * All pastel colors used for parallax symbols.
- */
-const PASTEL_COLORS = [
-  "#FFC9B5", // rosa
-  "#CDBEF0", // lilas
-  "#9FC4F5", // azul
-  "#FFE98A", // amarelo
-  "#B7EBD2", // verde
+const CORES = ['#FFC9B5', '#CDBEF0', '#9FC4F5', '#FFE98A', '#B7EBD2', '#D4FF3A'] as const;
+const SIMBOLOS = ['R$', '%', '§', '¢', '½', '‰', '№', '=', '÷', '×'] as const;
+
+/** Per depth: how many symbols, base size (px), size spread and blur (px), from the v2 board. */
+const CAMADAS = [
+  { quantos: 6, tamanho: 240, variacao: 40, desfoque: 11 },
+  { quantos: 8, tamanho: 110, variacao: 30, desfoque: 3 },
+  { quantos: 12, tamanho: 44, variacao: 20, desfoque: 0 },
 ] as const;
 
-/**
- * Characters used as parallax symbols.
- */
-const SYMBOLS = ["R$", "%", "§", "¢", "½", "‰", "№", "=", "÷", "×"] as const;
+/** Speed of each layer relative to the page scroll (back is slowest). */
+export const VELOCIDADES = [0.06, 0.14, 0.28] as const;
 
-/**
- * Depth layer configurations.
- */
-const LAYERS = {
-  0: { count: 18, sizeRange: [14, 22] as [number, number], opacityRange: [0.3, 0.45] as [number, number] },
-  1: { count: 12, sizeRange: [18, 28] as [number, number], opacityRange: [0.35, 0.5] as [number, number] },
-  2: { count: 8, sizeRange: [22, 36] as [number, number], opacityRange: [0.4, 0.55] as [number, number] },
-} as const;
-
-/**
- * Simple mulberry32 PRNG (seeded).
- * @param seed - Integer seed.
- * @returns A function that returns a float in [0, 1).
- */
-function createRng(seed: number): () => number {
-  let state = seed >>> 0;
+/** xorshift32 PRNG, so the layout is the same on every build. */
+function sorteador(semente: number): () => number {
+  let s = semente >>> 0 || 1;
   return () => {
-    state ^= state << 13;
-    state ^= state >>> 17;
-    state ^= state << 5;
-    state >>>= 0;
-    return (state & 0xffff_ffff) / 0x1_0000_0000;
+    s ^= s << 13;
+    s >>>= 0;
+    s ^= s >>> 17;
+    s ^= s << 5;
+    s >>>= 0;
+    return s / 0x1_0000_0000;
   };
 }
 
 /**
- * Generate a deterministic set of parallax symbols.
- * @param seed - Integer seed for reproducibility. Default: 42.
- * @returns Array of ParallaxSymbol objects.
+ * Generates the symbols of the background.
+ * @param semente - Integer seed. Default: 42.
+ * @returns The symbols, back layer first.
  */
-export function generateParallaxSymbols(seed: number = 42): ParallaxSymbol[] {
-  const rng = createRng(seed);
-  const symbols: ParallaxSymbol[] = [];
-
-  const depths: Array<0 | 1 | 2> = [0, 1, 2];
-  for (const depth of depths) {
-    const config = LAYERS[depth];
-    for (let i = 0; i < config.count; i++) {
-      const idxChar = (rng() * SYMBOLS.length) | 0;
-      const idxColor = (rng() * PASTEL_COLORS.length) | 0;
-      const char = SYMBOLS[idxChar] ?? SYMBOLS[0];
-      const color = PASTEL_COLORS[idxColor] ?? PASTEL_COLORS[0];
-      const size = config.sizeRange[0] + rng() * (config.sizeRange[1] - config.sizeRange[0]);
-      const x = rng() * 1000;
-      const y = rng() * 1000;
-      const rotation = rng() * 360;
-      const opacity = config.opacityRange[0] + rng() * (config.opacityRange[1] - config.opacityRange[0]);
-
-      symbols.push({ char, color, size, x, y, rotation, depth, opacity });
+export function generateParallaxSymbols(semente = 42): ParallaxSymbol[] {
+  const r = sorteador(semente);
+  const simbolos: ParallaxSymbol[] = [];
+  let n = 0;
+  CAMADAS.forEach((camada, depth) => {
+    for (let i = 0; i < camada.quantos; i++, n++) {
+      simbolos.push({
+        char: SIMBOLOS[Math.floor(r() * SIMBOLOS.length)] ?? 'R$',
+        color: CORES[Math.floor(r() * CORES.length)] ?? CORES[0],
+        size: Math.round(camada.tamanho + r() * camada.variacao),
+        x: Math.round(r() * 1000) / 10,
+        y: Math.round(r() * 1000) / 10,
+        rotation: Math.round((r() - 0.5) * 36),
+        depth: depth as 0 | 1 | 2,
+        blur: camada.desfoque,
+        italic: n % 2 === 1,
+      });
     }
-  }
+  });
+  return simbolos;
+}
 
-  return symbols;
+function simboloHTML(s: ParallaxSymbol, deslocamento: number): string {
+  const estilo = [
+    `left:${s.x.toFixed(1)}%`,
+    `top:${(s.y / 2 + deslocamento).toFixed(2)}%`,
+    `font-size:${String(s.size)}px`,
+    `color:${s.color}`,
+    `transform:translate(-50%,-50%) rotate(${String(s.rotation)}deg)`,
+    s.blur ? `filter:blur(${String(s.blur)}px)` : '',
+    s.italic ? 'font-style:italic' : '',
+  ].filter(Boolean).join(';');
+  return `<span class="parallax-symbol" style="${estilo}">${s.char}</span>`;
 }
 
 /**
- * Render parallax symbols as inline HTML string.
- * Each symbol is an SVG `<text>` element positioned absolutely.
- * @param symbols - Array of ParallaxSymbol objects.
- * @returns HTML string for the parallax container.
+ * Renders the background as static HTML. Each layer is two viewports tall and holds its
+ * symbols twice (top and bottom half), so scrolling can wrap it around without a seam.
+ * @param symbols - The symbols from {@link generateParallaxSymbols}.
+ * @returns The HTML of the `.parallax` container.
  */
 export function renderParallaxHTML(symbols: ParallaxSymbol[]): string {
-  const depthClasses = ["parallax-layer--far", "parallax-layer--mid", "parallax-layer--near"];
-
-  // Group symbols by depth layer
-  const layers: Array<ParallaxSymbol[]> = [[], [], []];
-  for (const s of symbols) {
-    const layer = layers[s.depth];
-    if (layer) {
-      layer.push(s);
-    }
-  }
-
-  const layerHTML = layers
-    .map(
-      (layer, depth) => {
-        const depthClass = depthClasses[depth] ?? "";
-        const symbolsHTML = layer
-          .map(
-            (s) =>
-              `<svg class="parallax-symbol" style="left:${(s.x / 10).toFixed(2)}%;top:${(s.y / 10).toFixed(2)}%;transform:rotate(${String(s.rotation)}deg)" width="${String(s.size)}" height="${String(s.size)}" viewBox="0 0 ${String(s.size)} ${String(s.size)}"><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="${s.color}" font-size="${String(s.size)}" font-family="system-ui,sans-serif" opacity="${String(s.opacity)}">${s.char}</text></svg>`
-          )
-          .join("");
-        return `<div class="parallax-layer ${depthClass}">${symbolsHTML}</div>`;
-      }
-    )
-    .join("");
-
-  return `<div class="parallax" aria-hidden="true">${layerHTML}</div>`;
+  const nomes = ['far', 'mid', 'near'] as const;
+  const camadas = nomes.map((nome, depth) => {
+    const daCamada = symbols.filter((s) => s.depth === depth);
+    const html = [0, 50].map((d) => daCamada.map((s) => simboloHTML(s, d)).join('')).join('');
+    return `<div class="parallax-layer parallax-layer--${nome}" data-velocidade="${String(VELOCIDADES[depth])}">${html}</div>`;
+  });
+  return `<div class="parallax" aria-hidden="true">${camadas.join('')}</div>`;
 }

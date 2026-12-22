@@ -1,11 +1,6 @@
 /*
- * CalculaNF — Layout styles
- *
- * Base grid, max-width, responsive breakpoints.
- * Task 2.5.
+ * CalculaNF — base layout and type. Task 2.5.
  */
-
-/* ── Reset base ────────────────────────────────────────────── */
 
 *,
 *::before,
@@ -19,141 +14,140 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
-  padding: 0;
   font-family: var(--font-ui);
   font-size: var(--size-base);
   line-height: 1.6;
-  color: var(--color-ameixa);
-  background-color: var(--color-papel);
+  color: var(--tinta);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* ── Main content ──────────────────────────────────────────── */
-
 .main-content {
   flex: 1 0 auto;
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--largura-pagina);
   margin: 0 auto;
-  padding: var(--space-lg) var(--space-base);
-  position: relative;
-  z-index: 1;
+  padding: var(--space-lg) var(--space-base) var(--space-3xl);
 }
 
-/* ── Responsive breakpoints ────────────────────────────────── */
-
-/* Tablet */
 @media (min-width: 768px) {
   .main-content {
-    padding: var(--space-xl) var(--space-xl);
+    padding: var(--space-2xl) var(--space-xl) var(--space-3xl);
   }
 }
 
-/* Desktop */
-@media (min-width: 1024px) {
-  .main-content {
-    padding: var(--space-2xl) var(--space-2xl);
-  }
+/* A page's text sits on one sheet of the width people read comfortably. */
+.pagina {
+  max-width: var(--largura-texto);
+  margin: 0 auto;
 }
 
-/* ── Hero sections ─────────────────────────────────────────── */
+/* ── Type ──────────────────────────────────────────────────────────────────── */
 
-.hero {
-  text-align: center;
-  padding: var(--space-3xl) var(--space-base);
-}
-
-.hero h1 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-heading);
-  font-size: var(--size-3xl);
-  font-weight: var(--weight-bold);
-  color: var(--color-ameixa);
-  margin: 0 0 var(--space-md) 0;
+  font-weight: 500;
+  color: var(--tinta);
   line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--space-base);
 }
 
-.hero .subtitle {
-  font-family: var(--font-heading);
-  font-size: var(--size-xl);
-  font-weight: var(--weight-medium);
-  color: var(--color-tinta-suave);
-  margin: 0 0 var(--space-lg) 0;
+h1 {
+  font-size: clamp(36px, 6vw, var(--size-3xl));
 }
 
-.hero .tagline {
-  font-size: var(--size-base);
-  color: var(--color-tinta-suave);
-  margin: 0 0 var(--space-xl) 0;
+h2 {
+  font-size: clamp(26px, 3.6vw, var(--size-xl));
+  margin-top: var(--space-2xl);
 }
 
-/* ── CTA button ────────────────────────────────────────────── */
-
-.cta-button {
-  display: inline-block;
-  font-family: var(--font-ui);
-  font-size: var(--size-md);
-  font-weight: var(--weight-semibold);
-  color: var(--color-papel);
-  background-color: var(--color-terracota);
-  border: none;
-  padding: var(--space-sm) var(--space-xl);
-  height: var(--btn-height);
-  text-decoration: none;
-  cursor: pointer;
-  clip-path: var(--cut-trapezoid);
-  transition: background-color 0.2s ease;
+h3 {
+  font-size: var(--size-lg);
+  margin-top: var(--space-xl);
 }
 
-.cta-button:hover,
-.cta-button:focus-visible {
-  background-color: var(--color-coral);
-  outline: none;
+h1 em,
+h2 em {
+  font-weight: 400;
 }
 
-/* ── Heading hierarchy ─────────────────────────────────────── */
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  color: var(--color-ameixa);
-  margin-top: 0;
+p,
+li {
+  max-width: 68ch;
 }
 
-h1 { font-size: var(--size-2xl); }
-h2 { font-size: var(--size-xl); }
-h3 { font-size: var(--size-lg); }
+.folha :is(p, li) {
+  color: var(--tinta);
+}
 
-/* ── Links ─────────────────────────────────────────────────── */
+code,
+kbd,
+.numero {
+  font-family: var(--font-mono);
+}
 
+/* Links are always underlined with a 2px coral stroke, never only by color. */
 a {
-  color: var(--color-terracota);
-  text-decoration: underline;
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-color: var(--sublinhado);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
-a:hover,
-a:focus-visible {
-  color: var(--color-coral);
-  outline: none;
+a:hover {
+  color: var(--tinta);
 }
-
-/* ── Focus visible ─────────────────────────────────────────── */
 
 :focus-visible {
-  outline: 2px solid var(--color-terracota);
+  outline: 3px solid var(--destaque);
   outline-offset: 2px;
 }
 
-/* ── Mobile adjustments ────────────────────────────────────── */
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--destaque);
+}
 
-@media (max-width: 767px) {
-  .hero h1 {
-    font-size: var(--size-xl);
-  }
+hr {
+  border: 0;
+  border-top: 1.5px dashed var(--linha);
+  margin: var(--space-xl) 0;
+}
 
-  .hero .subtitle {
-    font-size: var(--size-md);
-  }
+details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+pre {
+  font-family: var(--font-mono);
+}
+
+/* Skip link for keyboard users. */
+.pular {
+  position: absolute;
+  left: var(--space-base);
+  top: -100px;
+  z-index: 200;
+  padding: var(--space-sm) var(--space-base);
+  background: var(--destaque);
+  color: var(--color-ameixa-noite);
+  font-weight: 700;
+}
+
+.pular:focus {
+  top: var(--space-sm);
 }
