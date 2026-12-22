@@ -68,7 +68,7 @@
 
 ## 9. Institutional pages (#33)
 
-- [x] 9.1 Create `src/pages/sobre.astro`: project description, mission, and limitations; verify it links to the engine version and database version
+- [ ] 9.1 Create `src/pages/sobre.astro`: project description, mission, and limitations; verify it links to the engine version and database version (reopened: the page shows neither version)
 - [x] 9.2 Create `src/pages/termos.astro`: terms of use stating the educational nature of the content; verify
 - [x] 9.3 Create `src/pages/privacidade.astro`: privacy policy confirming no simulation data is collected, form message retention (12 months), and cookie usage; verify
 - [x] 9.4 Create `src/pages/cookies.astro`: cookie policy describing theme preference cookie and any analytics cookies; verify
