@@ -248,7 +248,7 @@ export default {
       headers: { 'Content-Type': 'application/json' },
     });
   },
-} as ExportedHandler<Record<string, unknown>>;
+} as ExportedHandler;
 
 // Type definition for Cloudflare Workers
 interface ExportedHandler<T = Record<string, unknown>> {
