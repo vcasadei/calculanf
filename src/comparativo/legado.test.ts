@@ -73,3 +73,19 @@ describe('legacy estimate (spec legacy-tax-estimation)', () => {
     expect(() => estimarLegado(dados, exemploLegado({ uf: 'XX', mercadorias: Big('1') }))).toThrow('XX');
   });
 });
+
+describe('fixed ISS of professional societies (spec small-business-simulator)', () => {
+  it('Medical society with two doctors: ISS is the fixed amount, not a rate on revenue', () => {
+    const anual = Big('579.24');
+    const r = estimarLegado(dadosExemplo(), exemploLegado({ servicos: Big('30000'), issFixoMensal: anual.multiply(Big(2)).divide(Big(12)) }));
+    const iss = r.parcelas.find((p) => p.tributo === 'ISS');
+    expect(iss?.valor.toPlainString()).toBe('96.54');
+    expect(iss?.fonte.norma).toBe('Decreto-Lei 406/1968');
+    expect(r.avisos).toContain('iss-fixo');
+  });
+
+  it('is cut by the year share of ISS (2029–2032)', () => {
+    const r = estimarLegado(dadosExemplo(), exemploLegado({ servicos: Big('30000'), issFixoMensal: Big('100'), fatorIcmsIss: Big('0.9') }));
+    expect(r.parcelas.find((p) => p.tributo === 'ISS')?.valor.toPlainString()).toBe('90.00');
+  });
+});

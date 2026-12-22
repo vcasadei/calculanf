@@ -1,0 +1,162 @@
+{
+  "presuncaoIrpj": {
+    "mercadorias": [
+      {
+        "valor": "0.08",
+        "inicio": "2026-01-01",
+        "fim": null,
+        "fonte": {
+          "norma": "Lei 9.249/1995",
+          "artigo": "art. 15, caput",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"
+        }
+      }
+    ],
+    "servicos": [
+      {
+        "valor": "0.32",
+        "inicio": "2026-01-01",
+        "fim": null,
+        "fonte": {
+          "norma": "Lei 9.249/1995",
+          "artigo": "art. 15, § 1º, III, \"a\"",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"
+        }
+      }
+    ],
+    "servicosPequenos": [
+      {
+        "valor": "0.16",
+        "inicio": "2026-01-01",
+        "fim": null,
+        "fonte": {
+          "norma": "Lei 9.250/1995",
+          "artigo": "art. 40",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm"
+        }
+      }
+    ]
+  },
+  "limiteServicosPequenos": [
+    {
+      "valor": "120000",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 9.250/1995",
+        "artigo": "art. 40",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm"
+      }
+    }
+  ],
+  "presuncaoCsll": {
+    "mercadorias": [
+      {
+        "valor": "0.12",
+        "inicio": "2026-01-01",
+        "fim": null,
+        "fonte": {
+          "norma": "Lei 9.249/1995",
+          "artigo": "art. 20, III (redação da LC 167/2019)",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"
+        }
+      }
+    ],
+    "servicos": [
+      {
+        "valor": "0.32",
+        "inicio": "2026-01-01",
+        "fim": null,
+        "fonte": {
+          "norma": "Lei 9.249/1995",
+          "artigo": "art. 20, I (redação da LC 167/2019)",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"
+        }
+      }
+    ]
+  },
+  "irpj": [
+    {
+      "valor": "0.15",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 9.249/1995",
+        "artigo": "art. 3º, caput",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"
+      }
+    }
+  ],
+  "adicionalIrpj": [
+    {
+      "valor": "0.10",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 9.249/1995",
+        "artigo": "art. 3º, § 1º (redação da Lei 9.430/1996)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"
+      }
+    }
+  ],
+  "limiteAdicionalMensal": [
+    {
+      "valor": "20000",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 9.249/1995",
+        "artigo": "art. 3º, § 1º (redação da Lei 9.430/1996)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"
+      }
+    }
+  ],
+  "csll": [
+    {
+      "valor": "0.09",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 7.689/1988",
+        "artigo": "art. 3º, III",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l7689.htm"
+      }
+    }
+  ],
+  "inssPatronal": [
+    {
+      "valor": "0.20",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 8.212/1991",
+        "artigo": "art. 22, I e III",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm"
+      }
+    }
+  ],
+  "inssSocio": [
+    {
+      "valor": "0.11",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 8.212/1991",
+        "artigo": "art. 21 e art. 30, § 4º",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm"
+      }
+    }
+  ],
+  "tetoInss": [
+    {
+      "valor": "8475.55",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "Portaria Interministerial MPS/MF nº 13/2026",
+        "artigo": "limite máximo do salário-de-contribuição",
+        "url": "https://www.gov.br/previdencia/pt-br/noticias/2026/janeiro/beneficios-com-valor-acima-do-salario-minimo-sao-reajustados-em-3-9"
+      }
+    }
+  ]
+}

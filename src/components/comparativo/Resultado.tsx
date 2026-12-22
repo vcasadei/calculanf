@@ -13,6 +13,7 @@ import { AVISO_EDUCATIVO, fraseConclusao, moeda, percentual, resumoTexto, type V
 import Grafico from './Grafico.tsx';
 
 const AVISOS: Record<AvisoLegado, string> = {
+  'iss-fixo': 'ISS fixo da sociedade de profissionais: o valor anual por profissional do seu município, e não uma alíquota sobre o faturamento. Depende de o município aceitar a sociedade nesse regime.',
   'iss-maximo-legal': 'ISS calculado a 5%, o máximo da lei, porque você não sabia a alíquota.',
   'iss-fora-da-faixa': 'A alíquota de ISS informada está fora da faixa da lei (2% a 5%). Confira.',
   'iss-digitado': 'A alíquota de ISS é a que você informou.',

@@ -37,6 +37,8 @@ export interface EntradaComparacao {
   clientes: Clientes;
   /** The business customers' usual regime; null when the visitor answered "Não sei". */
   regimeCliente: Regime | null;
+  /** Fixed ISS of a professional society, per month (see `EntradaLegado.issFixoMensal`). */
+  issFixoMensal?: BigDecimal | null;
   /** CBS/IBS rates edited by the visitor, percentage points, by year. */
   aliquotasEditadas?: Record<number, EntradaNovo['aliquotasEditadas']>;
 }
@@ -145,7 +147,7 @@ export function tributar(dados: DadosComparativo, calcularNovo: CalcularNovo, e:
   } else {
     legado = estimarLegado(dados, {
       data, regime: e.regime, uf: e.uf, mercadorias, servicos, compras: e.compras, aliquotaIss: e.aliquotaIss,
-      aliquotaIcms: e.aliquotaIcms, aliquotaIpi: e.aliquotaIpi, fatorIcmsIss: ano.fatorIcmsIss, pisCofins: ano.pisCofins, ipi: ano.ipi,
+      aliquotaIcms: e.aliquotaIcms, aliquotaIpi: e.aliquotaIpi, fatorIcmsIss: ano.fatorIcmsIss, pisCofins: ano.pisCofins, ipi: ano.ipi, issFixoMensal: e.issFixoMensal ?? null,
     });
     impostosAntigos = legado.total;
     if (ano.cbsIbs) novo = calcularNovo({ ano, municipio: e.municipio, uf: e.uf, atividade: e.atividade, valor: valorOperacao, componentes: componentes(legado), aliquotasEditadas: e.aliquotasEditadas?.[ano.ano] });
@@ -187,11 +189,33 @@ function proporcao(parte: BigDecimal, todo: BigDecimal): BigDecimal {
 }
 
 /**
+ * The year's taxes when the customer pays the typed amount (main reading): the operation value is
+ * adjusted so that it plus CBS/IBS equals the amount, to the cent.
+ * @param dados - The comparison data.
+ * @param calcularNovo - The new-system calculation.
+ * @param e - The inputs; `e.valor` is the price the customer pays.
+ * @param ano - The year's schedule.
+ * @returns The year's taxes at the same final price.
+ * @throws {SemConvergenciaError} When the price cannot be matched to the cent.
+ */
+export function tributarMesmoPreco(dados: DadosComparativo, calcularNovo: CalcularNovo, e: EntradaComparacao, ano: AnoTransicao): Tributacao {
+  const calcular = (v: BigDecimal) => tributar(dados, calcularNovo, e, ano, v);
+  const sonda = calcular(e.valor);
+  const taxaNova = proporcao(sonda.preco.subtract(sonda.valorOperacao), sonda.valorOperacao);
+  return ajustar(e.valor, calcular, (t) => t.preco, dividir(e.valor, UM.add(taxaNova)) as BigDecimal);
+}
+
+/**
  * The customer's credit (design decision 7): today PIS/COFINS only for a Lucro Real customer and
  * ICMS on goods for a customer outside the Simples; CBS/IBS the same for Lucro Presumido and Lucro
  * Real customers. A customer in the Simples takes no credit.
+ * @param dados - The comparison data.
+ * @param e - The inputs (customers and their regime).
+ * @param ano - The year's schedule.
+ * @param t - The year's taxes.
+ * @returns The credit and the customer's net cost, or null when customers are consumers.
  */
-function creditoCliente(dados: DadosComparativo, e: EntradaComparacao, ano: AnoTransicao, t: Tributacao): CreditoCliente | null {
+export function creditoCliente(dados: DadosComparativo, e: EntradaComparacao, ano: AnoTransicao, t: Tributacao): CreditoCliente | null {
   if (e.clientes === 'consumidores') return null;
   const regime = e.regimeCliente ?? 'presumido';
   let credito = ZERO;
@@ -235,9 +259,8 @@ export function comparar(dados: DadosComparativo, calcularNovo: CalcularNovo, e:
     const ano = anoDaTransicao(dados, a);
     const calcular = (v: BigDecimal) => tributar(dados, calcularNovo, e, ano, v);
     const sonda = calcular(e.valor);
-    const taxaNova = proporcao(sonda.preco.subtract(sonda.valorOperacao), sonda.valorOperacao);
     const taxaAntiga = proporcao(sonda.impostosAntigos, sonda.valorOperacao);
-    const mesmoPreco = ajustar(e.valor, calcular, (t) => t.preco, dividir(e.valor, UM.add(taxaNova)) as BigDecimal);
+    const mesmoPreco = tributarMesmoPreco(dados, calcularNovo, e, ano);
     const mesmoLiquido = ajustar(liquidoHoje, calcular, (t) => t.empresaFica, dividir(liquidoHoje, UM.subtract(taxaAntiga)) as BigDecimal);
     for (const t of [mesmoPreco, mesmoLiquido]) for (const av of t.legado?.avisos ?? []) avisos.add(av);
     if (mesmoPreco.das?.valorRepetido === true) avisos.add('valor-repetido');

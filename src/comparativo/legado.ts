@@ -3,6 +3,7 @@
  * (spec `legacy-tax-estimation`; the Simples share of the DAS is in `simples.ts`).
  */
 import { Big, type BigDecimal } from 'bigdecimal.js';
+import { dividir } from '../engine/arredondamento.ts';
 import { centavos, valorObrigatorio, type DadosComparativo, type Fonte, type ValorLegal } from './dados.ts';
 
 /** Tax regime of the business. */
@@ -32,6 +33,11 @@ export interface EntradaLegado {
   pisCofins: boolean;
   /** IPI still charged in the year. */
   ipi: boolean;
+  /**
+   * Fixed ISS of a professional society, per month (professionals × yearly amount ÷ 12), instead
+   * of a rate on revenue (DL 406/1968, art. 9º, §§ 1º and 3º). Cut by the year's ICMS/ISS share.
+   */
+  issFixoMensal?: BigDecimal | null;
 }
 
 /** Legacy taxes. */
@@ -55,7 +61,7 @@ export interface ParcelaLegado {
 }
 
 /** Assumptions and warnings the result must show. */
-export type AvisoLegado = 'iss-maximo-legal' | 'iss-fora-da-faixa' | 'iss-digitado' | 'icms-digitado' | 'valor-repetido' | 'aliquota-referencia';
+export type AvisoLegado = 'iss-fixo' | 'iss-maximo-legal' | 'iss-fora-da-faixa' | 'iss-digitado' | 'icms-digitado' | 'valor-repetido' | 'aliquota-referencia';
 
 /** Result of the legacy estimate. */
 export interface ResultadoLegado {
@@ -76,6 +82,7 @@ export const NAO_CONSIDERADO_LEGADO: readonly string[] = [
 ];
 
 const ZERO = Big(0);
+const FONTE_ISS_FIXO: Fonte = { norma: 'Decreto-Lei 406/1968', artigo: 'art. 9º, §§ 1º e 3º', url: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del0406.htm' };
 const FONTE_DIGITADA: Fonte = { norma: 'informada pelo visitante', artigo: '—', url: 'https://calculanf.com.br/como-calculamos' };
 
 function parcela(tributo: TributoLegado, base: BigDecimal, aliquota: BigDecimal, compras: BigDecimal, fonte: Fonte, suposicao: boolean): ParcelaLegado {
@@ -131,7 +138,11 @@ export function estimarLegado(dados: DadosComparativo, e: EntradaLegado): Result
     if (e.ipi && e.aliquotaIpi !== null) parcelas.push(parcela('IPI', e.mercadorias, e.aliquotaIpi, ZERO, FONTE_DIGITADA, true));
   }
 
-  if (e.servicos.compareTo(ZERO) > 0) {
+  if (e.servicos.compareTo(ZERO) > 0 && e.issFixoMensal != null) {
+    const valor = centavos(e.issFixoMensal.multiply(e.fatorIcmsIss));
+    avisos.add('iss-fixo');
+    parcelas.push({ tributo: 'ISS', base: e.servicos, aliquota: dividir(valor, e.servicos) as BigDecimal, debito: valor, credito: ZERO, valor, fonte: FONTE_ISS_FIXO, suposicao: false });
+  } else if (e.servicos.compareTo(ZERO) > 0) {
     const minimo = pegar(dados.legado.issMinimo, 'ISS mínimo');
     const maximo = pegar(dados.legado.issMaximo, 'ISS máximo');
     let aliquota: BigDecimal;
