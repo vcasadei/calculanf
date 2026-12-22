@@ -18,7 +18,6 @@ whether their customers are companies that can use tax credits.
   - Simples Nacional, with IBS/CBS paid outside the DAS in the regular regime
     (the option created by LC 214/2025, from 2027);
   - Lucro Presumido.
-  - Carnê-Leão as a self-employed person (pessoa física), without a CNPJ.
 - The Simples Nacional calculation, the legacy taxes and the transition
   schedule come from `add-legacy-vs-new-comparison` (change 6), which must be
   archived first.
@@ -70,9 +69,8 @@ No **BREAKING** changes.
 2. The simulator finds the best pró-labore for each option (for example, the
    minimum that reaches 28% when the fator R applies) and also accepts the
    visitor's own value to compare.
-3. Carnê-Leão as a self-employed person is one of the options (owner,
-   22/12/2026).
-
+3. Carnê-Leão (self-employed person without a CNPJ) is out of scope: the
+   simulator is for businesses with a CNPJ (owner, 22/12/2026).
 4. Two options are a "practical tie" when they differ by less than 1% of the
    total (owner, 22/12/2026); to be revisited after the first real simulations.
 5. When a legal parameter has no value for the simulated year (INSS ceiling,
@@ -81,7 +79,4 @@ No **BREAKING** changes.
 6. The fixed ISS of professional societies (médicos, advogados, contadores) is
    calculated (owner, 22/12/2026).
 
-## Open questions (answer before design)
-
-1. Whether IBS/CBS apply to a self-employed person without a CNPJ (LC 214/2025
-   rules on individuals and the nanoempreendedor): researched in design.
+There are no open questions left for this change.

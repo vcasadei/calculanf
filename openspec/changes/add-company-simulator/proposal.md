@@ -53,7 +53,7 @@ No **BREAKING** changes.
 3. When the visitor does not know the profit, the result shows the profit
    margin at which both regimes cost the same, instead of suggesting a margin
    (owner, 22/12/2026).
+4. IRPJ/CSLL tax incentives are not considered and are listed in what the
+   result does not consider (owner, 22/12/2026).
 
-## Open questions (answer before design)
-
-1. IRPJ/CSLL tax incentives: in scope, or listed as "not considered"?
+There are no open questions left for this change.

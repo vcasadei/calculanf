@@ -7,18 +7,13 @@ Tells a MEI, small business or self-employed professional which way of paying ta
 ## ADDED Requirements
 
 ### Requirement: Options compared
-The simulator SHALL calculate, for the visitor's situation and a chosen year, the total tax of each option they are eligible for: MEI, Simples Nacional with IBS/CBS inside the DAS, Simples Nacional with IBS/CBS outside the DAS (only for years from 2027), Lucro Presumido, and Carnê-Leão as a self-employed person without a CNPJ. The total of each option MUST include the consumption taxes in force that year, IRPJ, CSLL, INSS on payroll and pró-labore, and the owner's personal taxes from the owner-income capability.
+The simulator SHALL calculate, for the visitor's situation and a chosen year, the total tax of each option they are eligible for: MEI, Simples Nacional with IBS/CBS inside the DAS, Simples Nacional with IBS/CBS outside the DAS (only for years from 2027), and Lucro Presumido. The total of each option MUST include the consumption taxes in force that year, IRPJ, CSLL, INSS on payroll and pró-labore, and the owner's personal taxes from the owner-income capability.
 
 #### Scenario: Tech PJ in 2027
 - **AS A** software developer with R$ 20.000,00 of monthly revenue, all from companies
 - **WHEN** they run the simulator for 2027
 - **THEN** they see the monthly and yearly total of Simples with IBS/CBS inside, Simples with IBS/CBS outside and Lucro Presumido, each split by tax
 - **AND** each total includes the owner's INSS and income tax on the best pró-labore for that option
-
-#### Scenario: Doctor comparing PJ and pessoa física
-- **AS A** doctor who receives R$ 30.000,00 a month
-- **WHEN** they run the simulator
-- **THEN** Carnê-Leão is ranked with the company options, with its income tax and INSS as a self-employed person shown step by step
 
 #### Scenario: Year 2026
 - **AS A** visitor simulating 2026
