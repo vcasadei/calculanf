@@ -63,6 +63,7 @@ describe('conversion of the answers', () => {
   it('waits for the required answers', () => {
     expect(faltando(perguntas, {})).toContain('perfil');
     expect(converter({ ...tech, receita: '' }).entrada).toBeNull();
+    expect(converter({ ...tech, receita: '0' }).entrada).toBeNull();
     expect(converter({ ...tech, custos: '' }).entrada).toBeNull();
     expect(converter({ ...tech, clientes: '' }).entrada).toBeNull();
     expect(converter({ ...tech, regimeAtual: '' }).entrada).toBeNull();

@@ -76,6 +76,11 @@ test.describe('simulador PME', () => {
     await expect(titulo(page)).toHaveText(esperado);
   });
 
+  test('A new company types 0 in the 12-month revenue: the result still shows', async ({ page }) => {
+    await abrir(page, `${HASH}&rbt12=0`);
+    await expect(titulo(page)).toContainText('Para você, a opção mais barata é');
+  });
+
   test('"Não sei" on the current pró-labore: the minimum wage is assumed and listed', async ({ page }) => {
     await abrir(page, HASH.replace('prolabore=1.621%2C00', 'prolabore=%3F'));
     await expect(titulo(page)).toBeVisible();
