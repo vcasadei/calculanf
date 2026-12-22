@@ -7,44 +7,47 @@ Estado em 22/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Item | Estado |
 | --- | --- |
 | Site | No ar em <https://calculanf.com.br> (GitHub Pages atrás do Cloudflare), publicado pelo job `pages` do CI |
-| Branch | `main`. Os últimos trabalhos foram direto na `main`, sem PR: prefira branch + PR |
-| CI | Verde. Jobs `check`, `references` (API oficial), `parity` (suíte completa + cobertura) e `pages` (só na `main`, depois dos outros) |
+| Branch | Trabalhe em branch com PR; o merge só acontece com o CI verde |
+| CI | Jobs `check`, `references` (API oficial), `parity` (suíte completa + cobertura) e `pages` (só na `main`, depois dos outros) |
 | Paridade | 553/553 respostas iguais às da API oficial |
-| Testes | 833 testes; 98,2% de linhas e 91,5% de ramos em `src/engine` e `src/data` |
 | Dados | Release `data-0d4b073da96db8d015e50736d1552bbc7623224e`; upstream sem commit novo desde então |
-| Formulários | Worker `calculanf-forms` responde em `/api/forms` |
+| Formulários | Worker `calculanf-forms` em `/api/forms`: Turnstile, limite de 10 envios por hora por e-mail (KV `calculanf-forms-limites`) e envio pelo binding `send_email` |
+| Calculadoras | Nenhuma tem tela ainda. O motor está pronto; as changes dos simuladores estão só com proposal e specs, esperando revisão do dono |
 
-## Correções de 22/12/2026
+## O que mudou em 22/12/2026 (segunda rodada)
 
 | Problema | Correção |
 | --- | --- |
-| O CI falhava na cobertura (45%) | O `ci.yml` tinha perdido o job que roda a API oficial. Sem as respostas oficiais, os testes do motor eram pulados. O job foi restaurado e o CI voltou para o Node 26 |
-| O site não estava no ar | O deploy dependia do CI verde. Ele rodou com a correção |
-| Alterações não commitadas escondiam código da cobertura (`c8 ignore`) e geravam "respostas oficiais" sem a API | Descartadas. Cópia em `opencode-wip.patch` no scratchpad da sessão |
-| `refresh.yml` publicava sem rodar a paridade | Novo job `parity` antes do `release`, e input `simulate_parity_failure` para testar |
-| `notify-owner.ts` não funcionaria | Reescrito com a lógica em `scripts/lib/notify-owner.ts` e testes. Testado ao vivo: issue nº 38 aberta e atribuída; uma segunda falha não abriu outra |
-| `parallax.ts` estava em `src/engine` | Movido para `src/lib`, com teste de determinismo |
-| As tarefas 9.4 a 9.10 estavam marcadas como "UNWORKABLE" | Refeitas e verificadas. Os detalhes estão no `tasks.md` arquivado |
+| O site ia ao ar sem CSS e com o menu impresso como texto | Estilos importados no layout; navegação e rodapé refeitos |
+| O visual não seguia a direção "Caderneta & Recibo" | Refeito a partir das pranchas v2: barra de vidro, folhas de papel com rasgo, vinco e pintinhas sorteados por página (`src/lib/folha.ts`), ladrilhos Metro, botão trapézio, links com sublinhado coral, carimbo, fita, tema escuro "mesa à noite" e menu "Sumário" no celular |
+| O fundo de símbolos não tinha profundidade | 3 camadas como na prancha (44, 110 e 240 px; desfoque 0, 3 e 11 px), redondo e itálico, pastéis e lima, cada camada rolando numa velocidade; parado com "reduzir movimento" |
+| As páginas "em breve" mostravam trimestres de lançamento que ninguém definiu | Removidos. As páginas dizem o que a calculadora vai responder, a partir do roadmap |
+| O formulário nunca enviava: o script do Turnstile não carregava, os formulários não eram hidratados, e o worker chamava uma API de e-mail que não existe e respondia "sucesso" mesmo sem enviar | Formulário único (`MessageForm.tsx`) com Turnstile explícito; worker reescrito com a lógica testada em `workers/lib/forms.ts`; erro real quando o envio falha |
+| O limite de envios zerava a cada requisição | Contador por hora no KV, guardando só o hash do e-mail |
+| Tarefas dos grupos 7 e 8 de `add-site-shell` marcadas sem verificação | Desmarcadas: os componentes existem, mas nenhuma página os usa e nada os testa |
 
 ## Pendências
 
 | Item | O que falta | Quem |
 | --- | --- | --- |
-| E-mail do aviso | Confirmar que chegou o e-mail da issue nº 38 | Dono |
-| Dependências sem aprovação registrada | `@astrojs/sitemap`, `preact-render-to-string`, `@types/react`, `@types/react-dom`. No CI também entram `@lhci/cli` e `serve`, instalados na hora | Dono aprova ou pede para remover |
-| `add-site-shell` 6.2 e 6.5 | Páginas individuais de guia (`/guia/[slug]`) e de glossário | Agente |
-| `add-site-shell` 10.3 | Encaminhar os formulários por Cloudflare Email Routing (precisa configurar no painel do Cloudflare) | Dono + agente |
-| `add-site-shell` 12.1 e 12.2 | Rodar o axe-core de verdade, com Playwright, e testar a navegação por teclado. O `tests/accessibility.test.ts` atual só confere a estrutura do HTML | Agente |
-| `add-site-shell` 11.5, 13.5 e 13.6 | Core Web Vitals no celular, e conferência visual em Chrome, Firefox e Safari e do tema escuro | Dono (visual) |
-| `add-brand-identity` 6.3, 7.5 e 7.6 | Contraste do parallax, logo nos navegadores e tema escuro contra o guia de marca | Dono (visual) |
+| Revisar as specs dos simuladores | `add-legacy-vs-new-comparison`, `add-small-business-simulator`, `add-company-simulator` e `add-invoice-item-calculator` têm proposal e specs. Depois da revisão vêm design e tasks | Dono |
+| `add-site-shell` 10.3 | Confirmar que a mensagem de teste do formulário chegou no Gmail | Dono |
+| Regra de encaminhamento no painel | Criar `contato@calculanf.com.br` → Gmail em Email Routing → calculanf.com.br → Routing rules | Dono |
+| `add-site-shell` grupos 7 e 8 | Ligar os componentes de compartilhamento e do simulador a uma tela real, refazê-los no visual da marca e testar | Agente, junto com o primeiro simulador |
+| `add-site-shell` 6.4 | Busca no glossário | Agente |
+| `add-site-shell` 12.1 e 12.2 | axe-core de verdade, com Playwright, e navegação por teclado | Agente |
+| `add-site-shell` 11.5, 13.5 e 13.6 | Core Web Vitals no celular, conferência em Chrome, Firefox e Safari, e do tema escuro | Dono (visual) |
+| `add-brand-identity` 7.5 e 7.6 | Logo nos navegadores e tema escuro contra o guia de marca | Dono (visual) |
+| Dependências sem aprovação registrada | `@astrojs/sitemap` (necessária), `preact-render-to-string`, `@types/react` e `@types/react-dom` (removíveis). No CI também entram `@lhci/cli` e `serve` | Dono |
 | `scripts/fetch-data.ts` | Só funciona no Windows, porque usa PowerShell para descompactar | Agente |
-| Nome das releases | A spec diz `data-<commit-12>`; o workflow usa o commit completo e publica `calculadora.db.zip` em vez de `calculadora.db`. Funciona, mas difere da spec | Decidir: ajustar a spec ou o workflow |
+| Nome das releases | A spec diz `data-<commit-12>`; o workflow usa o commit completo | Decidir |
 
 ## Depois
 
 Siga a ordem do [`roadmap.md`](roadmap.md):
 
-1. Fechar `add-brand-identity` e `add-site-shell`.
-2. `add-security-hardening`.
-3. `add-usage-analytics`.
-4. As demais changes.
+1. `add-security-hardening` e `add-usage-analytics` (4 e 5 no roadmap).
+2. `add-legacy-vs-new-comparison`, a primeira calculadora com tela (6 no roadmap).
+3. As demais changes.
+
+A revisão das specs dos simuladores pode andar em paralelo; sem ela, nenhuma calculadora ganha tela.
