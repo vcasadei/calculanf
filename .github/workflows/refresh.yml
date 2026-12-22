@@ -112,6 +112,7 @@ jobs:
           node -e "const fs=require('fs');const r=JSON.parse(fs.readFileSync('$f'));r.status=599;fs.writeFileSync('$f',JSON.stringify(r))"
       - name: Parity report
         run: node scripts/check-parity.ts data/references | tee parity.txt
+      - run: npm run build
       - run: npm run test:coverage
       - uses: actions/upload-artifact@v4
         if: always()

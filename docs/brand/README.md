@@ -1,6 +1,6 @@
 # Identidade visual
 
-Change `add-brand-identity`. As opções podem ser vistas no canvas "CalculaNF — opções de identidade visual" no Claude (link no PR). Os arquivos `.dc.html` são a fonte das pranchas do canvas, não código do site.
+Change `add-brand-identity`. As opções podem ser vistas no canvas "CalculaNF — opções de identidade visual" (link no PR #1). Os arquivos `.dc.html` são a fonte das pranchas do canvas, não código do site.
 
 ## v2 — Caderneta & Recibo (aprovada)
 

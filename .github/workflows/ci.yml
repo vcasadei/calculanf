@@ -54,6 +54,8 @@ jobs:
           mkdir -p data/references
           unzip -q references.zip -d data/references
           test -f data/calculadora.db
+      # The accessibility tests read the built pages.
+      - run: npm run build
       - run: npm run test:coverage
 
   # Publishes the site on GitHub Pages, only from main and only when every check passed.
