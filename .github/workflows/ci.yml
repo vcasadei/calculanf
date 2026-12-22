@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Re-runs the checks and the deploy of main by hand.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -61,7 +63,7 @@ jobs:
   # Publishes the site on GitHub Pages, only from main and only when every check passed.
   pages:
     needs: [check, parity]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write
