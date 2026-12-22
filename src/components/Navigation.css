@@ -143,7 +143,18 @@
     display: none;
   }
 
-  .nav__links {
+  .nav__inner > .nav__links {
+    display: none;
+  }
+
+  .nav__mobile.open .nav__links {
+    display: flex;
+  }
+}
+
+/* The mobile panel never shows on wider screens. */
+@media (min-width: 768px) {
+  .nav__mobile.open {
     display: none;
   }
 }

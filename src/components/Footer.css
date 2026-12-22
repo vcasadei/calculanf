@@ -1,0 +1,77 @@
+/*
+ * CalculaNF — Footer
+ *
+ * Institutional links and brand wordmark.
+ * Task 2.3.
+ */
+
+.footer {
+  background-color: var(--color-ameixa);
+  color: var(--color-papel);
+  padding: var(--space-xl) var(--space-base);
+  margin-top: auto;
+}
+
+.footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.footer__wordmark {
+  width: 180px;
+  height: auto;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md) var(--space-lg);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer__links a {
+  color: var(--color-mesa);
+  text-decoration: none;
+  font-size: var(--size-sm);
+  transition: color 0.2s ease;
+}
+
+.footer__links a:hover,
+.footer__links a:focus-visible {
+  color: var(--color-lima);
+}
+
+.footer__copy {
+  font-size: var(--size-xs);
+  color: var(--color-pastel-lilas);
+  text-align: center;
+}
+
+/* Desktop: horizontal layout */
+@media (min-width: 768px) {
+  .footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .footer__wordmark {
+    width: 140px;
+  }
+}
+
+/* The footer stays plum in both themes (in the dark theme --color-ameixa turns light). */
+[data-theme="dark"] .footer {
+  background-color: var(--color-ameixa-noite);
+  color: #FFFDF8;
+}
+
+[data-theme="dark"] .footer__links a {
+  color: #F4EEE8;
+}

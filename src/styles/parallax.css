@@ -16,6 +16,13 @@
   contain: strict;
 }
 
+/* Page content sits above the fixed background (the sticky .nav has its own z-index). */
+.main-content,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
 /* ── Depth layers ──────────────────────────────────────────── */
 
 .parallax-layer {

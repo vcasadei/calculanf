@@ -14,3 +14,12 @@ describe('parallax symbols', () => {
     for (const s of simbolos) expect(html).toContain(s.color);
   });
 });
+
+describe('parallax placement', () => {
+  it('places every symbol inside the viewport (left and top between 0% and 100%)', () => {
+    const html = renderParallaxHTML(generateParallaxSymbols());
+    const posicoes = [...html.matchAll(/(?:left|top):([\d.]+)%/g)].map((m) => Number.parseFloat(m[1] ?? 'NaN'));
+    expect(posicoes.length).toBeGreaterThan(0);
+    for (const p of posicoes) expect(p >= 0 && p <= 100).toBe(true);
+  });
+});

@@ -17,20 +17,15 @@ const description = 'Calcule seu novo imposto com a calculadora da reforma tribu
     <a href="/simulador-pme" class="cta-button">Calcular</a>
   </div>
 
-  <script is:raw>{`
-    // JSON-LD structured data for WebApplication
-    var script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      'name': 'CalculaNF',
-      'description': 'Calculadora da Reforma Tributária para leigos.',
-      'url': 'https://calculanf.com.br',
-      'applicationCategory': 'FinanceApplication',
-      'operatingSystem': 'Web Browser',
-      'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'BRL' }
-    });
-    document.head.appendChild(script);
-  `}</script>
+  <!-- JSON-LD for search engines: static, so crawlers read it without running JavaScript. -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'CalculaNF',
+    description: 'Calculadora da Reforma Tributária para leigos.',
+    url: 'https://calculanf.com.br',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web Browser',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+  })} />
 </BaseLayout>

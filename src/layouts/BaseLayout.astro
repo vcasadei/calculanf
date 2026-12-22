@@ -5,6 +5,14 @@
  * Task 2.1.
  */
 import type { Props } from './BaseLayout';
+// Imported so Astro bundles them; a <link> to /_astro/*.css points to files that are never built.
+import '../styles/tokens.css';
+import '../styles/fonts.css';
+import '../styles/layout.css';
+import '../styles/parallax.css';
+import '../styles/print.css';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
 
 const props = Astro.props as Props;
 
@@ -22,11 +30,16 @@ const parallaxHTML = renderParallaxHTML(generateParallaxSymbols(42));
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-theme={Astro.locals.theme ?? 'auto'}>
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      (function () {
+        var t = localStorage.getItem('calculanf-theme');
+        if (t === 'dark' || (t === null && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.setAttribute('data-theme', 'dark');
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -56,114 +69,20 @@ const parallaxHTML = renderParallaxHTML(generateParallaxSymbols(42));
     <!-- Canonical -->
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Design tokens & fonts -->
-    <link rel="stylesheet" href="/_astro/tokens.css" />
-    <link rel="stylesheet" href="/_astro/fonts.css" />
-    <link rel="stylesheet" href="/_astro/layout.css" />
-    <link rel="stylesheet" href="/_astro/parallax.css" />
-
     {props.headSlots?.()}
   </head>
   <body>
     <div set:html={parallaxHTML}></div>
 
-    <header class="nav" role="banner">
-      <nav class="nav__inner" aria-label="Navegação principal">
-        <a href="/" class="nav__brand" aria-label="CalculaNF — Página inicial">
-          <img src="/logo-symbol.svg" alt="" class="nav__logo" width="36" height="36" />
-          <span class="nav__title">CalculaNF</span>
-        </a>
+    <Navigation />
 
-        <ul class="nav__links" role="list">
-          <li><a href="/simulador-pme">Simulador PME</a></li>
-          <li><a href="/simulador-empresa">Simulador Empresa</a></li>
-          <li><a href="/calculadora-itens">Calculadora de Itens</a></li>
-          <li><a href="/guias">Guias</a></li>
-          <li><a href="/glossario">Glossário</a></li>
-          <li><a href="/sobre">Sobre</a></li>
-        </ul>
-
-        <button
-          class="nav__hamburger"
-          aria-label="Abrir menu"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-          id="hamburger-btn"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </nav>
-
-      <div class="nav__mobile" id="mobile-nav" role="navigation" aria-label="Menu mobile">
-        <ul class="nav__links" role="list">
-          <li><a href="/simulador-pme">Simulador PME</a></li>
-          <li><a href="/simulador-empresa">Simulador Empresa</a></li>
-          <li><a href="/calculadora-itens">Calculadora de Itens</a></li>
-          <li><a href="/guias">Guias</a></li>
-          <li><a href="/glossario">Glossário</a></li>
-          <li><a href="/sobre">Sobre</a></li>
-        </ul>
-      </div>
-    </header>
-
-    <main class="main-content" role="main">
+    <main class="main-content">
       <slot />
     </main>
 
-    <footer class="footer" role="contentinfo">
-      <div class="footer__inner">
-        <a href="/" aria-label="CalculaNF">
-          <img
-            src="/logo-wordmark.svg"
-            alt="CalculaNF"
-            class="footer__wordmark"
-            width="180"
-            height="28"
-          />
-        </a>
-        <ul class="footer__links" role="list">
-          <li><a href="/sobre">Sobre</a></li>
-          <li><a href="/termos">Termos de Uso</a></li>
-          <li><a href="/privacidade">Privacidade</a></li>
-          <li><a href="/cookies">Cookies</a></li>
-          <li><a href="/licencas">Licenças</a></li>
-          <li><a href="/contato">Contato</a></li>
-        </ul>
-        <p class="footer__copy">Conteúdo educativo. Não substitui orientação profissional.</p>
-      </div>
-    </footer>
+    <Footer />
 
     {props.scripts?.()}
 
-    <script is:raw>{`
-      document.addEventListener('DOMContentLoaded', function() {
-        var hamburger = document.getElementById('hamburger-btn');
-        var mobileNav = document.getElementById('mobile-nav');
-        if (!hamburger || !mobileNav) return;
-        hamburger.addEventListener('click', function() {
-          var isOpen = hamburger.getAttribute('aria-expanded') === 'true';
-          hamburger.setAttribute('aria-expanded', String(!isOpen));
-          hamburger.setAttribute('aria-label', isOpen ? 'Abrir menu' : 'Fechar menu');
-          mobileNav.classList.toggle('open', !isOpen);
-        });
-        mobileNav.addEventListener('click', function(e) {
-          if (e.target.tagName === 'A') {
-            hamburger.setAttribute('aria-expanded', 'false');
-            hamburger.setAttribute('aria-label', 'Abrir menu');
-            mobileNav.classList.remove('open');
-          }
-        });
-        document.addEventListener('keydown', function(e) {
-          if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
-            hamburger.setAttribute('aria-expanded', 'false');
-            hamburger.setAttribute('aria-label', 'Abrir menu');
-            mobileNav.classList.remove('open');
-            hamburger.focus();
-          }
-        });
-      });
-    `}</script>
   </body>
 </html>

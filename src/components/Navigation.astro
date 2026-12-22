@@ -1,9 +1,11 @@
 ---
 /**
- * Navigation component — responsive top nav with hamburger menu.
- * Task 2.2.
+ * Navigation: top bar with the brand, the main links, the theme toggle and the mobile menu
+ * (opened by `hamburger-menu.ts`). Task 2.2.
  */
 import './Navigation.css';
+import './ThemeToggle.css';
+import ThemeToggle from './ThemeToggle.tsx';
 
 interface NavItem {
   label: string;
@@ -18,3 +20,37 @@ const navItems: NavItem[] = [
   { label: 'Glossário', href: '/glossario' },
   { label: 'Sobre', href: '/sobre' },
 ];
+
+const atual = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<header class="nav">
+  <nav class="nav__inner" aria-label="Navegação principal">
+    <a href="/" class="nav__brand" aria-label="CalculaNF — Página inicial">
+      <img src="/logo-symbol.svg" alt="" class="nav__logo" width="36" height="36" />
+      <span class="nav__title">CalculaNF</span>
+    </a>
+
+    <ul class="nav__links" role="list">
+      {navItems.map((item) => <li><a href={item.href} aria-current={atual === item.href ? 'page' : undefined}>{item.label}</a></li>)}
+    </ul>
+
+    <ThemeToggle client:load />
+
+    <button class="nav__hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav" id="hamburger-btn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <div class="nav__mobile" id="mobile-nav">
+    <ul class="nav__links" role="list" aria-label="Menu mobile">
+      {navItems.map((item) => <li><a href={item.href} aria-current={atual === item.href ? 'page' : undefined}>{item.label}</a></li>)}
+    </ul>
+  </div>
+</header>
+
+<script>
+  import './hamburger-menu.ts';
+</script>

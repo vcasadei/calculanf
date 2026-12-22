@@ -56,9 +56,9 @@ const SYMBOLS = ["R$", "%", "§", "¢", "½", "‰", "№", "=", "÷", "×"] as 
  * Depth layer configurations.
  */
 const LAYERS = {
-  0: { count: 18, sizeRange: [14, 22] as [number, number], opacityRange: [0.08, 0.15] as [number, number] },
-  1: { count: 12, sizeRange: [18, 28] as [number, number], opacityRange: [0.10, 0.18] as [number, number] },
-  2: { count: 8, sizeRange: [22, 36] as [number, number], opacityRange: [0.12, 0.22] as [number, number] },
+  0: { count: 18, sizeRange: [14, 22] as [number, number], opacityRange: [0.3, 0.45] as [number, number] },
+  1: { count: 12, sizeRange: [18, 28] as [number, number], opacityRange: [0.35, 0.5] as [number, number] },
+  2: { count: 8, sizeRange: [22, 36] as [number, number], opacityRange: [0.4, 0.55] as [number, number] },
 } as const;
 
 /**
@@ -132,7 +132,7 @@ export function renderParallaxHTML(symbols: ParallaxSymbol[]): string {
         const symbolsHTML = layer
           .map(
             (s) =>
-              `<svg class="parallax-symbol" style="left:${String(s.x)}%;top:${String(s.y)}%;transform:rotate(${String(s.rotation)}deg)" width="${String(s.size)}" height="${String(s.size)}" viewBox="0 0 ${String(s.size)} ${String(s.size)}"><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="${s.color}" font-size="${String(s.size)}" font-family="system-ui,sans-serif" opacity="${String(s.opacity)}">${s.char}</text></svg>`
+              `<svg class="parallax-symbol" style="left:${(s.x / 10).toFixed(2)}%;top:${(s.y / 10).toFixed(2)}%;transform:rotate(${String(s.rotation)}deg)" width="${String(s.size)}" height="${String(s.size)}" viewBox="0 0 ${String(s.size)} ${String(s.size)}"><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="${s.color}" font-size="${String(s.size)}" font-family="system-ui,sans-serif" opacity="${String(s.opacity)}">${s.char}</text></svg>`
           )
           .join("");
         return `<div class="parallax-layer ${depthClass}">${symbolsHTML}</div>`;
