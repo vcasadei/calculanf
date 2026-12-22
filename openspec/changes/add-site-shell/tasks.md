@@ -44,7 +44,7 @@
 
 ## 7. Result sharing components (#31)
 
-> Reopened: the components exist but no page renders them and nothing tests them. They are verified when the first simulator uses them.
+> Reopened: the components exist but no page renders them and nothing tests them. They are verified when the first simulator uses them. Moved to `add-legacy-vs-new-comparison` group 11 (owner approved the design, 22/12/2026).
 
 - [ ] 7.1 Create `src/components/ShareButtons.tsx`: Preact component with buttons for print, copy, WhatsApp, e-mail, and share link; verify each button triggers the correct action
 - [ ] 7.2 Implement the print action: call `window.print()` with a print-specific CSS class on the result container; verify the `@media print` styles produce a clean A4 layout
@@ -57,7 +57,7 @@
 
 ## 8. Interactive simulator shell (Preact) (#32)
 
-> Reopened for the same reason as group 7.
+> Reopened for the same reason as group 7. Moved to `add-legacy-vs-new-comparison` group 9.
 
 - [ ] 8.1 Create `src/components/SimulatorShell.tsx`: Preact component that wraps a simulator with profile selector, input mode toggle (form/guided), and the result display area; verify it renders empty initially
 - [ ] 8.2 Create `src/components/ProfileSelector.tsx`: Preact component with buttons for each profile (tech PJ, MEI, doctors, other regulated, retail, general services, general); verify selecting a profile pre-fills known defaults
