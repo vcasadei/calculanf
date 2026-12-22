@@ -1,58 +1,50 @@
 # Próximos passos
 
-Estado em 21/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
+Estado em 22/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 
 ## Onde está o trabalho
 
 | Item | Estado |
 | --- | --- |
-| Change em andamento | `add-brand-identity` (quase concluída) |
-| Branch | `main` |
+| Site | No ar em <https://calculanf.com.br> (GitHub Pages atrás do Cloudflare), publicado pelo job `pages` do CI |
+| Branch | `main`. Os últimos trabalhos foram direto na `main`, sem PR: prefira branch + PR |
+| CI | Verde. Jobs `check`, `references` (API oficial), `parity` (suíte completa + cobertura) e `pages` (só na `main`, depois dos outros) |
 | Paridade | 553/553 respostas iguais às da API oficial |
-| Testes | 807 testes; 94,5% stmts / 91,1% branches |
-| Upstream fixado | `0d4b073da96d` (app 1.7.3, banco V0074), em `data-source.json` |
-| Release | `data-0d4b073da96db8d015e50736d1552bbc7623224e` criada com sucesso |
+| Testes | 833 testes; 98,2% de linhas e 91,5% de ramos em `src/engine` e `src/data` |
+| Dados | Release `data-0d4b073da96db8d015e50736d1552bbc7623224e`; upstream sem commit novo desde então |
+| Formulários | Worker `calculanf-forms` responde em `/api/forms` |
 
-O CI tem três jobs, que rodam em todo PR e push na `main`:
+## Correções de 22/12/2026
 
-- `check`: tipos, lint e build;
-- `references`: chama `references.yml`, que sobe a API oficial e gera as respostas;
-- `parity`: roda `npm run test:coverage` sobre o banco e as respostas do job `references`.
-
-## Change concluída: `add-rtc-tax-engine` (80/80 tarefas)
-
-O motor de cálculo, o pipeline de dados, o workflow de refresh e a notificação por issue estão todos implementados e mergeados na `main`.
-
-**7 tarefas marcadas como UNWORKABLE** porque dependem de commits novos no repositório da Receita Federal (`ReceitaFederal/calculadora-rtc-regime-regular`), um repo do governo ao qual não temos acesso: 9.4, 9.5, 9.7, 9.8, 9.9, 9.10. A task 9.3 foi verificada por dispatch manual. O script de notificação (9.6) e a documentação (9.11) estão completos.
-
-## Change em andamento: `add-brand-identity`
-
-### Concluído
-
-| Grupo | O que foi feito |
+| Problema | Correção |
 | --- | --- |
-| **1. SVG Logo** | `logo.svg` (símbolo), `logo-wordmark.svg` (claro), `logo-wordmark-dark.svg` (escuro), `logo-symbol.svg` (simplificado), documentação em `guia.md` |
-| **2. Favicon/Icons** | `favicon.svg`, PNG favicons, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `manifest.json` |
-| **3. OG Image** | `og-image.png` (placeholder), `og-template.html` (template com logo e texto) |
-| **4. Design Tokens** | `src/styles/tokens.css` — cores, tipografia, cortes, espaçamento |
-| **5. Fontes** | 9 WOFF2 files (Newsreader, Public Sans, IBM Plex Mono), `fonts.css`, `LICENSE` |
-| **6. Parallax** | `src/lib/parallax.ts` (gerador determinístico), `src/styles/parallax.css` (3 camadas, prefers-reduced-motion, print) |
-| **7. Quality Gates** | Build, lint, typecheck, coverage — todos passando |
+| O CI falhava na cobertura (45%) | O `ci.yml` tinha perdido o job que roda a API oficial. Sem as respostas oficiais, os testes do motor eram pulados. O job foi restaurado e o CI voltou para o Node 26 |
+| O site não estava no ar | O deploy dependia do CI verde. Ele rodou com a correção |
+| Alterações não commitadas escondiam código da cobertura (`c8 ignore`) e geravam "respostas oficiais" sem a API | Descartadas. Cópia em `opencode-wip.patch` no scratchpad da sessão |
+| `refresh.yml` publicava sem rodar a paridade | Novo job `parity` antes do `release`, e input `simulate_parity_failure` para testar |
+| `notify-owner.ts` não funcionaria | Reescrito com a lógica em `scripts/lib/notify-owner.ts` e testes. Testado ao vivo: issue nº 38 aberta e atribuída; uma segunda falha não abriu outra |
+| `parallax.ts` estava em `src/engine` | Movido para `src/lib`, com teste de determinismo |
+| As tarefas 9.4 a 9.10 estavam marcadas como "UNWORKABLE" | Refeitas e verificadas. Os detalhes estão no `tasks.md` arquivado |
 
-### Pendente (para a change 3: site shell)
+## Pendências
 
-| Tarefa | O que falta |
-| --- | --- |
-| **3.2** | Adicionar meta tags `og:image` e `twitter:image` ao HTML head (requer o shell) |
-| **6.3** | Inserir container parallax no layout do shell (requer o shell) |
-| **7.5** | Verificação visual manual do logo SVG nos browsers |
-| **7.6** | Verificação visual manual do tema escuro |
+| Item | O que falta | Quem |
+| --- | --- | --- |
+| E-mail do aviso | Confirmar que chegou o e-mail da issue nº 38 | Dono |
+| Dependências sem aprovação registrada | `@astrojs/sitemap`, `preact-render-to-string`, `@types/react`, `@types/react-dom`. No CI também entram `@lhci/cli` e `serve`, instalados na hora | Dono aprova ou pede para remover |
+| `add-site-shell` 6.2 e 6.5 | Páginas individuais de guia (`/guia/[slug]`) e de glossário | Agente |
+| `add-site-shell` 10.3 | Encaminhar os formulários por Cloudflare Email Routing (precisa configurar no painel do Cloudflare) | Dono + agente |
+| `add-site-shell` 12.1 e 12.2 | Rodar o axe-core de verdade, com Playwright, e testar a navegação por teclado. O `tests/accessibility.test.ts` atual só confere a estrutura do HTML | Agente |
+| `add-site-shell` 11.5, 13.5 e 13.6 | Core Web Vitals no celular, e conferência visual em Chrome, Firefox e Safari e do tema escuro | Dono (visual) |
+| `add-brand-identity` 6.3, 7.5 e 7.6 | Contraste do parallax, logo nos navegadores e tema escuro contra o guia de marca | Dono (visual) |
+| `scripts/fetch-data.ts` | Só funciona no Windows, porque usa PowerShell para descompactar | Agente |
+| Nome das releases | A spec diz `data-<commit-12>`; o workflow usa o commit completo e publica `calculadora.db.zip` em vez de `calculadora.db`. Funciona, mas difere da spec | Decidir: ajustar a spec ou o workflow |
 
-## Depois desta change
+## Depois
 
 Siga a ordem do [`roadmap.md`](roadmap.md):
 
-- `add-site-shell`: site publicado com o domínio, páginas estáticas, layout responsivo, tema claro/escuro, navegação, compartilhamento, páginas institucionais.
-- `add-security-hardening`: Cloudflare (HTTPS, DDoS, firewall, Turnstile).
-- `add-usage-analytics`: medição anônima.
-- E as demais na ordem do roadmap.
+1. Fechar `add-brand-identity` e `add-site-shell`.
+2. `add-security-hardening`.
+3. `add-usage-analytics`.
+4. As demais changes.

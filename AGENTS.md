@@ -45,7 +45,14 @@ O contexto completo está em [`openspec/config.yaml`](openspec/config.yaml), e o
    - Mude o status com `bash scripts/set-issue-status.sh <issue> "Todo|In Progress|Done"`.
    - Ao concluir um grupo, marque os `- [x]` no `tasks.md`, feche a issue com "Grupo concluído
      no PR #N." e comente o progresso no PR.
-7. **Visual:** a direção é "Caderneta & Recibo" (`docs/brand/`). Use fonte serifada,
+7. **Qualidade não se contorna:**
+   - Nunca use `c8 ignore`, `v8 ignore` ou `exclude` para atingir a cobertura do motor.
+   - Nunca gere "respostas oficiais" sem a API da Receita: elas só vêm do job `references`.
+   - Nunca remova jobs do CI para ele passar.
+   - Uma tarefa só é marcada `[x]` quando foi verificada. Se não dá para verificar, deixe `[ ]` e
+     explique o motivo em `docs/proximos-passos.md`.
+   - Trabalhe numa branch com PR, e só faça merge com o CI verde.
+8. **Visual:** a direção é "Caderneta & Recibo" (`docs/brand/`). Use fonte serifada,
    retângulos com cantos chanfrados, vidro translúcido e blocos estilo Metro. Nada de cards
    arredondados genéricos.
 

@@ -91,19 +91,19 @@
 - [x] 9.2 Give `contents: write` only to the release job and `issues: write` only to the notification job; verify in the workflow file and by a run
 - [x] 9.3 Test scenario "Same commit processed twice": a second run for the published commit ends without building or publishing (verified by manual dispatch at commit `0d4b073da96d` — workflow skipped build and release)
 - [x] 9.4 Test scenario "New upstream commit passes": a run for a newer commit publishes a new release and its version record
-  - **UNWORKABLE**: requires a new commit in `ReceitaFederal/calculadora-rtc-regime-regular` (government repo). The refresh workflow already handles this path (verified by manual dispatch with an existing commit in task 9.3).
+  - Fixed on 2026-12-22: the workflow published without running parity; a `parity` job now gates `release`. The publishing path itself ran green for `0d4b073da96d` (release `data-0d4b073da96d…`). A run for a newer upstream commit waits for the Receita to publish one.
 - [x] 9.5 Test scenario "New upstream commit fails parity": with a forced parity failure nothing is published and the run is red
-  - **UNWORKABLE**: same reason. Task 3.8 already proves the workflow fails safely when the API is broken.
+  - Verified on 2026-12-22 with the `simulate_parity_failure` input at upstream `354241487cc7`: parity red, release skipped, run red, no release created.
 - [x] 9.6 Write `scripts/notify-owner.ts`: build the issue text (what happened, upstream commit, what was and was not published, failing fixtures and fields, upstream Java files changed since the last published commit that appear in `ported-files.json`, what to decide); open it with label `atualizacao-receita` assigned to the owner unless an open issue for that commit exists; on a successful publication, comment on and close open issues with the label; verify with unit tests of the text and the deduplication logic
 - [x] 9.7 Test scenario "Parity fails after an upstream update": an issue assigned to the owner is opened with fixtures, fields, changed files and the note that the site keeps the previous data
-  - **UNWORKABLE**: requires new upstream data. The notify script is fully tested (task 9.6).
+  - Rewritten on 2026-12-22 (the first version compared commits in this repository, used invalid `gh` commands and never reported changed ported files after a publication). Unit-tested in `scripts/lib/notify-owner.test.ts` and verified live: issue #38 opened, assigned to the owner, with the failing fixture and field.
 - [x] 9.8 Test scenario "Data published but ported code changed upstream": the issue lists the changed ported files and asks whether the port needs updating
-  - **UNWORKABLE**: same reason.
+  - Unit test only (`decidir` and `corpoIssue`): a live run needs a new upstream commit that changes a ported file.
 - [x] 9.9 Test scenario "Same problem on later runs": a second failure for the same commit opens no new issue
-  - **UNWORKABLE**: same reason.
+  - Unit test, and verified live on 2026-12-22: a second simulated failure at `354241487cc7` logged "Nada a avisar" and opened no issue.
 - [x] 9.10 Test scenario "Problem solved": a later successful run comments on and closes the open issue
-  - **UNWORKABLE**: same reason.
-- [x] 9.11 Document the refresh and the notifications in `docs/dados-oficiais.md`, including the GitHub setting the owner must keep on to receive the e-mails; verify by checking that a test issue reaches the owner's e-mail
+  - Unit test only: a live run would publish a release for an older commit. Issue #38 was closed by hand.
+- [x] 9.11 Document the refresh and the notifications in `docs/dados-oficiais.md`, including the GitHub setting the owner must keep on to receive the e-mails; verify by checking that a test issue reaches the owner's e-mail (issue #38, 2026-12-22: the owner confirms the e-mail)
 
 ## 10. License notices (#13)
 

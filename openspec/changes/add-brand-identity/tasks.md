@@ -17,7 +17,7 @@
 ## 3. Social Sharing Image (#19)
 
 - [x] 3.1 Create `public/og-image.png` (1200×630): logo centered on a solid brand color background (`#2A1E3B`) with the subtitle "Calcule seu novo imposto" in paper color; verify it renders correctly when shared on WhatsApp and Twitter
-- [ ] 3.2 Add `<meta property="og:image">` and `<meta name="twitter:image">` to the HTML head; verify the URLs are absolute
+- [x] 3.2 Add `<meta property="og:image">` and `<meta name="twitter:image">` to the HTML head; verify the URLs are absolute
 
 ## 4. Design Tokens (#20)
 

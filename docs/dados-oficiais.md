@@ -147,35 +147,49 @@ O workflow [`refresh.yml`](../.github/workflows/refresh.yml) roda todo dia às 0
 
 | Job | O que faz |
 |---|---|
-| `resolve` | Lê o commit mais recente do upstream (`ReceitaFederal/calculadora-rtc-regime-regular`) |
-| `check-existing` | Para se já existe release `data-<commit-12>` — evita duplicata |
-| `build-and-test` | Chama [`references.yml`](../.github/workflows/references.yml) para construir o banco, subir a API e gerar as referências |
-| `release` | Só se tudo passou: empacota `calculadora.db`, `version.json`, `references.zip` e `licenses.zip`, cria a release `data-<commit>` |
-| `notify` | Se a publicação falhou, abre issue com label `atualizacao-receita` listando o que mudou e o que falhou. Se publicou com sucesso, comenta e fecha issues abertas com esse label |
+| `resolve` | Lê o commit mais recente da `main` do upstream (`ReceitaFederal/calculadora-rtc-regime-regular`), ou o commit informado |
+| `check-existing` | Para sem fazer nada se a release `data-<commit>` já existe |
+| `build-and-test` | Chama [`references.yml`](../.github/workflows/references.yml): monta o banco, sobe a API oficial e gera as respostas |
+| `parity` | Roda o motor em todas as respostas (`check-parity.ts`, relatório salvo como artefato `parity-<commit>`) e a suíte completa com cobertura |
+| `release` | Só se tudo passou: cria a release `data-<commit>` com `calculadora.db.zip`, `version.json`, `references.zip` e `licenses.zip` |
+| `notify` | Abre ou fecha as issues de aviso, conforme a tabela abaixo |
 
-### Como funciona a notificação
+Permissões: só `release` tem `contents: write` e só `notify` tem `issues: write`.
 
-O script [`scripts/notify-owner.ts`](../scripts/notify-owner.ts) cruza os arquivos Java
-do upstream com [`scripts/ported-files.json`](../scripts/ported-files.json) para dizer
-quais trechos do código do CalculaNF podem precisar de atualização. A issue inclui:
+### Quando você é avisado
 
-- Commit processado e se foi publicado;
-- Fixtures e campos que falharam na paridade;
-- Arquivos Java portados que mudaram desde a última release;
-- Link para a release anterior (o site continua com os dados antigos até a próxima atualização).
+| Situação | O que acontece |
+|---|---|
+| Upstream sem commit novo | Nada (a execução termina em segundos) |
+| Commit novo, paridade ok, nenhum arquivo portado mudou | Publica a release e fecha as issues de aviso abertas, com um comentário |
+| Commit novo, paridade ok, mas arquivos Java portados mudaram | Publica e abre uma issue pedindo para conferir se o porte precisa de ajuste |
+| Falha em referências, paridade ou publicação | Nada é publicado, a execução fica vermelha e abre uma issue com o que falhou |
+| Nova falha no mesmo commit | Nada novo: já existe issue aberta para ele (um e-mail por commit) |
 
-A issue é atribuída ao dono e só é aberta se não houver uma issue aberta para o mesmo
-commit (deduplicação por commit).
+A issue tem o label `atualizacao-receita` e é atribuída ao dono do repositório. O texto
+(gerado por [`scripts/lib/notify-owner.ts`](../scripts/lib/notify-owner.ts)) diz:
+
+- o commit;
+- o que foi e o que não foi publicado;
+- as fixtures e os campos que falharam;
+- os arquivos Java portados que mudaram desde a última release (cruzados com
+  [`scripts/ported-files.json`](../scripts/ported-files.json));
+- o que decidir.
+
+Para testar sem esperar a Receita, rode o workflow à mão com:
+
+- um commit antigo do upstream;
+- `simulate_parity_failure` marcado.
+
+Uma resposta oficial é alterada antes da paridade, então nada é publicado e a issue é aberta.
+Feche essa issue depois do teste.
 
 ### Receber os e-mails
 
-O GitHub envia e-mail de notificação de issues quando a configuração de e-mail do
-repositório está ativa. Para receber:
+O GitHub manda e-mail das issues atribuídas a você. Em **Settings → Notifications**:
 
-1. Acesse **Settings → Email** no seu perfil GitHub;
-2. Em **Email notifications**, marque **I want to receive discussion notifications**;
-3. Mantenha o e-mail público ou selecione `noreply` — o GitHub usa o endereço
-   associado ao commit (`1724240+vcasadei@users.noreply.github.com`) para enviar.
+1. Em **Default notifications email**, confira o endereço que deve receber.
+2. Em **Subscriptions → Participating, @mentions and custom**, deixe **Email** marcado.
 
 ### Buscar dados localmente
 
