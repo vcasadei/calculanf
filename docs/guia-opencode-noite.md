@@ -27,6 +27,26 @@ git checkout -b <branch da tarefa>
 | Docblock | Toda função exportada tem um comentário `/** ... */` com `@param` e `@returns` |
 | Sem ponto flutuante | Em `src/engine`, `src/comparativo` e `src/pme`, nada de `Number(`, `parseFloat` nem `Math.` |
 
+## Não invente nada
+
+| Situação | O que fazer |
+| --- | --- |
+| A tarefa não diz algo (um nome, um valor, um texto, onde colocar) | **Não decida.** Pule a tarefa e escreva no relatório: "Faltou: ..." |
+| O código real não é como o guia descreve (função com outro nome, arquivo em outro lugar) | Pare a tarefa e escreva no relatório o que encontrou. Não adapte por conta própria |
+| Você quer criar um arquivo que a tarefa não lista | Não crie. Só os arquivos listados podem mudar |
+| Um comando pede confirmação ou senha | Não responda. Pule a tarefa e anote |
+| Um texto em português para o visitante | Copie exatamente do guia. Não reescreva, não traduza, não "melhore" |
+| Um valor de lei, alíquota, data ou link | Nenhum. Esta noite não tem tarefa com valores legais; se aparecer, pare |
+| Você terminou uma tarefa e "aproveitou" para arrumar outra coisa | Desfaça a outra coisa antes do commit |
+
+Travas ativas nesta noite (não tente contornar):
+- O git recusa commit na `main`, commit com menção a IA, mudança em `package.json`, nas configurações e neste guia, e código com `ignore`, `eslint-disable`, `as any`, `.only` ou `.skip`.
+- O git recusa push na `main`.
+- O opencode recusa `gh pr merge`, `npm install`, `git push --force`, `--no-verify`, `git reset --hard`, `git rebase`, `rm -rf` e `wrangler`.
+- Se uma trava bloquear você, a regra está certa: corrija o seu trabalho ou pule a tarefa.
+
+De manhã, `node scripts/conferir-noite.ts` confere cada branch: arquivos fora da lista, padrões proibidos, atribuição, dependências, merge e CI.
+
 ## Verificação padrão
 
 Rode ao fim de **toda** tarefa. Todos os comandos precisam passar:
