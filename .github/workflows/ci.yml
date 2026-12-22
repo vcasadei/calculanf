@@ -68,6 +68,14 @@ jobs:
       - name: Install Lighthouse CI
         run: npm install -g @lhci/cli
 
+      - name: Start static server
+        run: npx serve dist -p 4321 &
+        shell: bash
+
+      - name: Wait for server
+        run: sleep 5
+        shell: bash
+
       - name: Run Lighthouse
         run: lhci autorun
 
