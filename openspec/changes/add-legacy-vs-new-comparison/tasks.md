@@ -53,7 +53,7 @@
 ## 8. Official data on the site's origin (#53)
 
 - [x] 8.1 Change the `pages` job of `.github/workflows/ci.yml` to download the latest `data-*` release, unzip `calculadora.db` and copy it and `sql-wasm.wasm` to `dist/dados/<versão>/`; verify on the deployed site that both URLs answer 200
-- [ ] 8.2 Wire `carregarDados` in the comparison page with those URLs and a progress note; verify the second visit loads from the cache (no network request for the database)
+- [x] 8.2 Wire `carregarDados` in the comparison page with those URLs and a progress note; verify the second visit loads from the cache (no network request for the database)
 - [x] 8.3 Update `docs/dados-oficiais.md` with how the site gets the database
 
 ## 9. Simulator shell (moved from `add-site-shell` group 8) (#54)
@@ -65,24 +65,24 @@
 
 ## 10. Comparison screen (#55)
 
-- [ ] 10.1 Create the input components (activity, amount, state and municipality, regime, customers and their regime, ISS, IPI, purchases) with help and "Não sei"
-- [ ] 10.2 Create the result: conclusion sentence with two amounts, the second reading, customer credit, assumptions, what is not considered, steps, legal basis, data and database versions, educational disclaimer above the result
+- [x] 10.1 Create the input components (activity, amount, state and municipality, regime, customers and their regime, ISS, IPI, purchases) with help and "Não sei"
+- [x] 10.2 Create the result: conclusion sentence with two amounts, the second reading, customer credit, assumptions, what is not considered, steps, legal basis, data and database versions, educational disclaimer above the result
 - [ ] 10.3 Create the SVG chart and the table; tests covering scenarios: Reading the transition, Screen reader
 - [ ] 10.4 Recalculate on change (debounced); test covering scenario: Editing an estimated rate; measure input lag and move to a Web Worker only if it exceeds 100 ms
-- [ ] 10.5 Replace the "Em breve" page in `src/pages/comparativo.astro` and set `disponivel: true` in `src/lib/ferramentas.ts`; verify the home tile and the menu lead to it
+- [x] 10.5 Replace the "Em breve" page in `src/pages/comparativo.astro` and set `disponivel: true` in `src/lib/ferramentas.ts`; verify the home tile and the menu lead to it
 - [ ] 10.6 Playwright: form and assistant give the same result; axe finds no violations on the page, in both themes
 
 ## 11. Sharing the result (moved from `add-site-shell` group 7) (#56)
 
-- [ ] 11.1 Print, copy, WhatsApp, e-mail and save as `.txt`, each with the disclaimer; tests for the generated text
-- [ ] 11.2 Share link with the answers in the URL fragment; verify opening it restores the inputs and the result
+- [x] 11.1 Print, copy, WhatsApp, e-mail and save as `.txt`, each with the disclaimer; tests for the generated text
+- [x] 11.2 Share link with the answers in the URL fragment; verify opening it restores the inputs and the result
 - [ ] 11.3 Verify the print layout on A4 in both themes
 
 ## 12. Quality Gates (#57)
 
-- [ ] 12.1 `npm run typecheck`
-- [ ] 12.2 `npm run lint`
-- [ ] 12.3 `npm run build`
-- [ ] 12.4 `npm run test:coverage` (90% lines and branches in `src/engine`, `src/data` and `src/comparativo`)
-- [ ] 12.5 `OPENSPEC_TELEMETRY=0 npx openspec validate add-legacy-vs-new-comparison`
+- [x] 12.1 `npm run typecheck`
+- [x] 12.2 `npm run lint`
+- [x] 12.3 `npm run build`
+- [x] 12.4 `npm run test:coverage` (90% lines and branches in `src/engine`, `src/data` and `src/comparativo`)
+- [x] 12.5 `OPENSPEC_TELEMETRY=0 npx openspec validate add-legacy-vs-new-comparison`
 - [ ] 12.6 CI green on the PR, and the deployed page checked on a phone and a desktop by the owner
