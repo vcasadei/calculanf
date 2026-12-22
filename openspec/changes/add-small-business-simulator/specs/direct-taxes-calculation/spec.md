@@ -38,9 +38,9 @@ The calculation SHALL compute, outside the Simples Nacional, the employer contri
 - **THEN** it adds the 20% employer contribution outside the DAS, because Annex IV does not include it (LC 123/2006, art. 18, § 5-C), shown as a separate step
 
 ### Requirement: Sourced and dated parameters
-Every percentage, rate, threshold and ceiling MUST carry its legal source and validity dates, and a missing parameter for the simulated date MUST stop the calculation with an explicit message instead of using another period's value.
+Every percentage, rate, threshold and ceiling MUST carry its legal source and validity dates, and when the simulated year has no value yet, the calculation MUST use the last known value and the result MUST say which value was repeated and that the real one will be set by law.
 
 #### Scenario: Parameter missing for a future year
 - **AS A** the calculation
 - **WHEN** no INSS ceiling is recorded for the simulated year
-- **THEN** it uses the latest known ceiling only if the data marks it as "repeated until updated" and says so, and otherwise stops with a message
+- **THEN** it uses the latest known ceiling and the result says, for example, "teto de 2026 repetido; o valor real será definido por lei"

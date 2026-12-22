@@ -58,8 +58,7 @@ No **BREAKING** changes.
    22/12/2026).
 3. Guides are assisted drafts reviewed and approved by the owner before
    publication (owner, 22/12/2026).
+4. Apply to AdSense after at least 10 original guides are published, plus the
+   simulators (owner, 22/12/2026).
 
-## Open questions (answer before design)
-
-1. How many guides before applying to AdSense (proposed: at least 20 original
-   guides plus the simulators)?
+There are no open questions left for this change.

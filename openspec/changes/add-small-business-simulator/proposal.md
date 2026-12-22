@@ -70,18 +70,18 @@ No **BREAKING** changes.
 2. The simulator finds the best pró-labore for each option (for example, the
    minimum that reaches 28% when the fator R applies) and also accepts the
    visitor's own value to compare.
-
 3. Carnê-Leão as a self-employed person is one of the options (owner,
    22/12/2026).
 
+4. Two options are a "practical tie" when they differ by less than 1% of the
+   total (owner, 22/12/2026); to be revisited after the first real simulations.
+5. When a legal parameter has no value for the simulated year (INSS ceiling,
+   minimum wage, income tax table), the last known value is repeated and the
+   result says so (owner, 22/12/2026).
+6. The fixed ISS of professional societies (médicos, advogados, contadores) is
+   calculated (owner, 22/12/2026).
+
 ## Open questions (answer before design)
 
-1. Below which difference are two options a "practical tie"? The spec proposes
-   1% of the total; confirm or change.
-2. A legal parameter has no value for the simulated year (INSS ceiling,
-   minimum wage, income tax table): stop with a message, or repeat the last
-   value marked "repetido até atualizar"? The spec has both today.
-3. Fixed ISS for professional societies (médicos, advogados, contadores) in
-   Lucro Presumido: calculate it, or list it as not considered?
-4. Whether IBS/CBS apply to a self-employed person without a CNPJ (LC 214/2025
+1. Whether IBS/CBS apply to a self-employed person without a CNPJ (LC 214/2025
    rules on individuals and the nanoempreendedor): researched in design.

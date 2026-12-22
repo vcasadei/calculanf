@@ -51,6 +51,14 @@ The result SHALL start with the cheapest eligible option, stated in one plain se
 - **WHEN** the result appears
 - **THEN** the result says the options cost practically the same and points to the non-tax factors listed in the help (bookkeeping cost, obligations)
 
+### Requirement: Fixed ISS for professional societies
+For a professional society (médicos, advogados, contadores and the other professions the law lists) in Lucro Presumido, the simulator SHALL calculate ISS as the fixed annual amount per qualified professional set by the municipality (Decreto-Lei 406/1968, art. 9, §§ 1 and 3), asking the number of professionals and the amount, instead of a rate on revenue; the result SHALL say that the regime depends on the municipality accepting the society, and it applies only while ISS exists (until 2032).
+
+#### Scenario: Medical society with two doctors
+- **AS A** medical society with two doctors in Lucro Presumido
+- **WHEN** they enter the fixed ISS amount of their municipality
+- **THEN** ISS is that amount times two, shown as a step with the legal basis, instead of a percentage of revenue
+
 ### Requirement: Business-customer share
 The simulator SHALL ask what share of revenue comes from companies that can take tax credits (choices such as "quase tudo para empresas", "metade", "quase tudo para pessoas" or an exact percentage) and MUST use it to show the credit those customers can recover under each option and how that affects the visitor's competitiveness.
 

@@ -27,6 +27,19 @@ The estimate SHALL use the PIS and COFINS system that the law sets for the regim
 - **WHEN** they ask for today's estimate with purchases that give credit
 - **THEN** PIS and COFINS are shown at 9.25% on revenue minus the credits on those purchases, each step shown
 
+### Requirement: ICMS and ISS defaults
+The ICMS rate SHALL default to the general internal rate of the state the visitor picks, transcribed from that state's law with its source and validity dates; the ISS rate SHALL be asked from the visitor, and when they answer "Não sei" the estimate SHALL use 5%, the maximum set by LC 116/2003, marked as an assumption.
+
+#### Scenario: Visitor does not know the ISS rate
+- **AS A** visitor who provides services and does not know their municipality's ISS rate
+- **WHEN** they answer "Não sei"
+- **THEN** the estimate uses 5% and says it is the legal maximum, used as an assumption
+
+#### Scenario: ICMS from the state
+- **AS A** visitor selling goods in Minas Gerais
+- **WHEN** they pick the state
+- **THEN** the estimate uses Minas Gerais's general internal ICMS rate with a link to the state law
+
 ### Requirement: Every assumption sourced and editable
 Every rate used in the estimate MUST show its source (law, state or municipal publication, or "average used by CalculaNF" with how it was obtained) and MUST be editable by the visitor; an edited rate MUST be marked as the visitor's assumption in the result and in shares.
 
