@@ -7,5 +7,6 @@ export default defineConfig({
   output: 'static',
   integrations: [preact(), sitemap()],
   // The comparison's Web Worker imports modules (engine, sql.js), so it is built as an ES module.
-  vite: { worker: { format: 'es' } },
+  // The build's commit (set by GitHub Actions) goes into error reports, to tell which version had the problem.
+  vite: { worker: { format: 'es' }, define: { 'import.meta.env.PUBLIC_VERSAO': JSON.stringify((process.env.GITHUB_SHA ?? 'dev').slice(0, 7)) } },
 });

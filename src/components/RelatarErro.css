@@ -1,0 +1,211 @@
+/* "Relatar um erro": a crumpled paper ball fixed in the corner that uncrumples into a sheet.
+   Desktop: the sheet opens above the ball. Phone (up to 640 px): a smaller ball and a sheet
+   from the bottom of the screen. Never printed. */
+
+.relato__bola {
+  position: fixed;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  z-index: 150;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: var(--sombra-folha);
+  transition: transform 0.2s ease;
+}
+
+.relato__bola svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.relato__papel {
+  fill: #f6efdc;
+  stroke: #2b2118;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.relato__dobra {
+  fill: none;
+  stroke: #2b2118;
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.relato__bola:hover,
+.relato__bola:focus-visible {
+  transform: rotate(-14deg) scale(1.08);
+}
+
+.relato__bola:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
+}
+
+.relato {
+  position: fixed;
+  inset: auto var(--space-lg) calc(var(--space-lg) + 64px) auto;
+  width: min(26rem, calc(100vw - 2 * var(--space-lg)));
+  max-height: calc(100vh - 8rem);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  overflow: visible;
+}
+
+.relato::backdrop {
+  background: rgba(20, 14, 30, 0.35);
+}
+
+.relato[open] .relato__folha {
+  animation: desamassar 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.relato__folha {
+  max-height: inherit;
+  overflow: auto;
+  padding: var(--space-lg);
+  background: var(--folha);
+  border: 1px solid var(--linha);
+  clip-path: var(--cut-prancheta);
+  transform-origin: 100% 100%;
+}
+
+@keyframes desamassar {
+  0% {
+    transform: scale(0.12) rotate(-28deg);
+    clip-path: polygon(48% 4%, 69% 11%, 86% 23%, 96% 44%, 91% 66%, 78% 84%, 58% 95%, 34% 92%, 16% 80%, 6% 59%, 9% 36%, 22% 17%);
+  }
+
+  60% {
+    transform: scale(1.02) rotate(1.5deg);
+    clip-path: polygon(2% 1%, 50% 0, 99% 2%, 100% 50%, 98% 99%, 50% 100%, 1% 98%, 0 50%, 0 25%, 1% 10%, 2% 5%, 2% 2%);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+.relato__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+}
+
+.relato__topo h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--size-lg);
+}
+
+.relato__fechar {
+  border: 0;
+  background: none;
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--sublinhado);
+  cursor: pointer;
+  font: inherit;
+}
+
+.relato form {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.relato textarea {
+  width: 100%;
+  font: 400 var(--size-md)/1.4 var(--font-ui);
+  color: var(--tinta);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--tinta);
+  resize: vertical;
+}
+
+.relato label {
+  font-weight: 600;
+  margin-top: var(--space-sm);
+}
+
+.relato__opcional {
+  font-weight: 400;
+  color: var(--tinta-suave);
+}
+
+.relato .relato__caixa {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  font-weight: 400;
+}
+
+.relato__aviso {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--size-sm);
+  color: var(--tinta-suave);
+}
+
+.relato__aviso--removido,
+.relato__erro {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.relato__robo {
+  min-height: 65px;
+}
+
+.relato form .botao {
+  justify-self: start;
+}
+
+html.relato-aberto {
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .relato__bola {
+    right: var(--space-md);
+    bottom: var(--space-md);
+    width: 44px;
+    height: 44px;
+  }
+
+  .relato {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 90vh;
+  }
+
+  .relato__folha {
+    transform-origin: 50% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .relato[open] .relato__folha {
+    animation: none;
+  }
+
+  .relato__bola {
+    transition: none;
+  }
+}
+
+@media print {
+  .relato__bola,
+  .relato {
+    display: none !important;
+  }
+}

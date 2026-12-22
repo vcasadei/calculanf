@@ -12,6 +12,7 @@ import '../styles/parallax.css';
 import '../styles/print.css';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
+import RelatarErro from '../components/RelatarErro.tsx';
 import Folha from '../components/Folha.astro';
 import { generateParallaxSymbols, renderParallaxHTML } from '../lib/parallax.ts';
 
@@ -91,6 +92,7 @@ const parallaxHTML = renderParallaxHTML(generateParallaxSymbols(42));
     </main>
 
     <Footer />
+    <RelatarErro client:idle />
 
     <script>
       import '../components/parallax-scroll.ts';

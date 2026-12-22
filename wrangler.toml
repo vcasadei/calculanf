@@ -7,6 +7,9 @@ routes = ["calculanf.com.br/api/forms"]
 [vars]
 TURNSTILE_HOSTNAMES = "calculanf.com.br,www.calculanf.com.br"
 FORM_SENDER = "formularios@calculanf.com.br"
+# Error reports become issues here, assigned to the owner (change add-error-report).
+GITHUB_REPO = "vcasadei/calculanf"
+GITHUB_ASSIGNEE = "vcasadei"
 
 # E-mail to the owner. The address is a secret (FORM_DESTINATION) so it stays out of the
 # repository; on the free plan it must be a verified destination in Email Routing.
@@ -18,4 +21,5 @@ name = "EMAIL"
 binding = "LIMITES"
 id = "72466e7ab00d42eab1b43609c26ff840"
 
-# Secrets (wrangler secret put): TURNSTILE_SECRET_KEY, FORM_DESTINATION
+# Secrets (wrangler secret put): TURNSTILE_SECRET_KEY, FORM_DESTINATION, GITHUB_ISSUES_TOKEN
+# (fine-grained, Issues read/write on vcasadei/calculanf only).

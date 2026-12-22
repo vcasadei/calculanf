@@ -82,7 +82,7 @@ export interface RespostaTurnstile {
  * @param acao - The form the token must belong to.
  * @returns True when the visitor passed the check.
  */
-export function turnstileAceito(resposta: RespostaTurnstile | null, hosts: readonly string[], acao: Acao): boolean {
+export function turnstileAceito(resposta: RespostaTurnstile | null, hosts: readonly string[], acao: Acao | 'erro'): boolean {
   if (resposta?.success !== true) return false;
   if (!resposta.hostname || !hosts.includes(resposta.hostname)) return false;
   return resposta.action === acao;

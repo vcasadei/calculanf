@@ -2,8 +2,12 @@
  * Cloudflare Worker behind `calculanf.com.br/api/forms`: checks Turnstile, limits each e-mail to
  * 10 submissions an hour and e-mails the message to the owner through the `send_email` binding.
  * Nothing is stored but the hourly counter, keyed by a hash of the e-mail, for one hour.
+ *
+ * The `erro` action (change add-error-report) turns a report into a public GitHub issue with the
+ * secret GITHUB_ISSUES_TOKEN, limited to 5 an hour per IP address, kept only as a hash for one hour.
  */
 import { chaveLimite, lerEnvio, MAXIMO_POR_HORA, montarMensagem, turnstileAceito, type RespostaTurnstile } from './lib/forms.ts';
+import { chaveLimiteRelato, criarIssue, lerRelato, MAXIMO_RELATOS_POR_HORA, montarIssue } from '../src/lib/relato.ts';
 
 interface Env {
   EMAIL: { send(mensagem: unknown): Promise<unknown> };
@@ -12,6 +16,9 @@ interface Env {
   FORM_DESTINATION: string;
   FORM_SENDER: string;
   TURNSTILE_HOSTNAMES: string;
+  GITHUB_ISSUES_TOKEN: string;
+  GITHUB_REPO: string;
+  GITHUB_ASSIGNEE: string;
 }
 
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
@@ -29,6 +36,26 @@ async function verificar(segredo: string, token: string, ip: string): Promise<Re
   }
 }
 
+async function relatar(corpo: unknown, request: Request, env: Env): Promise<Response> {
+  const leitura = lerRelato(corpo);
+  if (!leitura.ok) return resposta(400, { erro: leitura.erro });
+  const { relato } = leitura;
+  const ip = request.headers.get('CF-Connecting-IP') ?? '';
+  const hosts = env.TURNSTILE_HOSTNAMES.split(',').map((h) => h.trim());
+  if (!turnstileAceito(await verificar(env.TURNSTILE_SECRET_KEY, relato.token, ip), hosts, 'erro')) {
+    return resposta(403, { erro: 'A verificação anti-robô falhou. Recarregue a página e tente de novo.' });
+  }
+  const chave = await chaveLimiteRelato(ip, Date.now());
+  const enviados = Number.parseInt((await env.LIMITES.get(chave)) ?? '0', 10);
+  if (enviados >= MAXIMO_RELATOS_POR_HORA) return resposta(429, { erro: 'Muitos relatos em pouco tempo. Tente de novo daqui a uma hora.' });
+  const issue = await criarIssue(montarIssue(relato, new Date(), env.GITHUB_ASSIGNEE), {
+    token: env.GITHUB_ISSUES_TOKEN, repositorio: env.GITHUB_REPO, buscar: (url, init) => fetch(url, init),
+  });
+  if (!issue.ok) return resposta(502, { erro: 'Não conseguimos registrar agora. Tente de novo mais tarde.' });
+  await env.LIMITES.put(chave, String(enviados + 1), { expirationTtl: 3600 });
+  return resposta(200, { ok: true, numero: issue.numero, url: issue.url });
+}
+
 /** The Worker's request handler. */
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -40,6 +67,7 @@ export default {
     } catch {
       return resposta(400, { erro: 'Envio inválido.' });
     }
+    if (typeof corpo === 'object' && corpo !== null && (corpo as { acao?: unknown }).acao === 'erro') return relatar(corpo, request, env);
     const leitura = lerEnvio(corpo);
     if (!leitura.ok) return resposta(400, { erro: leitura.erro });
     const { envio } = leitura;
