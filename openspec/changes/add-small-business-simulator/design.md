@@ -226,7 +226,7 @@ The same pattern as `/comparativo`: the worker downloads and caches the official
 
 ## Open Questions
 
-The legal survey is in `docs/dados-pme.md` (PT-BR), with a proposal for each item. The owner answers there before the tasks are written.
+The legal survey is in `docs/dados-pme.md` (PT-BR), with a proposal for each item. The owner accepted every proposal on 22/12/2026; the table below records what was decided.
 
 | # | Question |
 | --- | --- |

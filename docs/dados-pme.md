@@ -49,3 +49,7 @@ O que o comparativo já tem (transição, PIS/Cofins, ICMS, ISS, Simples e MEI) 
 | P3 | Outros custos da empresa, para saber o lucro que sobra para distribuir | Perguntar, com "Não sei" = zero e aviso de que o lucro pode estar superestimado |
 
 Quando você aprovar ou corrigir, escrevo as tarefas e os valores viram `src/pme/dados/*.json`.
+
+## Decisões do dono (22/12/2026)
+
+Todas as propostas aceitas como estão: D1 a D10 e P1 a P3.
