@@ -137,6 +137,27 @@ test.describe('relatar erro', () => {
     });
   }
 
+  test('"Como calculamos": versions, sources and a button that opens the report', async ({ page }) => {
+    await preparar(page);
+    await ir(page, '/como-calculamos/');
+    await expect(page.getByRole('heading', { name: 'Como calculamos', level: 1 })).toBeVisible();
+    await expect(page.locator('#versao-banco')).not.toHaveText('carregando…');
+    await expect(page.getByText('comparativo-2026.12.1')).toBeVisible();
+    await page.getByRole('button', { name: 'Relatar um erro' }).click();
+    await expect(folha(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.addScriptTag({ path: axePath });
+    const violacoes = await page.evaluate(async () => {
+      const r = await (window as unknown as { axe: { run: (c: unknown, o: unknown) => Promise<{ violations: { id: string }[] }> } })
+        .axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
+      return r.violations.map((v) => v.id);
+    });
+    expect(violacoes).toEqual([]);
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Como calculamos' }).click();
+    await expect(page).toHaveURL(/como-calculamos/);
+  });
+
   test('Printing: neither the ball nor the sheet appear', async ({ page }) => {
     await preparar(page);
     await ir(page, '/');

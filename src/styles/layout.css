@@ -161,3 +161,19 @@ pre {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Plain tables of text pages (Como calculamos): rows separated by a hairline, header in bold. */
+.tabela-simples {
+  width: 100%;
+  margin: var(--space-md) 0;
+  border-collapse: collapse;
+  font-size: var(--size-sm);
+}
+
+.tabela-simples th,
+.tabela-simples td {
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: 1px solid var(--linha);
+  text-align: left;
+  vertical-align: top;
+}
