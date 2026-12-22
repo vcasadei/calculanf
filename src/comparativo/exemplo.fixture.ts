@@ -26,7 +26,8 @@ function ano(a: number, fator: string, cbs: string | null, ibsE: string | null, 
   };
 }
 
-const rep = (p: Record<string, string>) => [{ inicio: '2018-01-01', fim: null, percentuais: { ...p }, fonte: fonte('LC 123 de exemplo') }];
+const faixa = (ate: string, nominal: string, deducao: string, percentuais: Record<string, string>) => ({ ate, nominal, deducao, percentuais: { ...percentuais } });
+const versao = (faixas: ReturnType<typeof faixa>[]) => [{ inicio: '2018-01-01', fim: null, fonte: fonte('LC 123 de exemplo'), faixas }];
 const REP_III = { IRPJ: '0.04', CSLL: '0.035', COFINS: '0.1282', PIS: '0.0278', CPP: '0.434', ISS: '0.335' };
 const REP_V = { IRPJ: '0.25', CSLL: '0.15', COFINS: '0.141', PIS: '0.0305', CPP: '0.2885', ISS: '0.14' };
 
@@ -59,29 +60,32 @@ export function dadosBrutosExemplo(): Record<string, unknown> {
     simples: {
       anexos: [
         {
-          nome: 'III', fonte: fonte('LC 123 de exemplo'),
-          faixas: [
-            { ate: '180000', nominal: '0.06', deducao: '0', reparticao: rep(REP_III) },
-            { ate: '360000', nominal: '0.112', deducao: '9360', reparticao: rep(REP_III) },
-            { ate: '4800000', nominal: '0.33', deducao: '648000', reparticao: rep(REP_III) },
-          ],
+          nome: 'III',
+          versoes: versao([
+            faixa('180000', '0.06', '0', REP_III),
+            faixa('360000', '0.112', '9360', REP_III),
+            faixa('4800000', '0.33', '648000', REP_III),
+          ]),
         },
         {
-          nome: 'V', fonte: fonte('LC 123 de exemplo'),
-          faixas: [
-            { ate: '180000', nominal: '0.155', deducao: '0', reparticao: rep(REP_V) },
-            { ate: '360000', nominal: '0.18', deducao: '4500', reparticao: rep(REP_V) },
-            { ate: '4800000', nominal: '0.305', deducao: '540000', reparticao: rep(REP_V) },
-          ],
+          nome: 'V',
+          versoes: versao([
+            faixa('180000', '0.155', '0', REP_V),
+            faixa('360000', '0.18', '4500', REP_V),
+            faixa('4800000', '0.305', '540000', REP_V),
+          ]),
         },
       ],
       limite: [valor('4800000')],
       fatorR: [valor('0.28')],
+      rbt12MesesDeslocados: [valor('0', '2000-01-01', '2026-12-31'), valor('1', '2027-01-01')],
       mei: {
         limite: [valor('81000')],
         inss: [valor('0.05')],
         icms: [valor('1')],
         iss: [valor('5')],
+        cbs: [valor('0.5', '2027-01-01')],
+        ibs: [valor('0.25', '2027-01-01')],
         salarioMinimo: [valor('1518', '2025-01-01', '2025-12-31'), valor('1600', '2026-01-01', '2026-12-31')],
       },
     },
