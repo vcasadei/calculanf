@@ -105,7 +105,7 @@ test.describe('simulador PME', () => {
     await expect(page.getByLabel('Em que estado fica a empresa?', { exact: true })).toHaveValue('SP');
     await expect(page.getByLabel('Como sua empresa paga impostos hoje?', { exact: true })).toHaveValue('simples');
     expect(new URL(page.url()).hash).not.toContain('11222333000181');
-    const guardado = await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }));
+    const guardado = await page.evaluate(() => [localStorage, sessionStorage].flatMap((s) => Array.from({ length: s.length }, (_, i) => { const k = s.key(i) ?? ''; return `${k}=${s.getItem(k) ?? ''}`; })).join('\n'));
     for (const proibido of ['FULANA', '11222333000181', 'RUA EXEMPLO']) expect(guardado).not.toContain(proibido);
   });
 
