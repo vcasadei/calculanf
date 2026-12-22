@@ -35,6 +35,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Build database for tests
+        run: npm run data:build
+
       - name: Test with coverage
         run: npm run test:coverage
 

@@ -15,7 +15,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "data:build": "node scripts/build-db.ts",
+    "data:build": "node --experimental-strip-types scripts/build-db.ts",
     "data:fetch": "node scripts/fetch-data.ts",
     "ported:update": "node scripts/update-ported-files.ts",
     "dev": "astro dev"
