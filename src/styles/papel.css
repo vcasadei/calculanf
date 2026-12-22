@@ -131,7 +131,7 @@ body {
   border: 0;
   background: var(--botao-fundo);
   color: var(--botao-tinta);
-  clip-path: var(--cut-trapezoid);
+  clip-path: var(--forma, var(--forma-1));
 }
 
 .botao:hover {
@@ -144,18 +144,34 @@ body {
   color: var(--color-ameixa-noite);
 }
 
-/* Secondary: 1.5px outline, no fill. */
+/* Secondary: a 1.5px outline in the same irregular cut. The ink fills the cut and the paper
+   behind (--papel-atras) fills it again 1.5px inside, so the outline follows the shape. */
 .botao-sec {
+  position: relative;
+  isolation: isolate;
   padding: 0 20px;
-  border: 1.5px solid var(--tinta);
-  background: transparent;
+  border: 0;
+  background: var(--tinta);
   color: var(--tinta);
   font-weight: 600;
+  clip-path: var(--forma, var(--forma-1));
+}
+
+.botao-sec::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  background: var(--papel-atras, var(--folha));
+  clip-path: var(--forma, var(--forma-1));
 }
 
 .botao-sec:hover {
-  background: var(--destaque);
   color: var(--color-ameixa-noite);
+}
+
+.botao-sec:hover::before {
+  background: var(--destaque);
 }
 
 .botao:disabled {
@@ -292,4 +308,61 @@ a.ladrilho:focus-visible {
   .ladrilhos {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* ── Clipboard: the form's sheet clipped to an acrylic board ───────────────── */
+
+.prancheta {
+  position: relative;
+  max-width: var(--largura-texto);
+  margin: 0 auto;
+  padding: 66px clamp(10px, 3vw, 30px) 34px;
+  background: var(--prancheta);
+  box-shadow: var(--prancheta-borda);
+  backdrop-filter: blur(8px) saturate(1.7);
+  -webkit-backdrop-filter: blur(8px) saturate(1.7);
+  clip-path: var(--cut-prancheta);
+}
+
+/* The metal clip: a wire ring and a plate, over the top of the sheet. */
+.prancheta__prendedor {
+  position: absolute;
+  z-index: 2;
+  top: 6px;
+  left: 50%;
+  width: min(250px, 60%);
+  height: 84px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 7px 6px rgba(42, 30, 59, 0.35));
+  pointer-events: none;
+}
+
+.prancheta__prendedor::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 26%;
+  width: 48%;
+  height: 40px;
+  box-sizing: border-box;
+  border: 6px solid #8e8f99;
+  border-bottom: 0;
+}
+
+.prancheta__prendedor::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  background:
+    radial-gradient(circle at 18% 60%, #7c7d87 0 5px, transparent 6px),
+    radial-gradient(circle at 82% 60%, #7c7d87 0 5px, transparent 6px),
+    linear-gradient(180deg, #f4f4f7 0, #c9cad1 45%, #9a9ba5 75%, #c4c5cc 100%);
+  clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%);
+}
+
+.prancheta__folha {
+  padding-top: calc(var(--space-xl) + 30px);
 }

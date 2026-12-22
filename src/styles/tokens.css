@@ -38,6 +38,8 @@
   --linha: #C9BDB2;
   --vidro: rgba(255, 253, 248, 0.72);
   --vidro-borda: rgba(42, 30, 59, 0.12);
+  --prancheta: linear-gradient(125deg, rgba(255, 255, 255, 0.6) 0, rgba(255, 255, 255, 0.14) 30%, rgba(255, 255, 255, 0.04) 62%, rgba(255, 255, 255, 0.32) 100%), rgba(205, 190, 240, 0.16);
+  --prancheta-borda: inset 0 0 0 1.5px rgba(255, 255, 255, 0.9), inset 0 0 0 4px rgba(42, 30, 59, 0.1), inset 0 -10px 0 rgba(42, 30, 59, 0.06);
   --sombra-folha: drop-shadow(0 1px 0 rgba(42, 30, 59, 0.18)) drop-shadow(0 10px 14px rgba(42, 30, 59, 0.16));
   --opacidade-simbolos: 1;
 
@@ -58,6 +60,8 @@
   --linha: #3A3248;
   --vidro: rgba(0, 0, 0, 0.72);
   --vidro-borda: rgba(243, 238, 248, 0.12);
+  --prancheta: linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0, rgba(255, 255, 255, 0.04) 30%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, 0.1) 100%), rgba(205, 190, 240, 0.08);
+  --prancheta-borda: inset 0 0 0 1.5px rgba(243, 238, 248, 0.35), inset 0 0 0 4px rgba(0, 0, 0, 0.4), inset 0 -10px 0 rgba(0, 0, 0, 0.25);
   --sombra-folha: drop-shadow(0 0 1px rgba(243, 238, 248, 0.12)) drop-shadow(0 14px 22px rgba(0, 0, 0, 0.7));
   --opacidade-simbolos: 0.42;
 
@@ -93,6 +97,14 @@
 /* Cuts (clip-path), exactly as on the v2 boards. No rounded corners anywhere. */
 :root {
   --cut-trapezoid: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 8px 100%);
+  /* Buttons: six irregular cuts. Each button takes one from its label (src/lib/formas.ts). */
+  --forma-1: polygon(0 2px, 100% 0, calc(100% - 10px) 100%, 6px calc(100% - 3px));
+  --forma-2: polygon(8px 0, calc(100% - 3px) 4px, 100% 100%, 0 calc(100% - 2px));
+  --forma-3: polygon(0 0, calc(100% - 14px) 1px, 100% 55%, calc(100% - 6px) 100%, 4px calc(100% - 4px));
+  --forma-4: polygon(3px 5px, 40% 0, 100% 3px, calc(100% - 4px) 100%, 0 calc(100% - 1px));
+  --forma-5: polygon(12px 0, 100% 3px, calc(100% - 8px) calc(100% - 2px), 0 100%, 4px 45%);
+  --forma-6: polygon(0 4px, calc(100% - 6px) 0, 100% calc(100% - 5px), 55% 100%, 10px calc(100% - 2px));
+  --cut-prancheta: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 18px);
   --cut-ticket: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
   --cut-etiqueta: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 50%);
   --cut-lasca: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);

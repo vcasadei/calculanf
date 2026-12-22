@@ -93,7 +93,8 @@ Escala base: 12 (rótulo, caixa-alta com espaçamento 0,14em), 14, 16, 20, 26, 3
 
 ## Cortes
 
-- **Trapézio:** botão principal e item ativo.
+- **Forma irregular:** cada botão tem um corte irregular, sorteado pelo texto entre seis formas (`--forma-1` a `--forma-6`); botões vizinhos nunca repetem a forma (dono, 22/12/2026).
+- **Trapézio:** item ativo do menu.
 - **Rasgado:** base de folhas, notas e cartões. Cada folha tem um rasgo diferente: suave, arredondado, serrilhado, grande, com mordida ou inclinado.
 - **Lasca:** cantos cortados de painéis.
 - **Fita:** bordas irregulares de durex e de avisos.
@@ -110,9 +111,10 @@ Escala base: 12 (rótulo, caixa-alta com espaçamento 0,14em), 14, 16, 20, 26, 3
 
 ## Componentes
 
-- **Botão principal:** trapézio ameixa com texto papel, 48 px de altura.
-- **Botão secundário:** contorno ameixa de 1,5 px, sem preenchimento.
-- **Botão destrutivo:** trapézio terracota com texto papel.
+- **Botão principal:** forma irregular ameixa com texto papel, 48 px de altura.
+- **Botão secundário:** contorno ameixa de 1,5 px na mesma forma irregular, sem preenchimento.
+- **Botão destrutivo:** forma irregular terracota com texto papel.
+- **Formulário:** prancheta de acrílico com prendedor de metal e a folha das perguntas presa nela; o resultado vem numa folha à parte.
 - **Link:** sempre sublinhado com traço coral de 2 px; nunca só pela cor.
 - **Campo:** linha de caderno (borda inferior de 2 px), números em IBM Plex Mono; o "?" de ajuda é um quadradinho chanfrado ao lado do rótulo.
 - **Ajuda do campo (tooltip):** post-it amarelo com ponta apontando para o "?", título em serifa, explicação com exemplo e links "Ver no glossário" e "Não sei". Abre ao lado do campo, sem cobri-lo; uma por vez.
