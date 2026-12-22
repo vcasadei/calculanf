@@ -15,6 +15,11 @@ on:
         description: 'Upstream commit (empty = the newest on main)'
         required: false
         type: string
+      simulate_parity_failure:
+        description: 'Test only - change one official answer before parity, so nothing is published and the owner is notified'
+        required: false
+        type: boolean
+        default: false
   workflow_call:
     outputs:
       published:
@@ -79,10 +84,45 @@ jobs:
       commit: ${{ needs.resolve.outputs.commit }}
     secrets: inherit
 
-  # ── 4. Publish the release ─────────────────────────────────────────
+  # ── 4. Parity: the engine must reproduce every official answer ────
+  parity:
+    needs: [resolve, build-and-test]
+    runs-on: ubuntu-latest
+    env:
+      CALCULANF_DB: data/calculadora.db
+      CALCULANF_REFERENCES: data/references
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: data-${{ needs.resolve.outputs.commit }}
+      - name: Unpack the references
+        run: |
+          mkdir -p data/references
+          unzip -q references.zip -d data/references
+      - name: Simulate a parity failure (test only)
+        if: inputs.simulate_parity_failure
+        run: |
+          f=$(find data/references/regime-geral -name '*.json' | sort | head -1)
+          node -e "const fs=require('fs');const r=JSON.parse(fs.readFileSync('$f'));r.status=599;fs.writeFileSync('$f',JSON.stringify(r))"
+      - name: Parity report
+        run: node scripts/check-parity.ts data/references | tee parity.txt
+      - run: npm run test:coverage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parity-${{ needs.resolve.outputs.commit }}
+          path: parity.txt
+
+  # ── 5. Publish the release ─────────────────────────────────────────
   release:
-    needs: [resolve, check-existing, build-and-test]
-    if: always() && needs.check-existing.outputs.skip == 'false' && needs.build-and-test.result == 'success'
+    needs: [resolve, check-existing, build-and-test, parity]
+    if: always() && needs.check-existing.outputs.skip == 'false' && needs.build-and-test.result == 'success' && needs.parity.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -126,12 +166,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # ── 5. Notify the owner when something needs attention ─────────────
+  # ── 6. Notify the owner when something needs attention ─────────────
   notify:
-    needs: [resolve, check-existing, build-and-test, release]
+    needs: [resolve, check-existing, build-and-test, parity, release]
     if: always() && needs.check-existing.outputs.skip == 'false'
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write
     steps:
       - uses: actions/checkout@v5
@@ -142,17 +183,20 @@ jobs:
           cache: npm
       - run: npm ci
 
-      - name: Download artifacts for context
-        if: needs.build-and-test.result != 'success'
+      - name: Download the parity report
+        if: needs.parity.result != 'skipped'
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
-          name: data-${{ needs.resolve.outputs.commit }}
-          path: release-artifacts
+          name: parity-${{ needs.resolve.outputs.commit }}
 
-      - name: Run notification script
+      - name: Notify the owner
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           UPSTREAM_COMMIT: ${{ needs.resolve.outputs.commit }}
-          PUBLISHED: ${{ needs.release.outputs.published == 'true' && 'true' || 'false' }}
-          PARITY_PASSED: ${{ needs.build-and-test.result == 'success' && 'true' || 'false' }}
+          REFERENCES_RESULT: ${{ needs.build-and-test.result }}
+          PARITY_RESULT: ${{ needs.parity.result }}
+          RELEASE_RESULT: ${{ needs.release.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PARITY_REPORT: parity.txt
         run: node scripts/notify-owner.ts
