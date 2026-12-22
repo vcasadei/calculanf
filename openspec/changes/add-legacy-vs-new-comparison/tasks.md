@@ -52,7 +52,7 @@
 
 ## 8. Official data on the site's origin (#53)
 
-- [ ] 8.1 Change the `pages` job of `.github/workflows/ci.yml` to download the latest `data-*` release, unzip `calculadora.db` and copy it and `sql-wasm.wasm` to `dist/dados/<versão>/`; verify on the deployed site that both URLs answer 200
+- [x] 8.1 Change the `pages` job of `.github/workflows/ci.yml` to download the latest `data-*` release, unzip `calculadora.db` and copy it and `sql-wasm.wasm` to `dist/dados/<versão>/`; verify on the deployed site that both URLs answer 200
 - [ ] 8.2 Wire `carregarDados` in the comparison page with those URLs and a progress note; verify the second visit loads from the cache (no network request for the database)
 - [ ] 8.3 Update `docs/dados-oficiais.md` with how the site gets the database
 
