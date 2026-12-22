@@ -29,6 +29,8 @@ Estado em 22/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 
 ## Pendências
 
+A revisão completa das specs, com erros, lacunas e as perguntas P1 a P10, está em [`revisao-specs.md`](revisao-specs.md). Nenhuma spec muda antes das respostas.
+
 | Item | O que falta | Quem |
 | --- | --- | --- |
 | Revisar as specs dos simuladores | `add-legacy-vs-new-comparison`, `add-small-business-simulator`, `add-company-simulator` e `add-invoice-item-calculator` têm proposal e specs. Depois da revisão vêm design e tasks | Dono |
