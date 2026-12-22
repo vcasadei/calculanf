@@ -55,3 +55,15 @@ Regra geral, que vale também para os outros simuladores:
 | D4 | O ICMS de cada estado vem preenchido, já com o adicional geral de fundo de pobreza do RJ, de AL e de SE, num campo editável |
 | D5 | O acréscimo de presunção do Lucro Presumido fica fora do comparativo e entra no simulador PME |
 | D6 | O teto de ISS da 5ª faixa e o deslocamento do RBT12 a partir de 2027 seguem a lei |
+
+## Como atualizar os dados
+
+Os valores aprovados estão em `src/comparativo/dados/*.json`.
+
+| Passo | O que fazer |
+| --- | --- |
+| 1 | Conferir o valor novo na norma (site oficial) e registrar aqui, com artigo e link |
+| 2 | Alterar o JSON: valor em texto, `inicio`, `fim` e `fonte`. Valor de lei que ainda vai mudar vira `tipo: "referencia"` |
+| 3 | Rodar os testes: `dados.test.ts` falha e mostra o hash novo |
+| 4 | Criar a versão nova em `versao.json` (por exemplo `comparativo-2027.01.1`) com o hash, e escrever uma linha no `CHANGELOG.md` da pasta |
+| 5 | Abrir PR para o dono aprovar. A versão aparece no rodapé de todo resultado |
