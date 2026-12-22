@@ -1,56 +1,88 @@
 ---
 /**
- * Navigation: top bar with the brand, the main links, the theme toggle and the mobile menu
- * (opened by `hamburger-menu.ts`). Task 2.2.
+ * Top bar in frosted glass with the signature, the main links and the theme choice. On phones
+ * the links live in the "Sumário" panel that slides in from the right, with numbered items,
+ * binder tabs, the theme choice and the institutional links (docs/brand/guia.md, "Menu do
+ * celular"). Behaviour in `menu.ts` and `tema.ts`. Task 2.2.
  */
 import './Navigation.css';
-import './ThemeToggle.css';
-import ThemeToggle from './ThemeToggle.tsx';
+import Logo from './Logo.astro';
 
-interface NavItem {
-  label: string;
-  href: string;
-}
-
-const navItems: NavItem[] = [
-  { label: 'Simulador PME', href: '/simulador-pme' },
-  { label: 'Simulador Empresa', href: '/simulador-empresa' },
-  { label: 'Calculadora de Itens', href: '/calculadora-itens' },
-  { label: 'Guias', href: '/guias' },
-  { label: 'Glossário', href: '/glossario' },
-  { label: 'Sobre', href: '/sobre' },
+const itens = [
+  { rotulo: 'Simulador PME', curto: 'PME', href: '/simulador-pme' },
+  { rotulo: 'Simulador empresa', curto: 'Empresas', href: '/simulador-empresa' },
+  { rotulo: 'Antes e depois', curto: 'Comparar', href: '/comparativo' },
+  { rotulo: 'Itens da nota', curto: 'Itens da nota', href: '/calculadora-itens' },
+  { rotulo: 'Guias', curto: 'Guias', href: '/guias' },
+  { rotulo: 'Glossário', curto: 'Glossário', href: '/glossario' },
+  { rotulo: 'Sobre e fontes', curto: 'Sobre', href: '/sobre' },
 ];
-
-const atual = Astro.url.pathname.replace(/\/$/, '');
+const abas = [
+  { rotulo: 'Calcular', href: '/simulador-pme', cor: 'var(--color-lima)' },
+  { rotulo: 'Comparar', href: '/comparativo', cor: 'var(--color-pastel-rosa)' },
+  { rotulo: 'Guias', href: '/guias', cor: 'var(--color-pastel-azul)' },
+];
+const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
+const eAtual = (href: string): boolean => atual === href || atual.startsWith(`${href}/`);
 ---
 
-<header class="nav">
-  <nav class="nav__inner" aria-label="Navegação principal">
-    <a href="/" class="nav__brand" aria-label="CalculaNF — Página inicial">
-      <img src="/logo-symbol.svg" alt="" class="nav__logo" width="36" height="36" />
-      <span class="nav__title">CalculaNF</span>
-    </a>
+<header class="nav vidro">
+  <div class="nav__inner">
+    <a href="/" class="nav__marca" aria-label="CalculaNF, página inicial"><Logo /></a>
 
-    <ul class="nav__links" role="list">
-      {navItems.map((item) => <li><a href={item.href} aria-current={atual === item.href ? 'page' : undefined}>{item.label}</a></li>)}
-    </ul>
+    <nav class="nav__links" aria-label="Navegação principal">
+      <ul role="list">
+        {itens.map((i) => (
+          <li><a href={i.href} aria-current={eAtual(i.href) ? 'page' : undefined}>{i.curto}</a></li>
+        ))}
+      </ul>
+    </nav>
 
-    <ThemeToggle client:load />
+    <div class="tema tema--barra" role="group" aria-label="Tema">
+      <button type="button" data-tema="light" aria-pressed="false">Claro</button>
+      <button type="button" data-tema="dark" aria-pressed="false">Escuro</button>
+      <button type="button" data-tema="auto" aria-pressed="false">Auto</button>
+    </div>
 
-    <button class="nav__hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav" id="hamburger-btn">
-      <span></span>
-      <span></span>
-      <span></span>
+    <button class="nav__burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sumario" id="abrir-menu">
+      <i></i><i></i><i></i>
     </button>
-  </nav>
-
-  <div class="nav__mobile" id="mobile-nav">
-    <ul class="nav__links" role="list" aria-label="Menu mobile">
-      {navItems.map((item) => <li><a href={item.href} aria-current={atual === item.href ? 'page' : undefined}>{item.label}</a></li>)}
-    </ul>
   </div>
 </header>
 
+<div class="sumario-fundo" id="sumario-fundo" hidden></div>
+<div class="sumario folha" id="sumario" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  {abas.map((a, n) => (
+    <a class="sumario__aba" href={a.href} style={`top:${String(120 + n * 82)}px;background:${a.cor}`}>{a.rotulo}</a>
+  ))}
+  <div class="sumario__topo">
+    <Logo tamanho={25} />
+    <button class="sumario__fechar" type="button" id="fechar-menu" aria-label="Fechar menu">×</button>
+  </div>
+  <span class="rotulo sumario__titulo">Sumário</span>
+  <nav aria-label="Sumário">
+    <ol role="list" class="sumario__lista">
+      {itens.map((i, n) => (
+        <li>
+          <a href={i.href} class:list={['sumario__item', { 'sumario__item--atual': eAtual(i.href) }]} aria-current={eAtual(i.href) ? 'page' : undefined}>
+            <b>{String(n + 1).padStart(2, '0')}</b><span>{i.rotulo}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+  <div class="sumario__rodape">
+    <div class="tema tema--painel" role="group" aria-label="Tema">
+      <button type="button" data-tema="light" aria-pressed="false">Claro</button>
+      <button type="button" data-tema="dark" aria-pressed="false">Escuro</button>
+      <button type="button" data-tema="auto" aria-pressed="false">Auto</button>
+    </div>
+    <span class="sumario__links"><a href="/contato">Contato</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a></span>
+    <span class="sumario__nota">calculanf.com.br · sem cadastro, sem coleta de dados</span>
+  </div>
+</div>
+
 <script>
-  import './hamburger-menu.ts';
+  import './menu.ts';
+  import './tema.ts';
 </script>

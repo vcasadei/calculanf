@@ -1,63 +1,80 @@
 /*
- * CalculaNF — Design Tokens
- *
- * Todas as cores, tipografia, cortes e espaçamentos da marca.
- * Consumido pelo site shell (change 3).
- *
- * Cores extraídas de docs/brand/guia.md.
+ * CalculaNF — design tokens, from docs/brand/guia.md and the v2 boards (docs/brand/v2).
+ * Brand colors keep their names; the role tokens (--tinta, --folha, --fundo…) are what the
+ * components use, so the dark theme only redefines the roles.
  */
 
-/* ── Cores ─────────────────────────────────────────────────── */
-
 :root {
-  /* Primárias */
+  /* Brand colors */
   --color-ameixa: #2A1E3B;
   --color-ameixa-noite: #171221;
-
-  /* Acento */
   --color-terracota: #B8432A;
   --color-coral: #E0583A;
   --color-coral-claro: #FF7A57;
-
-  /* Destaque */
   --color-lima: #D4FF3A;
-
-  /* Neutros */
   --color-papel: #FFFDF8;
   --color-mesa: #F4EEE8;
   --color-tinta-suave: #54486A;
-
-  /* Pastéis (fundo parallax, etiquetas, ladrilhos) */
   --color-pastel-rosa: #FFC9B5;
   --color-pastel-lilas: #CDBEF0;
   --color-pastel-azul: #9FC4F5;
   --color-pastel-amarelo: #FFE98A;
   --color-pastel-verde: #B7EBD2;
-
-  /* Escuro */
   --color-preto: #000000;
   --color-cartao-noite: #1C1727;
   --color-kraft-noite: #2E2618;
+  --color-creme: #F1E6CC;
+
+  /* Roles, light theme: paper on the desk */
+  --tinta: var(--color-ameixa);
+  --tinta-suave: var(--color-tinta-suave);
+  --fundo: var(--color-mesa);
+  --folha: var(--color-papel);
+  --link: var(--color-terracota);
+  --sublinhado: var(--color-coral);
+  --destaque: var(--color-lima);
+  --botao-fundo: var(--color-ameixa);
+  --botao-tinta: var(--color-papel);
+  --linha: #C9BDB2;
+  --vidro: rgba(255, 253, 248, 0.72);
+  --vidro-borda: rgba(42, 30, 59, 0.12);
+  --sombra-folha: drop-shadow(0 1px 0 rgba(42, 30, 59, 0.18)) drop-shadow(0 10px 14px rgba(42, 30, 59, 0.16));
+  --opacidade-simbolos: 1;
+
+  /* Kept for components written before the roles */
+  --color-linha: var(--linha);
 }
 
-/* Tema escuro — sobrescreve apenas o que precisa */
+/* Dark theme: the desk at night under a lamp (OLED black, dark card paper, lit lime) */
 [data-theme="dark"] {
+  --tinta: #F3EEF8;
+  --tinta-suave: #CFC3E0;
+  --fundo: var(--color-preto);
+  --folha: var(--color-cartao-noite);
+  --link: var(--color-coral-claro);
+  --sublinhado: var(--color-coral-claro);
+  --botao-fundo: var(--color-lima);
+  --botao-tinta: var(--color-ameixa-noite);
+  --linha: #3A3248;
+  --vidro: rgba(0, 0, 0, 0.72);
+  --vidro-borda: rgba(243, 238, 248, 0.12);
+  --sombra-folha: drop-shadow(0 0 1px rgba(243, 238, 248, 0.12)) drop-shadow(0 14px 22px rgba(0, 0, 0, 0.7));
+  --opacidade-simbolos: 0.42;
+
+  /* Old names used by older components */
+  --color-ameixa: #F3EEF8;
   --color-papel: var(--color-cartao-noite);
   --color-mesa: var(--color-preto);
-  --color-ameixa: #F3EEF8;
   --color-terracota: var(--color-coral-claro);
-  --color-tinta-suave: #B9AECB;
+  --color-tinta-suave: #CFC3E0;
 }
 
-/* ── Tipografia ────────────────────────────────────────────── */
-
+/* Typography */
 :root {
-  /* Font families */
   --font-heading: "Newsreader", Georgia, "Times New Roman", serif;
   --font-ui: "Public Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", "Courier New", monospace;
 
-  /* Size scale (base 12px) */
   --size-xs: 12px;
   --size-sm: 14px;
   --size-base: 16px;
@@ -67,60 +84,24 @@
   --size-2xl: 44px;
   --size-3xl: 56px;
 
-  /* Weights */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
 }
 
-/* ── Cortes (clip-path) ────────────────────────────────────── */
-
+/* Cuts (clip-path), exactly as on the v2 boards. No rounded corners anywhere. */
 :root {
-  /* Cantos chanfrados (45-degree chamfer) */
-  --cut-chamfer: inset(0 0 0 0 round 0px);
-
-  /* Trapézio (botão principal, item ativo) */
-  --cut-trapezoid: polygon(
-    8% 0%,
-    100% 0%,
-    92% 100%,
-    0% 100%
-  );
-
-  /* Cantos cortados (lasca) */
-  --cut-chip-tl: polygon(
-    0% 12px,
-    12px 0%,
-    100% 0%,
-    100% 100%,
-    0% 100%
-  );
-  --cut-chip-tr: polygon(
-    0% 0%,
-    100% 0%,
-    100% 100%,
-    0% 100%,
-    0% 12px
-  );
-  --cut-chip-bl: polygon(
-    0% 0%,
-    100% 0%,
-    100% 100%,
-    12px 100%,
-    0% calc(100% - 12px)
-  );
-  --cut-chip-br: polygon(
-    0% 0%,
-    100% 0%,
-    100% calc(100% - 12px),
-    calc(100% - 12px) 100%,
-    0% 100%
-  );
+  --cut-trapezoid: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 8px 100%);
+  --cut-ticket: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  --cut-etiqueta: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 50%);
+  --cut-lasca: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+  --cut-chanfro: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+  --cut-fita: polygon(3% 0, 97% 0, 100% 13%, 96% 27%, 99% 42%, 95% 57%, 100% 71%, 96% 86%, 98% 100%, 2% 100%, 0 87%, 4% 73%, 1% 59%, 5% 44%, 0 30%, 4% 15%);
+  --cut-aba: polygon(0 0, 100% 8px, 100% calc(100% - 8px), 0 100%);
 }
 
-/* ── Espaçamento ───────────────────────────────────────────── */
-
+/* Spacing and sizes */
 :root {
   --space-xs: 4px;
   --space-sm: 8px;
@@ -130,12 +111,10 @@
   --space-xl: 32px;
   --space-2xl: 48px;
   --space-3xl: 64px;
-}
 
-/* ── Tamanhos ──────────────────────────────────────────────── */
-
-:root {
   --btn-height: 48px;
   --field-height: 48px;
   --field-border: 2px;
+  --largura-texto: 760px;
+  --largura-pagina: 1200px;
 }

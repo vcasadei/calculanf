@@ -1,20 +1,31 @@
 ---
 /**
- * BaseLayout — HTML shell with head, header, main, and footer.
- * Consumes design tokens, fonts, parallax styles, and layout CSS.
- * Task 2.1.
+ * BaseLayout: the HTML shell (head, glass top bar, the page on a sheet of paper over the desk,
+ * footer) and the background of symbols. Task 2.1.
  */
-import type { Props } from './BaseLayout';
 // Imported so Astro bundles them; a <link> to /_astro/*.css points to files that are never built.
 import '../styles/tokens.css';
 import '../styles/fonts.css';
 import '../styles/layout.css';
+import '../styles/papel.css';
 import '../styles/parallax.css';
 import '../styles/print.css';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
+import Folha from '../components/Folha.astro';
+import { generateParallaxSymbols, renderParallaxHTML } from '../lib/parallax.ts';
 
-const props = Astro.props as Props;
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonicalUrl?: string;
+  /** False when the page lays out its own sheets (the home page). Default: true. */
+  folha?: boolean;
+}
+
+const props = Astro.props;
+const emFolha = props.folha ?? true;
 
 const defaultTitle = 'CalculaNF — Calculadora da Reforma Tributária';
 const defaultDescription = 'Calcule seu novo imposto com a calculadora da reforma tributária. Simule IBS, CBS, IS e outros tributos no navegador.';
@@ -24,8 +35,6 @@ const description = props.description ?? defaultDescription;
 const ogImage = props.ogImage ?? 'https://calculanf.com.br/og-image.png';
 const canonicalUrl = props.canonicalUrl ?? Astro.url.href;
 
-// Render parallax background HTML at build time
-import { generateParallaxSymbols, renderParallaxHTML } from '../lib/parallax.js';
 const parallaxHTML = renderParallaxHTML(generateParallaxSymbols(42));
 ---
 
@@ -35,8 +44,9 @@ const parallaxHTML = renderParallaxHTML(generateParallaxSymbols(42));
     <meta charset="UTF-8" />
     <script is:inline>
       (function () {
-        var t = localStorage.getItem('calculanf-theme');
-        if (t === 'dark' || (t === null && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.setAttribute('data-theme', 'dark');
+        var t = null;
+        try { t = localStorage.getItem('calculanf-theme'); } catch (e) {}
+        if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.setAttribute('data-theme', 'dark');
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -69,20 +79,22 @@ const parallaxHTML = renderParallaxHTML(generateParallaxSymbols(42));
     <!-- Canonical -->
     <link rel="canonical" href={canonicalUrl} />
 
-    {props.headSlots?.()}
   </head>
   <body>
-    <div set:html={parallaxHTML}></div>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Fragment set:html={parallaxHTML} />
 
     <Navigation />
 
-    <main class="main-content">
-      <slot />
+    <main class="main-content" id="conteudo">
+      {emFolha ? <Folha class="pagina"><slot /></Folha> : <slot />}
     </main>
 
     <Footer />
 
-    {props.scripts?.()}
+    <script>
+      import '../components/parallax-scroll.ts';
+    </script>
 
   </body>
 </html>

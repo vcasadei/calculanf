@@ -1,0 +1,41 @@
+---
+/**
+ * The signature: the receipt symbol (R$ on the lime highlighter) + "Calcula" + bold "NF".
+ * Drawn inline so it follows the theme colors (docs/brand/guia.md, "Assinatura").
+ */
+interface Props {
+  /** Symbol size in px. */
+  tamanho?: number;
+}
+const { tamanho = 28 } = Astro.props;
+---
+
+<span class="logo">
+  <svg width={tamanho} height={tamanho} viewBox="0 0 48 48" aria-hidden="true" class="logo__simbolo">
+    <path d="M8 4h25.5l6.5 6.5V44l-3.2-2.2-3.2 2.2-3.2-2.2-3.2 2.2-3.2-2.2-3.2 2.2-3.2-2.2-3.2 2.2-3.2-2.2L8 44z" fill="none" stroke="currentColor" stroke-width="2.4"></path>
+    <path d="M33.5 4v6.5H40" fill="none" stroke="currentColor" stroke-width="2.4"></path>
+    <rect x="13" y="20" width="22" height="9" fill="#D4FF3A"></rect>
+    <text x="24" y="28" text-anchor="middle" font-family="Newsreader,serif" font-size="13" font-weight="600" fill="#2A1E3B">R$</text>
+    <path d="M13 35h22" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"></path>
+  </svg>
+  <span class="logo__nome">Calcula<b>NF</b></span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--tinta);
+    font: 500 22px/1 var(--font-heading);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .logo__simbolo {
+    flex-shrink: 0;
+  }
+  .logo__nome b {
+    font-weight: 700;
+    color: var(--link);
+  }
+</style>

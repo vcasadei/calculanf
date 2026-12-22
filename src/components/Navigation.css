@@ -1,160 +1,269 @@
-/*
- * CalculaNF — Navigation
- *
- * Responsive top navigation bar with hamburger menu on mobile.
- * Task 2.2.
- */
+/* Top bar (frosted glass) and the "Sumário" panel, from V2-Sobreposicoes. */
 
 .nav {
   position: sticky;
   top: 0;
-  z-index: 100;
-  background-color: var(--color-papel);
-  border-bottom: 1px solid var(--color-mesa);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--vidro-borda);
 }
 
 .nav__inner {
-  max-width: 1200px;
+  max-width: var(--largura-pagina);
   margin: 0 auto;
+  height: 64px;
+  padding: 0 var(--space-base) 0 var(--space-lg);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: var(--space-sm) var(--space-base);
+  gap: var(--space-lg);
 }
 
-.nav__brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
+.nav__marca {
   text-decoration: none;
+  margin-right: auto;
 }
 
-.nav__logo {
-  width: 36px;
-  height: 36px;
-}
-
-.nav__title {
-  font-family: var(--font-heading);
-  font-size: var(--size-lg);
-  font-weight: var(--weight-bold);
-  color: var(--color-ameixa);
-}
-
-/* Desktop nav links */
-.nav__links {
+.nav__links ul {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
-  list-style: none;
+  gap: 2px;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .nav__links a {
-  font-family: var(--font-ui);
-  font-size: var(--size-sm);
-  font-weight: var(--weight-medium);
-  color: var(--color-ameixa);
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  color: var(--tinta);
+  font: 600 14px var(--font-ui);
   text-decoration: none;
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: 0;
-  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.nav__links a:hover,
-.nav__links a:focus-visible {
-  color: var(--color-terracota);
-  background-color: var(--color-mesa);
+.nav__links a:hover {
+  text-decoration: underline 2px var(--sublinhado);
+  text-underline-offset: 4px;
 }
 
-/* Hamburger button (hidden on desktop) */
-.nav__hamburger {
+/* Current item: lime trapezoid. */
+.nav__links a[aria-current="page"] {
+  background: var(--destaque);
+  color: var(--color-ameixa-noite);
+  clip-path: var(--cut-trapezoid);
+  padding: 0 16px;
+}
+
+/* Theme choice: three joined buttons with a plum outline. */
+.tema {
+  display: flex;
+  border: 1.5px solid var(--tinta);
+}
+
+.tema button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  font: 600 12px var(--font-ui);
+  padding: 0 10px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.tema button[aria-pressed="true"] {
+  background: var(--tinta);
+  color: var(--fundo);
+}
+
+[data-theme="dark"] .tema button[aria-pressed="true"] {
+  background: var(--destaque);
+  color: var(--color-ameixa-noite);
+}
+
+.tema--painel button {
+  height: 40px;
+  font-size: 13px;
+}
+
+/* Burger: three uneven strokes inside a square. */
+.nav__burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.nav__burger i {
+  display: block;
+  height: 2px;
+  background: currentColor;
+}
+
+.nav__burger i:nth-child(1) {
+  width: 22px;
+  transform: rotate(-2deg);
+}
+
+.nav__burger i:nth-child(2) {
+  width: 16px;
+  margin-left: 6px;
+}
+
+.nav__burger i:nth-child(3) {
+  width: 20px;
+  transform: rotate(1.5deg);
+}
+
+@media (max-width: 1099px) {
+  .nav__links,
+  .tema--barra {
+    display: none;
+  }
+
+  .nav__burger {
+    display: inline-flex;
+  }
+}
+
+/* ── Sumário panel ─────────────────────────────────────────────────────────── */
+
+.sumario-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(42, 30, 59, 0.28);
+  backdrop-filter: blur(6px) saturate(1.2);
+  -webkit-backdrop-filter: blur(6px) saturate(1.2);
+}
+
+[data-theme="dark"] .sumario-fundo {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.sumario.folha {
+  position: fixed;
+  z-index: 160;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(360px, 88vw);
+  padding: 0 24px 0 28px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  overflow: visible;
+  clip-path: none;
+  transform: none;
+  box-shadow: -20px 0 40px rgba(42, 30, 59, 0.3);
+}
+
+.sumario[hidden],
+.sumario-fundo[hidden] {
+  display: none;
+}
+
+.menu-aberto,
+.menu-aberto body {
+  overflow: hidden;
+}
+
+/* Binder tabs sticking out of the panel's left edge. */
+.sumario__aba {
+  position: absolute;
+  left: -30px;
+  width: 30px;
+  height: 74px;
+  display: flex;
   align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 600 10px var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ameixa-noite);
+  text-decoration: none;
+  clip-path: var(--cut-aba);
+}
+
+.sumario__topo {
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sumario__fechar {
   width: 40px;
   height: 40px;
-  background: none;
-  border: none;
+  border: 1.5px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font: 400 22px var(--font-ui);
   cursor: pointer;
-  padding: var(--space-sm);
-  gap: 5px;
 }
 
-.nav__hamburger span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background-color: var(--color-ameixa);
-  transition: transform 0.3s ease, opacity 0.3s ease;
+.sumario__titulo {
+  margin: 14px 0 4px;
 }
 
-/* Hamburger active state */
-.nav__hamburger[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+.sumario__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
 }
 
-.nav__hamburger[aria-expanded="true"] span:nth-child(2) {
-  opacity: 0;
+.sumario__item {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1.5px dashed var(--linha);
+  color: var(--tinta);
+  text-decoration: none;
 }
 
-.nav__hamburger[aria-expanded="true"] span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+.sumario__item b {
+  font: 500 12px var(--font-mono);
+  color: var(--link);
+  width: 22px;
 }
 
-/* Mobile nav panel */
-.nav__mobile {
-  display: none;
-  background-color: var(--color-papel);
-  border-bottom: 1px solid var(--color-mesa);
-  padding: var(--space-base);
+.sumario__item span {
+  font: 500 24px/1.1 var(--font-heading);
 }
 
-.nav__mobile.open {
-  display: block;
+.sumario__item--atual span {
+  background: linear-gradient(transparent 58%, var(--destaque) 58%, var(--destaque) 92%, transparent 92%);
 }
 
-.nav__mobile .nav__links {
+[data-theme="dark"] .sumario__item--atual span {
+  background: none;
+  color: var(--destaque);
+}
+
+.sumario__rodape {
+  margin-top: auto;
+  padding: 16px 0 26px;
+  display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 0;
+  gap: 12px;
 }
 
-.nav__mobile .nav__links a {
-  display: block;
-  padding: var(--space-md) var(--space-base);
-  border-bottom: 1px solid var(--color-mesa);
+.sumario__links {
+  display: flex;
+  gap: 14px;
+  font: 600 13px var(--font-ui);
 }
 
-/* Tablet: hide hamburger */
-@media (min-width: 768px) {
-  .nav__hamburger {
-    display: none;
-  }
-}
-
-/* Mobile: show hamburger */
-@media (max-width: 767px) {
-  .nav__title {
-    display: none;
-  }
-
-  .nav__inner > .nav__links {
-    display: none;
-  }
-
-  .nav__mobile.open .nav__links {
-    display: flex;
-  }
-}
-
-/* The mobile panel never shows on wider screens. */
-@media (min-width: 768px) {
-  .nav__mobile.open {
-    display: none;
-  }
+.sumario__nota {
+  font: 400 12px/1.45 var(--font-ui);
+  color: var(--tinta-suave);
 }

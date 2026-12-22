@@ -1,77 +1,67 @@
-/*
- * CalculaNF — Footer
- *
- * Institutional links and brand wordmark.
- * Task 2.3.
- */
+/* Footer: plum strip with a torn top edge. Task 2.3. */
 
 .footer {
-  background-color: var(--color-ameixa);
-  color: var(--color-papel);
-  padding: var(--space-xl) var(--space-base);
+  --tinta: #F3EEF8;
+  --tinta-suave: #CFC3E0;
+  --link: var(--color-coral-claro);
+  --sublinhado: var(--color-coral-claro);
   margin-top: auto;
+  padding: calc(var(--space-2xl) + 10px) var(--space-lg) var(--space-xl);
+  background: #2A1E3B;
+  color: var(--tinta);
+  clip-path: polygon(0 10px, 4% 4px, 9% 9px, 15% 2px, 22% 8px, 28% 3px, 35% 10px, 41% 4px, 48% 8px, 55% 1px, 61% 7px, 68% 3px, 74% 9px, 81% 2px, 87% 8px, 93% 3px, 100% 9px, 100% 100%, 0 100%);
+}
+
+[data-theme="dark"] .footer {
+  background: var(--color-ameixa-noite);
+  border-top: 1px solid #3A3248;
 }
 
 .footer__inner {
-  max-width: 1200px;
+  max-width: var(--largura-pagina);
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
   gap: var(--space-lg);
 }
 
-.footer__wordmark {
-  width: 180px;
-  height: auto;
+.footer__marca a {
+  text-decoration: none;
+}
+
+.footer__marca p,
+.footer__fonte {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--size-sm);
+  color: var(--tinta-suave);
 }
 
 .footer__links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-md) var(--space-lg);
-  list-style: none;
+  gap: var(--space-sm) var(--space-lg);
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .footer__links a {
-  color: var(--color-mesa);
-  text-decoration: none;
-  font-size: var(--size-sm);
-  transition: color 0.2s ease;
+  color: var(--tinta);
+  font: 600 14px var(--font-ui);
 }
 
-.footer__links a:hover,
-.footer__links a:focus-visible {
+.footer__links a:hover {
   color: var(--color-lima);
 }
 
-.footer__copy {
-  font-size: var(--size-xs);
-  color: var(--color-pastel-lilas);
-  text-align: center;
-}
-
-/* Desktop: horizontal layout */
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .footer__inner {
-    flex-direction: row;
-    justify-content: space-between;
+    grid-template-columns: 1fr auto;
+    align-items: start;
   }
 
-  .footer__wordmark {
-    width: 140px;
+  .footer__fonte {
+    grid-column: 1 / -1;
+    border-top: 1.5px dashed #4A3F5C;
+    padding-top: var(--space-base);
   }
-}
-
-/* The footer stays plum in both themes (in the dark theme --color-ameixa turns light). */
-[data-theme="dark"] .footer {
-  background-color: var(--color-ameixa-noite);
-  color: #FFFDF8;
-}
-
-[data-theme="dark"] .footer__links a {
-  color: #F4EEE8;
 }
