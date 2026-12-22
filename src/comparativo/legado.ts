@@ -55,7 +55,7 @@ export interface ParcelaLegado {
 }
 
 /** Assumptions and warnings the result must show. */
-export type AvisoLegado = 'iss-maximo-legal' | 'iss-fora-da-faixa' | 'iss-digitado' | 'icms-digitado' | 'valor-repetido';
+export type AvisoLegado = 'iss-maximo-legal' | 'iss-fora-da-faixa' | 'iss-digitado' | 'icms-digitado' | 'valor-repetido' | 'aliquota-referencia';
 
 /** Result of the legacy estimate. */
 export interface ResultadoLegado {

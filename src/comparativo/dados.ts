@@ -34,8 +34,12 @@ export interface ValorLegal extends Vigente {
   fonte: Fonte;
 }
 
-/** Whether a rate is fixed by law, a test rate, or an official estimate. */
-export type TipoAliquota = 'lei' | 'teste' | 'estimativa';
+/**
+ * Whether a rate is fixed by law, a test rate, an official estimate, or a reference: a value the
+ * law has not fixed yet for that year, repeated from the current one or taken from a legal ceiling
+ * (owner decision of 22/12/2026), shown with a notice that it may change.
+ */
+export type TipoAliquota = 'lei' | 'teste' | 'estimativa' | 'referencia';
 
 /** A CBS or IBS rate for a year, as a fraction. */
 export interface AliquotaAno extends ValorLegal {
@@ -63,7 +67,21 @@ export interface AnoTransicaoDados {
   fundamentos: Fonte[];
 }
 
-/** One bracket of a Simples Nacional annex. */
+/**
+ * Cap on the ISS share of a bracket (note (*) of Annexes III and IV, LC 123/2006, art. 18,
+ * § 1º-B, I): when the effective rate is above `limiteEfetiva`, the ISS is fixed at `teto` of the
+ * revenue and the rest of the effective rate is split by `percentuais`.
+ */
+export interface TetoIss {
+  /** Effective rate above which the cap applies, fraction (e.g. 0.1492537). */
+  limiteEfetiva: BigDecimal;
+  /** Maximum ISS, fraction of the revenue (0.05 until 2028, down to 0.03 in 2032). */
+  teto: BigDecimal;
+  /** Tax → coefficient applied to (effective rate − cap); ISS is not listed. */
+  percentuais: Record<string, BigDecimal>;
+}
+
+/** One bracket of a Simples Nacional annex table. */
 export interface FaixaSimples {
   /** Upper limit of the 12-month revenue, inclusive. */
   ate: BigDecimal;
@@ -71,22 +89,22 @@ export interface FaixaSimples {
   nominal: BigDecimal;
   /** Amount deducted, in reais. */
   deducao: BigDecimal;
-  /** Split of the DAS among the taxes, fractions that add up to 1, valid by period. */
-  reparticao: ReparticaoVigente[];
-}
-
-/** A split of the DAS valid in a period. */
-export interface ReparticaoVigente extends Vigente {
-  /** Tax name (IRPJ, CSLL, COFINS, PIS, CPP, ICMS, IPI, ISS, CBS, IBS) → fraction. */
+  /** Split of the DAS: tax name (IRPJ, CSLL, COFINS, PIS, CPP, ICMS, IPI, ISS, CBS, IBS) → fraction, adding up to 1. */
   percentuais: Record<string, BigDecimal>;
-  fonte: Fonte;
+  /** ISS cap of the bracket, when the law sets one. */
+  tetoIss?: TetoIss;
 }
 
-/** A Simples Nacional annex. */
-export interface AnexoSimples {
-  nome: 'I' | 'II' | 'III' | 'IV' | 'V';
+/** The table of an annex (brackets, rates and split) valid in a period. */
+export interface VersaoAnexo extends Vigente {
   faixas: FaixaSimples[];
   fonte: Fonte;
+}
+
+/** A Simples Nacional annex, whose table changes by period (LC 214/2025 and LC 227/2026). */
+export interface AnexoSimples {
+  nome: 'I' | 'II' | 'III' | 'IV' | 'V';
+  versoes: VersaoAnexo[];
 }
 
 /** Simples Nacional and MEI data. */
@@ -96,6 +114,11 @@ export interface DadosSimples {
   limite: ValorLegal[];
   /** Fator R threshold (0.28). */
   fatorR: ValorLegal[];
+  /**
+   * Months between the 12-month window of the RBT12 and the period: 0 until 2026 (the 12 previous
+   * months), 1 from 2027 (the 12 months before the previous month; LC 214/2025, art. 517).
+   */
+  rbt12MesesDeslocados: ValorLegal[];
   mei: {
     /** Yearly revenue limit. */
     limite: ValorLegal[];
@@ -105,6 +128,10 @@ export interface DadosSimples {
     icms: ValorLegal[];
     /** Fixed monthly ISS, in reais. */
     iss: ValorLegal[];
+    /** Fixed monthly CBS, in reais (from 2027, Annex VII of LC 123/2006). */
+    cbs: ValorLegal[];
+    /** Fixed monthly IBS, in reais (from 2027, Annex VII of LC 123/2006). */
+    ibs: ValorLegal[];
     /** Minimum wage, in reais. */
     salarioMinimo: ValorLegal[];
   };
@@ -206,7 +233,7 @@ function lerAliquota(v: unknown, caminho: string): AliquotaAno | null {
   if (v === null) return null;
   const o = objeto(v, caminho);
   const tipo = texto(o.tipo, `${caminho}.tipo`);
-  if (tipo !== 'lei' && tipo !== 'teste' && tipo !== 'estimativa') throw new DadosInvalidosError(`${caminho}.tipo`, 'use lei, teste ou estimativa');
+  if (tipo !== 'lei' && tipo !== 'teste' && tipo !== 'estimativa' && tipo !== 'referencia') throw new DadosInvalidosError(`${caminho}.tipo`, 'use lei, teste, estimativa ou referencia');
   const valor = lerValor(o, caminho);
   if (tipo === 'estimativa' && (valor.fonte.publicador === undefined || valor.fonte.data === undefined)) {
     throw new DadosInvalidosError(`${caminho}.fonte`, 'uma estimativa precisa de publicador e data');
@@ -256,39 +283,64 @@ function lerAnoTransicao(v: unknown, caminho: string): AnoTransicaoDados {
 }
 
 const UM = Big(1);
+/** Largest gap allowed between the ISS cap coefficients and 1: the law's own rounding (art. 18, § 1º-B, II). */
+const FOLGA_TETO = Big('0.0001');
+const ANEXOS = ['I', 'II', 'III', 'IV', 'V'];
 
-function lerReparticao(v: unknown, caminho: string): ReparticaoVigente {
-  const o = objeto(v, caminho);
-  const brutos = objeto(o.percentuais, `${caminho}.percentuais`);
+function lerPercentuais(v: unknown, caminho: string): { percentuais: Record<string, BigDecimal>; soma: BigDecimal } {
+  const brutos = objeto(v, caminho);
   const percentuais: Record<string, BigDecimal> = {};
   let soma = Big(0);
   for (const [tributo, valor] of Object.entries(brutos)) {
-    const p = decimal(valor, `${caminho}.percentuais.${tributo}`);
+    const p = decimal(valor, `${caminho}.${tributo}`);
     percentuais[tributo] = p;
     soma = soma.add(p);
   }
-  if (soma.compareTo(UM) !== 0) throw new DadosInvalidosError(`${caminho}.percentuais`, `a repartição soma ${soma.toPlainString()}, e não 1`);
-  return { ...lerVigente(o, caminho), percentuais, fonte: lerFonte(o.fonte, `${caminho}.fonte`) };
+  return { percentuais, soma };
 }
 
-function lerAnexo(v: unknown, caminho: string): AnexoSimples {
+function lerTetoIss(v: unknown, caminho: string, reparticao: Record<string, BigDecimal>): TetoIss {
   const o = objeto(v, caminho);
-  const nome = texto(o.nome, `${caminho}.nome`);
-  if (!['I', 'II', 'III', 'IV', 'V'].includes(nome)) throw new DadosInvalidosError(`${caminho}.nome`, 'anexo desconhecido');
-  const faixas = lista(o.faixas, `${caminho}.faixas`).map((f, i) => {
-    const c = `${caminho}.faixas[${String(i)}]`;
-    const fo = objeto(f, c);
-    const reparticao = lista(fo.reparticao, `${c}.reparticao`).map((r, j) => lerReparticao(r, `${c}.reparticao[${String(j)}]`));
-    verificarSemSobreposicao(reparticao, `${c}.reparticao`);
-    return { ate: decimal(fo.ate, `${c}.ate`), nominal: decimal(fo.nominal, `${c}.nominal`), deducao: decimal(fo.deducao, `${c}.deducao`), reparticao };
-  });
-  if (faixas.length === 0) throw new DadosInvalidosError(`${caminho}.faixas`, 'o anexo não tem faixas');
+  const { percentuais, soma } = lerPercentuais(o.percentuais, `${caminho}.percentuais`);
+  if (soma.subtract(UM).abs().compareTo(FOLGA_TETO) > 0) {
+    throw new DadosInvalidosError(`${caminho}.percentuais`, `os coeficientes somam ${soma.toPlainString()}, longe de 1`);
+  }
+  const esperados = Object.keys(reparticao).filter((t) => t !== 'ISS').sort().join(',');
+  if (!('ISS' in reparticao) || Object.keys(percentuais).sort().join(',') !== esperados) {
+    throw new DadosInvalidosError(`${caminho}.percentuais`, 'o teto pede ISS na faixa e os mesmos tributos da faixa, sem o ISS');
+  }
+  return { limiteEfetiva: decimal(o.limiteEfetiva, `${caminho}.limiteEfetiva`), teto: decimal(o.teto, `${caminho}.teto`), percentuais };
+}
+
+function lerFaixa(v: unknown, caminho: string): FaixaSimples {
+  const o = objeto(v, caminho);
+  const { percentuais, soma } = lerPercentuais(o.percentuais, `${caminho}.percentuais`);
+  if (soma.compareTo(UM) !== 0) throw new DadosInvalidosError(`${caminho}.percentuais`, `a repartição soma ${soma.toPlainString()}, e não 1`);
+  const faixa: FaixaSimples = { ate: decimal(o.ate, `${caminho}.ate`), nominal: decimal(o.nominal, `${caminho}.nominal`), deducao: decimal(o.deducao, `${caminho}.deducao`), percentuais };
+  if (o.tetoIss !== undefined) faixa.tetoIss = lerTetoIss(o.tetoIss, `${caminho}.tetoIss`, percentuais);
+  return faixa;
+}
+
+function lerVersao(v: unknown, caminho: string): VersaoAnexo {
+  const o = objeto(v, caminho);
+  const faixas = lista(o.faixas, `${caminho}.faixas`).map((f, i) => lerFaixa(f, `${caminho}.faixas[${String(i)}]`));
+  if (faixas.length === 0) throw new DadosInvalidosError(`${caminho}.faixas`, 'a tabela não tem faixas');
   for (let i = 1; i < faixas.length; i++) {
     if ((faixas[i] as FaixaSimples).ate.compareTo((faixas[i - 1] as FaixaSimples).ate) <= 0) {
       throw new DadosInvalidosError(`${caminho}.faixas[${String(i)}].ate`, 'as faixas precisam estar em ordem crescente');
     }
   }
-  return { nome: nome as AnexoSimples['nome'], faixas, fonte: lerFonte(o.fonte, `${caminho}.fonte`) };
+  return { ...lerVigente(o, caminho), faixas, fonte: lerFonte(o.fonte, `${caminho}.fonte`) };
+}
+
+function lerAnexo(v: unknown, caminho: string): AnexoSimples {
+  const o = objeto(v, caminho);
+  const nome = texto(o.nome, `${caminho}.nome`);
+  if (!ANEXOS.includes(nome)) throw new DadosInvalidosError(`${caminho}.nome`, 'anexo desconhecido');
+  const versoes = lista(o.versoes, `${caminho}.versoes`).map((x, i) => lerVersao(x, `${caminho}.versoes[${String(i)}]`));
+  if (versoes.length === 0) throw new DadosInvalidosError(`${caminho}.versoes`, 'o anexo não tem tabelas');
+  verificarSemSobreposicao(versoes, `${caminho}.versoes`);
+  return { nome: nome as AnexoSimples['nome'], versoes };
 }
 
 /**
@@ -320,15 +372,20 @@ export function validarDados(bruto: unknown): DadosComparativo {
   }
   const sb = objeto(o.simples, 'simples');
   const mei = objeto(sb.mei, 'simples.mei');
+  const anexos = lista(sb.anexos, 'simples.anexos').map((a, i) => lerAnexo(a, `simples.anexos[${String(i)}]`));
+  if (new Set(anexos.map((a) => a.nome)).size !== anexos.length) throw new DadosInvalidosError('simples.anexos', 'um anexo aparece duas vezes');
   const simples: DadosSimples = {
-    anexos: lista(sb.anexos, 'simples.anexos').map((a, i) => lerAnexo(a, `simples.anexos[${String(i)}]`)),
+    anexos,
     limite: serie(sb.limite, 'simples.limite'),
     fatorR: serie(sb.fatorR, 'simples.fatorR'),
+    rbt12MesesDeslocados: serie(sb.rbt12MesesDeslocados, 'simples.rbt12MesesDeslocados'),
     mei: {
       limite: serie(mei.limite, 'simples.mei.limite'),
       inss: serie(mei.inss, 'simples.mei.inss'),
       icms: serie(mei.icms, 'simples.mei.icms'),
       iss: serie(mei.iss, 'simples.mei.iss'),
+      cbs: serie(mei.cbs, 'simples.mei.cbs'),
+      ibs: serie(mei.ibs, 'simples.mei.ibs'),
       salarioMinimo: serie(mei.salarioMinimo, 'simples.mei.salarioMinimo'),
     },
   };

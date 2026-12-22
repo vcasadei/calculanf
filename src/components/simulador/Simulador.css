@@ -70,6 +70,12 @@
   color: var(--tinta-suave);
 }
 
+.campo__padrao {
+  margin: var(--space-xs) 0 0;
+  color: var(--tinta-suave);
+  font: 400 var(--size-sm)/1.4 var(--font-ui);
+}
+
 .campo__erro {
   margin: var(--space-xs) 0 0;
   color: var(--color-terracota);

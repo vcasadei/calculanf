@@ -1,0 +1,74 @@
+{
+  "pisCumulativo": [
+    {
+      "valor": "0.0065",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 9.715/1998",
+        "artigo": "art. 8º, I",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9715.htm"
+      }
+    }
+  ],
+  "cofinsCumulativo": [
+    {
+      "valor": "0.03",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 9.718/1998",
+        "artigo": "art. 8º",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
+      }
+    }
+  ],
+  "pisNaoCumulativo": [
+    {
+      "valor": "0.0165",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 10.637/2002",
+        "artigo": "art. 2º (créditos no art. 3º)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10637.htm"
+      }
+    }
+  ],
+  "cofinsNaoCumulativo": [
+    {
+      "valor": "0.076",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 10.833/2003",
+        "artigo": "art. 2º (créditos no art. 3º)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm"
+      }
+    }
+  ],
+  "issMinimo": [
+    {
+      "valor": "0.02",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "LC 116/2003",
+        "artigo": "art. 8º-A",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm"
+      }
+    }
+  ],
+  "issMaximo": [
+    {
+      "valor": "0.05",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "LC 116/2003",
+        "artigo": "art. 8º, II",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm"
+      }
+    }
+  ]
+}

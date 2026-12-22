@@ -27,7 +27,7 @@ export const FERRAMENTAS: readonly Ferramenta[] = [
     pergunta: 'Quanto muda o meu imposto?',
     descricao: 'O sistema atual (PIS, Cofins, ICMS, ISS e IPI) lado a lado com o novo (CBS, IBS e IS), ano a ano na transição de 2026 a 2033.',
     cor: 'var(--color-pastel-rosa)',
-    disponivel: false,
+    disponivel: true,
   },
   {
     href: '/simulador-pme',

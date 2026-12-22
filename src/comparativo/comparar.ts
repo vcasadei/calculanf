@@ -241,6 +241,8 @@ export function comparar(dados: DadosComparativo, calcularNovo: CalcularNovo, e:
     const mesmoLiquido = ajustar(liquidoHoje, calcular, (t) => t.empresaFica, dividir(liquidoHoje, UM.subtract(taxaAntiga)) as BigDecimal);
     for (const t of [mesmoPreco, mesmoLiquido]) for (const av of t.legado?.avisos ?? []) avisos.add(av);
     if (mesmoPreco.das?.valorRepetido === true) avisos.add('valor-repetido');
+    const al = ano.aliquotas;
+    if (al !== null && [al.cbs, al.ibsEstadual, al.ibsMunicipal].some((x) => x.tipo === 'referencia')) avisos.add('aliquota-referencia');
     anos.push({ ano: a, transicao: ano, mesmoPreco, mesmoLiquido, creditoCliente: creditoCliente(dados, e, ano, mesmoPreco) });
   }
   const ano2033 = (anos[anos.length - 1] as AnoComparado).mesmoPreco;

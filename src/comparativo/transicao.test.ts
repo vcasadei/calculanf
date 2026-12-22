@@ -1,7 +1,8 @@
+import { Big } from 'bigdecimal.js';
 import { describe, expect, it } from 'vitest';
 import { validarDados } from './dados.ts';
 import { dadosBrutosExemplo, dadosExemplo } from './exemplo.fixture.ts';
-import { anoDaTransicao, rotuloAliquota } from './transicao.ts';
+import { aliquotasDasReferencias, anoDaTransicao, referenciasPadrao, rotuloAliquota } from './transicao.ts';
 
 const dados = dadosExemplo();
 
@@ -47,6 +48,7 @@ describe('transition schedule (spec transition-schedule)', () => {
     if (cbs === undefined) throw new Error('sem CBS');
     expect(rotuloAliquota({ ...cbs, tipo: 'teste' })).toBe('alíquota de teste');
     expect(rotuloAliquota({ ...cbs, tipo: 'lei' })).toBe('fixada em lei (Nota de exemplo)');
+    expect(rotuloAliquota({ ...cbs, tipo: 'referencia' })).toBe('referência: pode mudar');
   });
 
   it('fails when a year has only some of the three rates or is missing', () => {
@@ -54,5 +56,23 @@ describe('transition schedule (spec transition-schedule)', () => {
     ((b.transicao as Record<string, unknown>[])[2] as Record<string, unknown>).ibsMunicipal = null;
     expect(() => anoDaTransicao(validarDados(b), 2028)).toThrow('três alíquotas');
     expect(() => anoDaTransicao({ ...dados, transicao: [] }, 2030)).toThrow('não está nos dados');
+  });
+
+  it('Rates not fixed yet: the edited references move only the reference years, keeping offsets and shares', () => {
+    const b = dadosBrutosExemplo();
+    for (const a of b.transicao as { ano: number; cbs: { tipo: string } | null; ibsEstadual: { tipo: string } | null; ibsMunicipal: { tipo: string } | null }[]) {
+      if (a.ano >= 2028) for (const x of [a.cbs, a.ibsEstadual, a.ibsMunicipal]) if (x !== null) x.tipo = 'referencia';
+    }
+    const d = validarDados(b);
+    const p = referenciasPadrao(d);
+    expect([p.cbs.stripTrailingZeros().toPlainString(), p.ibs.stripTrailingZeros().toPlainString()]).toEqual(['8.8', '17.7']);
+    const ed = aliquotasDasReferencias(d, { cbs: Big('10'), ibs: Big('17.7') });
+    expect(ed[2027]).toBeUndefined();
+    // 2028 is 0.1 point below 2033 in the example (8.7 vs 8.8), and keeps that offset.
+    expect(ed[2028]?.cbs?.stripTrailingZeros().toPlainString()).toBe('9.9');
+    expect(ed[2030]?.ibsEstadual?.stripTrailingZeros().toPlainString()).toBe('3.54');
+    expect(ed[2030]?.ibsMunicipal?.stripTrailingZeros().toPlainString()).toBe('3.54');
+    expect(aliquotasDasReferencias(d, {})).toEqual({});
+    expect(() => referenciasPadrao({ ...d, transicao: d.transicao.map((t) => ({ ...t, cbs: null, ibsEstadual: null, ibsMunicipal: null })) })).toThrow('2033');
   });
 });

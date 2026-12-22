@@ -38,8 +38,13 @@ export interface Pergunta {
   naoSei?: CaminhoNaoSei;
   /** Asked only when this returns true. */
   visivel?: (r: Respostas) => boolean;
-  /** Not required to calculate. */
-  opcional?: boolean;
+  /** Not required to calculate (may depend on other answers). */
+  opcional?: boolean | ((r: Respostas) => boolean);
+  /**
+   * The value used when the visitor leaves the field empty, in Brazilian format, shown in the field
+   * so it can be edited (owner decision of 22/12/2026); null when there is none for these answers.
+   */
+  padrao?: (r: Respostas) => { valor: string; origem: string } | null;
 }
 
 /**
@@ -60,7 +65,7 @@ export function perguntasVisiveis(perguntas: readonly Pergunta[], r: Respostas):
  */
 export function faltando(perguntas: readonly Pergunta[], r: Respostas): string[] {
   return perguntasVisiveis(perguntas, r)
-    .filter((p) => p.opcional !== true && (r[p.id] ?? '') === '')
+    .filter((p) => !(typeof p.opcional === 'function' ? p.opcional(r) : p.opcional === true) && (r[p.id] ?? '') === '')
     .map((p) => p.id);
 }
 

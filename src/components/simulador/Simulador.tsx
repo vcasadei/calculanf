@@ -23,6 +23,7 @@ export function CampoPergunta({ p, respostas, responder }: PropsPergunta): JSX.E
   const erro = validar(p, valor, respostas);
   const id = `campo-${p.id}`;
   const opcoes = opcoesDe(p, respostas);
+  const padrao = p.padrao?.(respostas) ?? null;
 
   return (
     <div class="campo">
@@ -50,12 +51,13 @@ export function CampoPergunta({ p, respostas, responder }: PropsPergunta): JSX.E
             id={id} inputMode="decimal" autoComplete="off" value={valor} aria-invalid={erro !== null}
             aria-describedby={erro === null ? undefined : `${id}-erro`}
             onInput={(e) => { responder(p.id, e.currentTarget.value); }}
-            placeholder={p.tipo === 'dinheiro' ? '10.000,00' : '5'}
+            placeholder={padrao?.valor ?? (p.tipo === 'dinheiro' ? '10.000,00' : '5')}
           />
           {p.tipo === 'percentual' && <span aria-hidden="true">%</span>}
         </div>
       )}
       {erro !== null && <p id={`${id}-erro`} class="campo__erro">{erro}</p>}
+      {padrao !== null && valor === '' && <p class="campo__padrao">Usando {padrao.valor}% ({padrao.origem}). Digite outro valor para alterar.</p>}
       {p.naoSei !== undefined && !naoSei && (
         <button type="button" class="link-botao campo__naosei-botao" aria-expanded={ficha} onClick={() => { setFicha(!ficha); }}>Não sei</button>
       )}

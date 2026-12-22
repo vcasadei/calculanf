@@ -56,16 +56,41 @@ describe('validarDados', () => {
     expect(invalido((b) => { b.legado = null; })).toContain('esperado um objeto');
     expect(invalido((b) => { at(b, 'transicao', 0).pisCofins = 'sim'; })).toContain('true ou false');
     expect(invalido((b) => { at(b, 'transicao', 0).ano = '2026'; })).toContain('ano inteiro');
-    expect(invalido((b) => { at(b, 'transicao', 1, 'cbs').tipo = 'chute'; })).toContain('lei, teste ou estimativa');
+    expect(invalido((b) => { at(b, 'transicao', 1, 'cbs').tipo = 'chute'; })).toContain('lei, teste, estimativa ou referencia');
     expect(invalido((b) => { at(b, 'transicao', 1, 'cbs', 'fonte').data = 'ontem'; })).toContain('AAAA-MM-DD');
     expect(invalido((b) => { at(b, 'icms').sp = at(b, 'icms').SP; })).toContain('sigla da UF');
   });
 
   it('rejects a Simples split that does not add up to 1, unknown annexes and unsorted brackets', () => {
-    expect(invalido((b) => { at(b, 'simples', 'anexos', 0, 'faixas', 0, 'reparticao', 0, 'percentuais').IRPJ = '0.05'; })).toContain('soma 1.0100');
+    expect(invalido((b) => { at(b, 'simples', 'anexos', 0, 'versoes', 0, 'faixas', 0, 'percentuais').IRPJ = '0.05'; })).toContain('soma 1.0100');
     expect(invalido((b) => { at(b, 'simples', 'anexos', 0).nome = 'VI'; })).toContain('anexo desconhecido');
-    expect(invalido((b) => { at(b, 'simples', 'anexos', 0, 'faixas', 1).ate = '100'; })).toContain('ordem crescente');
-    expect(invalido((b) => { at(b, 'simples', 'anexos', 0).faixas = []; })).toContain('não tem faixas');
+    expect(invalido((b) => { at(b, 'simples', 'anexos', 1).nome = 'III'; })).toContain('aparece duas vezes');
+    expect(invalido((b) => { at(b, 'simples', 'anexos', 0, 'versoes', 0, 'faixas', 1).ate = '100'; })).toContain('ordem crescente');
+    expect(invalido((b) => { at(b, 'simples', 'anexos', 0, 'versoes', 0).faixas = []; })).toContain('não tem faixas');
+    expect(invalido((b) => { at(b, 'simples', 'anexos', 0).versoes = []; })).toContain('não tem tabelas');
+  });
+
+  it('rejects overlapping annex tables and a malformed ISS cap', () => {
+    const fonte = { norma: 'LC de exemplo', artigo: 'art. 1º', url: 'https://exemplo.test/lc' };
+    expect(invalido((b) => {
+      const versoes = at(b, 'simples', 'anexos', 0).versoes as Bruto[];
+      versoes.push({ ...versoes[0], inicio: '2027-01-01', fim: null, fonte });
+    })).toContain('se sobrepõem');
+    const comTeto = (percentuais: Record<string, string>) => (b: Bruto) => {
+      at(b, 'simples', 'anexos', 0, 'versoes', 0, 'faixas', 1).tetoIss = { limiteEfetiva: '0.1492537', teto: '0.05', percentuais };
+    };
+    const certo = { IRPJ: '0.0602', CSLL: '0.0526', COFINS: '0.1928', PIS: '0.0418', CPP: '0.6526' };
+    const b = dadosBrutosExemplo();
+    comTeto(certo)(b);
+    expect(validarDados(b).simples.anexos[0]?.versoes[0]?.faixas[1]?.tetoIss?.teto.toPlainString()).toBe('0.05');
+    expect(invalido(comTeto({ ...certo, CPP: '0.65' }))).toContain('longe de 1');
+    expect(invalido(comTeto({ ...certo, CPP: '0.6524', IBS: '0.0002' }))).toContain('mesmos tributos');
+    expect(invalido(comTeto({ ...certo, ISS: '0' }))).toContain('mesmos tributos');
+    expect(invalido((b2) => {
+      comTeto(certo)(b2);
+      const f = at(b2, 'simples', 'anexos', 0, 'versoes', 0, 'faixas', 1);
+      f.percentuais = { IRPJ: '0.04', CSLL: '0.035', COFINS: '0.1282', PIS: '0.0278', CPP: '0.769' };
+    })).toContain('ISS na faixa');
   });
 });
 

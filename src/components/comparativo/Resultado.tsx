@@ -17,7 +17,8 @@ const AVISOS: Record<AvisoLegado, string> = {
   'iss-fora-da-faixa': 'A alíquota de ISS informada está fora da faixa da lei (2% a 5%). Confira.',
   'iss-digitado': 'A alíquota de ISS é a que você informou.',
   'icms-digitado': 'A alíquota de ICMS é a que você informou.',
-  'valor-repetido': 'Algum valor legal ainda não foi definido para um ano futuro; repetimos o último valor conhecido até a lei fixar o novo.',
+  'valor-repetido': 'Algumas alíquotas de hoje (como a do ICMS do estado) ainda não estão definidas para os próximos anos. Usamos a atual como referência, e ela pode mudar.',
+  'aliquota-referencia': 'A CBS a partir de 2028 e o IBS a partir de 2029 ainda não foram fixados. Usamos a CBS atual e o teto de 26,5% da LC 214 como referência, e eles podem mudar. Você pode alterar esses valores nas perguntas.',
 };
 
 interface Props {
@@ -96,8 +97,8 @@ export default function Resultado({ r, suposicoes, versoes }: Props): JSX.Elemen
       <p class="fita aviso-educativo">{AVISO_EDUCATIVO}</p>
       <h2 id="resultado-titulo">{fraseConclusao(r)}</h2>
       <div class="resultado__numeros">
-        <div class="etiqueta"><span class="rotulo">Hoje</span><strong>{moeda(r.hoje.totalImpostos)}</strong><span>por mês</span></div>
-        <div class="etiqueta"><span class="rotulo">Em 2033</span><strong>{moeda(r.ano2033.totalImpostos)}</strong><span>por mês</span></div>
+        <div class="resultado__cartao"><span class="rotulo">Hoje</span><strong>{moeda(r.hoje.totalImpostos)}</strong><span>por mês</span></div>
+        <div class="resultado__cartao"><span class="rotulo">Em 2033</span><strong>{moeda(r.ano2033.totalImpostos)}</strong><span>por mês</span></div>
       </div>
       <p>
         Cobrando o mesmo preço de {moeda(r.hoje.preco)}, sobram para a empresa {moeda(r.hoje.empresaFica)} hoje e {moeda(r.ano2033.empresaFica)} em 2033.

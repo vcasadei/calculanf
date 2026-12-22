@@ -201,6 +201,22 @@ Baixa a release `data-*` mais recente e extrai `calculadora.db`, `version.json`,
 `references/` e `LICENSES/` em `data/`. Também aceita um commit:
 `npm run data:fetch -- <commit>`.
 
+## Banco no próprio site
+
+O navegador não consegue ler o `calculadora.db.zip` das releases do GitHub. Por isso, o job `pages` do CI publica o banco junto com o site.
+
+| Passo | O que faz |
+| --- | --- |
+| 1 | Acha a release `data-*` mais recente |
+| 2 | Descompacta `calculadora.db` em `dist/dados/<tag>/`, junto com `version.json` e o `sql-wasm.wasm` do sql.js |
+| 3 | Grava `dist/dados/atual.json` com a versão e os três caminhos |
+
+| No navegador | O que acontece |
+| --- | --- |
+| Primeira visita | Lê `/dados/atual.json`, baixa o banco e o runtime (cerca de 2 MB comprimidos) e guarda os dois no Cache Storage, com o nome da versão |
+| Visitas seguintes | Usa o cache, sem baixar nada |
+| Versão nova | Baixa a nova e apaga o cache das antigas (`src/data/loader.ts`) |
+
 ## Licenças
 
 O repositório da Receita é MIT ("Copyright (c) 2026 Receita Federal do Brasil"). O aviso

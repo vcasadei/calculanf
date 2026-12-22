@@ -1,0 +1,171 @@
+/* Comparison page: questions on the left page of the notebook, the receipt on the right. */
+
+.comparativo {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.comparativo > * {
+  min-width: 0;
+}
+
+.comparativo__resultado {
+  scroll-margin-top: var(--space-lg);
+}
+
+.comparativo__vazio {
+  color: var(--tinta-suave);
+}
+
+.resultado__numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+}
+
+.resultado__cartao {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 11rem;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+  clip-path: var(--cut-chanfro);
+}
+
+.resultado__cartao strong {
+  font: 700 clamp(1.5rem, 6vw, var(--size-2xl))/1 var(--font-mono);
+  white-space: nowrap;
+}
+
+.grafico {
+  margin: var(--space-md) 0;
+}
+
+.grafico svg {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+}
+
+.grafico__antigo {
+  fill: var(--color-terracota);
+  background: var(--color-terracota);
+}
+
+.grafico__novo {
+  fill: var(--color-lima);
+}
+
+.grafico__risco {
+  stroke: var(--color-ameixa-noite);
+  stroke-width: 2;
+}
+
+.grafico__eixo {
+  stroke: var(--tinta);
+}
+
+.grafico__ano {
+  fill: var(--tinta);
+  font: 600 13px var(--font-mono);
+}
+
+.grafico__legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font: 400 var(--size-sm)/1.4 var(--font-ui);
+}
+
+.grafico__chave {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+}
+
+.grafico__chave--novo {
+  background: repeating-linear-gradient(45deg, var(--color-lima) 0 4px, var(--color-ameixa-noite) 4px 6px);
+}
+
+.tabela-rolagem {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 var(--size-sm)/1.4 var(--font-ui);
+}
+
+.tabela caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: var(--space-xs);
+}
+
+.tabela th,
+.tabela td {
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: 1px solid var(--linha);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabela th:first-child,
+.tabela td:last-child {
+  text-align: left;
+}
+
+.tabela td {
+  font-family: var(--font-mono);
+}
+
+.detalhes {
+  margin: var(--space-md) 0;
+}
+
+.detalhes summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.passos li {
+  margin-bottom: var(--space-xs);
+}
+
+.compartilhar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.compartilhar__status {
+  flex-basis: 100%;
+  min-height: 1.4em;
+  margin: 0;
+}
+
+.resultado__versoes {
+  color: var(--tinta-suave);
+  font-size: var(--size-sm);
+}
+
+@media print {
+  .comparativo {
+    display: block;
+  }
+
+  .compartilhar {
+    display: none;
+  }
+
+  .detalhes[open] summary,
+  .detalhes summary {
+    list-style: none;
+  }
+}
