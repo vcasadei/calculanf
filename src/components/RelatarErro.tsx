@@ -112,8 +112,9 @@ export default function RelatarErro(): JSX.Element {
 
   return (
     <>
-      <button ref={bola} type="button" class="relato__bola" aria-haspopup="dialog" aria-label="Relatar um erro" title="Relatar um erro" onClick={abrir}>
-        <Bola />
+      <button ref={bola} type="button" class="relato__bola" aria-haspopup="dialog" onClick={abrir}>
+        <span class="relato__rotulo">Encontrou um erro?</span>
+        <span class="relato__papel-bola"><Bola /></span>
       </button>
       <dialog ref={dialogo} class="relato" aria-labelledby="relato-titulo" onClick={(e) => { if (e.target === dialogo.current) fechar(); }}>
         <div class="relato__folha">
