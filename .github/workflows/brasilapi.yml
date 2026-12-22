@@ -1,0 +1,23 @@
+name: BrasilAPI contract
+
+# Weekly: checks that BrasilAPI's CNPJ response still has the fields the CNPJ prefill reads
+# (src/pme/cnpj.ts). A failure here is what notifies the owner.
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      - run: node scripts/check-brasilapi.ts
