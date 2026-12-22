@@ -97,8 +97,8 @@ export default function Resultado({ r, suposicoes, versoes }: Props): JSX.Elemen
       <p class="fita aviso-educativo">{AVISO_EDUCATIVO}</p>
       <h2 id="resultado-titulo">{fraseConclusao(r)}</h2>
       <div class="resultado__numeros">
-        <div class="etiqueta"><span class="rotulo">Hoje</span><strong>{moeda(r.hoje.totalImpostos)}</strong><span>por mês</span></div>
-        <div class="etiqueta"><span class="rotulo">Em 2033</span><strong>{moeda(r.ano2033.totalImpostos)}</strong><span>por mês</span></div>
+        <div class="resultado__cartao"><span class="rotulo">Hoje</span><strong>{moeda(r.hoje.totalImpostos)}</strong><span>por mês</span></div>
+        <div class="resultado__cartao"><span class="rotulo">Em 2033</span><strong>{moeda(r.ano2033.totalImpostos)}</strong><span>por mês</span></div>
       </div>
       <p>
         Cobrando o mesmo preço de {moeda(r.hoje.preco)}, sobram para a empresa {moeda(r.hoje.empresaFica)} hoje e {moeda(r.ano2033.empresaFica)} em 2033.

@@ -5,16 +5,12 @@
   gap: var(--space-2xl);
 }
 
-@media (min-width: 960px) {
-  .comparativo {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: start;
-  }
+.comparativo > * {
+  min-width: 0;
+}
 
-  .comparativo__resultado {
-    position: sticky;
-    top: var(--space-lg);
-  }
+.comparativo__resultado {
+  scroll-margin-top: var(--space-lg);
 }
 
 .comparativo__vazio {
@@ -28,7 +24,7 @@
   margin: var(--space-lg) 0;
 }
 
-.resultado__numeros .etiqueta {
+.resultado__cartao {
   display: grid;
   gap: var(--space-xs);
   min-width: 11rem;
@@ -38,11 +34,18 @@
   clip-path: var(--cut-chanfro);
 }
 
-.resultado__numeros strong {
-  font: 700 var(--size-2xl)/1 var(--font-mono);
+.resultado__cartao strong {
+  font: 700 clamp(1.5rem, 6vw, var(--size-2xl))/1 var(--font-mono);
+  white-space: nowrap;
+}
+
+.grafico {
+  margin: var(--space-md) 0;
 }
 
 .grafico svg {
+  display: block;
+  max-width: 100%;
   width: 100%;
   height: auto;
 }

@@ -11,12 +11,12 @@
 
 ## 2. Data files and validation (#47)
 
-- [ ] 2.1 Write `src/comparativo/dados/*.json` from the approved survey, values as strings, each with `inicio`, `fim` and `fonte`; verify by the tests of 2.3
+- [x] 2.1 Write `src/comparativo/dados/*.json` from the approved survey, values as strings, each with `inicio`, `fim` and `fonte`; verify by the tests of 2.3
 - [x] 2.2 Create `src/comparativo/dados.ts` (type guards, selection of the value valid on a date, data version) with docblocks; verify with unit tests
-- [ ] 2.3 Test the data rules: no value without `fonte.url`, no overlap or gap in validity, every year 2026–2033 present, version bumped when a file's hash changes
-- [ ] 2.4 Test covering scenario: Senate fixes the rates (a new version is required and shown)
+- [x] 2.3 Test the data rules: no value without `fonte.url`, no overlap or gap in validity, every year 2026–2033 present, version bumped when a file's hash changes
+- [x] 2.4 Test covering scenario: Senate fixes the rates (a new version is required and shown)
 - [x] 2.5 Add `src/comparativo/**/*.ts` to the coverage include in `vitest.config.ts`; verify `npm run test:coverage` enforces 90% on it
-- [ ] 2.6 Create `src/comparativo/dados/CHANGELOG.md` with the first version and document the update procedure in `docs/dados-comparativo.md`
+- [x] 2.6 Create `src/comparativo/dados/CHANGELOG.md` with the first version and document the update procedure in `docs/dados-comparativo.md`
 
 ## 3. Transition schedule (#48)
 
@@ -48,13 +48,13 @@
 - [ ] 7.2 Create `src/comparativo/passos.ts`: plain-language steps and legal basis for every amount
 - [x] 7.3 Test the R$ 10.000,00 services in Lucro Presumido case for all 8 years and both readings, with the expected values calculated by hand in the test
 - [x] 7.4 Tests covering scenarios: Same final price, Taxes go up, B2B services (customer credit today by regime and in 2033, "Não sei" assumes Lucro Presumido)
-- [ ] 7.5 Document the formulas of both readings and the credits in `docs/comparativo.md`, with a worked example
+- [x] 7.5 Document the formulas of both readings and the credits in `docs/comparativo.md`, with a worked example
 
 ## 8. Official data on the site's origin (#53)
 
 - [x] 8.1 Change the `pages` job of `.github/workflows/ci.yml` to download the latest `data-*` release, unzip `calculadora.db` and copy it and `sql-wasm.wasm` to `dist/dados/<versão>/`; verify on the deployed site that both URLs answer 200
 - [ ] 8.2 Wire `carregarDados` in the comparison page with those URLs and a progress note; verify the second visit loads from the cache (no network request for the database)
-- [ ] 8.3 Update `docs/dados-oficiais.md` with how the site gets the database
+- [x] 8.3 Update `docs/dados-oficiais.md` with how the site gets the database
 
 ## 9. Simulator shell (moved from `add-site-shell` group 8) (#54)
 

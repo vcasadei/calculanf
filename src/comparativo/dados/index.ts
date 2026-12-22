@@ -19,5 +19,5 @@ export const ARQUIVOS_DADOS = ['transicao.json', 'legado.json', 'icms.json', 'si
  * @throws {DadosInvalidosError} When a file does not have the expected shape (caught by the tests before deploy).
  */
 export function dadosOficiais(): DadosComparativo {
-  return validarDados({ versao: versao.versao, transicao, legado, icms, simples });
+  return validarDados({ versao: versao.versao, transicao, legado, icms, simples: simples.simples });
 }
