@@ -8,7 +8,7 @@
  * Task 3.1.
  */
 
-import { generateParallaxSymbols, renderParallaxHTML } from '../engine/parallax.js';
+import { generateParallaxSymbols, renderParallaxHTML } from '../lib/parallax.js';
 
 /**
  * Seed for deterministic symbol generation.

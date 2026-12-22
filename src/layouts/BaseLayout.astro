@@ -17,7 +17,7 @@ const ogImage = props.ogImage ?? 'https://calculanf.com.br/og-image.png';
 const canonicalUrl = props.canonicalUrl ?? Astro.url.href;
 
 // Render parallax background HTML at build time
-import { generateParallaxSymbols, renderParallaxHTML } from '../engine/parallax.js';
+import { generateParallaxSymbols, renderParallaxHTML } from '../lib/parallax.js';
 const parallaxHTML = renderParallaxHTML(generateParallaxSymbols(42));
 ---
 

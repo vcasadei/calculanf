@@ -37,7 +37,7 @@
 
 ## 6. Parallax Background (#22)
 
-- [x] 6.1 Create `src/engine/parallax.ts`: generates a deterministic set of parallax symbols (R$, %, §, ¢, ½, ‰, №, =, ÷, ×) with pastel colors, sizes, positions, and depth layers; symbols are rendered as inline SVG `<text>` elements; verify the output is deterministic for a given seed
+- [x] 6.1 Create `src/lib/parallax.ts`: generates a deterministic set of parallax symbols (R$, %, §, ¢, ½, ‰, №, =, ÷, ×) with pastel colors, sizes, positions, and depth layers; symbols are rendered as inline SVG `<text>` elements; verify the output is deterministic for a given seed
 - [x] 6.2 Create `src/styles/parallax.css`: CSS for the three depth layers with `transform: translateZ()` for parallax; verify it respects `prefers-reduced-motion` (disables parallax, keeps symbols static)
 - [ ] 6.3 Add the parallax container to the shell layout (behind all content); verify symbols are visible but don't interfere with text readability (contrast meets AA for decorative elements)
 - [x] 6.4 Ensure the parallax is excluded from print styles (`@media print { .parallax { display: none; } }`); verify

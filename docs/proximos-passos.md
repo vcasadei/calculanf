@@ -36,7 +36,7 @@ O motor de cálculo, o pipeline de dados, o workflow de refresh e a notificaçã
 | **3. OG Image** | `og-image.png` (placeholder), `og-template.html` (template com logo e texto) |
 | **4. Design Tokens** | `src/styles/tokens.css` — cores, tipografia, cortes, espaçamento |
 | **5. Fontes** | 9 WOFF2 files (Newsreader, Public Sans, IBM Plex Mono), `fonts.css`, `LICENSE` |
-| **6. Parallax** | `src/engine/parallax.ts` (gerador determinístico), `src/styles/parallax.css` (3 camadas, prefers-reduced-motion, print) |
+| **6. Parallax** | `src/lib/parallax.ts` (gerador determinístico), `src/styles/parallax.css` (3 camadas, prefers-reduced-motion, print) |
 | **7. Quality Gates** | Build, lint, typecheck, coverage — todos passando |
 
 ### Pendente (para a change 3: site shell)
