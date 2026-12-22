@@ -2,12 +2,12 @@
 
 ## 1. Legal data survey (owner review before any code uses it) (#46)
 
-- [ ] 1.1 Collect the transition shares per year 2026–2033 (PIS/COFINS, IPI, ICMS/ISS, CBS/IBS test rates, CBS −0.1 point in 2027–2028) with article and link; verify every year and tax has a row in `docs/dados-comparativo.md`
-- [ ] 1.2 Collect the CBS and IBS nominal rates per year from 2027, each marked `lei` (Senate resolution) or `estimativa` (TCU, Nota Cetad/Coest nº 191/2026) with publisher and date; verify each row has a link to the primary document
-- [ ] 1.3 Collect the general internal ICMS rate of the 27 states from each state's law, with validity dates and link; verify 27 rows, each with a law link (not a blog)
-- [ ] 1.4 Collect PIS/COFINS rates per regime, the ISS limits of LC 116/2003 and the IPI rule; verify each row has article and link
-- [ ] 1.5 Transcribe the Simples Nacional Annexes I to V (brackets, nominal rates, deductions, splits, including the CBS/IBS splits for 2027–2032), the limits and the MEI amounts; verify every annex's splits sum to 100% per bracket in a spreadsheet-like table in `docs/dados-comparativo.md`
-- [ ] 1.6 Owner reviews `docs/dados-comparativo.md`; verified by the owner's approval recorded in the PR
+- [x] 1.1 Collect the transition shares per year 2026–2033 (PIS/COFINS, IPI, ICMS/ISS, CBS/IBS test rates, CBS −0.1 point in 2027–2028) with article and link; verify every year and tax has a row in `docs/dados-comparativo.md`
+- [x] 1.2 Collect the CBS and IBS nominal rates per year from 2027, each marked `lei` (Senate resolution) or `estimativa` (TCU, Nota Cetad/Coest nº 191/2026) with publisher and date; verify each row has a link to the primary document
+- [x] 1.3 Collect the general internal ICMS rate of the 27 states from each state's law, with validity dates and link; verify 27 rows, each with a law link (not a blog)
+- [x] 1.4 Collect PIS/COFINS rates per regime, the ISS limits of LC 116/2003 and the IPI rule; verify each row has article and link
+- [x] 1.5 Transcribe the Simples Nacional Annexes I to V (brackets, nominal rates, deductions, splits, including the CBS/IBS splits for 2027–2032), the limits and the MEI amounts; verify every annex's splits sum to 100% per bracket in a spreadsheet-like table in `docs/dados-comparativo.md`
+- [x] 1.6 Owner reviews `docs/dados-comparativo.md`; verified by the owner's approval recorded in the PR
 
 ## 2. Data files and validation (#47)
 
