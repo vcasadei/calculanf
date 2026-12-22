@@ -36,10 +36,28 @@ O `/comparativo` está publicado, com os dados legais aprovados (PR #59) e o mot
 | 5.1 e 5.2 | Falta escolher o anexo pela tabela `ATIVIDADE_SIMPLES_NACIONAL` (hoje o visitante escolhe). Faltam também o sublimite estadual de R$ 1,8 milhão, a CPP fora do DAS no Anexo IV, o limite proporcional do MEI no primeiro ano e o método do CGSN para os primeiros meses |
 | 5.3 | O teste do Simples dentro da estimativa de hoje usa dados de exemplo, não o banco |
 | 7.2 | Os passos do cálculo estão no componente do resultado. Falta separar em `passos.ts` com teste |
-| 9.x | Os componentes novos (`src/components/simulador/`) substituem os antigos. Faltam os testes de componente e a remoção dos antigos (`FormField`, `GuidedAssistant` etc.) e do `ProfileSelector` |
-| 10.3, 10.4 e 10.6 | Testes de componente do gráfico e Playwright com axe. A medição do atraso ao digitar também falta. Playwright está aprovado, mas ainda não está instalado no projeto |
-| 11.3 | Conferir a impressão em A4 nos dois temas |
+| 9.1 | Conferência visual do dono nos dois temas |
 | 12.6 | Conferência do dono no celular e no computador |
+
+### Testes de navegador (`npm run test:e2e`)
+
+O job `e2e` do CI roda o Playwright no site montado, com o banco oficial, no desktop e no celular. A publicação só acontece com ele verde.
+
+| Teste | O que confere |
+| --- | --- |
+| Formulário | As respostas dão a conclusão esperada (R$ 865,00 hoje, R$ 2.094,86 em 2033), a tabela de 8 anos e o gráfico |
+| Leitor de tela | O gráfico é uma imagem com todos os anos no nome, e a tabela repete os números |
+| Assistente | Uma pergunta por vez dá o mesmo resultado do formulário, e trocar de modo no meio mantém as respostas |
+| "Não sei" | A ficha diz onde achar a resposta; a pergunta mais fácil do regime responde por você; o ISS suposto aparece no resultado |
+| Ajuda | O botão "?" abre a explicação. Ele abre com clique ou toque, não ao passar o mouse, porque no celular não existe "passar o mouse" |
+| Alíquota editada | Mudar a CBS de referência muda 2033, e o cálculo não trava a página |
+| Link | O link compartilhado reabre as respostas e o resultado |
+| axe | Nenhuma violação WCAG 2.1 AA, nos temas claro e escuro |
+| Impressão A4 | Esconde as perguntas, mantém o aviso, abre os passos, cabe na largura e sai sempre em papel claro |
+
+O cálculo completo leva cerca de 105 ms neste PC. Por isso o motor roda num Web Worker (`motor.worker.ts`), e a página não trava.
+
+Os componentes antigos do simulador e do compartilhamento (`SimulatorShell`, `FormField`, `GuidedAssistant`, `ProfileSelector`, `ShareButtons` etc.) foram removidos: nenhuma página os usava, e os novos ficam em `src/components/simulador/` e `src/components/comparativo/`.
 
 | Valor | Situação |
 | --- | --- |

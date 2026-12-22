@@ -10,3 +10,5 @@ dist/
 *.db
 coverage/
 .astro/
+test-results/
+playwright-report/

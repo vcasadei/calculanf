@@ -164,8 +164,27 @@
     display: none;
   }
 
-  .detalhes[open] summary,
-  .detalhes summary {
-    list-style: none;
+  .tabela-rolagem {
+    overflow: visible;
+  }
+
+  .tabela {
+    font-size: 8.5pt;
+  }
+
+  .tabela th,
+  .tabela td {
+    padding: 2pt 4pt;
+  }
+
+  .tabela th,
+  .tabela td:last-child {
+    white-space: normal;
+  }
+
+  .tabela tr,
+  .grafico,
+  .resultado__numeros {
+    break-inside: avoid;
   }
 }

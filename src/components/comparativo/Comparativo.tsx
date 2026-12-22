@@ -1,53 +1,22 @@
 /**
- * The comparison page's island: downloads the official database once (cached by version), runs
- * the official engine in the browser and recalculates as the visitor answers. The answers live in
- * the URL fragment only, so the share link restores them and nothing reaches a server.
+ * The comparison page's island. The official database and engine live in a Web Worker
+ * (`motor.worker.ts`), so the page stays responsive; this component keeps the answers, asks the
+ * worker to recalculate as the visitor answers and shows the result. The answers live in the URL
+ * fragment only, so the share link restores them and nothing reaches a server.
  */
 import type { JSX } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import initSqlJs from 'sql.js';
-import { comparar, type ResultadoComparacao } from '../../comparativo/comparar.ts';
+import type { ResultadoComparacao } from '../../comparativo/comparar.ts';
 import { dadosOficiais } from '../../comparativo/dados/index.ts';
-import { criarCalculoNovo, MotorRecusouError } from '../../comparativo/novo.ts';
-import { converterRespostas, perguntasComparativo } from '../../comparativo/perguntas.ts';
-import { carregarDados, FalhaDownloadDadosError } from '../../data/loader.ts';
-import { createEngine, type Engine } from '../../engine/index.ts';
+import { perguntasComparativo } from '../../comparativo/perguntas.ts';
+import { desserializar } from '../../lib/serializar.ts';
 import { codificarRespostas, decodificarRespostas, type Opcao, type Respostas } from '../../lib/simulador.ts';
 import Simulador from '../simulador/Simulador.tsx';
+import type { Pedido, Resposta } from './motor.worker.ts';
 import Resultado from './Resultado.tsx';
 import './Comparativo.css';
 
-interface Atual {
-  versao: string;
-  banco: string;
-  runtime: string;
-  info: string;
-}
-
-interface Pronto {
-  motor: Engine;
-  municipios: Map<string, Opcao[]>;
-}
-
-type Estado = { tipo: 'carregando' } | { tipo: 'erro'; mensagem: string } | ({ tipo: 'pronto' } & Pronto);
-
-async function preparar(): Promise<Pronto> {
-  const atual = (await (await fetch('/dados/atual.json')).json()) as Atual;
-  const arquivos = await carregarDados({ versao: atual.versao, urlBanco: atual.banco, urlRuntime: atual.runtime });
-  const sqlJs = await initSqlJs({ wasmBinary: arquivos.runtime.buffer.slice(arquivos.runtime.byteOffset, arquivos.runtime.byteOffset + arquivos.runtime.byteLength) as ArrayBuffer });
-  const versao = (await fetch(atual.info).then((r) => r.json()).catch(() => ({}))) as { upstreamCommit?: string; buildDate?: string };
-  // sql.js changes the array it receives, so each database gets its own copy.
-  const db = new sqlJs.Database(Uint8Array.from(arquivos.banco));
-  const linhas = db.exec('select u.UF_SIGLA, m.MUNI_CD, m.MUNI_NOME from MUNICIPIO m join UF u on u.UF_CD = m.MUNI_UF_CD where m.MUNI_FIM_VIGENCIA is null order by m.MUNI_NOME')[0]?.values ?? [];
-  db.close();
-  const municipios = new Map<string, Opcao[]>();
-  for (const [uf, cd, nome] of linhas) {
-    const lista = municipios.get(String(uf)) ?? [];
-    lista.push({ valor: String(cd), rotulo: String(nome) });
-    municipios.set(String(uf), lista);
-  }
-  return { motor: createEngine({ sqlJs, database: Uint8Array.from(arquivos.banco), versao }), municipios };
-}
+type Estado = { tipo: 'carregando' } | { tipo: 'erro'; mensagem: string } | { tipo: 'pronto'; municipios: Map<string, Opcao[]>; versaoBanco: string | null };
 
 /** The comparison calculator. */
 export default function Comparativo(): JSX.Element {
@@ -56,23 +25,38 @@ export default function Comparativo(): JSX.Element {
   const [respostas, setRespostas] = useState<Respostas>({});
   const [resultado, setResultado] = useState<{ r: ResultadoComparacao; suposicoes: string[] } | null>(null);
   const [problema, setProblema] = useState<string | null>(null);
+  const trabalhador = useRef<Worker | null>(null);
   const espera = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const ultimo = useRef(0);
   const municipios = estado.tipo === 'pronto' ? estado.municipios : null;
   const perguntas = useMemo(() => perguntasComparativo((uf) => municipios?.get(uf) ?? [], dados), [municipios, dados]);
 
+  const enviar = (p: Pedido): void => { trabalhador.current?.postMessage(p); };
+
   const iniciar = (): void => {
+    trabalhador.current?.terminate();
     setEstado({ tipo: 'carregando' });
-    preparar()
-      .then((p) => { setEstado({ tipo: 'pronto', ...p }); })
-      .catch((e: unknown) => {
-        setEstado({ tipo: 'erro', mensagem: e instanceof FalhaDownloadDadosError ? e.message : 'Não foi possível preparar a calculadora. Tente de novo.' });
-      });
+    const w = new Worker(new URL('./motor.worker.ts', import.meta.url), { type: 'module' });
+    w.addEventListener('message', (e: MessageEvent<Resposta>) => {
+      const m = e.data;
+      if (m.tipo === 'pronto') setEstado({ tipo: 'pronto', municipios: new Map(m.municipios), versaoBanco: m.versaoBanco });
+      else if (m.tipo === 'falha') setEstado({ tipo: 'erro', mensagem: m.mensagem });
+      // Only the answer to the latest request counts; older ones arrive late and are dropped.
+      else if (m.id !== ultimo.current) return;
+      else if (m.tipo === 'resultado') { setResultado({ r: desserializar(m.resultado) as ResultadoComparacao, suposicoes: m.suposicoes }); setProblema(null); }
+      else if (m.tipo === 'vazio') { setResultado(null); setProblema(null); }
+      else { setResultado(null); setProblema(m.mensagem); }
+    });
+    w.addEventListener('error', () => { setEstado({ tipo: 'erro', mensagem: 'Não foi possível preparar a calculadora. Tente de novo.' }); });
+    trabalhador.current = w;
+    w.postMessage({ tipo: 'preparar' } satisfies Pedido);
   };
 
   useEffect(() => {
+    // The answers are read from the link once, when the page opens.
     setRespostas(decodificarRespostas(location.hash, perguntas));
     iniciar();
-    // The answers are read from the link once, when the page opens.
+    return () => { trabalhador.current?.terminate(); };
   }, []);
 
   useEffect(() => {
@@ -80,17 +64,10 @@ export default function Comparativo(): JSX.Element {
     if (estado.tipo !== 'pronto') return;
     if (espera.current !== null) clearTimeout(espera.current);
     espera.current = setTimeout(() => {
-      const { entrada, suposicoes } = converterRespostas(perguntas, respostas, dados);
-      if (entrada === null) { setResultado(null); setProblema(null); return; }
-      try {
-        setResultado({ r: comparar(dados, criarCalculoNovo(estado.motor), entrada), suposicoes });
-        setProblema(null);
-      } catch (e) {
-        setResultado(null);
-        setProblema(e instanceof MotorRecusouError ? `O motor oficial recusou o cálculo: ${e.message}` : 'Não conseguimos calcular com essas respostas. Confira os valores.');
-      }
+      ultimo.current += 1;
+      enviar({ tipo: 'calcular', id: ultimo.current, respostas });
     }, 250);
-  }, [respostas, estado, perguntas, dados]);
+  }, [respostas, estado]);
 
   const responder = (id: string, valor: string): void => { setRespostas((r) => ({ ...r, [id]: valor })); };
 
@@ -110,7 +87,7 @@ export default function Comparativo(): JSX.Element {
         {problema !== null && <p class="fita" role="alert">{problema}</p>}
         {resultado?.r.inelegivel != null && <p class="fita">Com essa receita de 12 meses, a empresa passa do limite do Simples Nacional. Escolha outro regime para comparar.</p>}
         {resultado !== null && resultado.r.inelegivel === null && estado.tipo === 'pronto' && (
-          <Resultado r={resultado.r} suposicoes={resultado.suposicoes} versoes={{ dados: dados.versao, banco: estado.motor.versaoDados }} />
+          <Resultado r={resultado.r} suposicoes={resultado.suposicoes} versoes={{ dados: dados.versao, banco: estado.versaoBanco }} />
         )}
         {resultado === null && problema === null && estado.tipo === 'pronto' && <p class="comparativo__vazio">Responda às perguntas para ver quanto muda o seu imposto.</p>}
       </div>

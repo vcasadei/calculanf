@@ -59,24 +59,24 @@
 ## 9. Simulator shell (moved from `add-site-shell` group 8) (#54)
 
 - [ ] 9.1 Finish `AnswerStore`, `SimulatorShell`, `InputModeToggle`, `FormField` and `GuidedAssistant` in the brand style (post-it help, "Não sei" index card, chamfered fields); verify visually in both themes
-- [ ] 9.2 "Não sei" opens easier questions or where to find the answer before a default; tests covering scenarios: User clicks "Não sei" on revenue question, Visitor does not know the ISS rate
-- [ ] 9.3 Tests covering scenarios: User switches input modes mid-calculation, User completes guided-assistant mode, User hovers over a help icon
-- [ ] 9.4 Remove `ProfileSelector` if no change still needs it before change 7, or keep it untested out of the page; record the choice in `docs/proximos-passos.md`
+- [x] 9.2 "Não sei" opens easier questions or where to find the answer before a default; tests covering scenarios: User clicks "Não sei" on revenue question, Visitor does not know the ISS rate
+- [x] 9.3 Tests covering scenarios: User switches input modes mid-calculation, User completes guided-assistant mode, User hovers over a help icon
+- [x] 9.4 Remove `ProfileSelector` if no change still needs it before change 7, or keep it untested out of the page; record the choice in `docs/proximos-passos.md`
 
 ## 10. Comparison screen (#55)
 
 - [x] 10.1 Create the input components (activity, amount, state and municipality, regime, customers and their regime, ISS, IPI, purchases) with help and "Não sei"
 - [x] 10.2 Create the result: conclusion sentence with two amounts, the second reading, customer credit, assumptions, what is not considered, steps, legal basis, data and database versions, educational disclaimer above the result
-- [ ] 10.3 Create the SVG chart and the table; tests covering scenarios: Reading the transition, Screen reader
-- [ ] 10.4 Recalculate on change (debounced); test covering scenario: Editing an estimated rate; measure input lag and move to a Web Worker only if it exceeds 100 ms
+- [x] 10.3 Create the SVG chart and the table; tests covering scenarios: Reading the transition, Screen reader
+- [x] 10.4 Recalculate on change (debounced); test covering scenario: Editing an estimated rate; measure input lag and move to a Web Worker only if it exceeds 100 ms
 - [x] 10.5 Replace the "Em breve" page in `src/pages/comparativo.astro` and set `disponivel: true` in `src/lib/ferramentas.ts`; verify the home tile and the menu lead to it
-- [ ] 10.6 Playwright: form and assistant give the same result; axe finds no violations on the page, in both themes
+- [x] 10.6 Playwright: form and assistant give the same result; axe finds no violations on the page, in both themes
 
 ## 11. Sharing the result (moved from `add-site-shell` group 7) (#56)
 
 - [x] 11.1 Print, copy, WhatsApp, e-mail and save as `.txt`, each with the disclaimer; tests for the generated text
 - [x] 11.2 Share link with the answers in the URL fragment; verify opening it restores the inputs and the result
-- [ ] 11.3 Verify the print layout on A4 in both themes
+- [x] 11.3 Verify the print layout on A4 in both themes
 
 ## 12. Quality Gates (#57)
 

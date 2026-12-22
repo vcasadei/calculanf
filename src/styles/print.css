@@ -105,3 +105,31 @@
     print-color-adjust: exact;
   }
 }
+
+/* Paper is always light: the dark theme prints with the light colors. */
+@media print {
+  [data-theme="dark"] {
+    --color-ameixa: #2A1E3B;
+    --color-papel: #FFFDF8;
+    --color-mesa: #F4EEE8;
+    --color-terracota: #B8432A;
+    --color-tinta-suave: #54486A;
+    --tinta: #2A1E3B;
+    --tinta-suave: #54486A;
+    --fundo: #FFFDF8;
+    --folha: #FFFDF8;
+    --link: #B8432A;
+    --sublinhado: #E0583A;
+    --linha: #C9BDB2;
+    --vidro: rgba(255, 253, 248, 0.72);
+    --vidro-borda: rgba(42, 30, 59, 0.12);
+    --sombra-folha: none;
+  }
+}
+
+@media print {
+  [data-theme="dark"] .fita {
+    background: var(--color-pastel-amarelo);
+    color: var(--color-ameixa-noite);
+  }
+}
