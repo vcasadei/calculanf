@@ -50,7 +50,7 @@
 
 .mensagem-form__aviso {
   margin: 0 0 var(--space-base);
-  padding: var(--space-sm) var(--space-base);
+  padding: var(--space-sm) max(var(--space-lg), 6%);
   font-weight: 600;
   clip-path: var(--cut-fita);
 }

@@ -24,6 +24,7 @@ Estado em 22/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | As páginas "em breve" mostravam trimestres de lançamento que ninguém definiu | Removidos. As páginas dizem o que a calculadora vai responder, a partir do roadmap |
 | O formulário nunca enviava: o script do Turnstile não carregava, os formulários não eram hidratados, e o worker chamava uma API de e-mail que não existe e respondia "sucesso" mesmo sem enviar | Formulário único (`MessageForm.tsx`) com Turnstile explícito; worker reescrito com a lógica testada em `workers/lib/forms.ts`; erro real quando o envio falha |
 | O limite de envios zerava a cada requisição | Contador por hora no KV, guardando só o hash do e-mail |
+| Envio de ponta a ponta | Testado em 22/12/2026: mensagem enviada pelo formulário de Contato chegou no Gmail do dono (aba Promoções) |
 | Tarefas dos grupos 7 e 8 de `add-site-shell` marcadas sem verificação | Desmarcadas: os componentes existem, mas nenhuma página os usa e nada os testa |
 
 ## Pendências
@@ -31,7 +32,6 @@ Estado em 22/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Item | O que falta | Quem |
 | --- | --- | --- |
 | Revisar as specs dos simuladores | `add-legacy-vs-new-comparison`, `add-small-business-simulator`, `add-company-simulator` e `add-invoice-item-calculator` têm proposal e specs. Depois da revisão vêm design e tasks | Dono |
-| `add-site-shell` 10.3 | Confirmar que a mensagem de teste do formulário chegou no Gmail | Dono |
 | Regra de encaminhamento no painel | Criar `contato@calculanf.com.br` → Gmail em Email Routing → calculanf.com.br → Routing rules | Dono |
 | `add-site-shell` grupos 7 e 8 | Ligar os componentes de compartilhamento e do simulador a uma tela real, refazê-los no visual da marca e testar | Agente, junto com o primeiro simulador |
 | `add-site-shell` 6.4 | Busca no glossário | Agente |
