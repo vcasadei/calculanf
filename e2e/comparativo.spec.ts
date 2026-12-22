@@ -149,6 +149,17 @@ test.describe('comparativo', () => {
       expect(violacoes).toEqual([]);
     });
 
+    test(`help note and "Não sei" card keep dark text on their light paper (${tema} theme)`, async ({ page }) => {
+      await page.addInitScript((t) => { localStorage.setItem('calculanf-theme', t); }, tema);
+      await abrir(page, '');
+      await page.locator('.campo__ajuda-botao').first().click();
+      await page.locator('.campo__naosei-botao').first().click();
+      // axe does not measure contrast on rotated or clipped boxes, so the colors are checked directly.
+      const cores = await page.evaluate(() => [...document.querySelectorAll('.postit, .ficha p')].map((e) => getComputedStyle(e).color));
+      expect(cores.length).toBeGreaterThanOrEqual(2);
+      for (const c of cores) expect(c).toBe('rgb(43, 33, 24)');
+    });
+
     test(`print on A4 hides the questions and keeps the disclaimer (${tema} theme)`, async ({ page, browserName }, info) => {
       await page.addInitScript((t) => { localStorage.setItem('calculanf-theme', t); }, tema);
       await abrir(page, '#atividade=servicos-geral&valor=10.000%2C00&uf=SP&regime=presumido&iss=5&clientes=consumidores');

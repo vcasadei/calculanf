@@ -1,6 +1,8 @@
-/* Comparison page: questions on the left page of the notebook, the receipt on the right. */
+/* Comparison page: the questions clipped to a board, then the result on its own sheet. */
 
 .comparativo {
+  max-width: var(--largura-texto);
+  margin: var(--space-xl) auto 0;
   display: grid;
   gap: var(--space-2xl);
 }

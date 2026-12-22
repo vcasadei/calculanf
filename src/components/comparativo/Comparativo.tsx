@@ -9,12 +9,17 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { ResultadoComparacao } from '../../comparativo/comparar.ts';
 import { dadosOficiais } from '../../comparativo/dados/index.ts';
 import { perguntasComparativo } from '../../comparativo/perguntas.ts';
+import { folha } from '../../lib/folha.ts';
 import { desserializar } from '../../lib/serializar.ts';
 import { codificarRespostas, decodificarRespostas, type Opcao, type Respostas } from '../../lib/simulador.ts';
 import Simulador from '../simulador/Simulador.tsx';
 import type { Pedido, Resposta } from './motor.worker.ts';
 import Resultado from './Resultado.tsx';
 import './Comparativo.css';
+
+/** The two sheets of the page: the questions clipped to the board, and the result. */
+const FOLHA_PERGUNTAS = folha('comparativo-perguntas').estilo;
+const FOLHA_RESULTADO = folha('comparativo-resultado').estilo;
 
 type Estado = { tipo: 'carregando' } | { tipo: 'erro'; mensagem: string } | { tipo: 'pronto'; municipios: Map<string, Opcao[]>; versaoBanco: string | null };
 
@@ -73,10 +78,16 @@ export default function Comparativo(): JSX.Element {
 
   return (
     <div class="comparativo">
-      <div class="comparativo__perguntas">
-        <Simulador perguntas={perguntas} respostas={respostas} responder={responder} />
+      <div class="prancheta">
+        <span class="prancheta__prendedor" aria-hidden="true" />
+        <div class="folha-sombra">
+          <div class="folha prancheta__folha comparativo__perguntas" style={FOLHA_PERGUNTAS}>
+            <Simulador perguntas={perguntas} respostas={respostas} responder={responder} />
+          </div>
+        </div>
       </div>
-      <div class="comparativo__resultado" aria-live="polite">
+      <div class="folha-sombra">
+      <div class="folha comparativo__resultado" style={FOLHA_RESULTADO} aria-live="polite">
         {estado.tipo === 'carregando' && <p class="fita">Baixando os dados oficiais da Receita Federal (cerca de 2 MB, só na primeira visita)…</p>}
         {estado.tipo === 'erro' && (
           <div class="fita" role="alert">
@@ -90,6 +101,7 @@ export default function Comparativo(): JSX.Element {
           <Resultado r={resultado.r} suposicoes={resultado.suposicoes} versoes={{ dados: dados.versao, banco: estado.versaoBanco }} />
         )}
         {resultado === null && problema === null && estado.tipo === 'pronto' && <p class="comparativo__vazio">Responda às perguntas para ver quanto muda o seu imposto.</p>}
+      </div>
       </div>
     </div>
   );
