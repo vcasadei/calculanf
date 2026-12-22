@@ -75,6 +75,20 @@ O `/simulador-pme` tem tela, e o cálculo e a consulta de CNPJ estão em `src/pm
 
 A tarefa 7.2 foi fechada sem mudança: em 22/12/2026, `curl -I https://calculanf.com.br/` mostrou que nem o GitHub Pages nem o Cloudflare enviam `Content-Security-Policy`. Por isso a consulta à BrasilAPI não é bloqueada. Se um dia o site ganhar uma CSP, `https://brasilapi.com.br` precisa entrar em `connect-src`.
 
+## Relatar um erro (22/12/2026)
+
+Em toda página, uma bolinha de papel amassado no canto inferior direito abre o formulário. O relato vira uma issue com o label "relato do site", atribuída ao dono (change `add-error-report`).
+
+| Peça | Onde |
+| --- | --- |
+| Tela | `src/components/RelatarErro.tsx` (montado no `BaseLayout` com `client:idle`) |
+| Regras (remoção de dados pessoais, issue, limite) | `src/lib/relato.ts`, usado pela página e pelo Worker |
+| Worker | Ação `erro` em `workers/forms.ts`, com o segredo `GITHUB_ISSUES_TOKEN` (já salvo pelo dono) |
+
+| Tarefa | Por que está aberta |
+| --- | --- |
+| 3.3 | O Worker precisa ser publicado (`npx wrangler deploy`) e o dono precisa mandar um relato de verdade pelo site |
+
 ## Pendências
 
 A revisão completa das specs, com erros, lacunas e as perguntas P1 a P10, está em [`revisao-specs.md`](revisao-specs.md). Nenhuma spec muda antes das respostas.
