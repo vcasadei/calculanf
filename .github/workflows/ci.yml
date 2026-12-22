@@ -38,12 +38,6 @@ jobs:
       - name: Build database for tests
         run: npm run data:build
 
-      - name: Verify database exists
-        run: ls -la data/calculadora.db
-
-      - name: Debug temBanco
-        run: node -e "const {existsSync} = require('fs'); console.log('CWD:', process.cwd()); console.log('DB exists:', existsSync('data/calculadora.db')); console.log('data dir exists:', existsSync('data'));"
-
       - name: Test with coverage
         run: npm run test:coverage
 
