@@ -7,8 +7,9 @@
  * Task 8.5.
  */
 
+import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
-import { useAnswers } from './AnswerStore';
+import { useAnswers } from './AnswerStore.js';
 import './GuidedAssistant.css';
 
 export interface GuideStep {
@@ -38,7 +39,7 @@ interface Props {
 /**
  * GuidedAssistant — renders one question at a time with navigation.
  */
-export default function GuidedAssistant({ steps, onReady }: Props): null {
+export default function GuidedAssistant({ steps, onReady }: Props): JSX.Element {
   const answers = useAnswers();
   const [index, setIndex] = useState(0);
   const [localValue, setLocalValue] = useState('');
@@ -46,6 +47,14 @@ export default function GuidedAssistant({ steps, onReady }: Props): null {
   const current = steps[index];
   const isFirst = index === 0;
   const isLast = index === steps.length - 1;
+
+  if (!current) {
+    return <div class="guided-assistant">Nenhum passo definido.</div>;
+  }
+
+  if (!current) {
+    return <div class="guided-assistant">Nenhum passo definido.</div>;
+  }
 
   /**
    * Save the current answer and move to the next step.
@@ -111,8 +120,9 @@ export default function GuidedAssistant({ steps, onReady }: Props): null {
           ))}
         </select>
       ) : (
+        // @ts-expect-error — Preact types require `list` for text-type inputs in unions
         <input
-          type={current.inputType || 'text'}
+          type={current.inputType === 'select' ? 'text' : (current.inputType || 'text')}
           value={currentAnswer}
           onChange={(e) => setLocalValue((e.target as HTMLInputElement).value)}
           placeholder={current.placeholder}

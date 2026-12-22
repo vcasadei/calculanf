@@ -7,6 +7,7 @@
  * Task 8.6.
  */
 
+import type { JSX } from 'preact';
 import './ResultDisplay.css';
 
 /**
@@ -178,7 +179,7 @@ function getLegalBasis(taxType: string): string {
 /**
  * ResultDisplay — renders the engine's JSON output as a human-readable result.
  */
-export default function ResultDisplay({ resultado, headers }: Props): null {
+export default function ResultDisplay({ resultado, headers }: Props): JSX.Element {
   const { objetos, totalCBS, totalIBSUF, totalIBSMun, totalIS } = resultado;
 
   /**

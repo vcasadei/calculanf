@@ -4,6 +4,7 @@
  * Task 8.3.
  */
 
+import type { JSX } from 'preact';
 import './InputModeToggle.css';
 
 type Mode = 'form' | 'guided';
@@ -19,7 +20,7 @@ interface Props {
  * InputModeToggle — renders a segmented control for switching between
  * form mode and guided assistant mode.
  */
-export default function InputModeToggle({ mode, onChange }: Props): null {
+export default function InputModeToggle({ mode, onChange }: Props): JSX.Element {
   const current = mode === 'form' ? 'form' : 'guided';
 
   const setForm = (): void => onChange('form');

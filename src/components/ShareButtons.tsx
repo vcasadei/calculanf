@@ -5,6 +5,7 @@
  * Task 7.1-7.8.
  */
 
+import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
 import './ShareButtons.css';
 
@@ -76,7 +77,7 @@ export function decodeShareLink(hash: string): Record<string, string> {
 /**
  * ShareButtons — renders share action buttons.
  */
-export default function ShareButtons({ data, formValues, cnpj }: Props): null {
+export default function ShareButtons({ data, formValues, cnpj }: Props): JSX.Element {
   const [showCnpjOptOut, setShowCnpjOptOut] = useState(false);
   const [includeCnpj, setIncludeCnpj] = useState(true);
 

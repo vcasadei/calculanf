@@ -4,6 +4,9 @@
  * Task 9.6.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.tsx';
+import FeatureRequestForm from '../components/FeatureRequestForm.tsx';
+import PartnershipForm from '../components/PartnershipForm.tsx';
 
 const title = 'Contato — CalculaNF';
 const description = 'Entre em contato com a equipe do CalculaNF.';
@@ -18,12 +21,11 @@ const description = 'Entre em contato com a equipe do CalculaNF.';
   <p>Contato direto: <a href="mailto:contato@calculanf.com.br">contato@calculanf.com.br</a></p>
 
   <h2>Formulário de contato</h2>
-  <p>O formulário será implementado em uma etapa futura.
-  Enquanto isso, envie seu e-mail diretamente para o endereço acima.</p>
+  <ContactForm />
 
   <h2>Sugestões de funcionalidades</h2>
-  <p>Envie sua sugestão por e-mail com o assunto "Sugestão".</p>
+  <FeatureRequestForm />
 
   <h2>Parcerias</h2>
-  <p>Para propostas de parceria, envie um e-mail com o assunto "Parceria".</p>
+  <PartnershipForm />
 </BaseLayout>

@@ -7,7 +7,8 @@
  * Task 8.1 (shared store).
  */
 
-import { createContext, useContext } from 'preact/hooks';
+import { useContext } from 'preact/hooks';
+import { createContext } from 'preact';
 
 /**
  * A map of field key to answer value.

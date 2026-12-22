@@ -160,9 +160,10 @@ try {
     mkdirSync(refsDest, { recursive: true });
     // The zip may contain a top-level "references/" dir; flatten it.
     const entries = readdirSync(refsExtract);
+    const firstEntry = entries[0];
     const sourceDir =
-      entries.length === 1 && readdirSync(join(refsExtract, entries[0])).length > 0
-        ? join(refsExtract, entries[0])
+      entries.length === 1 && firstEntry && readdirSync(join(refsExtract, firstEntry)).length > 0
+        ? join(refsExtract, firstEntry)
         : refsExtract;
     for (const f of readdirSync(sourceDir)) {
       cpSync(join(sourceDir, f), join(refsDest, f), { recursive: true });

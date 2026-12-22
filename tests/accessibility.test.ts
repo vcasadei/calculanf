@@ -51,7 +51,10 @@ function extractHeadings(html: string): Array<{ tag: string; level: number }> {
   const results: Array<{ tag: string; level: number }> = [];
   let match;
   while ((match = regex.exec(html)) !== null) {
-    results.push({ tag: match[1], level: parseInt(match[1].charAt(1), 10) });
+    const tag = match[1] ?? '';
+    if (tag) {
+      results.push({ tag, level: parseInt(tag.charAt(1), 10) });
+    }
   }
   return results;
 }
@@ -64,7 +67,10 @@ function extractImages(html: string): string[] {
   const results: string[] = [];
   let match;
   while ((match = regex.exec(html)) !== null) {
-    results.push(match[1]);
+    const attrs = match[1];
+    if (attrs) {
+      results.push(attrs);
+    }
   }
   return results;
 }
@@ -94,7 +100,7 @@ function checkPage(pagePath: string): void {
   if (h1Count === 0) {
     issues.push('Missing h1');
   } else if (h1Count > 1) {
-    issues.push(`Multiple h1 elements (${h1Count})`);
+    issues.push(`Multiple h1 elements (${String(h1Count)})`);
   }
 
   // Check landmarks
@@ -112,7 +118,8 @@ function checkPage(pagePath: string): void {
   const navRegex = /<nav([^>]*)>/gi;
   let navMatch;
   while ((navMatch = navRegex.exec(html)) !== null) {
-    if (!hasAttr(navMatch[1], 'aria-label')) {
+    const attrs = navMatch[1];
+    if (attrs && !hasAttr(attrs, 'aria-label')) {
       issues.push('Nav element missing aria-label');
       break;
     }
@@ -121,9 +128,11 @@ function checkPage(pagePath: string): void {
   // Check heading hierarchy
   const headings = extractHeadings(html);
   for (let i = 1; i < headings.length; i++) {
-    if (headings[i].level > headings[i - 1].level + 1) {
+    const prev = headings[i - 1];
+    const curr = headings[i];
+    if (prev && curr && curr.level > prev.level + 1) {
       issues.push(
-        `Heading level skipped: h${headings[i - 1].level} -> h${headings[i].level}`,
+        `Heading level skipped: h${String(prev.level)} -> h${String(curr.level)}`,
       );
     }
   }
@@ -144,10 +153,10 @@ function checkPage(pagePath: string): void {
   while ((linkBlockMatch = linkBlockRegex.exec(html)) !== null) {
     const attrs = linkBlockMatch[1];
     const inner = linkBlockMatch[2];
-    if (!hasAttr(attrs, 'aria-label')) {
+    if (attrs && !hasAttr(attrs, 'aria-label')) {
       // Strip nested tags and check for text content
-      const text = inner.replace(/<[^>]*>/g, '').trim();
-      if (text.length === 0) {
+      const text = inner?.replace(/<[^>]*>/g, '').trim();
+      if (!text || text.length === 0) {
         issues.push('Link missing text content and aria-label');
         break;
       }
@@ -160,8 +169,6 @@ function checkPage(pagePath: string): void {
     );
   }
 }
-
-// Generate one test per page
 for (const pagePath of PAGES) {
   it(`semantic HTML on /${pagePath}`, () => {
     checkPage(pagePath);

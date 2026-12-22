@@ -7,18 +7,19 @@
  * Task 8.1.
  */
 
+import type { JSX } from 'preact';
 import { useReducer, useCallback, useMemo, useState } from 'preact/hooks';
-import type { Answers } from './AnswerStore';
-import { AnswerContext, answerReducer } from './AnswerStore';
-import ProfileSelector from './ProfileSelector';
-import type { Profile } from './ProfileSelector';
-import InputModeToggle from './InputModeToggle';
-import FormField from './FormField';
-import type { FieldConfig } from './FormField';
-import GuidedAssistant from './GuidedAssistant';
-import type { GuideStep } from './GuidedAssistant';
-import ResultDisplay from './ResultDisplay';
-import type { ResultadoCalculo, HeaderVersao } from './ResultDisplay';
+import type { Answers } from './AnswerStore.js';
+import { AnswerContext, answerReducer } from './AnswerStore.js';
+import ProfileSelector from './ProfileSelector.js';
+import type { Profile } from './ProfileSelector.js';
+import InputModeToggle from './InputModeToggle.js';
+import FormField from './FormField.js';
+import type { FieldConfig } from './FormField.js';
+import GuidedAssistant from './GuidedAssistant.js';
+import type { GuideStep } from './GuidedAssistant.js';
+import ResultDisplay from './ResultDisplay.js';
+import type { ResultadoCalculo, HeaderVersao } from './ResultDisplay.js';
 import './SimulatorShell.css';
 
 interface Props {
@@ -43,7 +44,7 @@ export default function SimulatorShell({
   onCalculate,
   resultado,
   headers = { appVersion: '', dbVersion: '' },
-}: Props): null {
+}: Props): JSX.Element {
   const [answers, dispatch] = useReducer(answerReducer, {});
   const [mode, setMode] = useState<'form' | 'guided'>('form');
   const [selectedProfile, setSelectedProfile] = useState('');

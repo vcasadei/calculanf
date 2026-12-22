@@ -6,6 +6,7 @@
  * Task 8.2.
  */
 
+import type { JSX } from 'preact';
 import './ProfileSelector.css';
 
 export interface Profile {
@@ -108,7 +109,7 @@ interface Props {
 /**
  * ProfileSelector — renders a grid of profile buttons.
  */
-export default function ProfileSelector({ onSelect, selected = '' }: Props): null {
+export default function ProfileSelector({ onSelect, selected = '' }: Props): JSX.Element {
   return (
     <div class="profile-selector">
       <h3>Qual é o seu perfil?</h3>

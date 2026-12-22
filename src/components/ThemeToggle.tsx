@@ -7,6 +7,7 @@
  * Task 2.4.
  */
 
+import type { JSX } from 'preact';
 import { useState, useEffect } from 'preact/hooks';
 
 type Theme = 'light' | 'dark';
@@ -44,7 +45,7 @@ function applyTheme(theme: Theme): void {
  * ThemeToggle — renders a button that switches between light and dark themes.
  * The choice is persisted in localStorage.
  */
-export default function ThemeToggle(): null {
+export default function ThemeToggle(): JSX.Element {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   useEffect(() => {

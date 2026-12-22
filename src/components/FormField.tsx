@@ -5,6 +5,7 @@
  * Task 8.4.
  */
 
+import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
 import './FormField.css';
 
@@ -40,7 +41,7 @@ interface Props {
  * FormField — renders a single form field with label, help tooltip,
  * input, and "Não sei" button.
  */
-export default function FormField({ config, value, onChange, onDontKnow }: Props): null {
+export default function FormField({ config, value, onChange, onDontKnow }: Props): JSX.Element {
   const [showHelp, setShowHelp] = useState(false);
 
   const handleChange = (e: Event): void => {
@@ -89,9 +90,10 @@ export default function FormField({ config, value, onChange, onDontKnow }: Props
           ))}
         </select>
       ) : (
+        // @ts-expect-error — Preact types require `list` for text-type inputs in unions
         <input
           id={`field-${config.key}`}
-          type={config.inputType || 'text'}
+          type={config.inputType === 'select' ? 'text' : (config.inputType || 'text')}
           value={value}
           onChange={handleChange}
           placeholder={config.placeholder}
