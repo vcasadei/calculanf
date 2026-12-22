@@ -36,8 +36,8 @@ The legal survey is done and approved (`docs/dados-pme.md`, decisions of 22/12/2
 
 ## 6. Profiles and questions (#72)
 
-- [ ] 6.1 Create `src/pme/perfis.ts` (tech PJ, MEI, doctors and health, other regulated professions, retail, general services) with activity, annex, fator R and help
-- [ ] 6.2 Create `src/pme/perguntas.ts`: questions with help and "Não sei" (pró-labore = minimum wage, costs and purchases = zero), editable defaults, conversion of the answers; tests covering scenarios: Doctor profile, Visitor who never heard of pró-labore, "Não sei" on current pró-labore
+- [x] 6.1 Create `src/pme/perfis.ts` (tech PJ, MEI, doctors and health, other regulated professions, retail, general services) with activity, annex, fator R and help
+- [x] 6.2 Create `src/pme/perguntas.ts`: questions with help and "Não sei" (pró-labore = minimum wage, costs and purchases = zero), editable defaults, conversion of the answers; tests covering scenarios: Doctor profile, Visitor who never heard of pró-labore, "Não sei" on current pró-labore
 
 ## 7. CNPJ prefill (#73)
 
