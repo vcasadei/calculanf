@@ -42,7 +42,7 @@ The legal survey is done and approved (`docs/dados-pme.md`, decisions of 22/12/2
 ## 7. CNPJ prefill (#73)
 
 - [x] 7.1 Create `src/pme/cnpj.ts`: numeric and alphanumeric check digits, the lookup with an 8-second timeout, the parser that keeps only company fields; tests covering scenarios: Wrong check digit, Confirmation, Partner names returned, Service down, Timeout, Rate limited, CNPJ not found, Unexpected response, Offline
-- [ ] 7.2 Add `https://brasilapi.com.br` to the CSP `connect-src`; verify with the headers test
+- [x] 7.2 Add `https://brasilapi.com.br` to the CSP `connect-src`; verify with the headers test
 - [x] 7.3 Add `scripts/check-brasilapi.ts` and a weekly workflow that runs it; test covering scenario: Format changed
 - [x] 7.4 Update the privacy page about the optional CNPJ lookup
 

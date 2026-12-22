@@ -146,10 +146,11 @@ export function salarioMinimo(ctx: Contexto, ano: number): { valor: BigDecimal; 
 /**
  * Revenue of the last 12 months used by the Simples and the fator R.
  * @param e - The inputs.
- * @returns The given RBT12, or 12 × the monthly revenue.
+ * @returns The given RBT12, or 12 × the monthly revenue when it is not given or is zero: a company
+ * starting its activity uses the monthly average × 12 (LC 123/2006, art. 18, § 2º).
  */
 export function rbt12De(e: EntradaPme): BigDecimal {
-  return e.rbt12 ?? e.receitaMes.multiply(DOZE);
+  return e.rbt12 === null || e.rbt12.signum() === 0 ? e.receitaMes.multiply(DOZE) : e.rbt12;
 }
 
 function entradaComparacao(e: EntradaPme, opcao: 'simples-dentro' | 'simples-fora' | 'presumido', anexo: Anexo): EntradaComparacao {

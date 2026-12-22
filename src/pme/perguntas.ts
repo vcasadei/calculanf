@@ -70,7 +70,7 @@ export function perguntasPme(municipios: (uf: string) => Opcao[], dados: DadosCo
     },
     {
       id: 'rbt12', rotulo: 'Quanto faturou nos últimos 12 meses?', tipo: 'dinheiro', opcional: true,
-      ajuda: 'No Simples, a alíquota depende do faturamento dos últimos 12 meses. Deixe em branco para usar 12 vezes o faturamento mensal.',
+      ajuda: 'No Simples, a alíquota depende do faturamento dos últimos 12 meses. Se a empresa é nova ou você não sabe, deixe em branco (ou 0): usamos 12 vezes o faturamento do mês, como a lei manda para quem está começando.',
     },
     { id: 'uf', rotulo: 'Em que estado fica a empresa?', tipo: 'escolha', ajuda: 'O ICMS muda de estado para estado.', opcoes: UFS.map((u) => ({ valor: u.uf, rotulo: u.nome })) },
     {
@@ -191,7 +191,7 @@ export function converterRespostasPme(perguntas: readonly Pergunta[], r: Respost
   const perfil = perfilPorId(r.perfil ?? '');
   const receita = dinheiro(r.receita);
   const uf = UFS.find((u) => u.uf === r.uf);
-  if (perfil === undefined || receita === null || uf === undefined) return nada();
+  if (perfil === undefined || receita === null || receita.signum() <= 0 || uf === undefined) return nada();
 
   let anexo: Anexo = perfil.anexo;
   let fatorR = perfil.fatorR;

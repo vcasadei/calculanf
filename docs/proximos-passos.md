@@ -71,8 +71,9 @@ O `/simulador-pme` tem tela, e o cálculo e a consulta de CNPJ estão em `src/pm
 
 | Tarefa | Por que está aberta |
 | --- | --- |
-| 7.2 | O site não tem cabeçalho CSP no repositório (GitHub Pages não envia um). Falta o dono conferir se o Cloudflare adiciona algum; se adicionar, incluir `https://brasilapi.com.br` em `connect-src` |
 | 9.3 | Conferência do dono no celular e no computador, nos dois temas |
+
+A tarefa 7.2 foi fechada sem mudança: em 22/12/2026, `curl -I https://calculanf.com.br/` mostrou que nem o GitHub Pages nem o Cloudflare enviam `Content-Security-Policy`. Por isso a consulta à BrasilAPI não é bloqueada. Se um dia o site ganhar uma CSP, `https://brasilapi.com.br` precisa entrar em `connect-src`.
 
 ## Pendências
 

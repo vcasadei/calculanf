@@ -100,3 +100,12 @@ describe('transition view', () => {
     expect(simular(ctx, entradaExemplo()).naoConsiderado).toBe(NAO_CONSIDERADO_PME);
   });
 });
+
+describe('12-month revenue of zero (a new company)', () => {
+  it('uses 12 × the monthly revenue, as with no answer, instead of dividing by zero', () => {
+    const zero = simular(ctx, entradaExemplo({ rbt12: Big(0) }));
+    const vazio = simular(ctx, entradaExemplo({ rbt12: null }));
+    expect(zero.principal.recomendacao?.frase).toBe(vazio.principal.recomendacao?.frase);
+    expect(zero.principal.ranking.map((o) => o.total.toPlainString())).toEqual(vazio.principal.ranking.map((o) => o.total.toPlainString()));
+  });
+});
