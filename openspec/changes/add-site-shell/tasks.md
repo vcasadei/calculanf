@@ -73,14 +73,14 @@
 
 ## 10. Contact forms (Cloudflare Worker) (#34)
 
-- [ ] 10.1 Create `workers/forms.ts`: Cloudflare Worker that handles POST requests for contact, feature-request, and partnership forms; verify it compiles with Wrangler
-- [ ] 10.2 Implement Turnstile token verification in the Worker: send the token to `https://challenges.cloudflare.com/turnstile/v0/siteverify` and reject requests with `success: false`; verify
+- [x] 10.1 Create `workers/forms.ts`: Cloudflare Worker that handles POST requests for contact, feature-request, and partnership forms; verify it compiles with Wrangler
+- [x] 10.2 Implement Turnstile token verification in the Worker: send the token to `https://challenges.cloudflare.com/turnstile/v0/siteverify` and reject requests with `success: false`; verify
 - [ ] 10.3 Implement e-mail forwarding via Cloudflare Email Routing: the Worker forwards the form data to the owner's e-mail; verify (test with a dummy e-mail)
-- [ ] 10.4 Implement rate limiting: track submissions per e-mail address per hour; reject with a 429 status after 10 submissions; verify
-- [ ] 10.5 Create `src/components/ContactForm.tsx`: Preact component that renders the contact form (name, e-mail, message) with a Turnstile widget; verify the form submits to the Worker endpoint
-- [ ] 10.6 Create `src/components/FeatureRequestForm.tsx`: Preact component with name, e-mail, and description fields; verify
-- [ ] 10.7 Create `src/components/PartnershipForm.tsx`: Preact component with name, organization, e-mail, and message fields; verify
-- [ ] 10.8 Add `wrangler.toml` with the Worker name, route, and environment variable placeholders (`TURNSTILE_SECRET_KEY`, `TURNSTILE_SITE_KEY`); verify Wrangler validates the config
+- [x] 10.4 Implement rate limiting: track submissions per e-mail address per hour; reject with a 429 status after 10 submissions; verify
+- [x] 10.5 Create `src/components/ContactForm.tsx`: Preact component that renders the contact form (name, e-mail, message) with a Turnstile widget; verify the form submits to the Worker endpoint
+- [x] 10.6 Create `src/components/FeatureRequestForm.tsx`: Preact component with name, e-mail, and description fields; verify
+- [x] 10.7 Create `src/components/PartnershipForm.tsx`: Preact component with name, organization, e-mail, and message fields; verify
+- [x] 10.8 Add `wrangler.toml` with the Worker name, route, and environment variable placeholders (`TURNSTILE_SECRET_KEY`, `TURNSTILE_SITE_KEY`); verify Wrangler validates the config
 
 ## 11. SEO and metadata (#35)
 
