@@ -1,5 +1,0 @@
-/**
- * Partnership form styles — reuses ContactForm.css base.
- * This file exists for import compatibility; actual styles are in ContactForm.css.
- */
-@import './ContactForm.css';
