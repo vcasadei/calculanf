@@ -25,6 +25,8 @@ The forms Worker (`workers/forms.ts`, route `calculanf.com.br/api/forms`) alread
 | Q2 | Should the issue be assigned to the owner? | Yes, so it shows in the owner's GitHub notifications |
 | Q3 | Should the ball show on the print-only and error pages (404)? | On every page, the 404 included; never in print |
 
+The owner accepted the three proposals on 22/12/2026: Q1 hash of the IP, 5 an hour; Q2 assigned to the owner; Q3 on every page, the 404 included.
+
 ## Risks
 
 | Risk | Mitigation |
