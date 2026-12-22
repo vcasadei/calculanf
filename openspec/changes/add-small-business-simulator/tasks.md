@@ -31,8 +31,8 @@ The legal survey is done and approved (`docs/dados-pme.md`, decisions of 22/12/2
 
 ## 5. Ranking and transition (#71)
 
-- [ ] 5.1 Create `src/pme/simular.ts`: eligibility with reasons, ranking, practical tie under 1%, recommendation sentence, year by year ranking 2026–2033 with the years where the best option changes, main year 2027 (P1)
-- [ ] 5.2 Tests covering scenarios: Tech PJ in 2027, Year 2026, Revenue above MEI limit, No eligible option, Clear winner, Tie within a small margin, Mostly consumers, Best option changes over time, Factors not considered
+- [x] 5.1 Create `src/pme/simular.ts`: eligibility with reasons, ranking, practical tie under 1%, recommendation sentence, year by year ranking 2026–2033 with the years where the best option changes, main year 2027 (P1)
+- [x] 5.2 Tests covering scenarios: Tech PJ in 2027, Year 2026, Revenue above MEI limit, No eligible option, Clear winner, Tie within a small margin, Mostly consumers, Best option changes over time, Factors not considered
 
 ## 6. Profiles and questions (#72)
 
