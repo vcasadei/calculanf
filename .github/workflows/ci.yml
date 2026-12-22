@@ -66,6 +66,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -82,6 +83,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # The browser cannot read the zipped release on GitHub, so the official database of the
+      # latest data release is served from the site's own origin (comparison design, decision 9).
+      - name: Official data on the site's origin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release list --limit 50 --json tagName,createdAt -q '[.[] | select(.tagName | startswith("data-"))] | sort_by(.createdAt) | last | .tagName')
+          test -n "$tag"
+          mkdir -p "dist/dados/$tag" release-data
+          gh release download "$tag" -p calculadora.db.zip -p version.json -D release-data
+          unzip -q release-data/calculadora.db.zip -d "dist/dados/$tag"
+          cp release-data/version.json node_modules/sql.js/dist/sql-wasm.wasm "dist/dados/$tag/"
+          printf '{"versao":"%s","banco":"/dados/%s/calculadora.db","runtime":"/dados/%s/sql-wasm.wasm","info":"/dados/%s/version.json"}\n' "$tag" "$tag" "$tag" "$tag" > dist/dados/atual.json
+          ls -la "dist/dados/$tag"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/

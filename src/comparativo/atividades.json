@@ -1,0 +1,11 @@
+{
+  "atividades": [
+    { "id": "servicos-geral", "rotulo": "Serviços em geral", "tipo": "servicos", "cClassTrib": "000001", "nbs": "115011000" },
+    { "id": "mercadorias-geral", "rotulo": "Venda de mercadorias em geral", "tipo": "mercadorias", "cClassTrib": "000001", "ncm": "61091000" },
+    { "id": "educacao", "rotulo": "Educação (escolas, cursos regulares)", "tipo": "servicos", "cClassTrib": "200028", "nbs": "122012000" },
+    { "id": "saude", "rotulo": "Saúde (clínicas, consultórios, hospitais)", "tipo": "servicos", "cClassTrib": "200029", "nbs": "123011100" },
+    { "id": "profissoes-intelectuais", "rotulo": "Profissão intelectual regulamentada (advocacia, contabilidade, engenharia…)", "tipo": "servicos", "cClassTrib": "200052", "nbs": "115011000" },
+    { "id": "cesta-basica", "rotulo": "Alimentos da cesta básica nacional", "tipo": "mercadorias", "cClassTrib": "200003", "ncm": "10063011" },
+    { "id": "higiene-limpeza", "rotulo": "Produtos de higiene pessoal e limpeza", "tipo": "mercadorias", "cClassTrib": "200035", "ncm": "33061000" }
+  ]
+}

@@ -45,7 +45,7 @@ The result SHALL show the total consumption tax for every year from 2026 to 2033
 - **THEN** the screen reader reads a summary and offers the table
 
 ### Requirement: Credits for business customers
-When the visitor's customers are companies, the result SHALL explain how much tax the customer can recover as credit and show the effective cost to the customer, today and in 2033. Today's credit depends on the customer's regime (PIS and COFINS only in Lucro Real; ICMS only on goods for resale or industrialization); "Não sei" assumes Lucro Presumido, the most common case, marked as an assumption. The 2033 credit of CBS and IBS does not depend on the customer's regime.
+When the visitor's customers are companies, the result SHALL explain how much tax the customer can recover as credit and show the effective cost to the customer, today and in 2033. Today's credit depends on the customer's regime (PIS and COFINS only in Lucro Real; ICMS only on goods for resale or industrialization); "Não sei" assumes Lucro Presumido, the most common case, marked as an assumption. The CBS and IBS credit is the same for Lucro Presumido and Lucro Real customers; a customer in the Simples Nacional paying CBS/IBS inside the DAS takes no credit.
 
 #### Scenario: B2B services
 - **AS A** visitor who sells services mostly to companies
