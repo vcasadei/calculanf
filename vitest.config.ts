@@ -6,7 +6,7 @@ export default defineConfig({
     passWithNoTests: true,
     coverage: {
       provider: 'v8',
-      include: ['src/engine/**/*.ts', 'src/data/**/*.ts'],
+      include: ['src/engine/**/*.ts', 'src/data/**/*.ts', 'src/comparativo/**/*.ts'],
       exclude: ['**/*.test.ts', 'src/components/**/*.tsx'],
       thresholds: { lines: 90, branches: 90 },
     },
