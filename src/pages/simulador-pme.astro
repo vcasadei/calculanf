@@ -1,12 +1,21 @@
 ---
 /**
- * /simulador-pme: the tool's "em breve" page. Task group 5.
+ * /simulador-pme: the small business simulator (change add-small-business-simulator, group 8).
  */
-import EmBreve from '../components/EmBreve.astro';
-import { FERRAMENTAS } from '../lib/ferramentas.ts';
-
-const ferramenta = FERRAMENTAS.find((f) => f.href === '/simulador-pme');
-if (!ferramenta) throw new Error('Ferramenta /simulador-pme não cadastrada');
+import SimuladorPme from '../components/pme/SimuladorPme.tsx';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Folha from '../components/Folha.astro';
 ---
 
-<EmBreve ferramenta={ferramenta} />
+<BaseLayout
+  title="Simulador PME: MEI, Simples ou Lucro Presumido? — CalculaNF"
+  description="Compare o MEI, o Simples Nacional com a CBS e o IBS dentro ou fora do DAS e o Lucro Presumido, com o INSS e o IR do sócio e a melhor divisão entre pró-labore e lucro, de 2026 a 2033."
+  folha={false}
+>
+  <Folha class="pagina" semente="/simulador-pme/">
+  <span class="rotulo">Simulador</span>
+  <h1>Simulador PME: <em>qual opção custa menos para você?</em></h1>
+  <p>Compare o MEI, o Simples Nacional (com a CBS e o IBS dentro ou fora do DAS) e o Lucro Presumido, somando os impostos da empresa e os seus, como sócio. O cálculo roda no seu navegador: os valores que você digita não saem do seu computador.</p>
+  </Folha>
+  <SimuladorPme client:load />
+</BaseLayout>

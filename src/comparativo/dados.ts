@@ -429,3 +429,9 @@ export function valorObrigatorio<T extends Vigente>(valores: readonly T[], dataR
 export function centavos(valor: BigDecimal): BigDecimal {
   return valor.setScale(2, MODO);
 }
+
+/**
+ * The readers used by {@link validarDados}, for other hand-maintained data files of the site
+ * (the small business simulator, `src/pme/dados.ts`), so every file is validated the same way.
+ */
+export const leitores = { objeto, lista, texto, booleano, decimal, data, lerFonte, lerVigente, lerValor, serie } as const;

@@ -1,0 +1,116 @@
+{
+  "irpfMensal": [
+    {
+      "inicio": "2025-05-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 11.482/2007",
+        "artigo": "art. 1º, XII (redação da Lei 15.191/2025)",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11482.htm"
+      },
+      "faixas": [
+        {
+          "ate": "2428.80",
+          "aliquota": "0",
+          "deducao": "0"
+        },
+        {
+          "ate": "2826.65",
+          "aliquota": "0.075",
+          "deducao": "182.16"
+        },
+        {
+          "ate": "3751.05",
+          "aliquota": "0.15",
+          "deducao": "394.16"
+        },
+        {
+          "ate": "4664.68",
+          "aliquota": "0.225",
+          "deducao": "675.49"
+        },
+        {
+          "ate": null,
+          "aliquota": "0.275",
+          "deducao": "908.73"
+        }
+      ]
+    }
+  ],
+  "dependente": [
+    {
+      "valor": "189.59",
+      "inicio": "2015-04-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 9.250/1995",
+        "artigo": "art. 4º, III, \"i\"",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm"
+      }
+    }
+  ],
+  "descontoSimplificado": [
+    {
+      "valor": "607.20",
+      "inicio": "2025-05-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 9.250/1995",
+        "artigo": "art. 4º, § 2º",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm"
+      }
+    }
+  ],
+  "reducao": [
+    {
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 9.250/1995",
+        "artigo": "art. 3º-A (incluído pela Lei 15.270/2025)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm"
+      },
+      "isencaoAte": "5000",
+      "reducaoMaxima": "312.89",
+      "faseAte": "7350",
+      "constante": "978.62",
+      "coeficiente": "0.133145"
+    }
+  ],
+  "retencaoDividendos": [
+    {
+      "valor": "0.10",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 9.250/1995",
+        "artigo": "art. 6º-A (incluído pela Lei 15.270/2025)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm"
+      }
+    }
+  ],
+  "limiteRetencaoDividendos": [
+    {
+      "valor": "50000",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 9.250/1995",
+        "artigo": "art. 6º-A (incluído pela Lei 15.270/2025)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm"
+      }
+    }
+  ],
+  "limiteIrpfm": [
+    {
+      "valor": "600000",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 9.250/1995",
+        "artigo": "art. 16-A (incluído pela Lei 15.270/2025)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm"
+      }
+    }
+  ]
+}

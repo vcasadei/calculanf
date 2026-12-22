@@ -1,0 +1,120 @@
+/* Small business simulator: reuses the comparison's layout (Comparativo.css) and adds the CNPJ
+   box and one block per option. */
+
+.cnpj {
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px dashed var(--linha);
+}
+
+.cnpj summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cnpj__aviso {
+  font-size: var(--size-sm);
+  color: var(--tinta-suave);
+}
+
+.cnpj__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.cnpj__linha input {
+  flex: 1 1 12rem;
+  font: 400 var(--size-md)/1.4 var(--font-mono);
+}
+
+.cnpj__erro {
+  font-weight: 600;
+}
+
+.cnpj__dados dl,
+.pme__resumo {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-xs) var(--space-md);
+  margin: var(--space-sm) 0;
+}
+
+.cnpj__dados dd,
+.pme__resumo dd {
+  margin: 0;
+}
+
+.pme__resumo dd {
+  font-family: var(--font-mono);
+}
+
+.pme__nota {
+  color: var(--tinta-suave);
+  font-size: var(--size-sm);
+}
+
+.pme__opcao {
+  margin: var(--space-lg) 0;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+  clip-path: var(--cut-chanfro);
+}
+
+.pme__opcao--melhor {
+  border-width: 2px;
+  border-color: var(--tinta);
+}
+
+.pme__opcao h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-top: 0;
+}
+
+.pme__selo {
+  padding: 0 var(--space-sm);
+  font: 600 var(--size-sm)/1.6 var(--font-ui);
+  background: var(--color-lima);
+  color: #2b2118;
+  clip-path: var(--forma-2);
+}
+
+.pme__total strong {
+  font: 700 var(--size-xl)/1 var(--font-mono);
+}
+
+.pme__linha-melhor th,
+.pme__linha-muda th {
+  font-weight: 700;
+}
+
+.pme__linha-muda td:last-child {
+  text-decoration: underline;
+}
+
+@media (max-width: 30rem) {
+  .cnpj__dados dl,
+  .pme__resumo {
+    grid-template-columns: 1fr;
+  }
+
+  .pme__resumo dd {
+    margin-bottom: var(--space-xs);
+  }
+}
+
+@media print {
+  .cnpj {
+    display: none;
+  }
+
+  .pme__opcao {
+    break-inside: avoid;
+    clip-path: none;
+  }
+}

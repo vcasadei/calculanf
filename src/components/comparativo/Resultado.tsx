@@ -5,14 +5,16 @@
  * the share buttons.
  */
 import type { JSX } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect } from 'preact/hooks';
 import type { ResultadoComparacao, Tributacao } from '../../comparativo/comparar.ts';
 import { NAO_CONSIDERADO_LEGADO, type AvisoLegado } from '../../comparativo/legado.ts';
 import { rotuloAliquota } from '../../comparativo/transicao.ts';
 import { AVISO_EDUCATIVO, fraseConclusao, moeda, percentual, resumoTexto, type Versoes } from '../../comparativo/texto.ts';
+import Compartilhar from '../Compartilhar.tsx';
 import Grafico from './Grafico.tsx';
 
 const AVISOS: Record<AvisoLegado, string> = {
+  'iss-fixo': 'ISS fixo da sociedade de profissionais: o valor anual por profissional do seu município, e não uma alíquota sobre o faturamento. Depende de o município aceitar a sociedade nesse regime.',
   'iss-maximo-legal': 'ISS calculado a 5%, o máximo da lei, porque você não sabia a alíquota.',
   'iss-fora-da-faixa': 'A alíquota de ISS informada está fora da faixa da lei (2% a 5%). Confira.',
   'iss-digitado': 'A alíquota de ISS é a que você informou.',
@@ -51,37 +53,6 @@ function Passos({ t, ano }: { t: Tributacao; ano: number }): JSX.Element {
         </>
       )}
     </ul>
-  );
-}
-
-function Compartilhar({ texto, link }: { texto: string; link: string }): JSX.Element {
-  const [status, setStatus] = useState('');
-  const copiar = async (o: string, msg: string): Promise<void> => {
-    try {
-      await navigator.clipboard.writeText(o);
-      setStatus(msg);
-    } catch {
-      setStatus('Não foi possível copiar. Selecione o texto e copie manualmente.');
-    }
-  };
-  const salvar = (): void => {
-    const url = URL.createObjectURL(new Blob([texto], { type: 'text/plain;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `calculanf-${new Date().toISOString().slice(0, 10)}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-  return (
-    <div class="compartilhar">
-      <button type="button" class="botao-sec" onClick={() => { window.print(); }}>Imprimir ou PDF</button>
-      <button type="button" class="botao-sec" onClick={() => void copiar(texto, 'Resumo copiado.')}>Copiar resumo</button>
-      <a class="botao-sec" href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener">WhatsApp</a>
-      <a class="botao-sec" href={`mailto:?subject=${encodeURIComponent('Antes e depois da reforma tributária (CalculaNF)')}&body=${encodeURIComponent(texto)}`}>E-mail</a>
-      <button type="button" class="botao-sec" onClick={salvar}>Salvar .txt</button>
-      <button type="button" class="botao-sec" onClick={() => void copiar(link, 'Link copiado: quem abrir vê o mesmo cálculo.')}>Copiar link</button>
-      <p role="status" class="compartilhar__status">{status}</p>
-    </div>
   );
 }
 
@@ -168,7 +139,7 @@ export default function Resultado({ r, suposicoes, versoes }: Props): JSX.Elemen
         </ul>
       </details>
       <p class="resultado__versoes">Dados legais: {versoes.dados}. Banco oficial da Receita: {versoes.banco ?? 'carregando'}. <a href="/como-calculamos">Como calculamos</a></p>
-      <Compartilhar texto={texto} link={link} />
+      <Compartilhar texto={texto} link={link} assunto="Antes e depois da reforma tributária (CalculaNF)" />
     </section>
   );
 }

@@ -35,7 +35,7 @@ export const FERRAMENTAS: readonly Ferramenta[] = [
     pergunta: 'Simples ou regime regular?',
     descricao: 'Para MEI, PJ de tecnologia, saúde, comércio e serviços: compara o Simples Nacional com o regime regular, com o IR e o INSS do sócio, e mostra a opção de menor carga.',
     cor: 'var(--color-lima)',
-    disponivel: false,
+    disponivel: true,
   },
   {
     href: '/simulador-empresa',
