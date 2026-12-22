@@ -1,44 +1,66 @@
 ---
 /**
- * Licenças page.
- * Task 9.5.
+ * Licenças: the notice of the Receita repository and of every bundled library, read from
+ * `LICENSES/` at build time, and the fonts' license. Task 9.5.
  */
+import { readFileSync } from 'node:fs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const title = 'Licenças — CalculaNF';
-const description = 'Licenças de software e fontes usadas no CalculaNF.';
+const description = 'Licenças dos dados, do software e das fontes usadas no CalculaNF.';
+
+const aviso = (arquivo: string) => readFileSync(`LICENSES/${arquivo}`, 'utf8');
+
+const dados = [{ nome: 'Receita Federal — calculadora-rtc-regime-regular (dados e regras de cálculo)', licenca: 'MIT', arquivo: 'receita-federal-calculadora-rtc.txt' }];
+const software = [
+  { nome: 'sql.js', licenca: 'MIT', arquivo: 'sql.js.txt' },
+  { nome: 'SQLite', licenca: 'Domínio público', arquivo: 'sqlite.txt' },
+  { nome: 'bigdecimal.js', licenca: 'GPL-2.0 com Classpath Exception', arquivo: 'bigdecimal.js.txt' },
+  { nome: 'Astro', licenca: 'MIT', arquivo: 'astro.txt' },
+  { nome: '@astrojs/preact', licenca: 'MIT', arquivo: '@astrojs/preact.txt' },
+  { nome: '@astrojs/sitemap', licenca: 'MIT', arquivo: '@astrojs/sitemap.txt' },
+  { nome: 'Preact', licenca: 'MIT', arquivo: 'preact.txt' },
+  { nome: 'preact-render-to-string', licenca: 'MIT', arquivo: 'preact-render-to-string.txt' },
+];
+const fontes = readFileSync('public/fonts/LICENSE', 'utf8');
 ---
 
 <BaseLayout title={title} description={description}>
   <h1>Licenças</h1>
 
-  <p>O CalculaNF usa software e fontes de terceiros. Abaixo estão as licenças de cada um.</p>
+  <p>O CalculaNF usa dados, software e fontes de terceiros. Abra cada item para ler a licença completa.</p>
+
+  <h2>Dados e regras de cálculo</h2>
+  {dados.map((d) => (
+    <details>
+      <summary>{d.nome} — {d.licenca}</summary>
+      <pre>{aviso(d.arquivo)}</pre>
+    </details>
+  ))}
 
   <h2>Software</h2>
-  <ul>
-    <li><a href="/LICENSES/astro.txt">Astro</a> — MIT</li>
-    <li><a href="/LICENSES/preact.txt">Preact</a> — MIT</li>
-    <li><a href="/LICENSES/preact-render-to-string.txt">preact-render-to-string</a> — MIT</li>
-    <li><a href="/LICENSES/@astrojs/sitemap.txt">@astrojs/sitemap</a> — MIT</li>
-    <li><a href="/LICENSES/@astrojs/preact.txt">@astrojs/preact</a> — MIT</li>
-    <li><a href="/LICENSES/@types/react.txt">@types/react</a> — MIT</li>
-    <li><a href="/LICENSES/@types/react-dom.txt">@types/react-dom</a> — MIT</li>
-    <li><a href="/LICENSES/sql.js.txt">sql.js</a> — MIT</li>
-    <li><a href="/LICENSES/bigdecimal.js.txt">bigdecimal.js</a> — GPL-2.0 com Classpath Exception</li>
-    <li><a href="/LICENSES/receita-federal-calculadora-rtc.txt">Receita Federal calculadora-rtc</a> — MIT</li>
-  </ul>
+  {software.map((s) => (
+    <details>
+      <summary>{s.nome} — {s.licenca}</summary>
+      <pre>{aviso(s.arquivo)}</pre>
+    </details>
+  ))}
 
   <h2>Fontes</h2>
-  <p>Todas as fontes usam a SIL Open Font License.</p>
-  <ul>
-    <li><a href="https://fonts.google.com/specimen/Newsreader">Newsreader</a> by Google</li>
-    <li><a href="https://fonts.google.com/specimen/Public+Sans">Public Sans</a> by US Web Design Standards</li>
-    <li><a href="https://fonts.google.com/specimen/IBM+Plex+Mono">IBM Plex Mono</a> by IBM</li>
-  </ul>
-
-  <h2>Banco de dados</h2>
-  <p>O banco de dados e as regras de cálculo foram portadas do repositório oficial
-  <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener">
-    ReceitaFederal/calculadora-rtc-regime-regular
-  </a>.</p>
+  <details>
+    <summary>Newsreader, Public Sans e IBM Plex Mono — SIL Open Font License</summary>
+    <pre>{fontes}</pre>
+  </details>
 </BaseLayout>
+
+<style>
+  details {
+    margin-block: var(--space-sm);
+  }
+  pre {
+    white-space: pre-wrap;
+    font-size: var(--size-xs);
+    max-height: 24rem;
+    overflow: auto;
+  }
+</style>

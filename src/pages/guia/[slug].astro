@@ -1,0 +1,22 @@
+---
+/**
+ * One page per guide of the `guides` collection. Task 6.2.
+ */
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const guias = await getCollection('guides');
+  return guias.map((guia) => ({ params: { slug: guia.id }, props: { guia } }));
+}
+
+const { guia } = Astro.props;
+const { Content } = await render(guia);
+---
+
+<BaseLayout title={`${guia.data.title} — CalculaNF`} description={guia.data.description}>
+  <article class="texto">
+    <Content />
+    <p><a href="/guias">← Todos os guias</a></p>
+  </article>
+</BaseLayout>

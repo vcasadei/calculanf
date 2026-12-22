@@ -1,7 +1,7 @@
 ---
-title: 'O que é a Reforma Tributária?';
-description: 'Entenda os fundamentos da reforma tributária brasileira e como ela impacta seu bolso.';
-date: '2026-12-21';
+title: 'O que é a Reforma Tributária?'
+description: 'Entenda os fundamentos da reforma tributária brasileira e como ela impacta seu bolso.'
+date: '2026-12-21'
 ---
 
 # O que é a Reforma Tributária?

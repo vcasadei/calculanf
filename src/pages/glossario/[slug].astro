@@ -1,0 +1,22 @@
+---
+/**
+ * One page per entry of the `glossary` collection. Task 6.5.
+ */
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const termos = await getCollection('glossary');
+  return termos.map((termo) => ({ params: { slug: termo.id }, props: { termo } }));
+}
+
+const { termo } = Astro.props;
+const { Content } = await render(termo);
+---
+
+<BaseLayout title={`${termo.data.title} — CalculaNF`} description={termo.data.description}>
+  <article class="texto">
+    <Content />
+    <p><a href="/glossario">← Todo o glossário</a></p>
+  </article>
+</BaseLayout>

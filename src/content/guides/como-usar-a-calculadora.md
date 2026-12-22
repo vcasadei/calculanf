@@ -1,7 +1,7 @@
 ---
-title: 'Como usar a calculadora';
-description: 'Passo a passo para usar a calculadora da reforma tributária do CalculaNF.';
-date: '2026-12-21';
+title: 'Como usar a calculadora'
+description: 'Passo a passo para usar a calculadora da reforma tributária do CalculaNF.'
+date: '2026-12-21'
 ---
 
 # Como usar a calculadora

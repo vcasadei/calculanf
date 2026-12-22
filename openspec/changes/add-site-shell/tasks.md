@@ -37,10 +37,10 @@
 ## 6. Guides and glossary (#30)
 
 - [x] 6.1 Create `src/content/guides/` directory with one `.md` file per guide (e.g., `reforma-tributaria.md`, `como-usar-a-calculadora.md`); verify Astro content collections render them
-- [ ] 6.2 Create `src/pages/guia/[slug].astro`: dynamic page for each guide, rendered from the content collection; verify navigation from the home page works
+- [x] 6.2 Create `src/pages/guia/[slug].astro`: dynamic page for each guide, rendered from the content collection; verify navigation from the home page works
 - [x] 6.3 Create `src/content/glossary/` directory with glossary entries as `.md` files (e.g., `ibs.md`, `cbs.md`, `ist.md`, `regime-perg`; verify content collections render them
-- [x] 6.4 Create `src/pages/glossario.astro`: searchable glossary listing all entries; verify the search box filters entries in real time (client-side Preact component)
-- [ ] 6.5 Create `src/pages/glossario/[slug].astro`: dynamic page for each glossary entry; verify links in help text navigate to the correct entry
+- [ ] 6.4 Create `src/pages/glossario.astro`: searchable glossary listing all entries; verify the search box filters entries in real time (client-side Preact component)
+- [x] 6.5 Create `src/pages/glossario/[slug].astro`: dynamic page for each glossary entry; verify links in help text navigate to the correct entry
 
 ## 7. Result sharing components (#31)
 

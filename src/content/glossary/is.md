@@ -1,6 +1,6 @@
 ---
-title: 'IS — Imposto Seletivo';
-description: 'O IS é o imposto seletivo sobre produtos prejudiciais à saúde e ao meio ambiente.';
+title: 'IS — Imposto Seletivo'
+description: 'O IS é o imposto seletivo sobre produtos prejudiciais à saúde e ao meio ambiente.'
 ---
 
 # IS — Imposto Seletivo
@@ -10,8 +10,10 @@ O **Imposto Seletivo** (IS) incide sobre produtos prejudiciais à saúde e ao me
 
 ## Objetivo
 
-Desestimular o consumo de produtos nocivos, como tabaco, álcool, bebidas açucaradas e armas.
+Desestimular o consumo de produtos nocivos, como tabaco, bebidas alcoólicas e bebidas açucaradas.
 
 ## Alíquota
 
-As alíquotas variam de 0% a 300%, conforme a categoria do produto.
+As alíquotas do Imposto Seletivo ainda não estão no banco oficial.
+
+Fonte: banco de dados da [calculadora oficial da Receita Federal](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular).

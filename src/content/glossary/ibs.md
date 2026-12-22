@@ -1,6 +1,6 @@
 ---
-title: 'IBS — Imposto sobre Bens e Serviços';
-description: 'O IBS é o imposto subnacional (estadual e municipal) criado pela reforma tributária.';
+title: 'IBS — Imposto sobre Bens e Serviços'
+description: 'O IBS é o imposto subnacional (estadual e municipal) criado pela reforma tributária.'
 ---
 
 # IBS — Imposto sobre Bens e Serviços
@@ -10,7 +10,9 @@ tributária. Ele substitui o ICMS (estadual) e o ISS (municipal).
 
 ## Alíquota
 
-A alíquota padrão do IBS é de **1,4315%** no regime novo (valores sujeitos a alteração durante a transição).
+Em 2026, ano de teste, a alíquota de referência do IBS é **0,1%**, toda na parcela estadual (a municipal é zero). As alíquotas dos anos seguintes ainda não estão no banco oficial.
+
+Fonte: banco de dados da [calculadora oficial da Receita Federal](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular).
 
 ## Destinação
 
