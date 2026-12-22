@@ -10,7 +10,7 @@ import { useEffect } from 'preact/hooks';
 import { AVISO_EDUCATIVO, moeda, percentual, type Versoes } from '../../comparativo/texto.ts';
 import { NOMES_OPCOES, type Avaliacao, type OpcaoId } from '../../pme/opcoes.ts';
 import type { OpcaoRanqueada, ResultadoSimulacao } from '../../pme/simular.ts';
-import { AVISOS_PME, explicarDivisao, MOTIVOS_LINHA, resumoTextoPme, textoExclusao } from '../../pme/texto.ts';
+import { AVISOS_PME, destaqueProlabore, explicarDivisao, MOTIVOS_LINHA, resumoTextoPme, textoExclusao } from '../../pme/texto.ts';
 import Compartilhar from '../Compartilhar.tsx';
 
 const DOZE = Big(12);
@@ -86,6 +86,20 @@ function CartaoOpcao({ o, primeira }: { o: OpcaoRanqueada; primeira: boolean }):
   );
 }
 
+/** The highlighted answer: the pró-labore that leaves the owner the most money. */
+function Destaque({ rec }: { rec: NonNullable<ResultadoSimulacao['principal']['recomendacao']> }): JSX.Element {
+  const d = destaqueProlabore(rec);
+  return (
+    <div class="pme__destaque" aria-labelledby="pme-destaque-titulo">
+      <p id="pme-destaque-titulo" class="rotulo">{d.prolabore === null ? 'No MEI não há pró-labore' : 'Seu pró-labore ideal'}</p>
+      {d.prolabore !== null && <p class="pme__destaque-valor"><strong>{moeda(d.prolabore)}</strong> por mês</p>}
+      <p>Assim você fica com <strong>{moeda(d.ficaMes)}</strong> por mês ({moeda(d.ficaAno)} por ano), somando o pró-labore líquido e o lucro distribuído{d.prolabore !== null && <>, no {d.opcao}</>}.</p>
+      {d.atual !== null && <p>Com o seu pró-labore atual ({moeda(d.atual.prolabore)}), você fica com <strong>{moeda(d.atual.perdeMes)} a menos</strong> por mês ({moeda(d.atual.perdeAno)} por ano).</p>}
+      <p class="pme__destaque-porque">{explicarDivisao(rec.melhor.divisao)}</p>
+    </div>
+  );
+}
+
 /** The result. */
 export default function ResultadoPme({ r, suposicoes, versoes }: Props): JSX.Element {
   const link = typeof location === 'undefined' ? 'https://calculanf.com.br/simulador-pme' : location.href;
@@ -104,6 +118,7 @@ export default function ResultadoPme({ r, suposicoes, versoes }: Props): JSX.Ele
       {rec === null
         ? <h2 id="resultado-titulo">Nenhuma opção deste simulador vale para o seu faturamento.</h2>
         : <h2 id="resultado-titulo">{rec.frase}</h2>}
+      {rec !== null && <Destaque rec={rec} />}
       <p class="pme__nota">Valores de {p.ano}, por mês, com o mesmo preço para o cliente em todas as opções. O total soma os impostos da empresa e os do sócio, na divisão entre pró-labore e lucro que custa menos em cada opção.</p>
       {p.ranking.map((o, i) => <CartaoOpcao key={o.opcao} o={o} primeira={i === 0} />)}
       {p.excluidas.length > 0 && (

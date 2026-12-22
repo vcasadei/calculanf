@@ -51,6 +51,10 @@ test.describe('simulador PME', () => {
     for (const [r, v] of RESPOSTAS) await responder(page, r, v);
     await expect(titulo(page)).toContainText('Para você, a opção mais barata é');
     await expect(page.locator('.aviso-educativo')).toBeVisible();
+    await expect(page.locator('.pme__destaque')).toContainText('Seu pró-labore ideal');
+    await expect(page.locator('.pme__destaque-valor')).toHaveText('R$ 5.600,00 por mês');
+    await expect(page.locator('.pme__destaque')).toContainText('Assim você fica com R$ 15.695,14 por mês');
+    await expect(page.locator('.pme__destaque')).toContainText('Com o seu pró-labore atual (R$ 1.621,00)');
     await expect(page.locator('.pme__opcao')).toHaveCount(3);
     await expect(page.locator('.pme__opcao--melhor')).toHaveCount(1);
     await expect(page.getByText('Ver outras divisões').first()).toBeVisible();

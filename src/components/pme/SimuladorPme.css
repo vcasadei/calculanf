@@ -55,6 +55,39 @@
   font-size: var(--size-sm);
 }
 
+.pme__destaque {
+  margin: var(--space-lg) 0;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-lima);
+  color: #2b2118;
+  clip-path: var(--cut-prancheta);
+}
+
+.pme__destaque p {
+  margin: var(--space-xs) 0;
+  color: inherit;
+}
+
+.pme__destaque .rotulo {
+  color: inherit;
+}
+
+.pme__destaque-valor strong {
+  font: 700 clamp(2rem, 8vw, 3rem)/1 var(--font-mono);
+}
+
+.pme__destaque-porque {
+  font-size: var(--size-sm);
+}
+
+@media print {
+  .pme__destaque {
+    clip-path: none;
+    border: 2px solid #2b2118;
+    background: none;
+  }
+}
+
 .pme__opcao {
   margin: var(--space-lg) 0;
   padding: var(--space-md) var(--space-lg);
