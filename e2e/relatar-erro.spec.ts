@@ -20,7 +20,8 @@ async function preparar(page: Page, resposta: { status: number; corpo: unknown }
   return enviados;
 }
 
-const bola = (page: Page) => page.getByRole('button', { name: 'Relatar um erro' });
+const bola = (page: Page) => page.getByRole('button', { name: 'Encontrou um erro?' });
+const desenho = (page: Page) => page.locator('.relato__papel-bola');
 
 /** Opens a page and waits until the report island is hydrated (`client:idle`). */
 async function ir(page: Page, url: string): Promise<void> {
@@ -47,11 +48,12 @@ test.describe('relatar erro', () => {
   test('Phone and desktop: a bottom sheet up to 90% of the screen on phones, above the ball on desktop', async ({ page }) => {
     await preparar(page);
     await ir(page, '/sobre/');
+    await expect(page.locator('.relato__rotulo')).toHaveText('Encontrou um erro?');
     await bola(page).click();
     await page.waitForTimeout(600);
     const tela = page.viewportSize() ?? { width: 0, height: 0 };
     const caixa = await folha(page).boundingBox();
-    const b = await bola(page).boundingBox();
+    const b = await desenho(page).boundingBox();
     expect(caixa).not.toBeNull();
     if (caixa === null || b === null) return;
     if (tela.width <= 640) {

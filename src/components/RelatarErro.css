@@ -7,17 +7,36 @@
   right: var(--space-lg);
   bottom: var(--space-lg);
   z-index: 150;
-  width: 56px;
-  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 0;
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
   filter: var(--sombra-folha);
+}
+
+/* A torn receipt slip next to the ball says what it is for. */
+.relato__rotulo {
+  margin-right: -6px;
+  padding: 6px 14px 6px 10px;
+  font: 600 var(--size-sm)/1.2 var(--font-ui);
+  color: #2b2118;
+  background: #f6efdc;
+  clip-path: polygon(0 8%, 6% 0, 14% 6%, 24% 0, 34% 7%, 46% 1%, 58% 6%, 70% 0, 82% 5%, 92% 0, 100% 4%, 100% 96%, 92% 100%, 80% 94%, 68% 100%, 56% 95%, 44% 100%, 32% 94%, 20% 100%, 9% 95%, 0 100%);
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+
+.relato__papel-bola {
+  display: block;
+  width: 56px;
+  height: 56px;
   transition: transform 0.2s ease;
 }
 
-.relato__bola svg {
+.relato__papel-bola svg {
   display: block;
   width: 100%;
   height: 100%;
@@ -38,9 +57,15 @@
   stroke-linejoin: round;
 }
 
-.relato__bola:hover,
-.relato__bola:focus-visible {
+.relato__bola:hover .relato__papel-bola,
+.relato__bola:focus-visible .relato__papel-bola {
   transform: rotate(-14deg) scale(1.08);
+}
+
+.relato__bola:hover .relato__rotulo,
+.relato__bola:focus-visible .relato__rotulo {
+  text-decoration: underline;
+  text-decoration-color: var(--color-coral);
 }
 
 .relato__bola:focus-visible {
@@ -177,8 +202,16 @@ html.relato-aberto {
   .relato__bola {
     right: var(--space-md);
     bottom: var(--space-md);
+  }
+
+  .relato__papel-bola {
     width: 44px;
     height: 44px;
+  }
+
+  .relato__rotulo {
+    font-size: 13px;
+    padding: 4px 12px 4px 8px;
   }
 
   .relato {
@@ -198,7 +231,7 @@ html.relato-aberto {
     animation: none;
   }
 
-  .relato__bola {
+  .relato__papel-bola {
     transition: none;
   }
 }
