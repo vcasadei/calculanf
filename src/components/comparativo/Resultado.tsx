@@ -1,0 +1,167 @@
+/**
+ * The comparison result (spec `legacy-vs-new-comparison` and site-shell `calculation-transparency`):
+ * disclaimer first, the conclusion sentence with two amounts, the second reading, the customer
+ * credit, the chart and table, assumptions, what is not considered, steps, sources, versions and
+ * the share buttons.
+ */
+import type { JSX } from 'preact';
+import { useState } from 'preact/hooks';
+import type { ResultadoComparacao, Tributacao } from '../../comparativo/comparar.ts';
+import { NAO_CONSIDERADO_LEGADO, type AvisoLegado } from '../../comparativo/legado.ts';
+import { rotuloAliquota } from '../../comparativo/transicao.ts';
+import { AVISO_EDUCATIVO, fraseConclusao, moeda, percentual, resumoTexto, type Versoes } from '../../comparativo/texto.ts';
+import Grafico from './Grafico.tsx';
+
+const AVISOS: Record<AvisoLegado, string> = {
+  'iss-maximo-legal': 'ISS calculado a 5%, o máximo da lei, porque você não sabia a alíquota.',
+  'iss-fora-da-faixa': 'A alíquota de ISS informada está fora da faixa da lei (2% a 5%). Confira.',
+  'iss-digitado': 'A alíquota de ISS é a que você informou.',
+  'icms-digitado': 'A alíquota de ICMS é a que você informou.',
+  'valor-repetido': 'Algum valor legal ainda não foi definido para um ano futuro; repetimos o último valor conhecido até a lei fixar o novo.',
+};
+
+interface Props {
+  r: ResultadoComparacao;
+  suposicoes: readonly string[];
+  versoes: Versoes;
+}
+
+function Passos({ t, ano }: { t: Tributacao; ano: number }): JSX.Element {
+  return (
+    <ul class="passos">
+      {t.legado?.parcelas.map((p) => (
+        <li key={p.tributo}>
+          {p.tributo}: {percentual(p.aliquota, 2)} sobre {moeda(p.base)} = {moeda(p.debito)}
+          {p.credito.signum() > 0 && <> − crédito de {moeda(p.credito)}</>} → <strong>{moeda(p.valor)}</strong>{' '}
+          (<a href={p.fonte.url} rel="noopener" target="_blank">{p.fonte.norma}, {p.fonte.artigo}</a>)
+        </li>
+      ))}
+      {t.das !== null && (
+        <li>
+          DAS: faixa {t.das.aliquota.faixa} do Anexo {t.das.anexo}, alíquota efetiva {percentual(t.das.aliquota.efetiva, 2)} sobre {moeda(t.valorOperacao)} = {moeda(t.das.das)}; parte de impostos sobre o consumo: <strong>{moeda(t.impostosAntigos)}</strong>{' '}
+          (<a href={t.das.fontes[0]?.url} rel="noopener" target="_blank">{t.das.fontes[0]?.norma}</a>)
+        </li>
+      )}
+      {t.novo !== null && (
+        <>
+          <li>CBS ({ano}): {t.novo.memoria.cbs} {t.novoInformativo && <em>Em 2026 é um teste: compensado com PIS/Cofins, não soma ao imposto.</em>}</li>
+          <li>IBS estadual: {t.novo.memoria.ibsUF}</li>
+          <li>IBS municipal: {t.novo.memoria.ibsMun}</li>
+        </>
+      )}
+    </ul>
+  );
+}
+
+function Compartilhar({ texto, link }: { texto: string; link: string }): JSX.Element {
+  const [status, setStatus] = useState('');
+  const copiar = async (o: string, msg: string): Promise<void> => {
+    try {
+      await navigator.clipboard.writeText(o);
+      setStatus(msg);
+    } catch {
+      setStatus('Não foi possível copiar. Selecione o texto e copie manualmente.');
+    }
+  };
+  const salvar = (): void => {
+    const url = URL.createObjectURL(new Blob([texto], { type: 'text/plain;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `calculanf-${new Date().toISOString().slice(0, 10)}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+  return (
+    <div class="compartilhar">
+      <button type="button" class="botao-sec" onClick={() => { window.print(); }}>Imprimir ou PDF</button>
+      <button type="button" class="botao-sec" onClick={() => void copiar(texto, 'Resumo copiado.')}>Copiar resumo</button>
+      <a class="botao-sec" href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener">WhatsApp</a>
+      <a class="botao-sec" href={`mailto:?subject=${encodeURIComponent('Antes e depois da reforma tributária (CalculaNF)')}&body=${encodeURIComponent(texto)}`}>E-mail</a>
+      <button type="button" class="botao-sec" onClick={salvar}>Salvar .txt</button>
+      <button type="button" class="botao-sec" onClick={() => void copiar(link, 'Link copiado: quem abrir vê o mesmo cálculo.')}>Copiar link</button>
+      <p role="status" class="compartilhar__status">{status}</p>
+    </div>
+  );
+}
+
+/** The result. */
+export default function Resultado({ r, suposicoes, versoes }: Props): JSX.Element {
+  const link = typeof location === 'undefined' ? 'https://calculanf.com.br/comparativo' : location.href;
+  const texto = resumoTexto(r, suposicoes, versoes, link);
+  const credito2033 = r.anos[r.anos.length - 1]?.creditoCliente ?? null;
+  const creditoHoje = r.anos[0]?.creditoCliente ?? null;
+  const liquido2033 = r.anos[r.anos.length - 1]?.mesmoLiquido;
+  return (
+    <section class="resultado" aria-labelledby="resultado-titulo">
+      <p class="fita aviso-educativo">{AVISO_EDUCATIVO}</p>
+      <h2 id="resultado-titulo">{fraseConclusao(r)}</h2>
+      <div class="resultado__numeros">
+        <div class="etiqueta"><span class="rotulo">Hoje</span><strong>{moeda(r.hoje.totalImpostos)}</strong><span>por mês</span></div>
+        <div class="etiqueta"><span class="rotulo">Em 2033</span><strong>{moeda(r.ano2033.totalImpostos)}</strong><span>por mês</span></div>
+      </div>
+      <p>
+        Cobrando o mesmo preço de {moeda(r.hoje.preco)}, sobram para a empresa {moeda(r.hoje.empresaFica)} hoje e {moeda(r.ano2033.empresaFica)} em 2033.
+        {liquido2033 !== undefined && <> Para continuar ficando com {moeda(r.hoje.empresaFica)}, o preço em 2033 teria de ser {moeda(liquido2033.preco)}.</>}
+      </p>
+      {credito2033 !== null && creditoHoje !== null && (
+        <p>
+          Seu cliente empresa recupera {moeda(creditoHoje.credito)} de crédito hoje (custo final {moeda(creditoHoje.custoLiquido)}) e {moeda(credito2033.credito)} em 2033 (custo final {moeda(credito2033.custoLiquido)}).
+          {creditoHoje.supoeRevenda && ' O crédito de ICMS supõe que ele compra para revender ou produzir.'}
+        </p>
+      )}
+
+      <h3>Ano a ano, de 2026 a 2033</h3>
+      <Grafico anos={r.anos} />
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <caption>Impostos sobre o consumo por mês, cobrando o mesmo preço</caption>
+          <thead>
+            <tr><th scope="col">Ano</th><th scope="col">Impostos de hoje</th><th scope="col">CBS e IBS</th><th scope="col">Total</th><th scope="col">Sobra para a empresa</th><th scope="col">Alíquota usada</th></tr>
+          </thead>
+          <tbody>
+            {r.anos.map((a) => {
+              const t = a.mesmoPreco;
+              const novo = t.novo === null ? null : t.novo.total;
+              return (
+                <tr key={a.ano}>
+                  <th scope="row">{a.ano}</th>
+                  <td>{moeda(t.impostosAntigos)}</td>
+                  <td>{novo === null ? '—' : t.novoInformativo ? `${moeda(novo)} (teste, não soma)` : moeda(novo)}</td>
+                  <td>{moeda(t.totalImpostos)}</td>
+                  <td>{moeda(t.empresaFica)}</td>
+                  <td>{rotuloAliquota(a.transicao.aliquotas?.cbs ?? null)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      {(suposicoes.length > 0 || r.avisos.length > 0) && (
+        <>
+          <h3>Suposições e avisos</h3>
+          <ul>{[...suposicoes, ...r.avisos.map((a) => AVISOS[a])].map((s) => <li key={s}>{s}</li>)}</ul>
+        </>
+      )}
+      <details class="detalhes">
+        <summary>Como chegamos a esses números (hoje e 2033)</summary>
+        <h4>Hoje (2026)</h4>
+        <Passos t={r.hoje} ano={2026} />
+        <h4>2033</h4>
+        <Passos t={r.ano2033} ano={2033} />
+        <p>Os valores de CBS e IBS vêm do motor de cálculo oficial da Receita Federal, rodando no seu navegador.</p>
+      </details>
+      <details class="detalhes">
+        <summary>O que este cálculo não considera</summary>
+        <ul>
+          {NAO_CONSIDERADO_LEGADO.map((n) => <li key={n}>{n}</li>)}
+          <li>imposto de renda, CSLL e INSS (o simulador PME vai tratar)</li>
+          <li>o Imposto Seletivo</li>
+          <li>diferenças entre os itens de cada nota: a receita do mês é tratada como uma operação só</li>
+        </ul>
+      </details>
+      <p class="resultado__versoes">Dados legais: {versoes.dados}. Banco oficial da Receita: {versoes.banco ?? 'carregando'}. <a href="/como-calculamos">Como calculamos</a></p>
+      <Compartilhar texto={texto} link={link} />
+    </section>
+  );
+}
