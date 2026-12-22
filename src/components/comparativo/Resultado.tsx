@@ -5,7 +5,7 @@
  * the share buttons.
  */
 import type { JSX } from 'preact';
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { ResultadoComparacao, Tributacao } from '../../comparativo/comparar.ts';
 import { NAO_CONSIDERADO_LEGADO, type AvisoLegado } from '../../comparativo/legado.ts';
 import { rotuloAliquota } from '../../comparativo/transicao.ts';
@@ -30,11 +30,11 @@ interface Props {
 function Passos({ t, ano }: { t: Tributacao; ano: number }): JSX.Element {
   return (
     <ul class="passos">
-      {t.legado?.parcelas.map((p) => (
+      {t.legado?.parcelas.filter((p) => p.aliquota.signum() !== 0).map((p) => (
         <li key={p.tributo}>
           {p.tributo}: {percentual(p.aliquota, 2)} sobre {moeda(p.base)} = {moeda(p.debito)}
           {p.credito.signum() > 0 && <> − crédito de {moeda(p.credito)}</>} → <strong>{moeda(p.valor)}</strong>{' '}
-          (<a href={p.fonte.url} rel="noopener" target="_blank">{p.fonte.norma}, {p.fonte.artigo}</a>)
+          (<a href={p.fonte.url} rel="noopener" target="_blank">{p.fonte.norma}{p.fonte.artigo === '—' ? '' : `, ${p.fonte.artigo}`}</a>)
         </li>
       ))}
       {t.das !== null && (
@@ -92,6 +92,12 @@ export default function Resultado({ r, suposicoes, versoes }: Props): JSX.Elemen
   const credito2033 = r.anos[r.anos.length - 1]?.creditoCliente ?? null;
   const creditoHoje = r.anos[0]?.creditoCliente ?? null;
   const liquido2033 = r.anos[r.anos.length - 1]?.mesmoLiquido;
+  // The printout carries the steps and what is not considered, so the closed sections open to print.
+  useEffect(() => {
+    const abrir = (): void => { for (const d of document.querySelectorAll<HTMLDetailsElement>('.resultado details')) d.open = true; };
+    window.addEventListener('beforeprint', abrir);
+    return () => { window.removeEventListener('beforeprint', abrir); };
+  }, []);
   return (
     <section class="resultado" aria-labelledby="resultado-titulo">
       <p class="fita aviso-educativo">{AVISO_EDUCATIVO}</p>
@@ -113,7 +119,7 @@ export default function Resultado({ r, suposicoes, versoes }: Props): JSX.Elemen
 
       <h3>Ano a ano, de 2026 a 2033</h3>
       <Grafico anos={r.anos} />
-      <div class="tabela-rolagem">
+      <div class="tabela-rolagem" tabIndex={0} role="region" aria-label="Tabela ano a ano (role para os lados no celular)">
         <table class="tabela">
           <caption>Impostos sobre o consumo por mês, cobrando o mesmo preço</caption>
           <thead>
