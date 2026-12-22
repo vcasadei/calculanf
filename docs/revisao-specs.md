@@ -144,13 +144,13 @@ HTTPS, redirecionamento de `www` e Cloudflare na frente já funcionam; viram tar
 | --- | --- | --- |
 | P1 | (a) CNPJ entra no link, com caixa para tirar | `add-site-shell/design.md` (decisão 7) |
 | P2 | Rascunho assistido, revisado e aprovado pelo dono | `add-site-shell/design.md`, `add-monetization/proposal.md` |
-| P3 | Em aberto | Pergunta 2 de `add-small-business-simulator/proposal.md` |
-| P4 | Em aberto (ICMS/ISS). PIS/Cofins não é escolha: segue o regime, como a lei manda | `legacy-tax-estimation` |
-| P5 | Carnê-Leão entra; empate de 1% segue em aberto | `small-business-simulator` |
-| P6 | Lucro é perguntado; prejuízo fiscal é opcional (limite legal de 30%) | `add-company-simulator` |
+| P3 | (b) repete o último valor conhecido e avisa | `direct-taxes-calculation` |
+| P4 | ICMS pela alíquota padrão do estado escolhido (lei estadual); ISS digitado, "Não sei" usa 5%. PIS/Cofins segue o regime | `legacy-tax-estimation` |
+| P5 | Carnê-Leão entra; empate abaixo de 1% (rever depois das primeiras simulações); ISS fixo de sociedades profissionais entra no cálculo | `small-business-simulator` |
+| P6 | Lucro é perguntado; "Não sei" mostra a margem de equilíbrio; prejuízo fiscal opcional (limite legal de 30%) | `add-company-simulator` |
 | P7 | Worker publicado pelo CI | `add-security-hardening` |
 | P8 | Umami aprovado se custo zero: o plano Hobby é grátis | `add-usage-analytics/proposal.md` |
-| P9 | Só anúncios por enquanto, no máximo 2 por página; afiliados depois | `add-monetization`, nova `add-partner-offers` |
+| P9 | Só anúncios por enquanto, no máximo 2 por página; AdSense depois de 10 guias; afiliados depois | `add-monetization`, nova `add-partner-offers` |
 | P10 | Simples entra no comparativo | `simples-nacional-calculation` movida para `add-legacy-vs-new-comparison` |
 
 Correções sem decisão de negócio também aplicadas: 1.1–1.3, 1.5–1.11, 1.13, 2.1, 3.1–3.3, 3.5, 4.1, 4.3, 4.5, 4.6, 5.1, 5.2, 6.1, 7.1, 7.2, 8.1, 8.2 e o roadmap. `openspec validate --all` passa.

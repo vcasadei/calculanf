@@ -50,8 +50,10 @@ No **BREAKING** changes.
 2. Loss carry-forward (compensação de prejuízos) is an optional field, limited
    to 30% of the period's profit (Lei 9.065/1995, art. 15) (owner, 22/12/2026).
 
+3. When the visitor does not know the profit, the result shows the profit
+   margin at which both regimes cost the same, instead of suggesting a margin
+   (owner, 22/12/2026).
+
 ## Open questions (answer before design)
 
-1. When the visitor does not know the profit: show the margin at which both
-   regimes cost the same, or suggest a margin?
-2. IRPJ/CSLL tax incentives: in scope, or listed as "not considered"?
+1. IRPJ/CSLL tax incentives: in scope, or listed as "not considered"?

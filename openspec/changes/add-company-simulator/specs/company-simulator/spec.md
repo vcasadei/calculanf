@@ -14,6 +14,11 @@ The simulator SHALL ask for revenue, sales split by customer type (companies or 
 - **WHEN** they choose "Não sei"
 - **THEN** the simulator offers typical splits for their profile, marked as assumptions
 
+#### Scenario: Visitor does not know the profit
+- **AS A** visitor who does not know their company's profit
+- **WHEN** they choose "Não sei" on the profit question
+- **THEN** the result shows the profit margin at which Lucro Presumido and Lucro Real cost the same, and which regime is cheaper above and below it
+
 ### Requirement: Compare Lucro Presumido and Lucro Real
 The simulator SHALL calculate, for a chosen year, the total tax of Lucro Presumido and of Lucro Real — consumption taxes in force that year net of credits (CBS and IBS give the same credits in both regimes; until 2026 PIS and COFINS give credits only in Lucro Real), IRPJ, CSLL and INSS — and rank them, starting the result with the cheaper option and the monthly and yearly difference.
 

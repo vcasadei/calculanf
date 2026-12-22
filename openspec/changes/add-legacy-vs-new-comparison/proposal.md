@@ -61,9 +61,9 @@ No **BREAKING** changes.
    Lucro Presumido, non-cumulative with credits in Lucro Real, inside the DAS in
    the Simples. There is no free default.
 
-## Open questions (answer before design)
+3. ICMS: the visitor picks the state and the estimate uses that state's
+   general internal rate, transcribed from the state law with a link to it and
+   editable. ISS: the visitor types their municipality's rate; "Não sei" uses
+   5%, the maximum set by LC 116/2003, marked as an assumption (owner, 22/12/2026).
 
-1. Source of the average ICMS and ISS rates by state and activity (candidates:
-   each state's general internal ICMS rate as published by the state, and the
-   ISS range of 2% to 5% set by LC 116/2003 with a default of 5%). The values
-   chosen will be listed with their sources for review.
+There are no open questions left for this change.
