@@ -70,8 +70,8 @@ body {
 [data-theme="dark"] .folha::after {
   background:
     radial-gradient(ellipse 80% 30% at 50% 0, rgba(255, 210, 150, 0.07), transparent 70%),
-    repeating-linear-gradient(103deg, transparent 0 11px, rgba(255, 255, 255, 0.035) 11px 12px, transparent 12px 29px),
-    repeating-linear-gradient(17deg, transparent 0 17px, rgba(255, 255, 255, 0.025) 17px 18px, transparent 18px 37px),
+    repeating-linear-gradient(103deg, transparent 0 11px, rgba(255, 255, 255, 0.015) 11px 12px, transparent 12px 29px),
+    repeating-linear-gradient(17deg, transparent 0 17px, rgba(255, 255, 255, 0.01) 17px 18px, transparent 18px 37px),
     radial-gradient(rgba(255, 255, 255, 0.09) 0.6px, transparent 1px) var(--s1, 17px 29px) / 97px 83px,
     radial-gradient(rgba(255, 255, 255, 0.06) 0.7px, transparent 1.2px) var(--s4, 29px 101px) / 173px 151px;
   opacity: 1;
@@ -201,7 +201,7 @@ body {
 
 .fita {
   display: block;
-  padding: var(--space-md) var(--space-lg);
+  padding: var(--space-md) max(var(--space-lg), 6%);
   background: var(--color-pastel-amarelo);
   color: var(--color-ameixa-noite);
   clip-path: var(--cut-fita);
