@@ -61,6 +61,15 @@ export default function RelatarErro(): JSX.Element {
     return () => { d.removeEventListener('close', aoFechar); };
   }, []);
 
+  // Any element with `data-relatar` (such as the button of "Como calculamos") opens the sheet too.
+  useEffect(() => {
+    const aoClicar = (e: MouseEvent): void => {
+      if (e.target instanceof Element && e.target.closest('[data-relatar]') !== null) abrir();
+    };
+    document.addEventListener('click', aoClicar);
+    return () => { document.removeEventListener('click', aoClicar); };
+  }, []);
+
   // Turnstile loads only once the sheet is first opened, so pages without a report stay light.
   useEffect(() => {
     if (!aberto || widget.current !== null) return;

@@ -1,0 +1,97 @@
+---
+/**
+ * /como-calculamos (spec calculation-transparency, "Como calculamos" page; add-site-shell task
+ * 9.7): methodology, data sources, versions and how to report a problem. The legal data versions
+ * come from the build; the official database version is read in the browser from the published data.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import versaoComparativo from '../comparativo/dados/versao.json' with { type: 'json' };
+import versaoPme from '../pme/dados/versao.json' with { type: 'json' };
+
+const REPO = 'https://github.com/vcasadei/calculanf';
+const UPSTREAM = 'https://github.com/ReceitaFederal/calculadora-rtc-regime-regular';
+const title = 'Como calculamos — CalculaNF';
+const description = 'Como a CalculaNF calcula: o motor oficial da Receita rodando no seu navegador, as fontes de cada valor, as versões dos dados e como relatar um erro.';
+---
+
+<BaseLayout title={title} description={description}>
+  <span class="rotulo">Transparência</span>
+  <h1>Como calculamos</h1>
+  <p>Todo número da CalculaNF tem uma fonte, um cálculo que você pode conferir e a lei que o sustenta. Esta página explica de onde vem cada parte.</p>
+
+  <h2>Em resumo</h2>
+  <table class="tabela-simples">
+    <thead><tr><th scope="col">Parte</th><th scope="col">De onde vem</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">CBS, IBS e Imposto Seletivo</th><td>O motor de cálculo oficial da Receita Federal, convertido para rodar no seu navegador, com o banco de dados oficial de alíquotas e classificações</td></tr>
+      <tr><th scope="row">Impostos de hoje (PIS, Cofins, ICMS, ISS, IPI)</th><td>Alíquotas das leis, com o artigo e o link de cada uma</td></tr>
+      <tr><th scope="row">Simples Nacional e MEI</th><td>Tabelas da LC 123/2006 e valores do MEI publicados pelo governo</td></tr>
+      <tr><th scope="row">IRPJ, CSLL, INSS e IR do sócio</th><td>Leis e instruções normativas da Receita, com a fonte de cada valor</td></tr>
+      <tr><th scope="row">Seus valores</th><td>Ficam no seu navegador. Nenhum valor digitado é enviado a servidor algum</td></tr>
+    </tbody>
+  </table>
+
+  <h2>O motor oficial, no seu navegador</h2>
+  <p>A Receita Federal publicou a <a href={UPSTREAM} rel="noopener">calculadora oficial da reforma tributária</a> como código aberto, em Java. A CalculaNF converteu esse motor para rodar dentro do navegador, sem servidor. Na primeira visita, o site baixa o banco oficial (cerca de 2 MB), que fica guardado para as próximas.</p>
+  <ul>
+    <li><strong>Paridade:</strong> a cada versão, centenas de cálculos são feitos nos dois motores, o oficial e o nosso. A versão só vai ao ar se todas as respostas forem iguais, centavo por centavo.</li>
+    <li><strong>Atualização:</strong> todo dia o site confere se a Receita publicou uma versão nova do banco. Se publicou, ele refaz os testes de paridade antes de atualizar.</li>
+    <li><strong>Sem arredondamento escondido:</strong> as contas usam decimais exatos, nunca números de ponto flutuante, que erram centavos.</li>
+  </ul>
+
+  <h2>Versões em uso</h2>
+  <table class="tabela-simples">
+    <tbody>
+      <tr><th scope="row">Banco oficial da Receita</th><td id="versao-banco">carregando…</td></tr>
+      <tr><th scope="row">Dados legais do comparativo</th><td><code>{versaoComparativo.versao}</code></td></tr>
+      <tr><th scope="row">Dados legais do simulador PME</th><td><code>{versaoPme.versao}</code></td></tr>
+    </tbody>
+  </table>
+  <p>Cada resultado mostra as versões usadas no cálculo, no fim da página.</p>
+
+  <h2>Valores que ainda não foram publicados</h2>
+  <p>A reforma vai de 2026 a 2033, e nem todas as alíquotas já foram fixadas. Quando falta um valor:</p>
+  <ul>
+    <li>repetimos o último valor conhecido e avisamos no resultado;</li>
+    <li>para o IBS a partir de 2029, usamos o teto de 26,5% da LC 214/2025 para CBS e IBS somados, menos a CBS;</li>
+    <li>toda alíquota estimada pode ser editada por você nas perguntas.</li>
+  </ul>
+
+  <h2>Cada calculadora</h2>
+  <table class="tabela-simples">
+    <thead><tr><th scope="col">Calculadora</th><th scope="col">O que faz</th><th scope="col">Detalhes</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="/comparativo">Antes e depois</a></th><td>Compara os impostos de hoje com a CBS e o IBS, ano a ano, cobrando o mesmo preço do cliente</td><td><a href={`${REPO}/blob/main/docs/comparativo.md`} rel="noopener">fórmulas</a></td></tr>
+      <tr><th scope="row"><a href="/simulador-pme">Simulador PME</a></th><td>Compara MEI, Simples e Lucro Presumido somando os impostos da empresa e os do sócio, e procura o pró-labore que deixa mais dinheiro com você</td><td><a href={`${REPO}/blob/main/docs/simulador-pme.md`} rel="noopener">fórmulas e exemplo</a></td></tr>
+    </tbody>
+  </table>
+  <p>Em cada resultado, "Como chegamos a esse número" mostra os passos, a alíquota, a base e o link para a lei de cada parte.</p>
+
+  <h2>O que não fazemos</h2>
+  <ul>
+    <li>Não emitimos nota fiscal nem guia de pagamento.</li>
+    <li>Não substituímos o contador: o resultado é <strong>conteúdo educativo</strong> e não considera tudo o que pesa na sua escolha (cada resultado diz o que ficou de fora).</li>
+    <li>Não guardamos nem vemos os valores que você digita.</li>
+  </ul>
+
+  <h2>Encontrou um erro?</h2>
+  <p>Se um número parece errado, uma lei está desatualizada ou um texto ficou confuso, conte para nós. O relato vira uma issue pública, onde você acompanha a correção.</p>
+  <p><button type="button" class="botao" data-relatar>Relatar um erro</button></p>
+  <p>Você também pode ver os <a href={`${REPO}/issues?q=label%3A%22relato+do+site%22`} rel="noopener">relatos já enviados</a>, conferir todo o <a href={REPO} rel="noopener">código do site</a> ou escrever pela página <a href="/contato">Contato</a>.</p>
+</BaseLayout>
+
+<script>
+  const alvo = document.getElementById('versao-banco');
+  async function mostrarVersao(): Promise<void> {
+    if (alvo === null) return;
+    try {
+      const atual = (await (await fetch('/dados/atual.json')).json()) as { info: string };
+      const info = (await (await fetch(atual.info)).json()) as { versaoBaseDado?: string; upstreamCommit?: string; buildDate?: string };
+      const partes = [info.versaoBaseDado, info.upstreamCommit === undefined ? undefined : `commit ${info.upstreamCommit.slice(0, 7)} da Receita`, info.buildDate === undefined ? undefined : `gerado em ${info.buildDate.slice(0, 10).split('-').reverse().join('/')}`];
+      alvo.textContent = partes.filter((p) => p !== undefined).join(', ') || 'não informado';
+    } catch {
+      alvo.textContent = 'não foi possível carregar agora';
+    }
+  }
+  void mostrarVersao();
+</script>
