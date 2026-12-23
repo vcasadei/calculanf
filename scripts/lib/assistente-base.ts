@@ -11,7 +11,7 @@ export interface ArquivoBase {
 }
 
 function celula(t: string): string {
-  return t.replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+  return t.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 }
 
 /**

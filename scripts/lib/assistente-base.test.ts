@@ -15,6 +15,11 @@ describe('tabelaRevisao', () => {
     expect(t).toContain('(publicada em 2026-01), consultada em 2026-12-23');
     expect(t).toContain('| `a` | O que é \\| isso? | Resposta. | Trecho da fonte. | 2 |');
   });
+  it('escapes backslashes before pipes', () => {
+    const e = r('a');
+    e.resposta = 'a \\| b';
+    expect(tabelaRevisao([e])).toContain('| a \\\\\\| b |');
+  });
   it('omits the publication date when the source has none', () => {
     const e = r('a');
     delete e.fonte.data;
