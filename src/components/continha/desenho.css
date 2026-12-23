@@ -1,0 +1,84 @@
+/* Continha's drawing and its 18 animations (assistant-mascot design, decision 2). Generated from
+   the design canvas; every inner class starts with ct- so nothing leaks into the site. */
+.ct-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ct-tela, .ct-papel, .ct-selo, .ct-voa, .ct-estrelas, .ct-gota { display: none; }
+.continha--a1 .ct-tela--feliz,
+.continha--a2 .ct-tela--feliz,
+.continha--a3 .ct-tela--arco,
+.continha--b1 .ct-tela--conta,
+.continha--b2 .ct-tela--foco,
+.continha--b3 .ct-tela--contador,
+.continha--c1 .ct-tela--foco,
+.continha--c2 .ct-tela--foco-sorri,
+.continha--c3 .ct-tela--arco,
+.continha--d1 .ct-tela--pontos,
+.continha--d2 .ct-tela--ampulheta,
+.continha--d3 .ct-tela--barra,
+.continha--e1 .ct-tela--arco,
+.continha--e2 .ct-tela--arco,
+.continha--e3 .ct-tela--visto,
+.continha--f1 .ct-tela--erro,
+.continha--f2 .ct-tela--foco,
+.continha--f3 .ct-tela--interroga { display: inline; }
+.continha--a1 .ct-papel, .continha--a2 .ct-papel, .continha--c1 .ct-papel, .continha--c2 .ct-papel, .continha--e1 .ct-papel { display: inline; }
+.continha--e1 .ct-selo, .continha--c3 .ct-voa, .continha--e3 .ct-estrelas, .continha--f3 .ct-gota { display: inline; }
+.ct-k, .ct-olhos, .ct-selo, .ct-ampulheta, .ct-tudo, .ct-voa, .ct-s1, .ct-s2, .ct-s3, .ct-interroga { transform-box: fill-box; transform-origin: center; }
+@keyframes ct-aperta { 0%, 12%, 100% { transform: none; filter: none; } 5% { transform: translateY(2px) scale(.94); filter: brightness(.8); } }
+@keyframes ct-pisca { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.15); } }
+@keyframes ct-ponto { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+@keyframes ct-bob { 50% { transform: translateY(-3px); } }
+@keyframes ct-olha { 0%, 15% { transform: translateX(-7px); } 45%, 60% { transform: translateX(7px); } 90%, 100% { transform: translateX(-7px); } }
+@keyframes ct-gira { to { transform: rotate(360deg); } }
+@keyframes ct-t1 { 0% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@keyframes ct-t2 { 0%, 33% { opacity: 0; } 34% { opacity: 1; } 66%, 100% { opacity: 0; } }
+@keyframes ct-t3 { 0%, 66% { opacity: 0; } 67%, 100% { opacity: 1; } }
+@keyframes ct-n1 { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes ct-n2 { 0%, 25% { opacity: 0; } 26% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes ct-n3 { 0%, 50% { opacity: 0; } 51% { opacity: 1; } 75%, 100% { opacity: 0; } }
+@keyframes ct-n4 { 0%, 75% { opacity: 0; } 76%, 100% { opacity: 1; } }
+@keyframes ct-sai { 0% { transform: translateY(72px); } 65%, 100% { transform: translateY(0); } }
+@keyframes ct-vibra { to { transform: translateX(1px); } }
+@keyframes ct-voa { 0%, 30% { transform: translate(0, 40px) rotate(0); opacity: 0; } 40% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(60px, -70px) rotate(25deg); opacity: 0; } }
+@keyframes ct-vira { 0%, 60% { transform: rotate(0); } 100% { transform: rotate(180deg); } }
+@keyframes ct-barra { 0% { opacity: .12; } 10%, 85% { opacity: 1; } 86%, 100% { opacity: .12; } }
+@keyframes ct-selo { 0%, 60% { transform: scale(1.8); opacity: 0; } 75%, 100% { transform: scale(1); opacity: 1; } }
+@keyframes ct-pula { 0%, 100% { transform: none; } 30% { transform: translateY(-18px); } 50% { transform: translateY(0) scale(1.06, .92); } 62% { transform: scale(1); } }
+@keyframes ct-traca { 0% { stroke-dashoffset: 44; } 40%, 100% { stroke-dashoffset: 0; } }
+@keyframes ct-brilha { 0%, 100% { transform: scale(.3); opacity: 0; } 50% { transform: scale(1); opacity: 1; } }
+@keyframes ct-erro { 50% { opacity: 0; } }
+@keyframes ct-nao { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-5deg); } 40% { transform: rotate(5deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(0); } }
+@keyframes ct-pulsa { 50% { transform: scale(1.25); } }
+@keyframes ct-gota { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(40px); opacity: 0; } }
+.continha--a1 .ct-tudo { animation: ct-bob 3s ease-in-out infinite; }
+.continha--a1 .ct-olhos { animation: ct-pisca 4s infinite; }
+.continha--a2 .ct-olhos { animation: ct-olha 4s ease-in-out infinite; }
+.continha--a3 .ct-carretel { transform-box: view-box; transform-origin: 54px 33px; animation: ct-gira 1.2s linear infinite; }
+.continha--b1 .ct-k9, .continha--b1 .ct-k10, .continha--b1 .ct-k15, .continha--b1 .ct-k7, .continha--b1 .ct-k16 { animation: ct-aperta 3s infinite; }
+.continha--b1 .ct-k10 { animation-delay: .4s; } .continha--b1 .ct-k15 { animation-delay: 1s; } .continha--b1 .ct-k7 { animation-delay: 1.6s; } .continha--b1 .ct-k16 { animation-delay: 2.2s; }
+.continha--b1 .ct-t1 { animation: ct-t1 3s steps(1) infinite; } .continha--b1 .ct-t2 { animation: ct-t2 3s steps(1) infinite; } .continha--b1 .ct-t3 { animation: ct-t3 3s steps(1) infinite; }
+.continha--b2 .ct-k { animation: ct-aperta 1.6s infinite; } .continha--b2 .ct-l1 { animation-delay: .15s; } .continha--b2 .ct-l2 { animation-delay: .3s; } .continha--b2 .ct-l3 { animation-delay: .45s; }
+.continha--b3 .ct-k { animation: ct-aperta .5s infinite; } .continha--b3 .ct-c1 { animation-delay: .1s; } .continha--b3 .ct-c2 { animation-delay: .25s; } .continha--b3 .ct-c3 { animation-delay: .35s; }
+.continha--b3 .ct-n1 { animation: ct-n1 2.4s steps(1) infinite; } .continha--b3 .ct-n2 { animation: ct-n2 2.4s steps(1) infinite; } .continha--b3 .ct-n3 { animation: ct-n3 2.4s steps(1) infinite; } .continha--b3 .ct-n4 { animation: ct-n4 2.4s steps(1) infinite; }
+.continha--c1 .ct-papel, .continha--e1 .ct-papel { animation: ct-sai 3.2s ease-out infinite; }
+.continha--c1 .ct-impressora { animation: ct-vibra .12s steps(2) infinite; }
+.continha--c2 .ct-papel { animation: ct-sai 3.2s steps(6) infinite; } .continha--c2 .ct-led { animation: ct-ponto .4s infinite; }
+.continha--c3 .ct-voa { animation: ct-voa 3s ease-in infinite; }
+.continha--d1 .ct-p1, .continha--d1 .ct-p2, .continha--d1 .ct-p3 { animation: ct-ponto 1.5s infinite; } .continha--d1 .ct-p2 { animation-delay: .25s; } .continha--d1 .ct-p3 { animation-delay: .5s; }
+.continha--d2 .ct-ampulheta { animation: ct-vira 1.8s ease-in-out infinite; }
+.continha--d3 .ct-b { animation: ct-barra 2.4s steps(1) infinite; } .continha--d3 .ct-b1 { animation-delay: .3s; } .continha--d3 .ct-b2 { animation-delay: .6s; } .continha--d3 .ct-b3 { animation-delay: .9s; } .continha--d3 .ct-b4 { animation-delay: 1.2s; } .continha--d3 .ct-b5 { animation-delay: 1.5s; }
+.continha--e1 .ct-k16 { animation: ct-aperta 3.2s infinite; }
+.continha--e1 .ct-selo { animation: ct-selo 3.2s ease-in infinite; }
+.continha--e2 .ct-tudo { transform-origin: 50% 100%; animation: ct-pula 1.6s ease-in-out infinite; }
+.continha--e3 .ct-visto { animation: ct-traca 2s ease-out infinite; }
+.continha--e3 .ct-s1, .continha--e3 .ct-s2, .continha--e3 .ct-s3 { animation: ct-brilha 1.4s ease-in-out infinite; } .continha--e3 .ct-s2 { animation-delay: .35s; } .continha--e3 .ct-s3 { animation-delay: .7s; }
+.continha--f1 .ct-erro { animation: ct-erro 1s steps(1) infinite; }
+.continha--f2 .ct-tudo { transform-origin: 50% 100%; animation: ct-nao 1.4s ease-in-out infinite; }
+.continha--f3 .ct-interroga { animation: ct-pulsa 1.2s ease-in-out infinite; }
+.continha--f3 .ct-gota { animation: ct-gota 2.4s ease-in infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ct-svg, .ct-svg * { animation: none !important; }
+  .ct-t1, .ct-t2, .ct-n1, .ct-n2, .ct-n3 { opacity: 0; }
+}
+/* At rest: the pose of the current animation, without movement. */
+.continha--quieta .ct-svg * { animation: none !important; }
+.continha--quieta .ct-t1, .continha--quieta .ct-t2, .continha--quieta .ct-n1, .continha--quieta .ct-n2, .continha--quieta .ct-n3 { opacity: 0; }
