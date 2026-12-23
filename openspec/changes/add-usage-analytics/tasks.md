@@ -12,5 +12,5 @@
 
 ## 3. Reports
 
-- [ ] 3.1 `scripts/check-umami.ts` (monthly projection, sampling) and `scripts/relatorio-mensal.ts` (groups below 20 merged) with tests
+- [ ] 3.1 `scripts/check-umami.ts` (monthly projection, sampling, from the Umami CSV export) and `scripts/relatorio-mensal.ts` (groups below 20 merged) with tests
 - [ ] 3.2 Privacy and cookies pages, `docs/medicao.md`, `docs/proximos-passos.md` (privacy, cookies and `docs/medicao.md` done; `docs/proximos-passos.md` is updated in the morning review)
