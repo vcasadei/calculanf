@@ -29,9 +29,6 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Install Lighthouse CI
-        run: npm install -g @lhci/cli
-
       - name: Start static server
         run: npx serve dist -p 4321 &
         shell: bash
@@ -41,6 +38,6 @@ jobs:
         shell: bash
 
       - name: Run Lighthouse
-        run: lhci autorun
+        run: npx lhci autorun
         env:
           LHCI_GITHUB_APP_TOKEN: ${{ secrets.LIGHTHOUSE_GITHUB_APP_TOKEN }}
