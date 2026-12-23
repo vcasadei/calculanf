@@ -1,0 +1,8 @@
+# Local hook: gitleaks looks for secrets in the staged changes before each commit (security
+# design, decision 8). Install once with `uvx pre-commit install`; CI runs gitleaks over the
+# whole history anyway (`.github/workflows/gitleaks.yml`).
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks

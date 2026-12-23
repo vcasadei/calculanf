@@ -29,7 +29,7 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Dependabot | #105 a #109 aceitos; #110 (TypeScript 7) fechado, quebra o build |
 | Faxina | Issues de grupos já concluídos fechadas. Os grupos 7 e 8 de `add-site-shell` apontam para onde foram feitos (`add-legacy-vs-new-comparison` 11 e 9) |
 | Calculadora de itens (`add-invoice-item-calculator`) | Grupos 1 a 4 nos PRs #132, #133, #134 e #136: listas oficiais em paridade, estado, erros por item, leitura da memória, arquivos, link e a tela. Falta a conferência visual do dono (4.5) |
-| Segurança | Cabeçalhos conferidos no site e toda semana (`headers.yml`), proteção da `main` verificada, `docs/seguranca.md` (PR #135) |
+| Segurança | Cabeçalhos conferidos no site e toda semana (`headers.yml`, passou pelo GitHub depois que o dono desligou o Bot Fight Mode), proteção da `main` verificada, gitleaks antes de cada commit (`uvx pre-commit install`), `docs/seguranca.md` (PRs #135 e #137). Grupo `add-security-hardening` completo |
 
 ### O que falta para o dono
 
@@ -38,9 +38,8 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Conferir a Continha no celular e no computador | Animações, dica de 6 s, painel e "O que eu preenchi nesta página?" |
 | Enviar um relato real | Pelo site publicado, para ver a issue chegar (`add-error-report` 3.3) |
 | Conferências visuais | Comparativo, PME e empresa no celular e no computador, nos dois temas; Safari e Firefox |
-| Pendências anteriores | `.pre-commit-config.yaml` do gitleaks (segurança 3.3): precisa aprovar o `pre-commit` como dependência. Relatório da medição (3.1): o dono aprovou ler o CSV exportado do Umami (a API é paga); falta uma exportação real para escrever a leitura das colunas. Cabeçalhos (1.2, 1.3) e proteção da `main` (3.4) concluídos em 23/12, ver `docs/seguranca.md` |
+| Medição (relatório mensal, 3.1) | Em espera por decisão do dono (23/12): sem relatório do Umami por enquanto. Quando quiser, o dono exporta o CSV e pede a análise |
 | Conferir a calculadora de itens | `/calculadora-itens` no celular e no computador, nos dois temas (`add-invoice-item-calculator` 4.5) |
-| Conferência dos cabeçalhos no CI | O Bot Fight Mode do Cloudflare responde 403 (página de desafio) aos servidores do GitHub, e o plano grátis não permite exceção. Opções: desligar o Bot Fight Mode (os formulários continuam protegidos pelo Turnstile, pelo limite de 5 envios em 10 s e pelos limites por hora do Worker) ou manter a conferência só manual (`node scripts/check-headers.ts`) |
 
 ## O que mudou em 22/12/2026 (segunda rodada)
 

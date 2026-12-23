@@ -4,7 +4,7 @@
 
 - [x] 1.1 Turn on `security.csp` in `astro.config.mjs` with the sources of design decision 2; e2e fails on any `securitypolicyviolation`; verify every e2e test passes
 - [x] 1.2 Cloudflare Response Header Transform Rule (or the fallback Worker) with the headers of design decision 3; verify with `curl -I` (verified 23/12/2026: all six headers on the live site, `curl -I` and `scripts/check-headers.ts`)
-- [ ] 1.3 `scripts/check-headers.ts` with tests, run after publishing and weekly (script and workflow `headers.yml` done; from GitHub runners Cloudflare's Bot Fight Mode answers 403 with its challenge page, so the check cannot see the site: waiting for the owner's decision, see `docs/proximos-passos.md`)
+- [x] 1.3 `scripts/check-headers.ts` with tests, run after publishing and weekly (verified 23/12/2026: `headers.yml` run from GitHub passes on both pages, after the owner turned Bot Fight Mode off)
 
 ## 2. Edge filtering
 
@@ -14,7 +14,7 @@
 
 - [x] 3.1 Dependabot (npm and Actions) and `npm audit --audit-level=critical --omit=dev` in CI (level changed by the owner, design decision 7)
 - [x] 3.2 CodeQL workflow (PR #91)
-- [ ] 3.3 gitleaks in CI over the full history and `.pre-commit-config.yaml` (CI part done in PR #91; the pre-commit config is missing)
+- [x] 3.3 gitleaks in CI over the full history and `.pre-commit-config.yaml` (CI in PR #91; local hook verified 23/12/2026: a staged fake key fails, a clean change passes)
 - [x] 3.4 Branch protection on `main` with the required checks; verify a direct push is rejected (verified 23/12/2026: ruleset "main" with check, parity, e2e, worker, scan, analyze, references; a direct push got GH013)
 
 ## 4. Data and disclosure
