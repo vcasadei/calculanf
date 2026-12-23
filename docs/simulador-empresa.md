@@ -1,6 +1,24 @@
 # Simulador de empresas
 
-Página `/simulador-empresa`. Compara o Lucro Presumido e o Lucro Real num ano escolhido, com a visão de 2026 a 2033. Os valores são anuais.
+Página [`/simulador-empresa`](https://calculanf.com.br/simulador-empresa/). Compara o Lucro
+Presumido e o Lucro Real num ano escolhido, com a visão de 2026 a 2033. Os valores são anuais.
+Os dados legais e as fontes estão em [dados-empresa.md](dados-empresa.md).
+
+![Lucro Presumido e Lucro Real lado a lado, com o mais barato marcado](imagens/simulador-empresa.jpg)
+
+## Como usar
+
+| Passo | O que a pessoa faz |
+| --- | --- |
+| 1 | Responde o que vende, a receita do ano, o estado e o regime atual |
+| 2 | Informa o lucro do ano, ou "Não sei" para ver a margem de equilíbrio |
+| 3 | Informa pró-labore, folha e compras, e divide as compras por tipo de fornecedor, se souber |
+| 4 | Lê qual regime custa menos, de onde vem a diferença e o ano a ano. Pode copiar, imprimir ou compartilhar o link |
+
+Os dois regimes pagam a mesma CBS e o mesmo IBS, com o mesmo crédito das compras, e o mesmo INSS.
+A diferença vem só do IRPJ e da CSLL. A tela marca "igual nos dois" nessas linhas.
+
+## Peças
 
 | Parte | Arquivo | O que faz |
 | --- | --- | --- |
@@ -12,6 +30,13 @@ Página `/simulador-empresa`. Compara o Lucro Presumido e o Lucro Real num ano e
 | Textos | `src/empresa/texto.ts` | Frase do resultado, de onde vem a diferença, o que não consideramos, resumo para compartilhar |
 | Tela | `src/components/empresa/` | Ilha com o motor num Web Worker, como no PME |
 
+## Margem de equilíbrio
+
+Quando a pessoa não sabe o lucro, o simulador procura a margem (lucro ÷ receita) em que os dois
+regimes custam o mesmo, em passos de 0,01%. Abaixo dela, o Lucro Real fica mais barato; acima, o
+Lucro Presumido. Um teste confere isso em cinco empresas e anos: 0,02% abaixo da margem o Real
+custa menos, e 0,02% acima o Presumido custa menos.
+
 ## Suposições
 
 | Quando | O que o simulador faz |
@@ -20,7 +45,10 @@ Página `/simulador-empresa`. Compara o Lucro Presumido e o Lucro Real num ano e
 | Não sabe o lucro | Mostra a margem de equilíbrio |
 | Não informa o anexo do fornecedor do Simples | Anexo I para mercadorias e III para serviços, na primeira faixa |
 | ISS "Não sei" | 5%, o máximo da lei |
+| Receita acima de R$ 78 milhões | O Lucro Presumido não aparece: só o Real é permitido |
 
-## Pontos pendentes de decisão
+## Decisões
 
-Estão em `openspec/changes/add-company-simulator/design.md`, seção "Open Questions" (Q1 a Q8).
+As perguntas abertas do design (Q1 a Q8) estão em
+`openspec/changes/add-company-simulator/design.md`, com as recomendações adotadas. O dono revisou
+o simulador e o levantamento dos dados em 23/12/2026.

@@ -2,6 +2,12 @@
 
 O código está em `src/pme/`, e a tela em `src/components/pme/`. Os dados legais ficam em `src/pme/dados/`. O levantamento com as fontes e as decisões do dono (D1 a D10, P1 a P3) está em [`dados-pme.md`](dados-pme.md).
 
+Página [`/simulador-pme`](https://calculanf.com.br/simulador-pme/). Compara o MEI, o Simples Nacional (com a CBS e o IBS dentro ou fora do DAS) e o Lucro Presumido, somando os impostos da empresa e os do sócio, e indica o pró-labore que deixa mais dinheiro com a pessoa.
+
+| Computador, tema claro | Celular, tema escuro |
+| --- | --- |
+| ![Pró-labore ideal e opção mais barata](imagens/simulador-pme.jpg) | <img src="imagens/celular-pme-escuro.jpg" alt="O mesmo resultado no celular" width="300"> |
+
 ## Peças
 
 | Arquivo | O que faz |

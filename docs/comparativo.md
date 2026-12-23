@@ -2,6 +2,16 @@
 
 O código está em `src/comparativo/`. Os dados legais ficam em `src/comparativo/dados/`, e o levantamento com as fontes em [`dados-comparativo.md`](dados-comparativo.md).
 
+Página [`/comparativo`](https://calculanf.com.br/comparativo/). A pessoa responde algumas perguntas (no formulário ou uma por vez) e vê quanto paga de impostos sobre o consumo hoje e em 2033, ano a ano.
+
+| Perguntas | Resultado |
+| --- | --- |
+| ![Perguntas do comparativo](imagens/comparativo-perguntas.jpg) | ![Conclusão, valores de hoje e de 2033 e gráfico ano a ano](imagens/comparativo-resultado.jpg) |
+
+No Simples Nacional, o passo a passo mostra o anexo da tabela oficial e o fator R:
+
+![Passo a passo do Simples com o anexo e o fator R](imagens/comparativo-simples.jpg)
+
 ## Peças
 
 | Arquivo | O que faz |

@@ -20,7 +20,7 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Item | Estado |
 | --- | --- |
 | Simuladores em produção recusavam o banco ("dados corrompidos") | Corrigido no PR #113: o `version.json` da release tinha sido trocado pelo de outro build. O deploy agora publica o hash do banco que serve e avisa quando a release discorda. O arquivo da release continua com o hash errado: o dono pode substituí-lo (`gh release upload ... version.json --clobber`) quando quiser |
-| A CSP bloqueava o script do tema | Corrigido no PR #113: o pós-build acrescenta o hash de cada script inline. O único script ainda bloqueado é injetado pelo próprio Cloudflare (detecção de bots) e não afeta o site |
+| A CSP bloqueava o script do tema | Corrigido no PR #113: o pós-build acrescenta o hash de cada script inline. O único script ainda bloqueado vem do Rocket Loader do Cloudflare, que reescreve os scripts da página (conferido em 23/12/2026); não afeta o site |
 | Continha (`add-assistant-mascot`) | No ar (PR #112). Grupos #114 a #119 concluídos |
 | "Encontrou um problema?" | Saiu da bola flutuante e foi para o menu (barra no computador, Sumário no celular). Ajuste de largura da barra no PR #120 |
 | Continha sumia ao abrir no celular | Corrigido no PR #121: ela aparece no topo do painel. Saiu também um "Encontrou um problema?" extra na barra do celular |
@@ -42,8 +42,19 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 
 | Item | Situação |
 | --- | --- |
-| Simulador de empresas 1.1 | Revisão do levantamento: limite do Lucro Presumido, trava de 30% do prejuízo, adicional do IRPJ, aumento das presunções (LC 224/2025 e LC 239/2026) |
 | Medição 3.1 | Em espera por decisão do dono |
+| Rocket Loader do Cloudflare | Ligado no painel. Ele reescreve todos os scripts e provoca uma violação de CSP em cada página. Nada quebra hoje, mas o dono pode desligar em Speed > Optimization > Content Optimization > Rocket Loader |
+
+## Conferência no site no ar (23/12/2026)
+
+| O que | Resultado |
+| --- | --- |
+| 20 páginas, computador e celular, temas claro e escuro | 80/80: resposta 200, sem erro no console, sem violação de CSP além da do Rocket Loader, axe sem violações, sem rolagem lateral |
+| Calculadoras (testes e2e só de leitura apontados para o site) | 142/142. O teste de tempo de recálculo passou sozinho; em paralelo, com seis navegadores na mesma máquina, levou 5,2 s |
+| Formulários de contato | Turnstile carrega nos três; envio, confirmação e erro do servidor conferidos com um `/api/forms` falso |
+| `/api/forms` real | GET dá 405, corpo inválido dá 400, token falso dá 403 (nada é enviado antes do Turnstile) |
+| Relato de erro | Suíte `relatar-erro` passou no site no ar, com envio falso |
+| Achado | Crédito das compras no simulador de empresas aparecia como "− -R$". Corrigido |
 
 ## O que mudou em 22/12/2026 (segunda rodada)
 
