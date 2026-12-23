@@ -1,8 +1,8 @@
 /**
- * "Relatar um erro" on every page (change add-error-report, spec `error-report`): a crumpled
- * paper ball in the bottom-right corner that uncrumples into a sheet with the report form. The
- * report becomes a public GitHub issue through the forms Worker. No name or e-mail is asked, the
- * page goes without its fragment unless the visitor ticks the box, and personal data is removed.
+ * "Relatar um erro" on every page (change add-error-report, spec `error-report`): a dialog
+ * reached through the menu. The report becomes a public GitHub issue through the forms Worker.
+ * No name or e-mail is asked, the page goes without its fragment unless the visitor ticks the
+ * box, and personal data is removed.
  */
 import type { JSX } from 'preact';
 import { registrar } from '../lib/medicao.ts';
@@ -15,23 +15,12 @@ type Estado = { tipo: 'parado' } | { tipo: 'enviando' } | { tipo: 'ok'; numero: 
 
 const VERSAO: string = import.meta.env.PUBLIC_VERSAO ?? 'dev';
 
-/** The paper ball: an irregular outline with fold lines. */
-function Bola(): JSX.Element {
-  return (
-    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <path class="relato__papel" d="M31 3 L44 7 L55 15 L61 28 L58 42 L50 54 L37 61 L22 59 L10 51 L4 38 L6 23 L14 11 Z" />
-      <path class="relato__dobra" d="M14 11 L27 24 L44 7 M27 24 L22 40 L4 38 M27 24 L46 31 L61 28 M46 31 L50 54 M22 40 L37 61 M46 31 L36 44 L22 40 M36 44 L37 61" />
-    </svg>
-  );
-}
-
 /**
- * The report button and its sheet.
- * @returns The fixed ball and the dialog.
+ * The report dialog.
+ * @returns The dialog.
  */
 export default function RelatarErro(): JSX.Element {
   const dialogo = useRef<HTMLDialogElement>(null);
-  const bola = useRef<HTMLButtonElement>(null);
   const caixa = useRef<HTMLDivElement>(null);
   const widget = useRef<string | null>(null);
   const [aberto, setAberto] = useState(false);
@@ -41,14 +30,25 @@ export default function RelatarErro(): JSX.Element {
   const [temRespostas, setTemRespostas] = useState(false);
   const [token, setToken] = useState('');
   const [estado, setEstado] = useState<Estado>({ tipo: 'parado' });
+  const ultimoAtivador = useRef<HTMLElement | null>(null);
 
   const abrir = (): void => {
+    ultimoAtivador.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (document.getElementById('fechar-menu') !== null && document.getElementById('sumario')?.hasAttribute('hidden') === false) {
+      document.getElementById('fechar-menu')?.click();
+    }
     setTemRespostas(location.hash.length > 1);
     setAberto(true);
     dialogo.current?.showModal();
     document.documentElement.classList.add('relato-aberto');
   };
-  const fechar = (): void => { dialogo.current?.close(); };
+  const fechar = (): void => {
+    dialogo.current?.close();
+    // From the phone menu (closed by now), the focus goes back to the menu button.
+    const ativador = ultimoAtivador.current;
+    const destino = ativador?.closest('#sumario') === null ? ativador : document.getElementById('abrir-menu');
+    destino?.focus();
+  };
 
   useEffect(() => {
     const d = dialogo.current;
@@ -56,7 +56,9 @@ export default function RelatarErro(): JSX.Element {
     const aoFechar = (): void => {
       document.documentElement.classList.remove('relato-aberto');
       setAberto(false);
-      bola.current?.focus();
+      if (ultimoAtivador.current !== null) {
+        ultimoAtivador.current.focus();
+      }
     };
     d.addEventListener('close', aoFechar);
     return () => { d.removeEventListener('close', aoFechar); };
@@ -123,10 +125,6 @@ export default function RelatarErro(): JSX.Element {
 
   return (
     <>
-      <button ref={bola} type="button" class="relato__bola" aria-haspopup="dialog" onClick={abrir}>
-        <span class="relato__rotulo">Encontrou um erro?</span>
-        <span class="relato__papel-bola"><Bola /></span>
-      </button>
       <dialog ref={dialogo} class="relato" aria-labelledby="relato-titulo" onClick={(e) => { if (e.target === dialogo.current) fechar(); }}>
         <div class="relato__folha">
           <div class="relato__topo">

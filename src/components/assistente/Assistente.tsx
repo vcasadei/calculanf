@@ -1,11 +1,17 @@
 /**
- * The tax assistant (change add-tax-assistant, phase 1): a conversation that picks the right tool
- * and answers questions only from the reviewed base. Everything stays in component state: nothing
- * is sent or stored (spec "Nothing leaves the browser").
+ * The tax assistant (change add-tax-assistant, phase 1; Continha in add-assistant-mascot): a
+ * conversation that picks the right tool and answers questions only from the reviewed base, always
+ * with its source and, for outside sources, the exact excerpt. On a calculator page it quotes the
+ * values filled in there. Everything stays in component state: nothing is sent or stored (spec
+ * "Nothing leaves the browser").
  */
 import type { JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { buscar, VERSAO_BASE, type Fonte } from '../../assistente/busca.ts';
+import { BASE, buscar, VERSAO_BASE, type Fonte } from '../../assistente/busca.ts';
+import type { EstadoContinha } from '../../assistente/continha.ts';
+import { PERGUNTA_RESUMO, sugestoesDaPagina, valoresCitados } from '../../assistente/sugestoes.ts';
+import { assinarContexto, type ContextoPagina, type ValorDaPagina } from '../../lib/contexto-pagina.ts';
+import { registrar } from '../../lib/medicao.ts';
 import { proximoPasso, validarReceita, type RespostasTriagem } from '../../assistente/triagem.ts';
 import { NAO_SEI } from '../../lib/simulador.ts';
 import './Assistente.css';
@@ -13,28 +19,78 @@ import './Assistente.css';
 /** One line of the conversation. */
 type Fala =
   | { de: 'visitante'; texto: string }
-  | { de: 'assistente'; texto: string; fonte?: Fonte; link?: { url: string; botao: string }; naoSei?: boolean };
+  | {
+    de: 'assistente'; texto: string; fonte?: Fonte; link?: { url: string; botao: string }; naoSei?: boolean;
+    /** The source's own words, shown in quotes when the answer summarizes them. */
+    trecho?: string;
+    /** Values of the page the answer quotes. */
+    valores?: ValorDaPagina[];
+  };
+
+/** Props: Continha's panel is compact and follows the conversation with its states. */
+interface Props {
+  compacto?: boolean;
+  aoMudar?: (estado: EstadoContinha) => void;
+}
+
+const DATA = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/**
+ * The source line: title with link, publication date and the date it was read, when known.
+ * @param f - The source.
+ * @returns The line's parts.
+ */
+function LinhaFonte({ f }: { f: Fonte }): JSX.Element {
+  const lida = f.consultado === undefined ? null : f.consultado.replace(DATA, '$3/$2/$1');
+  const publicada = f.data === undefined ? null : f.data.replace(/^(\d{4})-(\d{2})$/, '$2/$1');
+  return (
+    <p class="assistente__fonte">
+      Fonte: <a href={f.url} {...(f.url.startsWith('http') ? { rel: 'noopener', target: '_blank' } : {})}>{f.titulo}</a>
+      {publicada !== null ? `, publicada em ${publicada}` : ''}{lida !== null ? `, consultada em ${lida}` : ''}
+    </p>
+  );
+}
 
 const NAO_ENCONTREI = 'Não encontrei essa resposta nos textos revisados do site. Prefiro não arriscar: veja o glossário e os guias, ou conte o que faltou pelo "Encontrou um erro?".';
 
 /** The assistant island. */
-export default function Assistente(): JSX.Element {
+export default function Assistente({ compacto = false, aoMudar }: Props): JSX.Element {
   const [triagem, setTriagem] = useState<RespostasTriagem>({});
   const [falas, setFalas] = useState<Fala[]>([]);
   const [texto, setTexto] = useState('');
   const [erro, setErro] = useState<string | null>(null);
   const fim = useRef<HTMLDivElement>(null);
   const passo = proximoPasso(triagem);
+  const [contexto, setContexto] = useState<ContextoPagina | null>(null);
+  useEffect(() => assinarContexto(setContexto), []);
+  const caminho = typeof location === 'undefined' ? '/' : location.pathname;
+  // In the compact panel the options and suggestions show until the first message, then the
+  // conversation gets the room ("Recomeçar" brings them back).
+  const noMeioDaTriagem = passo.tipo === 'dinheiro' || (passo.tipo === 'escolha' && passo.id !== 'caminho');
+  const enxuto = compacto && falas.length > 0 && !noMeioDaTriagem;
+  const sugestoes = compacto && !enxuto ? sugestoesDaPagina(caminho, BASE, contexto) : [];
+  const voltar = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mudar = (e: EstadoContinha): void => {
+    if (aoMudar === undefined) return;
+    if (voltar.current !== null) clearTimeout(voltar.current);
+    aoMudar(e);
+    if (e !== 'pronta') voltar.current = setTimeout(() => { aoMudar('pronta'); }, 4000);
+  };
 
   useEffect(() => {
-    fim.current?.scrollIntoView?.({ block: 'nearest' });
+    fim.current?.scrollIntoView?.({ block: compacto ? 'end' : 'nearest' });
   }, [falas.length]);
 
   const responder = (id: keyof RespostasTriagem, valor: string, rotulo: string): void => {
     const nova = { ...triagem, [id]: valor };
     const seguinte = proximoPasso(nova);
     const resposta: Fala[] = [{ de: 'visitante', texto: rotulo }];
-    if (seguinte.tipo === 'destino') resposta.push({ de: 'assistente', texto: seguinte.frase, link: { url: seguinte.url, botao: seguinte.botao } });
+    if (seguinte.tipo === 'destino') {
+      resposta.push({ de: 'assistente', texto: seguinte.frase, link: { url: seguinte.url, botao: seguinte.botao } });
+      mudar('imprimindo');
+    } else {
+      mudar('digitando');
+    }
     if (seguinte.tipo === 'duvida') resposta.push({ de: 'assistente', texto: 'Pode perguntar. Respondo só com os textos revisados do site, sempre com o link de onde veio.' });
     setFalas([...falas, ...resposta]);
     setTriagem(nova);
@@ -45,12 +101,28 @@ export default function Assistente(): JSX.Element {
   const perguntar = (pergunta: string): void => {
     const p = pergunta.trim();
     if (p === '') return;
-    const achado = buscar(p);
-    const resposta: Fala = achado.tipo === 'resposta'
-      ? { de: 'assistente', texto: achado.entrada.resposta, fonte: achado.entrada.fonte }
-      : { de: 'assistente', texto: NAO_ENCONTREI, naoSei: true };
+    let resposta: Fala;
+    if (p === PERGUNTA_RESUMO) {
+      // Only quotes: the values as the page shows them and the result's own heading.
+      const titulo = document.getElementById('resultado-titulo')?.textContent?.trim() ?? '';
+      const valores = Object.values(contexto?.respostas ?? {});
+      resposta = valores.length === 0
+        ? { de: 'assistente', texto: 'Você ainda não preencheu nada nesta página.' }
+        : { de: 'assistente', texto: titulo === '' ? 'Você preencheu nesta página:' : `Você preencheu nesta página, e o resultado diz: "${titulo}"`, valores,
+          fonte: { titulo: 'Esta página', url: `${caminho}#resultado-titulo` } };
+    } else {
+      const achado = buscar(p);
+      resposta = achado.tipo === 'resposta'
+        ? { de: 'assistente', texto: achado.entrada.resposta, fonte: achado.entrada.fonte, valores: valoresCitados(achado.entrada, contexto),
+          ...(achado.entrada.trecho === achado.entrada.resposta ? {} : { trecho: achado.entrada.trecho }) }
+        : { de: 'assistente', texto: NAO_ENCONTREI, naoSei: true };
+      registrar('continha', { acao: 'pergunta', achou: achado.tipo === 'resposta' ? 'sim' : 'nao' });
+    }
     setFalas([...falas, { de: 'visitante', texto: p }, resposta]);
     setTexto('');
+    mudar('pensando');
+    const final: EstadoContinha = resposta.naoSei === true ? 'naosei' : 'achei';
+    setTimeout(() => { mudar(final); }, 700);
   };
 
   const enviarReceita = (): void => {
@@ -69,10 +141,10 @@ export default function Assistente(): JSX.Element {
     setErro(null);
   };
 
-  const livre = passo.tipo === 'duvida' || passo.tipo === 'destino';
+  const livre = (compacto && passo.tipo !== 'dinheiro') || passo.tipo === 'duvida' || passo.tipo === 'destino';
 
   return (
-    <section class="assistente" aria-label="Assistente">
+    <section class={compacto ? 'assistente assistente--compacto' : 'assistente'} aria-label="Assistente">
       <ol class="assistente__conversa" aria-live="polite">
         {passo.tipo === 'escolha' && passo.id === 'caminho' && falas.length === 0 ? null : (
           <li class="assistente__fala assistente__fala--assistente"><span class="assistente__quem">Assistente</span><p>Olá! O que você quer fazer?</p></li>
@@ -81,9 +153,13 @@ export default function Assistente(): JSX.Element {
           <li key={i} class={`assistente__fala assistente__fala--${f.de}`}>
             <span class="assistente__quem">{f.de === 'visitante' ? 'Você' : 'Assistente'}</span>
             <p>{f.texto}</p>
-            {f.de === 'assistente' && f.fonte !== undefined ? (
-              <p class="assistente__fonte">Fonte: <a href={f.fonte.url}>{f.fonte.titulo}</a></p>
+            {f.de === 'assistente' && f.valores !== undefined && f.valores.length > 0 ? (
+              <dl class="assistente__valores" aria-label="Com o que você preencheu nesta página">
+                {f.valores.map((v) => <div key={v.rotulo}><dt>{v.rotulo}</dt><dd>{v.texto}</dd></div>)}
+              </dl>
             ) : null}
+            {f.de === 'assistente' && f.trecho !== undefined ? <blockquote class="assistente__trecho">“{f.trecho}”</blockquote> : null}
+            {f.de === 'assistente' && f.fonte !== undefined ? <LinhaFonte f={f.fonte} /> : null}
             {f.de === 'assistente' && f.naoSei === true ? (
               <p class="assistente__fonte">
                 <a href="/glossario">Glossário</a> · <a href="/guias">Guias</a> · <button type="button" class="link" data-relatar>Encontrou um erro?</button>
@@ -96,7 +172,7 @@ export default function Assistente(): JSX.Element {
       <div ref={fim} />
 
       <div class="assistente__entrada">
-        {passo.tipo === 'escolha' ? (
+        {passo.tipo === 'escolha' && !enxuto ? (
           <fieldset>
             <legend>{passo.rotulo}</legend>
             <div class="assistente__opcoes">
@@ -123,6 +199,13 @@ export default function Assistente(): JSX.Element {
           </form>
         ) : null}
 
+        {sugestoes.length > 0 ? (
+          <div class="assistente__sugestoes" role="group" aria-label="Sugestões para esta página">
+            {sugestoes.map((q) => (
+              <button key={q} type="button" class="assistente__sugestao" onClick={() => { registrar('continha', { acao: 'sugestao' }); perguntar(q); }}>{q}</button>
+            ))}
+          </div>
+        ) : null}
         {livre ? (
           <form onSubmit={(e) => { e.preventDefault(); perguntar(texto); }}>
             <label for="assistente-pergunta">Sua pergunta</label>
@@ -135,7 +218,7 @@ export default function Assistente(): JSX.Element {
 
         {falas.length > 0 ? <button type="button" class="link assistente__recomecar" onClick={recomecar}>Recomeçar</button> : null}
       </div>
-      <p class="assistente__nota">Conteúdo educativo. As respostas vêm só de textos revisados do site (base {VERSAO_BASE}) e nada do que você digita sai do seu navegador.</p>
+      <p class="assistente__nota">Conteúdo educativo. As respostas vêm só de textos revisados (base {VERSAO_BASE}), sempre com a fonte, e nada do que você digita sai do seu navegador.</p>
     </section>
   );
 }

@@ -5,6 +5,7 @@
  */
 import type { JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { contextoDoSimulador, publicarContexto } from '../../lib/contexto-pagina.ts';
 import { calculadoraDaPagina, definirModo, registrar } from '../../lib/medicao.ts';
 import { faltando, NAO_SEI, opcoesDe, perguntasVisiveis, validar, type Pergunta, type Respostas } from '../../lib/simulador.ts';
 import './Simulador.css';
@@ -110,6 +111,11 @@ export default function Simulador({ perguntas, respostas, responder: responderFo
       setPasso(primeira < 0 ? 0 : primeira);
     }
   };
+
+  // Continha reads what was filled in from memory (assistant-mascot design, decision 4).
+  useEffect(() => {
+    publicarContexto(contextoDoSimulador(calculadoraDaPagina(location.pathname) ?? 'outra', perguntas, respostas));
+  }, [perguntas, respostas]);
 
   // `?modo=assistente` (from the assistant page) starts one question at a time, at the first
   // unanswered one; the answers of the fragment may arrive a render later.

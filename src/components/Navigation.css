@@ -45,6 +45,52 @@
   text-underline-offset: 4px;
 }
 
+/* "Found a problem?" link: discreet, same style as nav links. */
+.nav__relatar {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  color: var(--tinta);
+  font: 600 14px var(--font-ui);
+  text-decoration: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.nav__relatar:hover,
+.nav__relatar:focus-visible {
+  text-decoration: underline 2px var(--sublinhado);
+  text-underline-offset: 4px;
+}
+
+/* Mobile report button: hidden on desktop, visible on phones. */
+.nav__relatar--mobile {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .nav__relatar--mobile {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 12px;
+    color: var(--tinta);
+    font: 600 14px var(--font-ui);
+    text-decoration: none;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .nav__relatar--mobile:hover,
+  .nav__relatar--mobile:focus-visible {
+    text-decoration: underline 2px var(--sublinhado);
+    text-underline-offset: 4px;
+  }
+}
+
 /* Current item: lime trapezoid. */
 .nav__links a[aria-current="page"] {
   background: var(--destaque);
@@ -123,7 +169,8 @@
 
 @media (max-width: 1099px) {
   .nav__links,
-  .tema--barra {
+  .tema--barra,
+  .nav__relatar {
     display: none;
   }
 
@@ -261,6 +308,23 @@
   display: flex;
   gap: 14px;
   font: 600 13px var(--font-ui);
+}
+
+.sumario__links a,
+.sumario__relatar {
+  color: var(--tinta);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.sumario__links a:hover,
+.sumario__links a:focus-visible,
+.sumario__relatar:hover,
+.sumario__relatar:focus-visible {
+  text-decoration: underline;
 }
 
 .sumario__nota {

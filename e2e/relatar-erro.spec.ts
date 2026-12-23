@@ -21,51 +21,52 @@ async function preparar(page: Page, resposta: { status: number; corpo: unknown }
   return enviados;
 }
 
-const bola = (page: Page) => page.getByRole('button', { name: 'Encontrou um erro?' });
-const desenho = (page: Page) => page.locator('.relato__papel-bola');
+/** Phones have the entry in the "Sumário" menu; wider screens in the top bar. */
+const noCelular = (page: Page): boolean => (page.viewportSize()?.width ?? 0) < 1100;
+const relatar = (page: Page) => (noCelular(page) ? page.locator('#sumario button[data-relatar]') : page.locator('.nav__relatar'));
+/** The element that keeps the focus after the report closes. */
+const origem = (page: Page) => (noCelular(page) ? page.locator('#abrir-menu') : page.locator('.nav__relatar'));
+
+/** Opens the report as a visitor does: on phones, through the menu first. */
+async function abrirRelato(page: Page): Promise<void> {
+  if (noCelular(page)) await page.locator('#abrir-menu').click();
+  await relatar(page).click();
+}
 
 /** Opens a page and waits until the report island is hydrated (`client:idle`). */
 async function ir(page: Page, url: string): Promise<void> {
   await page.goto(url);
-  await page.locator('astro-island:not([ssr]) .relato__bola').waitFor();
+  await page.locator('astro-island:not([ssr]) dialog.relato').waitFor({ state: 'attached' });
 }
 const folha = (page: Page) => page.getByRole('dialog', { name: 'Relatar um erro' });
 
 test.describe('relatar erro', () => {
-  test('Visitor opens the report: the sheet takes the focus, Esc closes it and the focus goes back to the ball', async ({ page }) => {
+  test('Visitor opens the report: the dialog takes the focus, Esc closes it and the focus goes back to the button', async ({ page }) => {
     await preparar(page);
     await ir(page, '/');
-    await bola(page).click();
+    await abrirRelato(page);
     await expect(folha(page)).toBeVisible();
     await expect(page.getByLabel('O que deu errado?')).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(folha(page)).toBeHidden();
-    await expect(bola(page)).toBeFocused();
-    await bola(page).click();
+    await expect(origem(page)).toBeFocused();
+    await abrirRelato(page);
     await page.getByRole('button', { name: 'Fechar' }).click();
     await expect(folha(page)).toBeHidden();
   });
 
-  test('Phone and desktop: a bottom sheet up to 90% of the screen on phones, above the ball on desktop', async ({ page }) => {
+  test('Phone and desktop: a bottom sheet up to 90% of the screen on phones', async ({ page }) => {
     await preparar(page);
     await ir(page, '/sobre/');
-    await expect(page.locator('.relato__rotulo')).toHaveText('Encontrou um erro?');
-    await bola(page).click();
+    await abrirRelato(page);
     await page.waitForTimeout(600);
     const tela = page.viewportSize() ?? { width: 0, height: 0 };
     const caixa = await folha(page).boundingBox();
-    const b = await desenho(page).boundingBox();
     expect(caixa).not.toBeNull();
-    if (caixa === null || b === null) return;
+    if (caixa === null) return;
     if (tela.width <= 640) {
-      expect(b.width).toBe(44);
-      expect(Math.round(caixa.y + caixa.height)).toBe(tela.height);
       expect(Math.round(caixa.width)).toBe(tela.width);
       expect(caixa.height).toBeLessThanOrEqual(tela.height * 0.9 + 1);
-    } else {
-      expect(b.width).toBe(56);
-      expect(caixa.y + caixa.height).toBeLessThanOrEqual(b.y);
-      expect(caixa.x + caixa.width).toBeGreaterThan(b.x);
     }
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe('hidden');
   });
@@ -73,7 +74,7 @@ test.describe('relatar erro', () => {
   test('Report from a simulation: the page goes without the answers, and the issue link is shown', async ({ page }) => {
     const enviados = await preparar(page);
     await ir(page, `/simulador-pme/${HASH}`);
-    await bola(page).click();
+    await abrirRelato(page);
     await page.getByLabel('O que deu errado?').fill('O total do Simples parece alto');
     await page.getByRole('button', { name: 'Enviar' }).click();
     await expect(page.getByText('Obrigado! Seu relato virou a')).toBeVisible();
@@ -86,7 +87,7 @@ test.describe('relatar erro', () => {
   test('Visitor shares the answers: ticking the box adds the fragment', async ({ page }) => {
     const enviados = await preparar(page);
     await ir(page, `/simulador-pme/${HASH}`);
-    await bola(page).click();
+    await abrirRelato(page);
     await page.getByLabel('O que deu errado?').fill('Não aparece o MEI');
     await page.getByLabel('Incluir minhas respostas para reproduzir o erro').check();
     await page.getByRole('button', { name: 'Enviar' }).click();
@@ -97,8 +98,7 @@ test.describe('relatar erro', () => {
   test('Visitor types an e-mail: the form warns and sends "[removido]" instead', async ({ page }) => {
     const enviados = await preparar(page);
     await ir(page, '/');
-    await expect(bola(page)).toBeVisible();
-    await bola(page).click();
+    await abrirRelato(page);
     await page.getByLabel('O que deu errado?').fill('me responda em fulana@exemplo.com');
     await expect(page.getByText('Vamos trocar por [removido]')).toBeVisible();
     await page.getByRole('button', { name: 'Enviar' }).click();
@@ -109,7 +109,7 @@ test.describe('relatar erro', () => {
   test('Empty description: the form asks for it and sends nothing; GitHub down keeps the text', async ({ page }) => {
     const enviados = await preparar(page, { status: 502, corpo: { erro: 'Não conseguimos registrar agora. Tente de novo mais tarde.' } });
     await ir(page, '/');
-    await bola(page).click();
+    await abrirRelato(page);
     await expect(page.getByRole('button', { name: 'Enviar' })).toBeEnabled();
     await page.getByRole('button', { name: 'Enviar' }).click();
     await expect(page.getByText('Conte o que deu errado.')).toBeVisible();
@@ -125,7 +125,7 @@ test.describe('relatar erro', () => {
       await preparar(page);
       await page.addInitScript((t) => { localStorage.setItem('calculanf-theme', t); }, tema);
       await ir(page, '/');
-      await bola(page).click();
+      await abrirRelato(page);
       await page.getByLabel('O que deu errado?').fill('teste fulana@exemplo.com');
       await page.waitForTimeout(600);
       await page.evaluate(readFileSync(axePath, 'utf8')); // evaluate is not subject to the CSP
@@ -159,11 +159,30 @@ test.describe('relatar erro', () => {
     await expect(page).toHaveURL(/como-calculamos/);
   });
 
-  test('Printing: neither the ball nor the sheet appear', async ({ page }) => {
+  test('Printing: the sheet does not appear', async ({ page }) => {
     await preparar(page);
     await ir(page, '/');
-    await expect(bola(page)).toBeVisible();
+    await abrirRelato(page);
     await page.emulateMedia({ media: 'print' });
-    await expect(bola(page)).toBeHidden();
+    await expect(folha(page)).toBeHidden();
+  });
+
+  test('Phone: the menu entry closes the menu and opens the report', async ({ page }) => {
+    await preparar(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await ir(page, '/');
+    await expect(page.locator('.nav__relatar')).toBeHidden();
+    await page.locator('#abrir-menu').click();
+    await expect(page.locator('#sumario')).toBeVisible();
+    await page.locator('#sumario').getByRole('button', { name: 'Encontrou um problema?' }).click();
+    await expect(folha(page)).toBeVisible();
+    await expect(page.locator('#sumario')).toBeHidden();
+  });
+
+  test('Desktop: the entry is in the top bar', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await ir(page, '/');
+    await expect(page.locator('.nav__relatar')).toHaveText('Encontrou um problema?');
+    await expect(page.locator('.nav__relatar')).toBeVisible();
   });
 });

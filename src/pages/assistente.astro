@@ -1,8 +1,9 @@
 ---
 /**
- * /assistente: the tax assistant (change add-tax-assistant, phase 1).
+ * /assistente: the tax assistant (change add-tax-assistant, phase 1), with Continha beside the
+ * conversation (add-assistant-mascot).
  */
-import Assistente from '../components/assistente/Assistente.tsx';
+import Continha from '../components/continha/Continha.tsx';
 import Folha from '../components/Folha.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -15,7 +16,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <Folha class="pagina" semente="/assistente/">
     <span class="rotulo">Assistente</span>
     <h1>Assistente: <em>por onde começar?</em></h1>
-    <p>Responda algumas perguntas e eu indico a calculadora certa, já preenchida. Ou tire uma dúvida: respondo só com os textos revisados do site, com o link de onde veio cada resposta.</p>
+    <p>Eu sou a Continha. Responda algumas perguntas e eu indico a calculadora certa, já preenchida. Ou tire uma dúvida: respondo só com os textos revisados do site, com o link de onde veio cada resposta.</p>
   </Folha>
-  <Assistente client:load />
+  <Continha modo="pagina" client:load />
 </BaseLayout>
