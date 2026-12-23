@@ -33,6 +33,13 @@ For dates on which the Receita database has a valid row in `ATIVIDADE_SIMPLES_NA
 - **WHEN** it simulates 2027 for a kind of revenue that the official table maps to Annex III with the fator R
 - **THEN** it uses the annex from the official table and shows the table as the source
 
+#### Scenario: Visitor picks the kind of revenue
+- **AS A** visitor in the Simples Nacional
+- **WHEN** the comparison asks how the business is taxed in the Simples
+- **THEN** it lists the kinds of revenue of the official table with their annex, instead of asking the annex
+- **AND** it asks the monthly payroll only for the kinds subject to the fator R and for Annex IV
+- **AND** the same annex is used for 2026, before the table starts, because the annexes of each kind of revenue are the same in LC 123/2006
+
 ### Requirement: Fator R
 For activities subject to the fator R, the calculation MUST compute payroll of the last 12 months (including pró-labore and the charges the law counts) divided by revenue of the last 12 months, and MUST use Annex III when the ratio is at least 28% and Annex V otherwise, showing the ratio and the annex chosen.
 
@@ -45,6 +52,27 @@ For activities subject to the fator R, the calculation MUST compute payroll of t
 - **AS A** the calculation
 - **WHEN** the fator R is 20%
 - **THEN** Annex V is used, and the result shows how much pró-labore would reach 28% and the resulting cost
+
+### Requirement: CPP outside the DAS in Annex IV
+In Annex IV, the employer's INSS (CPP) is not part of the DAS (LC 123/2006, art. 18, § 5º-C). The calculation MUST show it as a separate cost, the legal rate times the monthly payroll with pró-labore, with its source, and MUST say it is not a consumption tax and does not change with the reform.
+
+#### Scenario: Annex IV with payroll
+- **AS A** the calculation
+- **WHEN** a business in Annex IV has a monthly payroll of R$ 5.000,00
+- **THEN** the DAS has no CPP share and the CPP outside the DAS is 20% of the payroll, R$ 1.000,00, with Lei 8.212/1991 as the source
+
+#### Scenario: Annex IV without payroll
+- **AS A** the calculation
+- **WHEN** the visitor answers "Não sei" for the payroll
+- **THEN** the result says the CPP is paid outside the DAS, without an amount, and lists the assumption
+
+### Requirement: Sub-limit as information
+Above the sub-limit of 12-month revenue (R$ 3.600.000,00, LC 123/2006, art. 13-A), ICMS and ISS leave the DAS. The calculation MUST NOT calculate the ICMS and ISS paid outside the DAS; it MUST say that the revenue is above the sub-limit, that those taxes were not calculated, and that today's taxes appear lower than they are.
+
+#### Scenario: Revenue above the sub-limit
+- **AS A** the calculation
+- **WHEN** the 12-month revenue is R$ 3.600.000,01
+- **THEN** the steps show the sub-limit notice with its source, and the DAS follows the annex table of that bracket
 
 ### Requirement: IBS/CBS inside or outside the DAS
 From 2027, the calculation SHALL support both ways a Simples business can pay IBS/CBS as set by LC 214/2025: inside the DAS (the IBS/CBS share of the DAS, with the limited credit it transfers to business customers) and outside the DAS (IBS/CBS calculated in the regular regime by the official engine, with full credits, and the DAS without the IBS/CBS share).
@@ -61,6 +89,11 @@ For MEI, the calculation SHALL use the fixed monthly amounts in force on the sim
 - **AS A** the calculation
 - **WHEN** it calculates a MEI that provides services
 - **THEN** the monthly amount is the INSS share of the minimum wage in force plus the fixed ISS amount
+
+#### Scenario: MEI in its first year
+- **AS A** the calculation
+- **WHEN** a MEI started during the year
+- **THEN** it compares the yearly revenue with the full yearly limit, not a limit proportional to the months
 
 ### Requirement: Law tables versioned and sourced
 Every table and fixed amount used (annexes, limits, MEI values, minimum wage) MUST carry its legal source and validity dates, and the calculation MUST select the version valid on the simulated date.

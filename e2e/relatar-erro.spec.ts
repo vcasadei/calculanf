@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
+import versaoComparativo from '../src/comparativo/dados/versao.json' with { type: 'json' };
 
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const HASH = '#perfil=tech&receita=20.000%2C00&uf=SP&regimeAtual=simples&prolabore=1.621%2C00&folha=0&custos=2.000%2C00&compras=500%2C00&iss=2&clientes=empresas&regimeCliente=presumido';
@@ -143,7 +144,7 @@ test.describe('relatar erro', () => {
     await ir(page, '/como-calculamos/');
     await expect(page.getByRole('heading', { name: 'Como calculamos', level: 1 })).toBeVisible();
     await expect(page.locator('#versao-banco')).not.toHaveText('carregando…');
-    await expect(page.getByText('comparativo-2026.12.1')).toBeVisible();
+    await expect(page.getByText(versaoComparativo.versao)).toBeVisible();
     await page.getByRole('button', { name: 'Relatar um erro' }).click();
     await expect(folha(page)).toBeVisible();
     await page.keyboard.press('Escape');

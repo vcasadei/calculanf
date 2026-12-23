@@ -114,6 +114,10 @@ export interface DadosSimples {
   limite: ValorLegal[];
   /** Fator R threshold (0.28). */
   fatorR: ValorLegal[];
+  /** Revenue above which ICMS and ISS leave the DAS (sub-limit); the ICMS/ISS paid outside is not calculated, only flagged. */
+  sublimite: ValorLegal[];
+  /** Employer's INSS on payroll and pró-labore, paid outside the DAS in Annex IV. */
+  cppAnexoIV: ValorLegal[];
   /**
    * Months between the 12-month window of the RBT12 and the period: 0 until 2026 (the 12 previous
    * months), 1 from 2027 (the 12 months before the previous month; LC 214/2025, art. 517).
@@ -378,6 +382,8 @@ export function validarDados(bruto: unknown): DadosComparativo {
     anexos,
     limite: serie(sb.limite, 'simples.limite'),
     fatorR: serie(sb.fatorR, 'simples.fatorR'),
+    sublimite: serie(sb.sublimite, 'simples.sublimite'),
+    cppAnexoIV: serie(sb.cppAnexoIV, 'simples.cppAnexoIV'),
     rbt12MesesDeslocados: serie(sb.rbt12MesesDeslocados, 'simples.rbt12MesesDeslocados'),
     mei: {
       limite: serie(mei.limite, 'simples.mei.limite'),

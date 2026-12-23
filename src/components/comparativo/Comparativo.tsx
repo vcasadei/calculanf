@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { ResultadoComparacao } from '../../comparativo/comparar.ts';
 import { dadosOficiais } from '../../comparativo/dados/index.ts';
 import { perguntasComparativo } from '../../comparativo/perguntas.ts';
+import type { AtividadeSimples } from '../../data/lookups/atividades-simples.ts';
 import { folha } from '../../lib/folha.ts';
 import { registrarSimulacao } from '../../lib/medicao.ts';
 import { desserializar } from '../../lib/serializar.ts';
@@ -22,7 +23,7 @@ import './Comparativo.css';
 const FOLHA_PERGUNTAS = folha('comparativo-perguntas').estilo;
 const FOLHA_RESULTADO = folha('comparativo-resultado').estilo;
 
-type Estado = { tipo: 'carregando' } | { tipo: 'erro'; mensagem: string } | { tipo: 'pronto'; municipios: Map<string, Opcao[]>; versaoBanco: string | null };
+type Estado = { tipo: 'carregando' } | { tipo: 'erro'; mensagem: string } | { tipo: 'pronto'; municipios: Map<string, Opcao[]>; atividadesSimples: AtividadeSimples[]; versaoBanco: string | null };
 
 /** The comparison calculator. */
 export default function Comparativo(): JSX.Element {
@@ -35,7 +36,8 @@ export default function Comparativo(): JSX.Element {
   const espera = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ultimo = useRef(0);
   const municipios = estado.tipo === 'pronto' ? estado.municipios : null;
-  const perguntas = useMemo(() => perguntasComparativo((uf) => municipios?.get(uf) ?? [], dados), [municipios, dados]);
+  const atividadesSimples = estado.tipo === 'pronto' ? estado.atividadesSimples : null;
+  const perguntas = useMemo(() => perguntasComparativo((uf) => municipios?.get(uf) ?? [], dados, atividadesSimples ?? []), [municipios, atividadesSimples, dados]);
 
   const enviar = (p: Pedido): void => { trabalhador.current?.postMessage(p); };
 
@@ -45,7 +47,7 @@ export default function Comparativo(): JSX.Element {
     const w = new Worker(new URL('./motor.worker.ts', import.meta.url), { type: 'module' });
     w.addEventListener('message', (e: MessageEvent<Resposta>) => {
       const m = e.data;
-      if (m.tipo === 'pronto') setEstado({ tipo: 'pronto', municipios: new Map(m.municipios), versaoBanco: m.versaoBanco });
+      if (m.tipo === 'pronto') setEstado({ tipo: 'pronto', municipios: new Map(m.municipios), atividadesSimples: m.atividadesSimples, versaoBanco: m.versaoBanco });
       else if (m.tipo === 'falha') setEstado({ tipo: 'erro', mensagem: m.mensagem });
       // Only the answer to the latest request counts; older ones arrive late and are dropped.
       else if (m.id !== ultimo.current) return;

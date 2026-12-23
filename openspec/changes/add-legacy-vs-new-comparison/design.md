@@ -196,6 +196,16 @@ Coverage gate: `src/comparativo/**/*.ts` is added to the 90% lines and branches 
 - [The first visit downloads ~1.3 MB] → The form is usable during the download, and the file is cached afterwards. This is measured in the Core Web Vitals task.
 - [Treating revenue as one operation hides per-item differences] → Stated in "what this does not consider", with a link to the item calculator once it exists.
 
+## Owner decisions of 23/12/2026 (Simples Nacional)
+
+| Question | Decision | How it is applied |
+| --- | --- | --- |
+| Annex from 2027 | From the official table, by kind of revenue | The comparison asks the kind of revenue from `ATIVIDADE_SIMPLES_NACIONAL`; the fator R decides III or V where the table says so. The same annex is used in 2026 |
+| State sub-limit | Not calculated; optional information | Above R$ 3.600.000,00 the steps say ICMS and ISS leave the DAS and were not calculated |
+| CPP outside the DAS in Annex IV | Shown as a separate cost | 20% of the monthly payroll with pró-labore (Lei 8.212/1991, art. 22, I and III), not added to the consumption taxes |
+| Revenue in the first months | Proportional | Question "less than 12 months of activity?": the 12-month revenue is the month times 12 (LC 123/2006, art. 18, § 2º) |
+| MEI limit in the first year | Not proportional | The full yearly limit applies |
+
 ## Open Questions
 
 - The exact Senate resolution numbers for the 2027 CBS rate and the IBS reference rates: they are collected in the data task. This changes values, not the design.

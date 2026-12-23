@@ -8,7 +8,7 @@ import { dividir } from '../engine/arredondamento.ts';
 import { centavos, valorObrigatorio, type DadosComparativo } from './dados.ts';
 import { estimarLegado, type AvisoLegado, type Regime, type ResultadoLegado } from './legado.ts';
 import type { Atividade, CalcularNovo, ComponentesLegado, EntradaNovo, ResultadoNovo } from './novo.ts';
-import { calcularDas, parcelaConsumoDas, type ResultadoDas } from './simples.ts';
+import { calcularDas, parcelaConsumoDas, type ResultadoDas, type ResultadoFatorR } from './simples.ts';
 import { anoDaTransicao, PRIMEIRO_ANO, ULTIMO_ANO, type AnoTransicao } from './transicao.ts';
 
 const ZERO = Big(0);
@@ -33,7 +33,19 @@ export interface EntradaComparacao {
   aliquotaIcms: BigDecimal | null;
   aliquotaIpi: BigDecimal | null;
   /** Only for the Simples Nacional. */
-  simples: { anexo: 'I' | 'II' | 'III' | 'IV' | 'V'; rbt12: BigDecimal; cbsIbsForaDoDas: boolean } | null;
+  simples: {
+    anexo: 'I' | 'II' | 'III' | 'IV' | 'V';
+    rbt12: BigDecimal;
+    cbsIbsForaDoDas: boolean;
+    /** The RBT12 is the average of the months of activity times 12 (fewer than 12 months). */
+    proporcional?: boolean;
+    /** Monthly payroll with pró-labore (fator R and Annex IV CPP); null when unknown. */
+    folhaMes?: BigDecimal | null;
+    /** The kind of revenue of the official table, when the visitor chose one. */
+    tipoReceita?: string;
+    /** The fator R that chose the annex, when it applies and the payroll is known. */
+    fatorR?: ResultadoFatorR | null;
+  } | null;
   clientes: Clientes;
   /** The business customers' usual regime; null when the visitor answered "Não sei". */
   regimeCliente: Regime | null;
@@ -99,6 +111,8 @@ export interface ResultadoComparacao {
   avisos: AvisoLegado[];
   /** Not eligible to the Simples: the reason, and no years calculated. */
   inelegivel: Extract<ResultadoDas, { elegivel: false }> | null;
+  /** How the Simples annex and 12-month revenue were found; null outside the Simples. */
+  simples?: { tipoReceita: string | null; fatorR: ResultadoFatorR | null; proporcional: boolean } | null;
 }
 
 /** Thrown when a reading cannot be matched to the cent. */
@@ -135,7 +149,7 @@ export function tributar(dados: DadosComparativo, calcularNovo: CalcularNovo, e:
   if (e.regime === 'simples') {
     if (e.simples === null) throw new RangeError('Simples: faltam o anexo e a receita de 12 meses');
     const r = calcularDas(dados, {
-      data, anexo: e.simples.anexo, rbt12: { valor: e.simples.rbt12, proporcional: false }, receitaMes: valorOperacao,
+      data, anexo: e.simples.anexo, rbt12: { valor: e.simples.rbt12, proporcional: e.simples.proporcional ?? false }, receitaMes: valorOperacao, folhaMes: e.simples.folhaMes ?? null,
       cbsIbsForaDoDas: e.simples.cbsIbsForaDoDas && !ano.sistemaAtual && ano.aliquotas !== null,
     });
     if (!r.elegivel) throw new RangeError('Simples: receita acima do limite');
@@ -274,5 +288,6 @@ export function comparar(dados: DadosComparativo, calcularNovo: CalcularNovo, e:
     anos, hoje, ano2033, diferenca,
     diferencaPercentual: hoje.totalImpostos.compareTo(ZERO) === 0 ? null : (dividir(diferenca, hoje.totalImpostos)),
     avisos: [...avisos], inelegivel: null,
+    simples: e.simples === null ? null : { tipoReceita: e.simples.tipoReceita ?? null, fatorR: e.simples.fatorR ?? null, proporcional: e.simples.proporcional ?? false },
   };
 }

@@ -45,6 +45,23 @@ test.describe('comparativo', () => {
     await expect(page.locator('.grafico g')).toHaveCount(8);
   });
 
+  test('Simples: the kind of revenue comes from the official table, the fator R picks the annex and the steps show it', async ({ page }) => {
+    // 4.000 × 12 ÷ 240.000 = 20%: below 28%, so the kind of revenue 9 (fator R) falls in Annex V.
+    await abrir(page, '#atividade=servicos-geral&valor=20.000%2C00&uf=SP&regime=simples&empresaNova=nao&rbt12=240.000%2C00&receitaSimples=9&folhaSimples=4.000%2C00&foraDoDas=nao&clientes=consumidores');
+    await expect(titulo(page)).toBeVisible();
+    const simples = page.locator('.resultado__simples');
+    await expect(simples).toContainText('Anexo V do Simples, pela tabela oficial da Receita');
+    await expect(simples).toContainText('= 20%, abaixo de 28%: Anexo V. Com R$ 1.600,00 a mais de folha por mês, seria o Anexo III.');
+    await expect(page.getByLabel('Que tipo de receita a empresa tem no Simples?', { exact: true }).locator('option')).not.toHaveCount(0);
+  });
+
+  test('Simples Annex IV: the CPP outside the DAS is shown apart, from the payroll', async ({ page }) => {
+    await abrir(page, '#atividade=servicos-geral&valor=20.000%2C00&uf=SP&regime=simples&empresaNova=sim&receitaSimples=14&folhaSimples=5.000%2C00&foraDoDas=nao&clientes=consumidores');
+    await expect(titulo(page)).toBeVisible();
+    await expect(page.locator('.resultado__simples')).toContainText('média dos meses de atividade vezes 12');
+    await expect(page.getByText(/Anexo IV: o INSS da empresa \(CPP\) é pago fora do DAS, 20% da folha = R\$ 1\.000,00 por mês/).first()).toBeAttached();
+  });
+
   test('Screen reader: the chart is one image with every year in its name, and the table repeats the numbers', async ({ page }) => {
     await abrir(page, '#atividade=servicos-geral&valor=10.000%2C00&uf=SP&regime=presumido&iss=5&clientes=consumidores');
     const nome = await page.getByRole('img', { name: /Imposto sobre o consumo por mês/ }).getAttribute('aria-label');

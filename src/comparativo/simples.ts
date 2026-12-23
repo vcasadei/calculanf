@@ -6,6 +6,7 @@
 import { Big, type BigDecimal } from 'bigdecimal.js';
 import { dividir, ratearValorFiscal } from '../engine/arredondamento.ts';
 import { centavos, valorObrigatorio, type AnexoSimples, type DadosComparativo, type FaixaSimples, type Fonte, type ValorLegal, type VersaoAnexo } from './dados.ts';
+import type { AtividadeSimples } from '../data/lookups/atividades-simples.ts';
 
 const ZERO = Big(0);
 const DOZE = Big(12);
@@ -112,6 +113,22 @@ export interface EntradaDas {
   receitaMes: BigDecimal;
   /** From 2027, the business pays CBS and IBS outside the DAS, in the regular regime. */
   cbsIbsForaDoDas: boolean;
+  /** Monthly payroll with pró-labore, for the CPP that Annex IV pays outside the DAS; null when unknown. */
+  folhaMes?: BigDecimal | null;
+}
+
+/** The employer's INSS (CPP) that Annex IV pays outside the DAS. */
+export interface CppForaDoDas {
+  aliquota: BigDecimal;
+  /** Rate × payroll, in cents; null when the payroll is unknown. */
+  valor: BigDecimal | null;
+  fonte: Fonte;
+}
+
+/** The 12-month revenue is above the sub-limit: ICMS and ISS leave the DAS and are not calculated (information only). */
+export interface AcimaDoSublimite {
+  sublimite: BigDecimal;
+  fonte: Fonte;
 }
 
 /** The DAS of a month. */
@@ -130,6 +147,10 @@ export type ResultadoDas =
       tetoIss: boolean;
       /** CBS and IBS left out of the DAS, to be calculated by the engine. */
       cbsIbsForaDoDas: boolean;
+      /** Annex IV: the CPP is paid outside the DAS; null in the other annexes. */
+      cppForaDoDas: CppForaDoDas | null;
+      /** Above the sub-limit; the ICMS/ISS paid outside the DAS is not calculated. */
+      acimaDoSublimite: AcimaDoSublimite | null;
       fontes: Fonte[];
       /** A parameter of an earlier period was repeated. */
       valorRepetido: boolean;
@@ -167,7 +188,10 @@ function partilhar(faixa: FaixaSimples, efetiva: BigDecimal, receita: BigDecimal
 
 /**
  * Calculates the DAS of a month: bracket, effective rate, amount and split by tax, with the annex
- * table valid on the date.
+ * table valid on the date. In Annex IV it also gives the CPP paid outside the DAS (LC 123/2006,
+ * art. 18, § 5º-C). Above the sub-limit, the annex tables already leave ICMS and ISS out of the DAS;
+ * what the business pays for them outside the DAS is not calculated, only flagged (owner decision,
+ * 23/12/2026: information only).
  * @param dados - The comparison data.
  * @param e - The inputs.
  * @returns The DAS, or why the business is not eligible.
@@ -187,9 +211,19 @@ export function calcularDas(dados: DadosComparativo, e: EntradaDas): ResultadoDa
   const partes = ratearValorFiscal(nomes.map((t) => exatos[t] as BigDecimal));
   const tributos = Object.fromEntries(nomes.map((t, i) => [t, partes[i] as BigDecimal]));
   const das = partes.reduce((a, b) => a.add(b), ZERO);
+  let cppForaDoDas: CppForaDoDas | null = null;
+  let repetido = limite.repetido || versao.repetido;
+  if (e.anexo === 'IV') {
+    const cpp = valorObrigatorio(dados.simples.cppAnexoIV, e.data, 'CPP do Anexo IV');
+    const folha = e.folhaMes ?? null;
+    cppForaDoDas = { aliquota: cpp.valor.valor, valor: folha === null ? null : centavos(folha.multiply(cpp.valor.valor)), fonte: cpp.valor.fonte };
+    repetido ||= cpp.repetido;
+  }
+  const sub = valorObrigatorio(dados.simples.sublimite, e.data, 'sublimite do Simples');
+  const acimaDoSublimite = e.rbt12.valor.compareTo(sub.valor.valor) > 0 ? { sublimite: sub.valor.valor, fonte: sub.valor.fonte } : null;
   return {
     elegivel: true, anexo: e.anexo, rbt12: e.rbt12, aliquota, das, tributos, tetoIss, cbsIbsForaDoDas: e.cbsIbsForaDoDas,
-    fontes: [versao.valor.fonte, limite.valor.fonte], valorRepetido: limite.repetido || versao.repetido,
+    cppForaDoDas, acimaDoSublimite, fontes: [versao.valor.fonte, limite.valor.fonte], valorRepetido: repetido,
   };
 }
 
@@ -289,4 +323,32 @@ export function calcularMei(dados: DadosComparativo, dataRef: string, receitaAnu
     fontes: usados.slice(1).map((p) => p.valor.fonte),
     valorRepetido: usados.some((p) => p.repetido),
   };
+}
+
+/** The annex of a kind of revenue, and the fator R when it decides the annex. */
+export interface AnexoEscolhido {
+  anexo: AnexoSimples['nome'];
+  /** Null when the kind of revenue is not subject to the fator R. */
+  fatorR: ResultadoFatorR | null;
+  /** The fator R applies but the payroll is unknown: the annex without it was used. */
+  semFolha: boolean;
+}
+
+/**
+ * The annex of a kind of revenue of the official table `ATIVIDADE_SIMPLES_NACIONAL` (owner
+ * decision, 23/12/2026): its annex, or, for the kinds subject to the fator R, Annex III when the
+ * payroll reaches the threshold and the annex without it otherwise. Without the payroll, the
+ * annex without the fator R is used and flagged.
+ * @param dados - The comparison data.
+ * @param dataRef - Simulated date, YYYY-MM-DD.
+ * @param atividade - The kind of revenue, from the official table.
+ * @param folha12 - Payroll of 12 months with pró-labore, or null when unknown.
+ * @param rbt12 - 12-month revenue.
+ * @returns The annex, and the fator R when it was used.
+ */
+export function anexoDaAtividade(dados: DadosComparativo, dataRef: string, atividade: AtividadeSimples, folha12: BigDecimal | null, rbt12: BigDecimal): AnexoEscolhido {
+  if (atividade.anexoComFatorR === null) return { anexo: atividade.anexo, fatorR: null, semFolha: false };
+  if (folha12 === null || rbt12.compareTo(ZERO) <= 0) return { anexo: atividade.anexo, fatorR: null, semFolha: true };
+  const fatorR = calcularFatorR(dados, dataRef, folha12, rbt12);
+  return { anexo: fatorR.anexo === 'III' ? atividade.anexoComFatorR : atividade.anexo, fatorR, semFolha: false };
 }

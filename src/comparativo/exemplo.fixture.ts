@@ -78,6 +78,8 @@ export function dadosBrutosExemplo(): Record<string, unknown> {
       ],
       limite: [valor('4800000')],
       fatorR: [valor('0.28')],
+      sublimite: [valor('3600000')],
+      cppAnexoIV: [valor('0.20')],
       rbt12MesesDeslocados: [valor('0', '2000-01-01', '2026-12-31'), valor('1', '2027-01-01')],
       mei: {
         limite: [valor('81000')],

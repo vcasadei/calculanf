@@ -1,8 +1,9 @@
-import { Big } from 'bigdecimal.js';
+import { Big, type BigDecimal } from 'bigdecimal.js';
 import { describe, expect, it } from 'vitest';
 import { validarDados } from './dados.ts';
+import { dadosOficiais } from './dados/index.ts';
 import { dadosBrutosExemplo, dadosExemplo } from './exemplo.fixture.ts';
-import { aliquotaEfetiva, calcularDas, calcularFatorR, calcularMei, calcularRbt12, deslocamentoRbt12, parcelaConsumoDas, versaoDoAnexo, type ResultadoDas } from './simples.ts';
+import { anexoDaAtividade, aliquotaEfetiva, calcularDas, calcularFatorR, calcularMei, calcularRbt12, deslocamentoRbt12, parcelaConsumoDas, versaoDoAnexo, type ResultadoDas } from './simples.ts';
 
 type Bruto = Record<string, unknown>;
 const dados = dadosExemplo();
@@ -226,5 +227,45 @@ describe('MEI', () => {
     expect(valores(r)[5]).toBe('86.75');
     expect(r).toMatchObject({ valorRepetido: true });
     expect(calcularMei(dados, '2026-07-01', B('81000.01'), { mercadorias: true, servicos: false })).toMatchObject({ elegivel: false });
+  });
+});
+
+describe('owner decisions of 23/12/2026', () => {
+  const oficiais = dadosOficiais();
+  const das = (anexo: 'III' | 'IV', rbt12: string, folhaMes?: BigDecimal | null) =>
+    elegivel(calcularDas(oficiais, { data: '2027-07-01', anexo, rbt12: { valor: B(rbt12), proporcional: false }, receitaMes: B('20000'), cbsIbsForaDoDas: false, folhaMes }));
+
+  it('Annex IV: the CPP is paid outside the DAS, 20% of the payroll, with its source', () => {
+    const r = das('IV', '240000', B('5000'));
+    expect(r.tributos['CPP']).toBeUndefined();
+    expect([r.cppForaDoDas?.aliquota.toPlainString(), r.cppForaDoDas?.valor?.toPlainString(), r.cppForaDoDas?.fonte.norma]).toEqual(['0.20', '1000.00', 'Lei 8.212/1991']);
+    expect(das('IV', '240000').cppForaDoDas).toMatchObject({ valor: null });
+    expect(das('III', '240000', B('5000')).cppForaDoDas).toBeNull();
+  });
+
+  it('state sub-limit: above R$ 3,6 million it is flagged (the ICMS/ISS paid outside the DAS is not calculated)', () => {
+    const abaixo = das('III', '3600000');
+    const acima = das('III', '3600000.01');
+    expect(abaixo.acimaDoSublimite).toBeNull();
+    expect(acima.acimaDoSublimite?.sublimite.toPlainString()).toBe('3600000');
+    expect(acima.acimaDoSublimite?.fonte.artigo).toMatch(/13-A/);
+    // The law's 6th bracket already leaves the ISS out of the DAS; what is paid outside is not calculated.
+    expect(Object.keys(abaixo.tributos)).toContain('ISS');
+    expect(Object.keys(acima.tributos)).not.toContain('ISS');
+  });
+
+  it('the annex of a kind of revenue: its own, or III/V by the fator R; without the payroll the annex without it', () => {
+    const comFatorR = { id: 9, descricao: 'Serviços', anexo: 'V' as const, anexoComFatorR: 'III' as const };
+    const simples = { id: 1, descricao: 'Revenda', anexo: 'I' as const, anexoComFatorR: null };
+    expect(anexoDaAtividade(dados, '2027-07-01', simples, null, B('240000'))).toEqual({ anexo: 'I', fatorR: null, semFolha: false });
+    expect(anexoDaAtividade(dados, '2027-07-01', comFatorR, B('67200'), B('240000'))).toMatchObject({ anexo: 'III', semFolha: false });
+    expect(anexoDaAtividade(dados, '2027-07-01', comFatorR, B('67199.99'), B('240000'))).toMatchObject({ anexo: 'V', fatorR: { anexo: 'V' } });
+    expect(anexoDaAtividade(dados, '2027-07-01', comFatorR, null, B('240000'))).toEqual({ anexo: 'V', fatorR: null, semFolha: true });
+    expect(anexoDaAtividade(dados, '2027-07-01', comFatorR, B('1000'), B('0'))).toMatchObject({ anexo: 'V', semFolha: true });
+  });
+
+  it('MEI in its first year: the full yearly limit applies, not a proportional one', () => {
+    // Three months of R$ 20.000,00 are R$ 60.000,00: below the R$ 81.000,00 limit, so eligible.
+    expect(calcularMei(dados, '2026-07-01', B('60000'), { mercadorias: false, servicos: true })).toMatchObject({ elegivel: true });
   });
 });

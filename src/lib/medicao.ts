@@ -7,7 +7,7 @@
 
 /** Question ids that may appear in a "Não sei" event (tested against the three simulators). */
 export const PERGUNTAS_MEDIDAS = [
-  'atividade', 'valor', 'receita', 'uf', 'municipio', 'regime', 'rbt12', 'anexo', 'foraDoDas', 'iss', 'compras', 'icms', 'ipi', 'clientes', 'regimeCliente',
+  'atividade', 'valor', 'receita', 'uf', 'municipio', 'regime', 'rbt12', 'receitaSimples', 'folhaSimples', 'foraDoDas', 'iss', 'compras', 'icms', 'ipi', 'clientes', 'regimeCliente',
   'cbsRef', 'ibsRef', 'perfil', 'profissao', 'atividadeMei', 'meiPossivel', 'regimeAtual', 'prolabore', 'folha', 'custos', 'issFixo',
   'profissionais', 'issFixoValor', 'dependentes', 'lucro', 'prejuizo', 'divisao', 'comprasSimplesDentro', 'comprasSimplesFora',
   'comprasSemCredito', 'anexoFornecedor', 'atividade2', 'parte2', 'ano',

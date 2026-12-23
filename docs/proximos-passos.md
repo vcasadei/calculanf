@@ -38,11 +38,11 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Conferências visuais | Feitas pelo dono em 23/12/2026: calculadoras, Continha, navegadores, tema escuro e logo. Velocidade medida com o Lighthouse no celular (nota 100, LCP até 1,3 s, CLS até 0,008) |
 | Medição (relatório mensal, 3.1) | Em espera por decisão do dono (23/12): sem relatório do Umami por enquanto. Quando quiser, o dono exporta o CSV e pede a análise |
 
-### Abertas só por regra de negócio
+### O que ainda está aberto
 
-| Item | O que falta decidir |
+| Item | Situação |
 | --- | --- |
-| Comparativo 5.1 a 5.3 (Simples Nacional e MEI) e 7.2 (passo a passo) | Anexo pela tabela oficial a partir de 2027, sublimite estadual, CPP fora do DAS no Anexo IV, receita proporcional no primeiro ano, limite proporcional do MEI |
+| Comparativo 7.2 (passo a passo em linguagem simples) | Sem dúvida pendente: é o próximo a fazer |
 | Simulador de empresas 1.1 | Revisão do levantamento: limite do Lucro Presumido, trava de 30% do prejuízo, adicional do IRPJ, aumento das presunções (LC 224/2025 e LC 239/2026) |
 | Medição 3.1 | Em espera por decisão do dono |
 
