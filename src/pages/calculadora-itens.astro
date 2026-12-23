@@ -1,12 +1,21 @@
 ---
 /**
- * /calculadora-itens: the tool's "em breve" page. Task group 5.
+ * /calculadora-itens: the item calculator (change add-invoice-item-calculator).
  */
-import EmBreve from '../components/EmBreve.astro';
-import { FERRAMENTAS } from '../lib/ferramentas.ts';
-
-const ferramenta = FERRAMENTAS.find((f) => f.href === '/calculadora-itens');
-if (!ferramenta) throw new Error('Ferramenta /calculadora-itens não cadastrada');
+import CalculadoraItens from '../components/itens/CalculadoraItens.tsx';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Folha from '../components/Folha.astro';
 ---
 
-<EmBreve ferramenta={ferramenta} />
+<BaseLayout
+  title="Calculadora de itens da nota: CBS, IBS e Imposto Seletivo por item — CalculaNF"
+  description="Calcule CBS, IBS e Imposto Seletivo item a item, com NCM, NBS e cClassTrib, usando o motor oficial da Receita rodando no seu navegador. Importe e exporte no formato da API oficial."
+  folha={false}
+>
+  <Folha class="pagina" semente="/calculadora-itens/">
+  <span class="rotulo">Calculadora</span>
+  <h1>Itens da nota: <em>CBS, IBS e IS por item</em></h1>
+  <p>Para quem emite nota: informe a operação e os itens com seus códigos e veja os tributos de cada item e os totais, calculados pelo motor oficial da Receita Federal. O cálculo roda no seu navegador: nada do que você digita sai do seu computador.</p>
+  </Folha>
+  <CalculadoraItens client:load />
+</BaseLayout>

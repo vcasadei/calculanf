@@ -22,16 +22,16 @@
 
 ## 4. Screen (#130)
 
-- [ ] 4.1 Worker message `calcularItens` (one engine call per operation) and `buscarCodigos`; test that the worker's answer equals `calcularRegimeGeral` for a parity fixture
-- [ ] 4.2 `src/components/itens/CalculadoraItens.tsx` in the brand style: operation, item cards, "Campos avançados", code search, cClassTrib details (CST, reduction, legal basis), results per item and totals, memória original/plain switch
-- [ ] 4.3 `/calculadora-itens` replaces the "em breve" page; menu and home tile point to it; analytics event `itens` in `src/lib/medicao.ts` and `docs/medicao.md`
-- [ ] 4.4 e2e (desktop and phone): scenario Two items (values equal to the engine's response), Item with an error, Search by description, Export and re-import, Invalid file; axe in both themes; A4 print
+- [x] 4.1 Worker message `calcularItens` (one engine call per operation) and `buscarCodigos`; test that the worker's answer equals `calcularRegimeGeral` for a parity fixture
+- [x] 4.2 `src/components/itens/CalculadoraItens.tsx` in the brand style: operation, item cards, "Campos avançados", code search, cClassTrib details (CST, reduction, legal basis), results per item and totals, memória original/plain switch
+- [x] 4.3 `/calculadora-itens` replaces the "em breve" page; menu and home tile point to it; analytics event `itens` in `src/lib/medicao.ts` and `docs/medicao.md`
+- [x] 4.4 e2e (desktop and phone): scenario Two items (values equal to the engine's response), Item with an error, Search by description, Export and re-import, Invalid file; axe in both themes; A4 print
 - [ ] 4.5 Owner checks the page on a phone and a desktop, in both themes
 
 ## 5. Quality Gates (#131)
 
-- [ ] 5.1 `npm run build`
-- [ ] 5.2 `npm run lint`
-- [ ] 5.3 `npm run typecheck`
-- [ ] 5.4 `npm run test:coverage` (90% lines and branches in `src/engine` and `src/data` kept)
-- [ ] 5.5 CI green on the PR, including `parity` and `e2e`
+- [x] 5.1 `npm run build`
+- [x] 5.2 `npm run lint`
+- [x] 5.3 `npm run typecheck`
+- [x] 5.4 `npm run test:coverage` (90% lines and branches in `src/engine` and `src/data` kept)
+- [x] 5.5 CI green on the PR, including `parity` and `e2e`

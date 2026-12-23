@@ -4,6 +4,7 @@
  * workers of the comparison and of the small business simulator.
  */
 import initSqlJs from 'sql.js';
+import { abrirBanco, type BancoDados } from '../data/db.ts';
 import { carregarDados } from '../data/loader.ts';
 import { createEngine, type Engine } from '../engine/index.ts';
 import type { Opcao } from '../lib/simulador.ts';
@@ -19,14 +20,17 @@ interface Atual {
 export interface MotorPronto {
   motor: Engine;
   municipios: Map<string, Opcao[]>;
+  /** The database open for lookups, when asked for. */
+  banco: BancoDados | null;
 }
 
 /**
  * Downloads the data published with the site and starts the engine.
+ * @param comBanco - Also keep a read-only copy of the database open for code lookups.
  * @returns The engine and the municipalities by state.
  * @throws {FalhaDownloadDadosError} When the database cannot be downloaded.
  */
-export async function prepararMotor(): Promise<MotorPronto> {
+export async function prepararMotor(comBanco = false): Promise<MotorPronto> {
   const atual = (await (await fetch('/dados/atual.json')).json()) as Atual;
   const versao = (await fetch(atual.info).then((r) => r.json()).catch(() => ({}))) as { upstreamCommit?: string; buildDate?: string; sha256?: string };
   const arquivos = await carregarDados({ versao: atual.versao, urlBanco: atual.banco, urlRuntime: atual.runtime, sha256Banco: versao.sha256 });
@@ -42,5 +46,6 @@ export async function prepararMotor(): Promise<MotorPronto> {
     lista.push({ valor: String(cd), rotulo: String(nome) });
     municipios.set(String(uf), lista);
   }
-  return { motor: createEngine({ sqlJs, database: Uint8Array.from(arquivos.banco), versao }), municipios };
+  const banco = comBanco ? abrirBanco(sqlJs, Uint8Array.from(arquivos.banco)) : null;
+  return { motor: createEngine({ sqlJs, database: Uint8Array.from(arquivos.banco), versao }), municipios, banco };
 }

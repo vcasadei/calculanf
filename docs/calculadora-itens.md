@@ -69,3 +69,28 @@ O teste `leitura.test.ts` percorre todas as respostas oficiais gravadas e falha 
 | Importar | O arquivo é lido no navegador (limite de 1 MB) pelo mesmo caminho do motor (`lerJson`, `lerOperacao`, `validarOperacao`). Um arquivo inválido recebe a mesma mensagem que a API daria, com o nome do campo, e a tela continua com o que já estava |
 | Link | A requisição comprimida (deflate) em base64url, depois de `#op=`. O que vem depois do `#` não vai para nenhum servidor. Acima de 4.000 caracteres, a tela oferece o arquivo em vez do link |
 | Link quebrado | "O link está incompleto ou foi alterado. Peça um link novo a quem enviou." |
+
+## Tela
+
+| Parte | O que faz | Arquivo |
+| --- | --- | --- |
+| Worker | Prepara o motor e mantém uma cópia do banco aberta para as listas. Mensagens `calcularItens` (uma chamada ao motor por operação), `buscarCodigos` e `detalhar` | `src/components/itens/motor.worker.ts`, `src/itens/trabalho.ts` |
+| Operação | Data do fato gerador, UF, município, `tpDoc`; `gCompraGov` em "Campos avançados da operação" | `CalculadoraItens.tsx` |
+| Item | NCM, NBS e cClassTrib com busca, CST, base, quantidade e unidade; os outros grupos da requisição (`impostoSeletivo`, `tributacaoRegular`, `gComponentesBC`, `aliquotasNominais`) em JSON, em "Campos avançados" | `ItemCartao.tsx`, `Campos.tsx` |
+| Busca | Por começo do código ou palavras da descrição, só códigos válidos na data. Sem texto digitado, a busca de cClassTrib sugere os códigos ligados ao NCM/NBS do item | `BuscaCodigo.tsx`, `src/itens/consultas.ts` |
+| cClassTrib escolhido | Descrição, CST, redução por tributo e base legal, do banco oficial na data. As quebras de linha que o banco grava como `\n` aparecem como " · " | `ItemCartao.tsx` |
+| Resultado | Tabela por item (base, CBS, IBS estadual, IBS municipal, IS) e totais, lidos do ROC sem contas; memória de cálculo em leitura simples ou original; aviso de dados simulados quando a API oficial o envia; versões do motor e do banco | `ResultadoItens.tsx`, `src/itens/resultado.ts` |
+| Impressão | Esconde botões de arquivo e de ação; a tabela cabe na folha A4 | `CalculadoraItens.css` |
+
+## Aviso de dados simulados
+
+O cabeçalho `x-warning-dados-simulados` traz um número; a tela mostra o nome que a API oficial dá a ele (`TipoWarningDadosSimulados`).
+
+| Valor | Nome na API | Na tela |
+| --- | --- | --- |
+| 1 | `CASO_GERAL` | caso geral |
+| 2 | `CASO_COMPRAS_GOVERNAMENTAIS` | compras governamentais |
+| 3 | `CASO_IMPOSTO_SELETIVO` | Imposto Seletivo |
+| 4 | `CASO_COMPRAS_GOVERNAMENTAIS_IS` | compras governamentais com Imposto Seletivo |
+| 5 | `CASO_ALIQUOTAS_FICTICIAS` | alíquotas fictícias |
+| 6 | `CASO_CALCULOS_SIMULADOS` | cálculos simulados |

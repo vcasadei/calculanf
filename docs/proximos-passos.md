@@ -12,7 +12,7 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Paridade | 553/553 respostas iguais às da API oficial |
 | Dados | Release `data-0d4b073da96db8d015e50736d1552bbc7623224e`; upstream sem commit novo desde então |
 | Formulários | Worker `calculanf-forms` em `/api/forms`: Turnstile, limite de 10 envios por hora por e-mail (KV `calculanf-forms-limites`) e envio pelo binding `send_email` |
-| Calculadoras | `/comparativo`, `/simulador-pme` e `/simulador-empresa` no ar. Itens da nota ainda "em breve" |
+| Calculadoras | `/comparativo`, `/simulador-pme`, `/simulador-empresa` e `/calculadora-itens` no ar |
 | Assistente | Continha flutuando em todas as páginas (PR #112). Base `assistente-2026.12.3` com 111 respostas revisadas (PR #121); 1 rascunho guardado (`sebrae-faq--aliquota-ibs-cbs`, estimativa de 26% a 28% superada pela alíquota fixada pelo Senado) |
 
 ## 23/12/2026
@@ -28,6 +28,8 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Avisar de resposta errada ou pedir resposta | PR #122: botões na Continha abrem o relato já preenchido com a pergunta, a entrada e a versão da base. Nada sai antes de a pessoa enviar |
 | Dependabot | #105 a #109 aceitos; #110 (TypeScript 7) fechado, quebra o build |
 | Faxina | Issues de grupos já concluídos fechadas. Os grupos 7 e 8 de `add-site-shell` apontam para onde foram feitos (`add-legacy-vs-new-comparison` 11 e 9) |
+| Calculadora de itens (`add-invoice-item-calculator`) | Grupos 1 a 4 nos PRs #132, #133, #134 e #136: listas oficiais em paridade, estado, erros por item, leitura da memória, arquivos, link e a tela. Falta a conferência visual do dono (4.5) |
+| Segurança | Cabeçalhos conferidos no site e toda semana (`headers.yml`), proteção da `main` verificada, `docs/seguranca.md` (PR #135) |
 
 ### O que falta para o dono
 
@@ -36,7 +38,8 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Conferir a Continha no celular e no computador | Animações, dica de 6 s, painel e "O que eu preenchi nesta página?" |
 | Enviar um relato real | Pelo site publicado, para ver a issue chegar (`add-error-report` 3.3) |
 | Conferências visuais | Comparativo, PME e empresa no celular e no computador, nos dois temas; Safari e Firefox |
-| Pendências anteriores | `.pre-commit-config.yaml` do gitleaks (segurança 3.3, precisa aprovar o pre-commit como dependência). Relatório da medição (3.1): a API do Umami só existe no plano pago; proposta de ler o CSV exportado, esperando a decisão do dono. Cabeçalhos (1.2, 1.3) e proteção da `main` (3.4) concluídos em 23/12, ver `docs/seguranca.md` |
+| Pendências anteriores | `.pre-commit-config.yaml` do gitleaks (segurança 3.3): precisa aprovar o `pre-commit` como dependência. Relatório da medição (3.1): o dono aprovou ler o CSV exportado do Umami (a API é paga); falta uma exportação real para escrever a leitura das colunas. Cabeçalhos (1.2, 1.3) e proteção da `main` (3.4) concluídos em 23/12, ver `docs/seguranca.md` |
+| Conferir a calculadora de itens | `/calculadora-itens` no celular e no computador, nos dois temas (`add-invoice-item-calculator` 4.5) |
 
 ## O que mudou em 22/12/2026 (segunda rodada)
 

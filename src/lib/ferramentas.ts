@@ -51,6 +51,6 @@ export const FERRAMENTAS: readonly Ferramenta[] = [
     pergunta: 'Quanto vai em cada item?',
     descricao: 'O cálculo item a item de uma nota, pelo código do produto ou do serviço, com as mesmas regras da calculadora oficial da Receita.',
     cor: 'var(--color-pastel-verde)',
-    disponivel: false,
+    disponivel: true,
   },
 ];

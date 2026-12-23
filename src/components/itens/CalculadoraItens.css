@@ -1,0 +1,207 @@
+/* Item calculator: the operation sheet, one sheet per item, then the result sheet. */
+
+.itens {
+  max-width: var(--largura-texto);
+  margin: var(--space-xl) auto 0;
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.itens > * {
+  min-width: 0;
+}
+
+.itens__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0 var(--space-lg);
+}
+
+.itens__arquivos,
+.itens__acoes,
+.itens__item-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.itens__acoes {
+  justify-content: flex-end;
+}
+
+.itens__item-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.itens__codigo-linha {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.itens__codigo-linha input {
+  flex: 1;
+  min-width: 0;
+}
+
+.itens__busca input {
+  width: 100%;
+  margin: var(--space-xs) 0 var(--space-sm);
+}
+
+.itens__resultados {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 18rem;
+  overflow-y: auto;
+}
+
+.itens__opcao {
+  display: block;
+  width: 100%;
+  padding: var(--space-sm);
+  border: 0;
+  border-bottom: 1px solid var(--vidro-borda);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.itens__opcao:hover,
+.itens__opcao:focus-visible {
+  background: var(--vidro);
+}
+
+.itens__opcao-codigo {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.itens__detalhe {
+  margin: var(--space-md) 0;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+  clip-path: var(--cut-chanfro);
+  font-size: var(--size-sm);
+}
+
+.itens__detalhe p {
+  margin: 0 0 var(--space-xs);
+}
+
+.itens__avancados {
+  margin-top: var(--space-md);
+}
+
+.itens__avancados summary,
+.itens__memoria summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.itens__json {
+  width: 100%;
+  font: var(--size-sm)/1.4 var(--font-mono);
+}
+
+.itens__tabela-rolagem {
+  overflow-x: auto;
+  margin: var(--space-md) 0;
+}
+
+.itens__tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--size-sm);
+}
+
+.itens__tabela caption {
+  text-align: left;
+  color: var(--tinta-suave);
+  margin-bottom: var(--space-xs);
+}
+
+.itens__tabela :is(th, td) {
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: 1px solid var(--vidro-borda);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.itens__tabela :is(thead th, tbody th, tfoot th) {
+  text-align: left;
+}
+
+.itens__tabela td {
+  font-family: var(--font-mono);
+}
+
+.itens__tabela tfoot :is(th, td) {
+  font-weight: 700;
+  border-bottom: 0;
+}
+
+.itens__memoria {
+  margin: var(--space-md) 0;
+}
+
+.itens__memoria pre {
+  white-space: pre-wrap;
+  font: var(--size-sm)/1.4 var(--font-mono);
+}
+
+.itens__memoria h4 {
+  margin: var(--space-md) 0 var(--space-xs);
+}
+
+@media print {
+  .itens__arquivos,
+  .itens__acoes,
+  .itens__codigo-linha button,
+  .itens__saida > .botao-sec {
+    display: none;
+  }
+
+  .itens__memoria {
+    break-inside: avoid;
+  }
+}
+
+.itens .campo :is(input, select, textarea) {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.itens__json {
+  padding: var(--space-sm);
+  border: 2px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+}
+
+.itens__codigo-linha .botao-sec {
+  flex: none;
+}
+
+/* The search card is light paper in both themes: its field and options keep the dark ink. */
+.itens .ficha :is(input, label, .itens__opcao) {
+  color: #2b2118;
+  border-bottom-color: #2b2118;
+}
+
+.itens .ficha .itens__opcao {
+  border-bottom-color: rgba(43, 33, 24, 0.15);
+}
+
+.itens .ficha .itens__opcao:hover,
+.itens .ficha .itens__opcao:focus-visible {
+  background: rgba(43, 33, 24, 0.08);
+}

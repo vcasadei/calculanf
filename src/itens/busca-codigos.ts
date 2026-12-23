@@ -35,7 +35,8 @@ export function palavrasDaBusca(texto: string): string[] {
 
 /**
  * Finds codes by code prefix (when the query is only digits, dots, dashes and spaces) or by
- * words of the description (every word must start a word of the description). Codes in
+ * words of the description (every word must start a word of the description). An empty query
+ * lists only the codes in `primeiro`, as suggestions. Codes in
  * `primeiro` come first; within each group the list's own order (by code) is kept.
  * @param lista - The list valid on the date.
  * @param consulta - What the visitor typed.
@@ -44,9 +45,11 @@ export function palavrasDaBusca(texto: string): string[] {
  */
 export function buscarCodigos<T extends CodigoComDescricao>(lista: readonly T[], consulta: string, primeiro: readonly string[] = []): ResultadoBusca<T> {
   const q = consulta.trim();
-  if (q === '') return { itens: [], cortado: false };
   let achados: T[];
-  if (/^[\d.\s-]+$/.test(q)) {
+  if (q === '') {
+    const sugeridos = new Set(primeiro);
+    achados = lista.filter((c) => sugeridos.has(c.codigo));
+  } else if (/^[\d.\s-]+$/.test(q)) {
     const prefixo = q.replace(/[^\d]/g, '');
     achados = lista.filter((c) => c.codigo.startsWith(prefixo));
   } else {
