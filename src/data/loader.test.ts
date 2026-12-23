@@ -161,13 +161,23 @@ describe('carregarDados', () => {
   });
 
   describe('checksum of the database', () => {
-    const hashCorreto = () => Promise.resolve('3'); // length of [1, 2, 3]
-    const hashErrado = () => Promise.resolve('wrong');
+    /** SHA-256 of the bytes [1, 2, 3], computed elsewhere (sha256sum). */
+    const SHA_123 = '039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81';
 
-    it('hash right: loads normally', async () => {
+    it('hash right with the real SHA-256 of the browser: loads normally', async () => {
       const fetch = servidor();
       const caches = new CachesFalsos();
-      const dados = await carregarDados(fontes('v1'), ambiente(fetch, caches));
+      const dados = await carregarDados({ ...fontes('v1'), sha256Banco: SHA_123 }, ambiente(fetch, caches));
+      expect(dados.banco).toEqual(new Uint8Array([1, 2, 3]));
+    });
+
+    it('the real SHA-256 hashes only the bytes of the view, not its whole buffer', async () => {
+      const grande = new Uint8Array([9, 1, 2, 3, 9]);
+      const fetch = vi.fn((entrada: string | URL | Request) => {
+        const url = typeof entrada === 'string' ? entrada : entrada instanceof URL ? entrada.href : entrada.url;
+        return Promise.resolve(new Response(url.includes('calculadora.db') ? grande.subarray(1, 4).slice() : new Uint8Array([0, 97, 115, 109])));
+      });
+      const dados = await carregarDados({ ...fontes('v1'), sha256Banco: SHA_123 }, { fetch });
       expect(dados.banco).toEqual(new Uint8Array([1, 2, 3]));
     });
 
@@ -224,8 +234,7 @@ describe('carregarDados', () => {
     it('uppercase expected hash: accepts', async () => {
       const fetch = servidor();
       const caches = new CachesFalsos();
-      const sha256Injetado = (b: Uint8Array) => Promise.resolve(String(b.length));
-      const dados = await carregarDados({ ...fontes('v1'), sha256Banco: '3' }, { fetch, caches: caches as unknown as CacheStorage, sha256: sha256Injetado });
+      const dados = await carregarDados({ ...fontes('v1'), sha256Banco: SHA_123.toUpperCase() }, ambiente(fetch, caches));
       expect(dados.banco).toEqual(new Uint8Array([1, 2, 3]));
     });
   });

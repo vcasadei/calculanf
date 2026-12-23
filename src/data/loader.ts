@@ -67,7 +67,8 @@ export class BancoCorrompidoError extends Error {
 }
 
 async function sha256Padrao(bytes: Uint8Array): Promise<string> {
-  const resumo = await crypto.subtle.digest('SHA-256', new Uint8Array(bytes.buffer as ArrayBuffer));
+  // A copy, so only the bytes of this view are hashed (not the whole underlying buffer).
+  const resumo = await crypto.subtle.digest('SHA-256', bytes.slice());
   return [...new Uint8Array(resumo)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
@@ -131,6 +132,9 @@ async function apagarVersoesAntigas(ambiente: AmbienteCarregamento, atual: strin
 export async function carregarDados(fontes: FontesDados, ambiente: AmbienteCarregamento = ambientePadrao()): Promise<DadosCarregados> {
   const nome = PREFIXO_CACHE + fontes.versao;
   const cache = await abrirCache(ambiente, nome);
+  // Both downloads run together; if the database fails first, the runtime error is not left unhandled.
+  const pedidoRuntime = baixar(ambiente, cache, fontes.urlRuntime);
+  pedidoRuntime.catch(() => undefined);
   let banco = await baixar(ambiente, cache, fontes.urlBanco);
   if (fontes.sha256Banco !== undefined) {
     const calcular = ambiente.sha256 ?? sha256Padrao;
@@ -145,7 +149,7 @@ export async function carregarDados(fontes: FontesDados, ambiente: AmbienteCarre
       }
     }
   }
-  const runtime = await baixar(ambiente, cache, fontes.urlRuntime);
+  const runtime = await pedidoRuntime;
   await apagarVersoesAntigas(ambiente, nome);
   return { versao: fontes.versao, banco: banco.bytes, runtime: runtime.bytes, doCache: banco.doCache && runtime.doCache };
 }
