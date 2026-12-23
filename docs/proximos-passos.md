@@ -36,7 +36,7 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Conferir a Continha no celular e no computador | Animações, dica de 6 s, painel e "O que eu preenchi nesta página?" |
 | Enviar um relato real | Pelo site publicado, para ver a issue chegar (`add-error-report` 3.3) |
 | Conferências visuais | Comparativo, PME e empresa no celular e no computador, nos dois temas; Safari e Firefox |
-| Pendências anteriores | Regra de cabeçalhos no Cloudflare (segurança 1.2 e 1.3), proteção da branch `main` (3.4), `.pre-commit-config.yaml` do gitleaks (3.3), token da API do Umami (medição 3.1) |
+| Pendências anteriores | `.pre-commit-config.yaml` do gitleaks (segurança 3.3, precisa aprovar o pre-commit como dependência). Relatório da medição (3.1): a API do Umami só existe no plano pago; proposta de ler o CSV exportado, esperando a decisão do dono. Cabeçalhos (1.2, 1.3) e proteção da `main` (3.4) concluídos em 23/12, ver `docs/seguranca.md` |
 
 ## O que mudou em 22/12/2026 (segunda rodada)
 

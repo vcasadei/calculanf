@@ -3,8 +3,8 @@
 ## 1. Content Security Policy and headers
 
 - [x] 1.1 Turn on `security.csp` in `astro.config.mjs` with the sources of design decision 2; e2e fails on any `securitypolicyviolation`; verify every e2e test passes
-- [ ] 1.2 Cloudflare Response Header Transform Rule (or the fallback Worker) with the headers of design decision 3; verify with `curl -I`
-- [ ] 1.3 `scripts/check-headers.ts` with tests, run after publishing and weekly
+- [x] 1.2 Cloudflare Response Header Transform Rule (or the fallback Worker) with the headers of design decision 3; verify with `curl -I` (verified 23/12/2026: all six headers on the live site, `curl -I` and `scripts/check-headers.ts`)
+- [x] 1.3 `scripts/check-headers.ts` with tests, run after publishing and weekly (workflow `headers.yml`: after each CI run on main and weekly)
 
 ## 2. Edge filtering
 
@@ -15,7 +15,7 @@
 - [x] 3.1 Dependabot (npm and Actions) and `npm audit --audit-level=critical --omit=dev` in CI (level changed by the owner, design decision 7)
 - [x] 3.2 CodeQL workflow (PR #91)
 - [ ] 3.3 gitleaks in CI over the full history and `.pre-commit-config.yaml` (CI part done in PR #91; the pre-commit config is missing)
-- [ ] 3.4 Branch protection on `main` with the required checks; verify a direct push is rejected
+- [x] 3.4 Branch protection on `main` with the required checks; verify a direct push is rejected (verified 23/12/2026: ruleset "main" with check, parity, e2e, worker, scan, analyze, references; a direct push got GH013)
 
 ## 4. Data and disclosure
 
@@ -28,4 +28,4 @@
 
 ## 6. Quality gates
 
-- [ ] 6.1 `docs/seguranca.md` (what is protected, where each setting lives) and `docs/proximos-passos.md`
+- [x] 6.1 `docs/seguranca.md` (what is protected, where each setting lives) and `docs/proximos-passos.md`
