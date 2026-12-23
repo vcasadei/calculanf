@@ -40,6 +40,7 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Conferências visuais | Comparativo, PME e empresa no celular e no computador, nos dois temas; Safari e Firefox |
 | Pendências anteriores | `.pre-commit-config.yaml` do gitleaks (segurança 3.3): precisa aprovar o `pre-commit` como dependência. Relatório da medição (3.1): o dono aprovou ler o CSV exportado do Umami (a API é paga); falta uma exportação real para escrever a leitura das colunas. Cabeçalhos (1.2, 1.3) e proteção da `main` (3.4) concluídos em 23/12, ver `docs/seguranca.md` |
 | Conferir a calculadora de itens | `/calculadora-itens` no celular e no computador, nos dois temas (`add-invoice-item-calculator` 4.5) |
+| Conferência dos cabeçalhos no CI | O Bot Fight Mode do Cloudflare responde 403 (página de desafio) aos servidores do GitHub, e o plano grátis não permite exceção. Opções: desligar o Bot Fight Mode (os formulários continuam protegidos pelo Turnstile, pelo limite de 5 envios em 10 s e pelos limites por hora do Worker) ou manter a conferência só manual (`node scripts/check-headers.ts`) |
 
 ## O que mudou em 22/12/2026 (segunda rodada)
 
