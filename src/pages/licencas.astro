@@ -1,13 +1,13 @@
 ---
 /**
- * Licenças: the notice of the Receita repository and of every bundled library, read from
+ * Licenças: the project's own license (Apache-2.0, NOTICE) and the notice of the Receita repository and of every bundled library, read from
  * `LICENSES/` at build time, and the fonts' license. Task 9.5.
  */
 import { readFileSync } from 'node:fs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const title = 'Licenças — CalculaNF';
-const description = 'Licenças dos dados, do software e das fontes usadas no CalculaNF.';
+const description = 'Licença do CalculaNF (Apache 2.0) e as licenças dos dados, do software e das fontes que ele usa.';
 
 const aviso = (arquivo: string) => readFileSync(`LICENSES/${arquivo}`, 'utf8');
 
@@ -23,12 +23,27 @@ const software = [
   { nome: 'preact-render-to-string', licenca: 'MIT', arquivo: 'preact-render-to-string.txt' },
 ];
 const fontes = readFileSync('public/fonts/LICENSE', 'utf8');
+const projeto = readFileSync('NOTICE', 'utf8');
+const apache = readFileSync('LICENSE', 'utf8');
 ---
 
 <BaseLayout title={title} description={description}>
   <h1>Licenças</h1>
 
-  <p>O CalculaNF usa dados, software e fontes de terceiros. Abra cada item para ler a licença completa.</p>
+  <h2>O CalculaNF</h2>
+  <p>
+    O código, os textos e as imagens do CalculaNF estão sob a Apache License 2.0. Quem copiar ou
+    adaptar precisa manter o aviso abaixo e dar crédito a "CalculaNF, por Vitor Casadei", com
+    link para este site ou para o <a href="https://github.com/vcasadei/calculanf">repositório</a>.
+    A licença não cobre o nome nem a marca CalculaNF.
+  </p>
+  <pre class="aviso-projeto">{projeto}</pre>
+  <details>
+    <summary>Apache License 2.0 — texto completo</summary>
+    <pre>{apache}</pre>
+  </details>
+
+  <p>O CalculaNF também usa dados, software e fontes de terceiros. Abra cada item para ler a licença completa.</p>
 
   <h2>Dados e regras de cálculo</h2>
   {dados.map((d) => (
@@ -54,11 +69,16 @@ const fontes = readFileSync('public/fonts/LICENSE', 'utf8');
 </BaseLayout>
 
 <style>
+  .aviso-projeto {
+    max-height: none;
+    overflow: visible;
+  }
   details {
     margin-block: var(--space-sm);
   }
   pre {
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
     font-size: var(--size-xs);
     max-height: 24rem;
     overflow: auto;
