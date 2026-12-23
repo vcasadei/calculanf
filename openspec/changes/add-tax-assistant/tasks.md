@@ -2,7 +2,7 @@
 
 ## 1. Base and search
 
-- [ ] 1.1 `src/assistente/base.json` drafted only from site texts, each entry with its source page; owner review
+- [x] 1.1 `src/assistente/base.json` drafted only from site texts, each entry with its source page; owner review
 - [x] 1.2 `src/assistente/busca.ts` (decision 6) with tests: a list of questions with the expected entry and questions that must get "não sei"; every `fonte.url` is a built page
 
 ## 2. Triage and hand-off
@@ -18,4 +18,4 @@
 ## 4. Quality gates
 
 - [x] 4.1 `docs/assistente.md` and `docs/roadmap.md` updated
-- [ ] 4.2 Owner visual check
+- [x] 4.2 Owner visual check

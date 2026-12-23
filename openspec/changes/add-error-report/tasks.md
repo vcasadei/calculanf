@@ -15,4 +15,4 @@
 
 - [x] 3.1 Playwright: open and close on desktop and phone, focus, Esc, report sent with the Worker mocked (no fragment unless ticked), axe in both themes, hidden in print
 - [x] 3.2 Privacy page, `docs/proximos-passos.md`
-- [ ] 3.3 Owner sends a real report from the live site and sees the issue
+- [x] 3.3 Owner sends a real report from the live site and sees the issue

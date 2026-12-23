@@ -56,4 +56,4 @@ The legal survey is done and approved (`docs/dados-pme.md`, decisions of 22/12/2
 
 - [x] 9.1 Playwright: form and assistant give the same answer, the CNPJ flow with a mocked BrasilAPI (no partner name on the page or in storage), axe in both themes, print
 - [x] 9.2 `docs/simulador-pme.md` (formulas, worked example) and `docs/proximos-passos.md`
-- [ ] 9.3 Owner checks phone and desktop in both themes
+- [x] 9.3 Owner checks phone and desktop in both themes

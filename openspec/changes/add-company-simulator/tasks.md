@@ -34,4 +34,4 @@ Implemented with the recommendations of the open questions (owner request of 23/
 ## 6. Quality gates
 
 - [x] 6.1 e2e on phone and desktop with axe; coverage of `src/empresa` above 90%
-- [ ] 6.2 Owner visual check
+- [x] 6.2 Owner visual check
