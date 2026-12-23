@@ -4,7 +4,7 @@
  * and the "Não sei" index card of the brand guide.
  */
 import type { JSX } from 'preact';
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { faltando, NAO_SEI, opcoesDe, perguntasVisiveis, validar, type Pergunta, type Respostas } from '../../lib/simulador.ts';
 import './Simulador.css';
 
@@ -104,6 +104,16 @@ export default function Simulador({ perguntas, respostas, responder }: Props): J
       setPasso(primeira < 0 ? 0 : primeira);
     }
   };
+
+  // `?modo=assistente` (from the assistant page) starts one question at a time, at the first
+  // unanswered one; the answers of the fragment may arrive a render later.
+  const pedidoAssistente = useRef<boolean | null>(null);
+  useEffect(() => {
+    pedidoAssistente.current ??= new URLSearchParams(location.search).get('modo') === 'assistente';
+    if (!pedidoAssistente.current) return;
+    trocar('assistente');
+    if (Object.keys(respostas).length > 0) pedidoAssistente.current = false;
+  }, [respostas]);
 
   return (
     <div class="simulador">

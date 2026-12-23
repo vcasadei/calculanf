@@ -1,0 +1,93 @@
+/* The assistant: a "caderneta" sheet; the assistant writes on ruled lines, the visitor's lines
+   are receipt slips. Chamfered corners, no rounded bubbles (brand "Caderneta & Recibo"). */
+.assistente {
+  max-width: 46rem;
+  margin: var(--space-lg) auto;
+  padding: var(--space-lg);
+  background: var(--folha);
+  color: var(--tinta);
+  clip-path: var(--cut-prancheta);
+}
+
+.assistente__conversa {
+  list-style: none;
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.assistente__fala {
+  max-width: 85%;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.assistente__fala p { margin: 0.25rem 0; }
+
+.assistente__fala--assistente {
+  justify-self: start;
+  font-family: var(--font-heading);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 1.55rem, var(--linha) 1.55rem calc(1.55rem + 1px));
+  border-left: 3px solid var(--sublinhado);
+}
+
+.assistente__fala--visitante {
+  justify-self: end;
+  background: var(--color-pastel-amarelo);
+  color: var(--color-ameixa-noite);
+  clip-path: var(--cut-ticket);
+}
+
+[data-theme="dark"] .assistente__fala--visitante {
+  background: var(--color-kraft-noite);
+  color: var(--color-creme);
+}
+
+.assistente__quem {
+  display: block;
+  font: 600 0.75rem var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tinta-suave);
+}
+
+[data-theme="dark"] .assistente__fala--visitante .assistente__quem { color: var(--color-creme); }
+
+.assistente__fonte { font-size: var(--size-sm); }
+
+.assistente__fala .botao { display: inline-block; margin-top: var(--space-sm); }
+
+.assistente__entrada fieldset { border: 0; margin: 0; padding: 0; }
+
+.assistente__entrada legend,
+.assistente__entrada label { font-weight: 600; margin-bottom: var(--space-sm); display: block; }
+
+.assistente__opcoes { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+.assistente__linha { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+
+.assistente__linha input { flex: 1 1 12rem; min-width: 0; }
+
+.assistente__ajuda { margin: 0 0 var(--space-sm); font-size: var(--size-sm); color: var(--tinta-suave); }
+
+.assistente__erro { color: var(--link); font-weight: 600; }
+
+.assistente__recomecar { margin-top: var(--space-md); }
+
+.assistente__nota { margin-top: var(--space-lg); font-size: var(--size-sm); color: var(--tinta-suave); }
+
+@media (max-width: 640px) {
+  .assistente { padding: var(--space-md); }
+  .assistente__fala { max-width: 100%; }
+}
+
+.assistente .link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--sublinhado);
+  cursor: pointer;
+}

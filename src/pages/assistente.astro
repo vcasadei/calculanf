@@ -1,0 +1,21 @@
+---
+/**
+ * /assistente: the tax assistant (change add-tax-assistant, phase 1).
+ */
+import Assistente from '../components/assistente/Assistente.tsx';
+import Folha from '../components/Folha.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Assistente: qual calculadora usar e dúvidas da reforma — CalculaNF"
+  description="Converse com o assistente da CalculaNF: ele indica a calculadora certa para você e responde dúvidas da reforma tributária com os textos revisados do site, sempre com a fonte."
+  folha={false}
+>
+  <Folha class="pagina" semente="/assistente/">
+    <span class="rotulo">Assistente</span>
+    <h1>Assistente: <em>por onde começar?</em></h1>
+    <p>Responda algumas perguntas e eu indico a calculadora certa, já preenchida. Ou tire uma dúvida: respondo só com os textos revisados do site, com o link de onde veio cada resposta.</p>
+  </Folha>
+  <Assistente client:load />
+</BaseLayout>
