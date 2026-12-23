@@ -44,27 +44,11 @@
 
 ## 7. Result sharing components (#31)
 
-> Reopened: the components exist but no page renders them and nothing tests them. They are verified when the first simulator uses them. Moved to `add-legacy-vs-new-comparison` group 11 (owner approved the design, 22/12/2026).
-
-- [ ] 7.1 Create `src/components/ShareButtons.tsx`: Preact component with buttons for print, copy, WhatsApp, e-mail, and share link; verify each button triggers the correct action
-- [ ] 7.2 Implement the print action: call `window.print()` with a print-specific CSS class on the result container; verify the `@media print` styles produce a clean A4 layout
-- [ ] 7.3 Implement the copy action: use the Clipboard API to copy a plain-text summary including the brand name and educational disclaimer; verify the clipboard content is correct
-- [ ] 7.4 Implement the WhatsApp share: open `https://wa.me/?text=<encoded-message>` with the result summary and site URL; verify the message includes the educational disclaimer
-- [ ] 7.5 Implement the e-mail share: open `mailto:<>?subject=Cálculo CalculaNF&body=<encoded-message>`; verify
-- [ ] 7.6 Implement the share link: encode all form values as hash-fragment query parameters; generate a URL like `calculanf.com.br/simulador-pme#ibs=1.5&cbs=1.5&...`; verify the client reads the hash on page load and pre-fills fields
-- [ ] 7.7 Implement the CNPJ opt-out checkbox in the share link flow; verify the CNPJ is excluded when the user unchecks
-- [ ] 7.8 Implement the save action: generate a `calculanf-<YYYY-MM-DD>.txt` file download with the result summary, calculation steps, and legal basis; verify the file content is correct
+Moved to `add-legacy-vs-new-comparison` group 11 (#56), done there: the sharing lives in the simulator result. The old `ShareButtons` component was removed.
 
 ## 8. Interactive simulator shell (Preact) (#32)
 
-> Reopened for the same reason as group 7. Moved to `add-legacy-vs-new-comparison` group 9.
-
-- [ ] 8.1 Create `src/components/SimulatorShell.tsx`: Preact component that wraps a simulator with profile selector, input mode toggle (form/guided), and the result display area; verify it renders empty initially
-- [ ] 8.2 Create `src/components/ProfileSelector.tsx`: Preact component with buttons for each profile (tech PJ, MEI, doctors, other regulated, retail, general services, general); verify selecting a profile pre-fills known defaults
-- [ ] 8.3 Create `src/components/InputModeToggle.tsx`: Preact component with two buttons (Form | Guided Assistant); verify toggling switches the view without losing entered values
-- [ ] 8.4 Create `src/components/FormField.tsx`: Preact component for a single form field with label, help icon (ⓘ), input element, and "Não sei" button; verify the help tooltip shows plain-PT-BR text
-- [ ] 8.5 Create `src/components/GuidedAssistant.tsx`: Preact component that shows one question at a time with "Anterior" and "Próximo" buttons; verify it shares the same answer store as form mode
-- [ ] 8.6 Create `src/components/ResultDisplay.tsx`: Preact component that renders the result with step-by-step calculation, legal basis citations, and the educational disclaimer; verify the output matches the engine's JSON output
+Moved to `add-legacy-vs-new-comparison` group 9 (#54). The shell is `src/components/simulador/Simulador.tsx`, shared by the comparison, the small-business and the company simulators; the old `SimulatorShell`, `ProfileSelector`, `InputModeToggle`, `FormField`, `GuidedAssistant` and `ResultDisplay` were removed.
 
 ## 9. Institutional pages (#33)
 

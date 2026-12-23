@@ -13,7 +13,7 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Dados | Release `data-0d4b073da96db8d015e50736d1552bbc7623224e`; upstream sem commit novo desde então |
 | Formulários | Worker `calculanf-forms` em `/api/forms`: Turnstile, limite de 10 envios por hora por e-mail (KV `calculanf-forms-limites`) e envio pelo binding `send_email` |
 | Calculadoras | `/comparativo`, `/simulador-pme` e `/simulador-empresa` no ar. Itens da nota ainda "em breve" |
-| Assistente | Continha flutuando em todas as páginas (PR #112). A base publicada tem 19 respostas; 93 rascunhos esperam revisão |
+| Assistente | Continha flutuando em todas as páginas (PR #112). Base `assistente-2026.12.3` com 111 respostas revisadas (PR #121); 1 rascunho guardado (`sebrae-faq--aliquota-ibs-cbs`, estimativa de 26% a 28% superada pela alíquota fixada pelo Senado) |
 
 ## 23/12/2026
 
@@ -23,14 +23,19 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | A CSP bloqueava o script do tema | Corrigido no PR #113: o pós-build acrescenta o hash de cada script inline. O único script ainda bloqueado é injetado pelo próprio Cloudflare (detecção de bots) e não afeta o site |
 | Continha (`add-assistant-mascot`) | No ar (PR #112). Grupos #114 a #119 concluídos |
 | "Encontrou um problema?" | Saiu da bola flutuante e foi para o menu (barra no computador, Sumário no celular). Ajuste de largura da barra no PR #120 |
+| Continha sumia ao abrir no celular | Corrigido no PR #121: ela aparece no topo do painel. Saiu também um "Encontrou um problema?" extra na barra do celular |
+| 92 respostas novas da Continha | Aprovadas pelo dono (PR #121). Onde o rascunho dizia mais que o trecho, a resposta virou as palavras da fonte. A busca passou a pesar cada palavra pela raridade, para a base maior |
+| Avisar de resposta errada ou pedir resposta | PR #122: botões na Continha abrem o relato já preenchido com a pergunta, a entrada e a versão da base. Nada sai antes de a pessoa enviar |
+| Dependabot | #105 a #109 aceitos; #110 (TypeScript 7) fechado, quebra o build |
+| Faxina | Issues de grupos já concluídos fechadas. Os grupos 7 e 8 de `add-site-shell` apontam para onde foram feitos (`add-legacy-vs-new-comparison` 11 e 9) |
 
 ### O que falta para o dono
 
 | Item | Como |
 | --- | --- |
-| Revisar os 93 rascunhos da Continha | `docs/assistente-base.md`: resposta e trecho lado a lado. Aprovar com `node scripts/assistente-base.ts aprovar <id>...`. Atenção às respostas que resumem mais do que o trecho diz: o site mostra o trecho entre aspas, mas a resposta precisa ser fiel |
 | Conferir a Continha no celular e no computador | Animações, dica de 6 s, painel e "O que eu preenchi nesta página?" |
-| Dependabot | PRs #105 a #109 verdes (recomendado aceitar); #110 (TypeScript 7) quebra o build (recomendado fechar e migrar depois) |
+| Enviar um relato real | Pelo site publicado, para ver a issue chegar (`add-error-report` 3.3) |
+| Conferências visuais | Comparativo, PME e empresa no celular e no computador, nos dois temas; Safari e Firefox |
 | Pendências anteriores | Regra de cabeçalhos no Cloudflare (segurança 1.2 e 1.3), proteção da branch `main` (3.4), `.pre-commit-config.yaml` do gitleaks (3.3), token da API do Umami (medição 3.1) |
 
 ## O que mudou em 22/12/2026 (segunda rodada)
