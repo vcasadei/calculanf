@@ -24,7 +24,7 @@ Não usa modelo de IA.
 | Triagem | `src/assistente/triagem.ts` | Pergunta o que a pessoa quer fazer e abre o simulador certo, já preenchido, no modo "uma pergunta por vez" |
 | Base revisada | `src/assistente/base.json` | Entradas com perguntas, resposta, trecho, fonte e, se for o caso, `usa` (ids das perguntas da página que a resposta cita) |
 | Rascunhos | `src/assistente/rascunhos.json` | Entradas tiradas de fontes oficiais, já conferidas, esperando a revisão do dono |
-| Busca | `src/assistente/busca.ts` | Palavras sem acento e sem palavras vazias; cada palavra em comum vale mais quanto mais rara for. Abaixo de 1,5 ponto: "não encontrei" |
+| Busca | `src/assistente/busca.ts` | Palavras sem acento e sem palavras vazias; cada palavra da pergunta pesa mais quanto mais rara for na base; a entrada pontua a fração do peso que cobre (+1 se a pergunta for igual a uma das dela). Abaixo de 0,6: "não encontrei". Empate: vale a entrada mais antiga |
 | Sugestões | `src/assistente/sugestoes.ts` | Perguntas oferecidas em cada página e, na calculadora preenchida, "O que eu preenchi nesta página?" |
 | Estados | `src/assistente/continha.ts` | Seis estados, três animações cada; sorteia uma e nunca repete a última |
 | Desenho | `src/components/continha/desenho.ts` e `.css` | SVG e as 18 animações, gerados do canvas de design. Com "reduzir movimento", só a pose parada |
