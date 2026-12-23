@@ -9,7 +9,7 @@ describe('security header check (security-hardening: Header check in CI)', () =>
   });
 
   it('names a missing header and one with a different value', () => {
-    const h = new Headers(CABECALHOS_ESPERADOS as Record<string, string>);
+    const h = new Headers(CABECALHOS_ESPERADOS);
     h.delete('x-frame-options');
     h.set('referrer-policy', 'no-referrer');
     expect(problemasDeCabecalhos(h)).toEqual([
