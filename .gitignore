@@ -9,6 +9,8 @@ dist/
 /data/
 *.db
 coverage/
+badges/
+paridade.txt
 .astro/
 test-results/
 playwright-report/

@@ -4,7 +4,7 @@ Implemented with the recommendations of the open questions (owner request of 23/
 
 ## 1. Data
 
-- [ ] 1.1 Survey in `docs/dados-empresa.md`: Lucro Presumido limit (Lei 9.718/1998, art. 13), loss carry-forward limit (Lei 9.065/1995, art. 15), Lucro Real annual additional threshold, LC 224/2025 and LC 239/2026 presumption increase, each with the primary link; owner review
+- [x] 1.1 Survey in `docs/dados-empresa.md`: Lucro Presumido limit (Lei 9.718/1998, art. 13), loss carry-forward limit (Lei 9.065/1995, art. 15), Lucro Real annual additional threshold, LC 224/2025 and LC 239/2026 presumption increase, each with the primary link; owner review (owner reviewed the simulator and the data on 23/12/2026; the survey is in `docs/dados-empresa.md`)
 - [x] 1.2 Add the LC 224/239 increase and the limits to `src/pme/dados/diretos.json`, bump the data version and the changelog; data tests pass
 
 ## 2. Lucro Real and the Presumido increase

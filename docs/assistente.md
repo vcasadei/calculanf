@@ -6,6 +6,14 @@ abre o assistente num painel. Em `/assistente` ela fica ao lado da conversa comp
 O assistente indica a calculadora certa e responde dúvidas **só** com textos revisados, sempre com a fonte.
 Não usa modelo de IA.
 
+| Página do assistente | Continha num simulador |
+| --- | --- |
+| ![Assistente com as opções de início](imagens/assistente.jpg) | ![Continha respondendo o que é fator R, com os valores da página e a fonte](imagens/continha.jpg) |
+
+O botão "Encontrou um problema?" abre o relato de erro, que vira uma issue pública sem dados pessoais:
+
+![Folha de relato de erro](imagens/relatar-erro.jpg)
+
 ## Regras que não se negociam
 
 | Regra | Como é garantida |

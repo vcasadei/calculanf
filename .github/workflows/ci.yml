@@ -63,6 +63,15 @@ jobs:
       # The accessibility tests read the built pages.
       - run: npm run build
       - run: npm run test:coverage
+      # README badges (coverage and parity), published by the pages job under /badges/.
+      - name: Badges
+        run: |
+          node scripts/check-parity.ts data/references | tee paridade.txt
+          node scripts/badges.ts testes coverage/coverage-summary.json paridade.txt badges
+      - uses: actions/upload-artifact@v4
+        with:
+          name: badges
+          path: badges/
 
   # The comparison page end to end in a real browser (Playwright, with axe), on the built site
   # with the official database, as the pages job publishes it.
@@ -140,6 +149,12 @@ jobs:
           ' release-data/version.json "dist/dados/$tag/calculadora.db" "dist/dados/$tag/version.json"
           printf '{"versao":"%s","banco":"/dados/%s/calculadora.db","runtime":"/dados/%s/sql-wasm.wasm","info":"/dados/%s/version.json"}\n' "$tag" "$tag" "$tag" "$tag" > dist/dados/atual.json
           ls -la "dist/dados/$tag"
+      - uses: actions/download-artifact@v4
+        with:
+          name: badges
+          path: dist/badges
+      - name: Deployed-version badge
+        run: node scripts/badges.ts versao "$GITHUB_SHA" "$(date -u +%F)" dist/badges
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist/

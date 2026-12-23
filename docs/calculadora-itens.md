@@ -2,6 +2,12 @@
 
 Cálculo item a item de CBS, IBS e Imposto Seletivo, com o motor oficial no navegador. Change: `openspec/changes/add-invoice-item-calculator`.
 
+Página [`/calculadora-itens`](https://calculanf.com.br/calculadora-itens/). A pessoa preenche a operação e os itens (ou importa o JSON da API oficial) e vê os tributos de cada item e a memória de cálculo.
+
+| Formulário | Resultado |
+| --- | --- |
+| ![Operação e itens](imagens/calculadora-itens-formulario.jpg) | ![Tributos por item e totais](imagens/calculadora-itens-resultado.jpg) |
+
 ## Listas oficiais de códigos
 
 Cada lista vem do banco oficial, com a mesma consulta SQL do endpoint de dados abertos da API. Só entram códigos válidos na data da operação.
