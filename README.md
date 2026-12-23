@@ -1,5 +1,23 @@
 # CalculaNF
 
+[![Site](https://img.shields.io/website?url=https%3A%2F%2Fcalculanf.com.br&label=site&up_message=no%20ar&down_message=fora%20do%20ar)](https://calculanf.com.br)
+[![Deploy](https://img.shields.io/endpoint?url=https%3A%2F%2Fcalculanf.com.br%2Fbadges%2Fversao.json)](https://github.com/vcasadei/calculanf/deployments/github-pages)
+[![CI](https://github.com/vcasadei/calculanf/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vcasadei/calculanf/actions/workflows/ci.yml)
+[![Cobertura](https://img.shields.io/endpoint?url=https%3A%2F%2Fcalculanf.com.br%2Fbadges%2Fcobertura.json)](https://github.com/vcasadei/calculanf/actions/workflows/ci.yml)
+[![Paridade com a Receita](https://img.shields.io/endpoint?url=https%3A%2F%2Fcalculanf.com.br%2Fbadges%2Fparidade.json)](docs/motor-de-calculo.md)
+[![Lighthouse](https://github.com/vcasadei/calculanf/actions/workflows/lighthouse.yml/badge.svg?branch=main)](https://github.com/vcasadei/calculanf/actions/workflows/lighthouse.yml)
+[![Cabeçalhos de segurança](https://github.com/vcasadei/calculanf/actions/workflows/headers.yml/badge.svg)](docs/seguranca.md)
+
+![Cookies: nenhum](https://img.shields.io/badge/cookies-nenhum-brightgreen)
+![Dados pessoais: nenhum](https://img.shields.io/badge/dados%20pessoais-nenhum-brightgreen)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)
+![Preact](https://img.shields.io/badge/Preact-673AB8?logo=preact&logoColor=white)
+![SQLite no navegador](https://img.shields.io/badge/sql.js-WebAssembly-654FF0?logo=webassembly&logoColor=white)
+![Node 26](https://img.shields.io/badge/Node-26-5FA04E?logo=nodedotjs&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?logo=cloudflare&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?logo=githubpages&logoColor=white)
+
 Calculadora da reforma tributária para quem não é especialista. O site está no ar em
 <https://calculanf.com.br>.
 
@@ -104,6 +122,35 @@ npm run dev             # site em http://localhost:4321
 
 Todo trabalho vai numa branch com PR, e o merge só acontece com o CI verde. As regras completas
 estão em [AGENTS.md](AGENTS.md).
+
+## Como contribuir
+
+Contribuições são bem-vindas. Antes de começar algo grande, abra uma
+[issue](https://github.com/vcasadei/calculanf/issues) para combinar o caminho.
+
+| Quero... | Como |
+| --- | --- |
+| Avisar de um erro de cálculo | Botão "Encontrou um problema?" no site, ou uma issue com a página, o que você digitou e o que esperava |
+| Sugerir uma ferramenta ou um texto | Issue, ou o formulário de sugestão na [página de contato](https://calculanf.com.br/contato/) |
+| Corrigir algo no código ou nos textos | Fork, branch e pull request, seguindo as regras abaixo |
+
+| Regra | Por quê |
+| --- | --- |
+| Toda regra de negócio tem fonte legal (lei, artigo, link) | O site mostra a base legal de cada valor. Na dúvida sobre uma regra, pergunte na issue em vez de supor |
+| Nada de coletar dados pessoais nem mandar o que a pessoa digita para fora do navegador | É a promessa do site |
+| Testes e documentação junto com o código | O CI exige 90% de cobertura de linhas e ramos e a paridade com a API oficial |
+| Nenhuma dependência nova sem combinar antes | O site é leve e só usa serviços gratuitos |
+| Commits no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/), em inglês | Histórico legível |
+| Textos do site e de `docs/` em português do Brasil; specs em `openspec/` em inglês | Padrão do projeto |
+| Visual na direção "Caderneta & Recibo" | Veja [docs/brand/](docs/brand/README.md) |
+
+Antes de abrir o PR, rode `npm run typecheck`, `npm run lint` e `npm run test:coverage`. Se
+mexeu em tela, rode também `npm run build` e `npm run test:e2e`. O CI roda tudo de novo, mais a
+paridade com a API oficial da Receita, a acessibilidade (axe) e o Lighthouse. O merge só
+acontece com tudo verde.
+
+Mudanças maiores seguem o OpenSpec: proposta, specs, design e tarefas em
+`openspec/changes/<nome>/`, revisados pelo dono antes do código.
 
 ## Encontrou um erro?
 
