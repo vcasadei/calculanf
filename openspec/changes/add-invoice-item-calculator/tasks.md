@@ -30,8 +30,8 @@
 
 ## 5. Quality Gates (#131)
 
-- [ ] 5.1 `npm run build`
-- [ ] 5.2 `npm run lint`
-- [ ] 5.3 `npm run typecheck`
-- [ ] 5.4 `npm run test:coverage` (90% lines and branches in `src/engine` and `src/data` kept)
-- [ ] 5.5 CI green on the PR, including `parity` and `e2e`
+- [x] 5.1 `npm run build`
+- [x] 5.2 `npm run lint`
+- [x] 5.3 `npm run typecheck`
+- [x] 5.4 `npm run test:coverage` (90% lines and branches in `src/engine` and `src/data` kept)
+- [x] 5.5 CI green on the PR, including `parity` and `e2e`
