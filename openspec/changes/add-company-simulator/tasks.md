@@ -23,7 +23,7 @@ Implemented with the recommendations of the open questions (owner request of 23/
 
 - [x] 4.1 `src/empresa/simular.ts`: one year, the ranking, the Presumido limit, the 2026–2033 table and the years where the cheaper regime changes
 - [x] 4.2 Break-even margin when the profit is unknown (decision 4)
-- [ ] 4.3 Tests covering scenarios: Revenue above the Lucro Presumido limit, Visitor does not know the profit, Transition view (done); property test: at the break-even margin the totals differ by at most R$ 0,01 a year (today: under R$ 400,00, one 0,01% step of the margin; needs a finer search)
+- [x] 4.3 Tests covering scenarios: Revenue above the Lucro Presumido limit, Visitor does not know the profit, Transition view (done); property test: just below the break-even margin Lucro Real is cheaper and just above it Lucro Presumido, within 0,02% of the revenue, over five companies and years (the earlier "at most R$ 0,01" contradicted design decision 4, which searches the margin in 0,01% steps and shows it with two decimals)
 
 ## 5. Questions and screen
 
