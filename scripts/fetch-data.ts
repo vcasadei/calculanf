@@ -37,16 +37,15 @@ function run(cmd: string): string {
   return execSync(cmd, { encoding: "utf-8" }).trim();
 }
 
-/** Extract a ZIP file using .NET ZipFile via PowerShell. */
+/** Extract a ZIP file: .NET ZipFile via PowerShell on Windows, the system unzip elsewhere. */
 function unzip(zipPath: string, destDir: string): void {
-  const zip = zipPath.replace(/'/g, "''");
-  const dest = destDir.replace(/'/g, "''");
   // Remove destination first (ExtractToDirectory fails if files exist).
   rmSync(destDir, { recursive: true, force: true });
   mkdirSync(destDir, { recursive: true });
-  const result = run(
-    `powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('${zip}', '${dest}')"`
-  );
+  const comando = process.platform === 'win32'
+    ? `powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('${zipPath.replace(/'/g, "''")}', '${destDir.replace(/'/g, "''")}')"`
+    : `unzip -q -o '${zipPath.replace(/'/g, "'\\''")}' -d '${destDir.replace(/'/g, "'\\''")}'`;
+  const result = run(comando);
   if (result.trim()) {
     console.log("unzip output:", result);
   }

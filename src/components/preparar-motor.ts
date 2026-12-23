@@ -28,10 +28,10 @@ export interface MotorPronto {
  */
 export async function prepararMotor(): Promise<MotorPronto> {
   const atual = (await (await fetch('/dados/atual.json')).json()) as Atual;
-  const arquivos = await carregarDados({ versao: atual.versao, urlBanco: atual.banco, urlRuntime: atual.runtime });
+  const versao = (await fetch(atual.info).then((r) => r.json()).catch(() => ({}))) as { upstreamCommit?: string; buildDate?: string; sha256?: string };
+  const arquivos = await carregarDados({ versao: atual.versao, urlBanco: atual.banco, urlRuntime: atual.runtime, sha256Banco: versao.sha256 });
   const runtime = arquivos.runtime.buffer.slice(arquivos.runtime.byteOffset, arquivos.runtime.byteOffset + arquivos.runtime.byteLength) as ArrayBuffer;
   const sqlJs = await initSqlJs({ wasmBinary: runtime });
-  const versao = (await fetch(atual.info).then((r) => r.json()).catch(() => ({}))) as { upstreamCommit?: string; buildDate?: string };
   // sql.js changes the array it receives, so each database gets its own copy.
   const db = new sqlJs.Database(Uint8Array.from(arquivos.banco));
   const linhas = db.exec('select u.UF_SIGLA, m.MUNI_CD, m.MUNI_NOME from MUNICIPIO m join UF u on u.UF_CD = m.MUNI_UF_CD where m.MUNI_FIM_VIGENCIA is null order by m.MUNI_NOME')[0]?.values ?? [];
