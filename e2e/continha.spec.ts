@@ -81,6 +81,28 @@ test.describe('Continha', () => {
     await expect(page.locator('.continha__desenho.continha--f1, .continha__desenho.continha--f2, .continha__desenho.continha--f3').first()).toBeAttached();
   });
 
+  test('a wrong answer opens the report filled in, and nothing is sent', async ({ page }) => {
+    const pedidos: string[] = [];
+    page.on('request', (r) => { if (r.method() !== 'GET') pedidos.push(r.url()); });
+    await abrir(page, '/');
+    await painel(page).getByRole('button', { name: 'O que é a CBS?' }).click();
+    await painel(page).getByRole('button', { name: 'Resposta errada? Avise a gente' }).click();
+    const relato = page.locator('dialog.relato');
+    await expect(relato).toBeVisible();
+    const campo = relato.getByLabel('O que deu errado?');
+    await expect(campo).toHaveValue(/A Continha respondeu algo errado\.\nPergunta: "O que é a CBS\?"\nResposta usada: \S+ \(base assistente-/);
+    await expect(campo).toBeEditable();
+    expect(pedidos).toEqual([]);
+  });
+
+  test('when she does not know, the visitor can ask for the answer', async ({ page }) => {
+    await abrir(page, '/');
+    await painel(page).getByLabel('Sua pergunta').fill('qual a previsão do tempo amanhã em Curitiba');
+    await painel(page).getByRole('button', { name: 'Perguntar' }).click();
+    await painel(page).getByRole('button', { name: 'Pedir esta resposta' }).click();
+    await expect(page.locator('dialog.relato').getByLabel('O que deu errado?')).toHaveValue(/não soube responder\.\nPergunta: "qual a previsão do tempo amanhã em Curitiba"/);
+  });
+
   test('sends nothing the visitor typed', async ({ page }) => {
     const pedidos: string[] = [];
     page.on('request', (r) => { pedidos.push(`${r.url()} ${r.postData() ?? ''}`); });

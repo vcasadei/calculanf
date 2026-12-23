@@ -12,6 +12,7 @@ import type { EstadoContinha } from '../../assistente/continha.ts';
 import { PERGUNTA_RESUMO, sugestoesDaPagina, valoresCitados } from '../../assistente/sugestoes.ts';
 import { assinarContexto, type ContextoPagina, type ValorDaPagina } from '../../lib/contexto-pagina.ts';
 import { registrar } from '../../lib/medicao.ts';
+import { pedirRelato, textoRelatoContinha, type FalaContinha } from '../../lib/pedir-relato.ts';
 import { proximoPasso, validarReceita, type RespostasTriagem } from '../../assistente/triagem.ts';
 import { NAO_SEI } from '../../lib/simulador.ts';
 import './Assistente.css';
@@ -25,6 +26,8 @@ type Fala =
     trecho?: string;
     /** Values of the page the answer quotes. */
     valores?: ValorDaPagina[];
+    /** What to put in a report about this answer, when it came from the base or she did not know. */
+    relato?: FalaContinha;
   };
 
 /** Props: Continha's panel is compact and follows the conversation with its states. */
@@ -51,7 +54,7 @@ function LinhaFonte({ f }: { f: Fonte }): JSX.Element {
   );
 }
 
-const NAO_ENCONTREI = 'Não encontrei essa resposta nos textos revisados do site. Prefiro não arriscar: veja o glossário e os guias, ou conte o que faltou pelo "Encontrou um erro?".';
+const NAO_ENCONTREI = 'Não encontrei essa resposta nos textos revisados do site. Prefiro não arriscar: veja o glossário e os guias, ou peça esta resposta no botão abaixo.';
 
 /** The assistant island. */
 export default function Assistente({ compacto = false, aoMudar }: Props): JSX.Element {
@@ -114,8 +117,9 @@ export default function Assistente({ compacto = false, aoMudar }: Props): JSX.El
       const achado = buscar(p);
       resposta = achado.tipo === 'resposta'
         ? { de: 'assistente', texto: achado.entrada.resposta, fonte: achado.entrada.fonte, valores: valoresCitados(achado.entrada, contexto),
+          relato: { tipo: 'resposta', pergunta: p, id: achado.entrada.id, versao: VERSAO_BASE },
           ...(achado.entrada.trecho === achado.entrada.resposta ? {} : { trecho: achado.entrada.trecho }) }
-        : { de: 'assistente', texto: NAO_ENCONTREI, naoSei: true };
+        : { de: 'assistente', texto: NAO_ENCONTREI, naoSei: true, relato: { tipo: 'nao-sei', pergunta: p, versao: VERSAO_BASE } };
       registrar('continha', { acao: 'pergunta', achou: achado.tipo === 'resposta' ? 'sim' : 'nao' });
     }
     setFalas([...falas, { de: 'visitante', texto: p }, resposta]);
@@ -132,6 +136,12 @@ export default function Assistente({ compacto = false, aoMudar }: Props): JSX.El
       return;
     }
     responder('receita', texto.trim(), texto.trim());
+  };
+
+  // Opens the report form filled in; nothing leaves the browser unless the visitor sends it.
+  const relatar = (f: FalaContinha): void => {
+    pedirRelato({ problema: textoRelatoContinha(f) });
+    registrar('continha', { acao: 'relatar' });
   };
 
   const recomecar = (): void => {
@@ -162,8 +172,13 @@ export default function Assistente({ compacto = false, aoMudar }: Props): JSX.El
             {f.de === 'assistente' && f.fonte !== undefined ? <LinhaFonte f={f.fonte} /> : null}
             {f.de === 'assistente' && f.naoSei === true ? (
               <p class="assistente__fonte">
-                <a href="/glossario">Glossário</a> · <a href="/guias">Guias</a> · <button type="button" class="link" data-relatar>Encontrou um erro?</button>
+                <a href="/glossario">Glossário</a> · <a href="/guias">Guias</a>
               </p>
+            ) : null}
+            {f.de === 'assistente' && f.relato !== undefined ? (
+              <button type="button" class="link assistente__relatar" onClick={() => { relatar(f.relato as FalaContinha); }}>
+                {f.relato.tipo === 'resposta' ? 'Resposta errada? Avise a gente' : 'Pedir esta resposta'}
+              </button>
             ) : null}
             {f.de === 'assistente' && f.link !== undefined ? <a class="botao" href={f.link.url}>{f.link.botao}</a> : null}
           </li>

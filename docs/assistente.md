@@ -10,7 +10,8 @@ Não usa modelo de IA.
 
 | Regra | Como é garantida |
 | --- | --- |
-| Nunca inventa | A resposta é o texto de uma entrada revisada. Sem entrada, ela diz "Não encontrei" e indica o glossário, os guias e "Encontrou um problema?" |
+| Nunca inventa | A resposta é o texto de uma entrada revisada. Sem entrada, ela diz "Não encontrei" e indica o glossário e os guias |
+| Avisar de erro ou pedir resposta | Toda resposta da base tem "Resposta errada? Avise a gente", e o "não encontrei" tem "Pedir esta resposta". Os dois abrem o relato de "Encontrou um problema?" já preenchido com a pergunta, a entrada usada e a versão da base. A pessoa completa e envia; nada sai antes disso (`src/lib/pedir-relato.ts`) |
 | Sempre mostra a referência | Toda resposta mostra a fonte com link. Fontes de fora do site mostram também o **trecho literal**, entre aspas, e as datas de publicação e de consulta |
 | Nada além do trecho | `src/assistente/conferencia.ts` reprova a resposta que cite número, percentual, ano ou mês fora do trecho (teste `base.test.ts`) |
 | Só o que o dono revisou | Rascunhos ficam em `rascunhos.json`, que o site não carrega. A base publicada só aceita `revisado: true` |

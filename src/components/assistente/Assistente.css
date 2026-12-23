@@ -55,6 +55,25 @@
 
 .assistente__fonte { font-size: var(--size-sm); }
 
+/* "Resposta errada?" under each answer: a quiet text button that opens the filled report. */
+.assistente__relatar {
+  display: inline-block;
+  margin-top: var(--space-sm);
+  padding: 6px 0;
+  min-height: 24px;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-size: var(--size-sm);
+  text-decoration: underline 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.assistente__relatar:hover,
+.assistente__relatar:focus-visible { text-decoration-thickness: 2px; }
+
 .assistente__fala .botao { display: inline-block; margin-top: var(--space-sm); }
 
 .assistente__entrada fieldset { border: 0; margin: 0; padding: 0; }

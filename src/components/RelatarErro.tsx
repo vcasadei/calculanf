@@ -9,6 +9,7 @@ import { registrar } from '../lib/medicao.ts';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { carregarTurnstile, TURNSTILE_SITE_KEY } from '../lib/turnstile.ts';
 import { LIMITES_RELATO, removerDadosPessoais } from '../lib/relato.ts';
+import { EVENTO_RELATO, type PreRelato } from '../lib/pedir-relato.ts';
 import './RelatarErro.css';
 
 type Estado = { tipo: 'parado' } | { tipo: 'enviando' } | { tipo: 'ok'; numero: number; url: string } | { tipo: 'erro'; texto: string };
@@ -71,6 +72,19 @@ export default function RelatarErro(): JSX.Element {
     };
     document.addEventListener('click', aoClicar);
     return () => { document.removeEventListener('click', aoClicar); };
+  }, []);
+
+  // Continha (or any part of the page) can open the sheet already filled in; the visitor completes and sends it.
+  useEffect(() => {
+    const aoPedir = (e: Event): void => {
+      const pre = (e as CustomEvent<PreRelato>).detail;
+      setProblema(pre.problema.slice(0, LIMITES_RELATO.problema));
+      setEsperado((pre.esperado ?? '').slice(0, LIMITES_RELATO.esperado));
+      setEstado({ tipo: 'parado' });
+      abrir();
+    };
+    document.addEventListener(EVENTO_RELATO, aoPedir);
+    return () => { document.removeEventListener(EVENTO_RELATO, aoPedir); };
   }, []);
 
   // Turnstile loads only once the sheet is first opened, so pages without a report stay light.
