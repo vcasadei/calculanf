@@ -140,7 +140,7 @@ jobs:
           ' release-data/version.json "dist/dados/$tag/calculadora.db" "dist/dados/$tag/version.json"
           printf '{"versao":"%s","banco":"/dados/%s/calculadora.db","runtime":"/dados/%s/sql-wasm.wasm","info":"/dados/%s/version.json"}\n' "$tag" "$tag" "$tag" "$tag" > dist/dados/atual.json
           ls -la "dist/dados/$tag"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist/
       - id: deployment
