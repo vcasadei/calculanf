@@ -22,9 +22,10 @@ export const ICONES = [
   { arquivo: 'icon-512.png', lado: 512, escala: 0.62 },
 ] as const;
 
-const simbolo = readFileSync(join('public', 'favicon.svg'), 'utf8')
-  .replace(/<!--[\s\S]*?-->/, '')
-  .replace(/<style>[\s\S]*?<\/style>/, '');
+// From the <svg> tag on (drops the comment before it). The page renders in the light scheme, so
+// the dark-mode rule inside the symbol does not apply.
+const arquivoSimbolo = readFileSync(join('public', 'favicon.svg'), 'utf8');
+const simbolo = arquivoSimbolo.slice(arquivoSimbolo.indexOf('<svg '));
 
 const navegador = await chromium.launch();
 const pagina = await navegador.newPage();
