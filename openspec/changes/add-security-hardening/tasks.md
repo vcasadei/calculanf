@@ -8,23 +8,23 @@
 
 ## 2. Edge filtering
 
-- [ ] 2.1 Rate limiting rule on `/api/forms` (5 per 10 s per IP, block 10 s) and Bot Fight Mode; verify a burst gets 429 at the edge
+- [x] 2.1 Rate limiting rule on `/api/forms` (5 per 10 s per IP, block 10 s) and Bot Fight Mode; verify a burst gets 429 at the edge (verified 22/12/2026: the 6th quick POST gets 429; Free plan allows only the URI path filter)
 
 ## 3. Repository
 
-- [ ] 3.1 Dependabot (npm and Actions) and `npm audit --audit-level=high --omit=dev` in CI
-- [ ] 3.2 CodeQL workflow
-- [ ] 3.3 gitleaks in CI over the full history and `.pre-commit-config.yaml`
+- [x] 3.1 Dependabot (npm and Actions) and `npm audit --audit-level=critical --omit=dev` in CI (level changed by the owner, design decision 7)
+- [x] 3.2 CodeQL workflow (PR #91)
+- [ ] 3.3 gitleaks in CI over the full history and `.pre-commit-config.yaml` (CI part done in PR #91; the pre-commit config is missing)
 - [ ] 3.4 Branch protection on `main` with the required checks; verify a direct push is rejected
 
 ## 4. Data and disclosure
 
-- [ ] 4.1 Checksum check of the official database in `src/data/loader.ts`, with retry once and an error; unit tests
-- [ ] 4.2 `public/.well-known/security.txt`, expiry test, section in the privacy page
+- [x] 4.1 Checksum check of the official database in `src/data/loader.ts`, with retry once and an error; unit tests (PR #97)
+- [x] 4.2 `public/.well-known/security.txt`, expiry test, section in the privacy page (PR #90)
 
 ## 5. Worker by CI
 
-- [ ] 5.1 `worker` job in CI on `main` with `CLOUDFLARE_API_TOKEN`; verify a merged change to `workers/` is deployed
+- [x] 5.1 `worker` job in CI on `main` with `CLOUDFLARE_API_TOKEN`; verify a merged change to `workers/` is deployed (verified 22/12/2026: manual dispatch deployed the Worker and `/api/forms` answered)
 
 ## 6. Quality gates
 
