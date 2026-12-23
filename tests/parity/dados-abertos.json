@@ -11,6 +11,9 @@
     "aliquota-uf?codigoUf=35&data={data}",
     "aliquota-municipio?codigoMunicipio=3550308&data={data}",
     "ncm?ncm=22030000&data={data}",
-    "nbs?nbs=115022000&data={data}"
+    "nbs?nbs=115022000&data={data}",
+    "ncm/vigentes?data={data}",
+    "nbs/lista?data={data}",
+    "classificacoes-tributarias/nbs?nbs=115022000&data={data}"
   ]
 }
