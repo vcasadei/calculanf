@@ -9,10 +9,10 @@
 
 ## 2. Operation state, errors and reading (#128)
 
-- [ ] 2.1 `src/itens/estado.ts`: the request-shaped state; add, edit, duplicate and remove items; tests
-- [ ] 2.2 `src/itens/erros.ts`: place each official violation next to its item or field, the rest in a banner; test covering scenario: Item with an error
-- [ ] 2.3 `src/itens/leitura.ts`: plain reading from the ROC's numbers only (base × rate = value, reductions, deferral); test that every number in the reading appears in the ROC; test covering scenario: Reading the memória
-- [ ] 2.4 Update `docs/calculadora-itens.md` (state, errors, reading)
+- [x] 2.1 `src/itens/estado.ts`: the request-shaped state; add, edit, duplicate and remove items; tests
+- [x] 2.2 `src/itens/erros.ts`: place each official violation next to its item or field, the rest in a banner; test covering scenario: Item with an error
+- [x] 2.3 `src/itens/leitura.ts`: plain reading from the ROC's numbers only (base × rate = value, reductions, deferral); test that every number in the reading appears in the ROC; test covering scenario: Reading the memória
+- [x] 2.4 Update `docs/calculadora-itens.md` (state, errors, reading)
 
 ## 3. Import, export and link (#129)
 
