@@ -15,6 +15,8 @@ export interface FontesDados {
   urlBanco: string;
   /** URL of the sql.js `sql-wasm.wasm` runtime. */
   urlRuntime: string;
+  /** SHA-256 (hex) of `calculadora.db`, from the published `version.json`; when given, the download is checked. */
+  sha256Banco?: string | undefined;
 }
 
 /** The downloaded files. */
@@ -33,6 +35,8 @@ export interface AmbienteCarregamento {
   fetch: typeof fetch;
   /** Cache Storage; when absent (private mode, old browsers) files are downloaded every time. */
   caches?: CacheStorage | undefined;
+  /** SHA-256 in hex of some bytes; defaults to `crypto.subtle`. */
+  sha256?: ((bytes: Uint8Array) => Promise<string>) | undefined;
 }
 
 /**
@@ -52,8 +56,23 @@ export class FalhaDownloadDadosError extends Error {
   }
 }
 
+/** Raised when the official database does not match its published checksum, even after a fresh download. */
+export class BancoCorrompidoError extends Error {
+  /** True: a later retry may get an intact file. */
+  readonly podeTentarNovamente = true;
+  constructor() {
+    super('Os dados oficiais baixados estão corrompidos. Tente de novo em alguns minutos.');
+    this.name = 'BancoCorrompidoError';
+  }
+}
+
+async function sha256Padrao(bytes: Uint8Array): Promise<string> {
+  const resumo = await crypto.subtle.digest('SHA-256', new Uint8Array(bytes.buffer as ArrayBuffer));
+  return [...new Uint8Array(resumo)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 function ambientePadrao(): AmbienteCarregamento {
-  return { fetch: globalThis.fetch.bind(globalThis), caches: 'caches' in globalThis ? globalThis.caches : undefined };
+  return { fetch: globalThis.fetch.bind(globalThis), caches: 'caches' in globalThis ? globalThis.caches : undefined, sha256: sha256Padrao };
 }
 
 async function abrirCache(ambiente: AmbienteCarregamento, nome: string): Promise<Cache | null> {
@@ -65,8 +84,8 @@ async function abrirCache(ambiente: AmbienteCarregamento, nome: string): Promise
   }
 }
 
-async function baixar(ambiente: AmbienteCarregamento, cache: Cache | null, url: string): Promise<{ bytes: Uint8Array; doCache: boolean }> {
-  const guardada = await cache?.match(url);
+async function baixar(ambiente: AmbienteCarregamento, cache: Cache | null, url: string, ignorarCache = false): Promise<{ bytes: Uint8Array; doCache: boolean }> {
+  const guardada = ignorarCache ? undefined : await cache?.match(url);
   if (guardada !== undefined) return { bytes: new Uint8Array(await guardada.arrayBuffer()), doCache: true };
 
   let resposta: Response;
@@ -107,11 +126,26 @@ async function apagarVersoesAntigas(ambiente: AmbienteCarregamento, atual: strin
  * @param ambiente - Browser APIs; defaults to the global `fetch` and `caches`.
  * @returns The bytes of both files.
  * @throws FalhaDownloadDadosError when a file cannot be downloaded; call again to retry.
+ * @throws BancoCorrompidoError when the database does not match sha256Banco after one fresh download.
  */
 export async function carregarDados(fontes: FontesDados, ambiente: AmbienteCarregamento = ambientePadrao()): Promise<DadosCarregados> {
   const nome = PREFIXO_CACHE + fontes.versao;
   const cache = await abrirCache(ambiente, nome);
-  const [banco, runtime] = await Promise.all([baixar(ambiente, cache, fontes.urlBanco), baixar(ambiente, cache, fontes.urlRuntime)]);
+  let banco = await baixar(ambiente, cache, fontes.urlBanco);
+  if (fontes.sha256Banco !== undefined) {
+    const calcular = ambiente.sha256 ?? sha256Padrao;
+    const esperado = fontes.sha256Banco.toLowerCase();
+    if ((await calcular(banco.bytes)) !== esperado) {
+      // Corrupted copy (cache or network): drop it and download once more, skipping the cache.
+      await cache?.delete(fontes.urlBanco);
+      banco = await baixar(ambiente, cache, fontes.urlBanco, true);
+      if ((await calcular(banco.bytes)) !== esperado) {
+        await cache?.delete(fontes.urlBanco);
+        throw new BancoCorrompidoError();
+      }
+    }
+  }
+  const runtime = await baixar(ambiente, cache, fontes.urlRuntime);
   await apagarVersoesAntigas(ambiente, nome);
   return { versao: fontes.versao, banco: banco.bytes, runtime: runtime.bytes, doCache: banco.doCache && runtime.doCache };
 }

@@ -4,7 +4,7 @@
  */
 import { dadosOficiais } from '../../comparativo/dados/index.ts';
 import { criarCalculoNovo, MotorRecusouError } from '../../comparativo/novo.ts';
-import { FalhaDownloadDadosError } from '../../data/loader.ts';
+import { BancoCorrompidoError, FalhaDownloadDadosError } from '../../data/loader.ts';
 import { serializar } from '../../lib/serializar.ts';
 import type { Opcao, Respostas } from '../../lib/simulador.ts';
 import { dadosPmeOficiais } from '../../pme/dados/index.ts';
@@ -56,7 +56,7 @@ self.addEventListener('message', (e: MessageEvent<Pedido>) => {
   const p = e.data;
   if (p.tipo === 'preparar') {
     preparar().catch((erro: unknown) => {
-      responder({ tipo: 'falha', mensagem: erro instanceof FalhaDownloadDadosError ? erro.message : 'Não foi possível preparar o simulador. Tente de novo.' });
+      responder({ tipo: 'falha', mensagem: erro instanceof FalhaDownloadDadosError || erro instanceof BancoCorrompidoError ? erro.message : 'Não foi possível preparar o simulador. Tente de novo.' });
     });
   } else calcular(p.id, p.respostas);
 });
