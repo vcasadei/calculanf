@@ -26,7 +26,7 @@ function Regime({ v, primeiro, diferenca }: { v: AvaliacaoEmpresa; primeiro: boo
       <p class="pme__total"><strong>{moeda(v.total)}</strong> por ano{!primeiro && <> · {moeda(diferenca)} a mais por ano</>}</p>
       <dl class="pme__resumo">
         {v.linhas.map((l) => (
-          <Fragment key={l.tributo}><dt>{l.tributo}{l.igualNosDois === true && <small> (igual nos dois)</small>}</dt><dd>{l.valor.signum() < 0 ? '− ' : ''}{moeda(l.valor)}</dd></Fragment>
+          <Fragment key={l.tributo}><dt>{l.tributo}{l.igualNosDois === true && <small> (igual nos dois)</small>}</dt><dd>{l.valor.signum() < 0 ? `− ${moeda(l.valor.abs())}` : moeda(l.valor)}</dd></Fragment>
         ))}
       </dl>
       {v.prejuizo && <p>Sem lucro no ano, o IRPJ e a CSLL ficam zerados. O prejuízo pode ser compensado nos anos seguintes, o que não simulamos.</p>}
