@@ -131,6 +131,28 @@ describe('company simulator (spec company-simulator)', () => {
     expect(res.equilibrio).toEqual(eq);
   });
 
+  it('property: just below the break-even margin Lucro Real is cheaper, just above it Lucro Presumido', () => {
+    const casos: [EntradaEmpresa, number][] = [
+      [industria({ lucroAno: null }), 2027],
+      [industria({ lucroAno: null }), 2030],
+      [industria({ lucroAno: null }), 2033],
+      [industria({ lucroAno: null, receitaAno: Big(3_000_000), compras: { regular: Big(1_500_000), simplesFora: Z, simplesDentro: Z, semCredito: Z }, folhaAno: Big(300_000), prolaboreAno: Big(120_000) }), 2027],
+      [industria({ lucroAno: null, receitaAno: Big(3_000_000), compras: { regular: Big(1_500_000), simplesFora: Z, simplesDentro: Z, semCredito: Z }, folhaAno: Big(300_000), prolaboreAno: Big(120_000) }), 2033],
+    ];
+    let conferidos = 0;
+    for (const [e, ano] of casos) {
+      const eq = margemDeEquilibrio(ctx(), e, ano);
+      if (eq.tipo !== 'margem') continue;
+      conferidos++;
+      const total = (regime: 'real' | 'presumido', m: BigDecimal): BigDecimal => avaliarEmpresa(ctx(), e, regime, ano, e.receitaAno.multiply(m).setScale(2, RoundingMode.HALF_EVEN)).total;
+      const diferenca = (m: BigDecimal): BigDecimal => total('real', m).subtract(total('presumido', m));
+      const folga = Big('0.0002');
+      expect(diferenca(eq.margem.subtract(folga)).signum()).toBe(-1);
+      expect(diferenca(eq.margem.add(folga)).signum()).toBe(1);
+    }
+    expect(conferidos).toBeGreaterThanOrEqual(3);
+  });
+
   it('a loss makes Lucro Real cheaper (only consumption taxes and INSS)', () => {
     const a = simularAnoEmpresa(ctx(), industria(), 2033, Big(-100_000));
     expect(a.maisBarato).toBe('real');
