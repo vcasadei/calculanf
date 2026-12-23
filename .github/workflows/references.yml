@@ -37,7 +37,7 @@ jobs:
     outputs:
       commit: ${{ steps.commit.outputs.sha }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v5
         with:
@@ -52,7 +52,7 @@ jobs:
           if [ -z "$sha" ]; then sha=$(node -p "require('./data-source.json').commit"); fi
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           repository: ReceitaFederal/calculadora-rtc-regime-regular
           ref: ${{ steps.commit.outputs.sha }}
