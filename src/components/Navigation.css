@@ -65,32 +65,6 @@
   text-underline-offset: 4px;
 }
 
-/* Mobile report button: hidden on desktop, visible on phones. */
-.nav__relatar--mobile {
-  display: none;
-}
-
-@media (max-width: 1099px) {
-  .nav__relatar--mobile {
-    display: inline-flex;
-    align-items: center;
-    height: 36px;
-    padding: 0 12px;
-    color: var(--tinta);
-    font: 600 14px var(--font-ui);
-    text-decoration: none;
-    border: 0;
-    background: none;
-    cursor: pointer;
-  }
-
-  .nav__relatar--mobile:hover,
-  .nav__relatar--mobile:focus-visible {
-    text-decoration: underline 2px var(--sublinhado);
-    text-underline-offset: 4px;
-  }
-}
-
 /* Current item: lime trapezoid. */
 .nav__links a[aria-current="page"] {
   background: var(--destaque);

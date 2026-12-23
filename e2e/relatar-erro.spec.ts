@@ -171,7 +171,8 @@ test.describe('relatar erro', () => {
     await preparar(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await ir(page, '/');
-    await expect(page.locator('.nav__relatar')).toBeHidden();
+    // Before the menu opens, no report entry shows in the phone's top bar.
+    await expect(page.locator('header button[data-relatar]:visible')).toHaveCount(0);
     await page.locator('#abrir-menu').click();
     await expect(page.locator('#sumario')).toBeVisible();
     await page.locator('#sumario').getByRole('button', { name: 'Encontrou um problema?' }).click();

@@ -78,7 +78,7 @@ test.describe('Continha', () => {
     const resposta = painel(page).locator('.assistente__fala--assistente').last();
     await expect(resposta).toContainText('Não encontrei essa resposta');
     await expect(resposta.getByRole('link', { name: 'Glossário' })).toBeVisible();
-    await expect(page.locator('.continha__desenho.continha--f1, .continha__desenho.continha--f2, .continha__desenho.continha--f3')).toHaveCount(1);
+    await expect(page.locator('.continha__desenho.continha--f1, .continha__desenho.continha--f2, .continha__desenho.continha--f3').first()).toBeAttached();
   });
 
   test('sends nothing the visitor typed', async ({ page }) => {
@@ -105,6 +105,14 @@ test.describe('Continha', () => {
     await modos.scrollIntoViewIfNeeded();
     await modos.click();
     await expect(modos).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('on a phone she stays visible in the open sheet', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await abrir(page, '/');
+    await expect(painel(page).locator('.continha__topo-mascote .ct-svg')).toBeVisible();
+    await painel(page).getByRole('button', { name: 'O que é a CBS?' }).click();
+    await expect(painel(page).locator('.continha__topo-mascote .continha__desenho')).toHaveClass(/continha--[de][123]/);
   });
 
   test('does not move when the system asks to reduce motion', async ({ page }) => {
