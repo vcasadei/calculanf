@@ -2,10 +2,10 @@
 
 ## 1. Official code lists (#127)
 
-- [ ] 1.1 `src/data/lookups/codigos.ts`: NCM, NBS, classifications, situations and legal bases valid on a date, with the open-data endpoints' filters; docblocks
-- [ ] 1.2 New `dados-abertos` fixtures for the dates the screen uses; parity test of the lists against `data/references/dados-abertos/` (skipped without the files, like the other parity tests)
-- [ ] 1.3 `src/itens/busca-codigos.ts`: match by code prefix or all words of the description (no accents, no case), cap of 30, applicable classifications first; tests covering scenarios: Search by description, Nothing found
-- [ ] 1.4 `docs/calculadora-itens.md`: where each list comes from and how the search matches
+- [x] 1.1 `src/data/lookups/codigos.ts`: NCM, NBS, classifications, situations and legal bases valid on a date, with the open-data endpoints' filters; docblocks
+- [x] 1.2 New `dados-abertos` fixtures for the dates the screen uses; parity test of the lists against `data/references/dados-abertos/` (skipped without the files, like the other parity tests)
+- [x] 1.3 `src/itens/busca-codigos.ts`: match by code prefix or all words of the description (no accents, no case), cap of 30, applicable classifications first; tests covering scenarios: Search by description, Nothing found
+- [x] 1.4 `docs/calculadora-itens.md`: where each list comes from and how the search matches
 
 ## 2. Operation state, errors and reading (#128)
 
