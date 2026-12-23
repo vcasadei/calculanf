@@ -33,6 +33,11 @@ describe('buscarCodigos (invoice-item-calculator: Code search)', () => {
     expect(buscarCodigos(NBS, 'consultoria', ['113011000']).itens.map((c) => c.codigo)).toEqual(['113011000', '109055000', '110014000']);
   });
 
+  it('an empty query suggests only the preferred codes', () => {
+    expect(buscarCodigos(NBS, '  ').itens).toEqual([]);
+    expect(buscarCodigos(NBS, '', ['115022000', '999']).itens.map((c) => c.codigo)).toEqual(['115022000']);
+  });
+
   it('caps the results and says so', () => {
     const muitos = Array.from({ length: LIMITE_RESULTADOS + 5 }, (_, i) => ({ codigo: String(1000 + i), descricao: 'Serviço' }));
     const r = buscarCodigos(muitos, 'servico');

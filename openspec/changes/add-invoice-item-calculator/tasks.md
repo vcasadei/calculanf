@@ -22,10 +22,10 @@
 
 ## 4. Screen (#130)
 
-- [ ] 4.1 Worker message `calcularItens` (one engine call per operation) and `buscarCodigos`; test that the worker's answer equals `calcularRegimeGeral` for a parity fixture
-- [ ] 4.2 `src/components/itens/CalculadoraItens.tsx` in the brand style: operation, item cards, "Campos avançados", code search, cClassTrib details (CST, reduction, legal basis), results per item and totals, memória original/plain switch
-- [ ] 4.3 `/calculadora-itens` replaces the "em breve" page; menu and home tile point to it; analytics event `itens` in `src/lib/medicao.ts` and `docs/medicao.md`
-- [ ] 4.4 e2e (desktop and phone): scenario Two items (values equal to the engine's response), Item with an error, Search by description, Export and re-import, Invalid file; axe in both themes; A4 print
+- [x] 4.1 Worker message `calcularItens` (one engine call per operation) and `buscarCodigos`; test that the worker's answer equals `calcularRegimeGeral` for a parity fixture
+- [x] 4.2 `src/components/itens/CalculadoraItens.tsx` in the brand style: operation, item cards, "Campos avançados", code search, cClassTrib details (CST, reduction, legal basis), results per item and totals, memória original/plain switch
+- [x] 4.3 `/calculadora-itens` replaces the "em breve" page; menu and home tile point to it; analytics event `itens` in `src/lib/medicao.ts` and `docs/medicao.md`
+- [x] 4.4 e2e (desktop and phone): scenario Two items (values equal to the engine's response), Item with an error, Search by description, Export and re-import, Invalid file; axe in both themes; A4 print
 - [ ] 4.5 Owner checks the page on a phone and a desktop, in both themes
 
 ## 5. Quality Gates (#131)
