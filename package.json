@@ -10,7 +10,7 @@
   },
   "scripts": {
     "astro": "astro",
-    "build": "tsc -p tsconfig.build.json && astro build",
+    "build": "tsc -p tsconfig.build.json && astro build && node scripts/csp-estilos.ts dist",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",

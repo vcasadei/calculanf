@@ -2,6 +2,7 @@
  * "Relatar um erro" end to end (change add-error-report, task 3.1). Turnstile and the forms
  * Worker are replaced by fakes: the test checks what the page sends, not GitHub.
  */
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
 
@@ -127,7 +128,7 @@ test.describe('relatar erro', () => {
       await bola(page).click();
       await page.getByLabel('O que deu errado?').fill('teste fulana@exemplo.com');
       await page.waitForTimeout(600);
-      await page.addScriptTag({ path: axePath });
+      await page.evaluate(readFileSync(axePath, 'utf8')); // evaluate is not subject to the CSP
       const violacoes = await page.evaluate(async () => {
         const r = await (window as unknown as { axe: { run: (c: unknown, o: unknown) => Promise<{ violations: { id: string; nodes: { target: string[] }[] }[] }> } })
           .axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
@@ -146,7 +147,7 @@ test.describe('relatar erro', () => {
     await page.getByRole('button', { name: 'Relatar um erro' }).click();
     await expect(folha(page)).toBeVisible();
     await page.keyboard.press('Escape');
-    await page.addScriptTag({ path: axePath });
+    await page.evaluate(readFileSync(axePath, 'utf8')); // evaluate is not subject to the CSP
     const violacoes = await page.evaluate(async () => {
       const r = await (window as unknown as { axe: { run: (c: unknown, o: unknown) => Promise<{ violations: { id: string }[] }> } })
         .axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
