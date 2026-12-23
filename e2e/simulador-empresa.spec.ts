@@ -27,6 +27,9 @@ test.describe('simulador de empresas', () => {
     await expect(creditos.locator('tbody th')).toHaveText(['Fornecedores do regime normal', 'Simples com CBS e IBS dentro do DAS']);
     const anos = page.getByRole('region', { name: /Tabela ano a ano/ }).locator('tbody th');
     await expect(anos).toHaveText(['2026', '2027', '2028', '2029', '2030', '2031', '2032', '2033']);
+    // The purchase credit is a deduction: one minus sign, then the amount.
+    const credito = page.locator('.pme__opcao dd').filter({ hasText: 'R$' }).filter({ hasText: '−' }).first();
+    await expect(credito).toHaveText(/^− R\$ [\d.]+,\d{2}$/);
   });
 
   test('Visitor does not know the profit: the break-even margin', async ({ page }) => {
