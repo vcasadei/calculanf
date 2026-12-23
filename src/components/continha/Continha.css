@@ -70,6 +70,8 @@
   border-bottom: 1px dashed var(--linha);
 }
 
+.continha__topo-mascote { display: none; }
+
 .continha__topo h2 {
   margin: 0;
   font-family: var(--font-heading);
@@ -126,6 +128,9 @@
     clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%, 0 18px);
   }
   .continha--aberta .continha__botao { display: none; }
+  .continha__topo { justify-content: flex-start; gap: 0.75rem; }
+  .continha__topo-mascote { display: block; width: 2.6rem; height: 3.5rem; flex: none; }
+  .continha__fechar { margin-left: auto; }
   .continha-pagina { grid-template-columns: 1fr; }
   .continha-pagina__mascote { position: static; height: 7rem; width: 6rem; margin: 0 auto; }
 }

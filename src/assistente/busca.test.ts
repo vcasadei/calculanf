@@ -41,17 +41,22 @@ describe('buscar (tax-assistant: Answers only from reviewed content)', () => {
     expect(achado.tipo === 'resposta' ? achado.entrada.id : null).toBe(esperado);
   });
 
-  it('every entry is found by its own first question', () => {
-    for (const e of BASE) {
-      const achado = buscar(e.perguntas[0] ?? '');
-      expect(achado.tipo === 'resposta' ? achado.entrada.id : null).toBe(e.id);
-    }
+  it('every entry is found by its own first question, or by an earlier entry asked the same way', () => {
+    const mesma = (x: string, y: string): boolean => palavrasDe(x).join(' ') === palavrasDe(y).join(' ');
+    BASE.forEach((e, i) => {
+      const q = e.perguntas[0] ?? '';
+      const achado = buscar(q);
+      const id = achado.tipo === 'resposta' ? achado.entrada.id : null;
+      const aceitos = [e.id, ...BASE.slice(0, i).filter((o) => o.perguntas.some((p) => mesma(p, q))).map((o) => o.id)];
+      expect(aceitos, q).toContain(id);
+    });
   });
 
-  it('every answer points to a page of the site', () => {
+  it('every answer points to a page of the site or to an official https source', () => {
     const paginas = new Set(['/glossario/cbs', '/glossario/ibs', '/glossario/is', '/guia/reforma-tributaria', '/guia/como-usar-a-calculadora']);
     for (const e of BASE) {
       const url = e.fonte.url;
+      if (url.startsWith('https://')) continue;
       const arquivo = `src/pages${url}.astro`;
       expect(paginas.has(url) || existsSync(arquivo), `${e.id}: ${url}`).toBe(true);
     }

@@ -42,7 +42,7 @@ export const BASE: readonly Entrada[] = (base.entradas as Entrada[]).filter((e) 
 export const VERSAO_BASE: string = base.versao;
 
 /** Minimum score for an answer; below it the assistant says it does not know. */
-export const PONTUACAO_MINIMA = 1.5;
+export const PONTUACAO_MINIMA = 0.6;
 
 const PARADAS = new Set([
   'a', 'o', 'as', 'os', 'um', 'uma', 'de', 'do', 'da', 'dos', 'das', 'e', 'em', 'no', 'na', 'nos', 'nas', 'que', 'qual', 'quais',
@@ -74,9 +74,10 @@ function termosDa(e: Entrada): Set<string> {
 }
 
 /**
- * Searches a base for the best answer: each shared word scores by how rare it is in the base
- * (1 / number of entries that have it), plus 1 when the whole question matches one of the
- * entry's questions word for word.
+ * Searches a base for the best answer. Each word of the question weighs by how rare it is in
+ * the base (ln(1 + entries / entries that have it); a word no entry has weighs the most). An
+ * entry scores the share of the question's weight it covers, plus 1 when the whole question
+ * matches one of its questions word for word. On a tie the earlier entry wins.
  * @param pergunta - What the visitor typed.
  * @param entradas - The base; defaults to {@link BASE}.
  * @returns The best entry when its score reaches {@link PONTUACAO_MINIMA}, else "não sei".
@@ -87,11 +88,13 @@ export function buscar(pergunta: string, entradas: readonly Entrada[] = BASE): A
   const termos = entradas.map(termosDa);
   const frequencia = new Map<string, number>();
   for (const t of termos) for (const p of t) frequencia.set(p, (frequencia.get(p) ?? 0) + 1);
+  const peso = (p: string): number => Math.log(1 + entradas.length / Math.max(1, frequencia.get(p) ?? 0));
+  const total = consulta.reduce((soma, p) => soma + peso(p), 0);
   let melhor: { entrada: Entrada; pontos: number } | null = null;
   entradas.forEach((entrada, i) => {
     const t = termos[i] ?? new Set<string>();
     let pontos = 0;
-    for (const p of consulta) if (t.has(p)) pontos += 1 / (frequencia.get(p) ?? 1);
+    for (const p of consulta) if (t.has(p)) pontos += peso(p) / total;
     const exata = entrada.perguntas.some((q) => palavrasDe(q).join(' ') === consulta.join(' '));
     if (exata) pontos += 1;
     if (melhor === null || pontos > melhor.pontos) melhor = { entrada, pontos };

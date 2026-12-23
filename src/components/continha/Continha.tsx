@@ -133,6 +133,8 @@ export default function Continha({ modo = 'flutuante' }: { modo?: 'flutuante' | 
       </button>
       <section id="continha-painel" class="continha__painel" aria-labelledby="continha-titulo" hidden={!aberto}>
         <header class="continha__topo">
+          {/* On phones her corner button hides while the sheet is open, so she shows here. */}
+          <div class="continha__topo-mascote"><DesenhoContinha animacao={animacao} quieta={quieta} /></div>
           <h2 id="continha-titulo" ref={titulo} tabIndex={-1}>Continha</h2>
           <span class="sr-only" aria-live="polite">{aberto ? DESCRICOES[estado] : ''}</span>
           <button type="button" class="continha__fechar" aria-label="Fechar a Continha" onClick={fechar}>×</button>
