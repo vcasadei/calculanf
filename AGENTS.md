@@ -35,7 +35,7 @@ O contexto completo está em [`openspec/config.yaml`](openspec/config.yaml), e o
    - Astro, Preact, @astrojs/sitemap e Wrangler;
    - Playwright, axe-core, @lhci/cli e serve (Lighthouse no CI);
    - fontes self-hosted;
-   - pre-commit (rodado com `uvx`, sem instalar Python) com o hook do gitleaks.
+   - pre-commit (instalado com `uv tool install pre-commit`, sem instalar Python à parte) com o hook do gitleaks.
 5. **Commits:**
    - Conventional Commits, em inglês.
    - Adicione os arquivos pelo nome (nunca `git add -A`).

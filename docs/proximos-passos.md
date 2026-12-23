@@ -29,7 +29,7 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Dependabot | #105 a #109 aceitos; #110 (TypeScript 7) fechado, quebra o build |
 | Faxina | Issues de grupos já concluídos fechadas. Os grupos 7 e 8 de `add-site-shell` apontam para onde foram feitos (`add-legacy-vs-new-comparison` 11 e 9) |
 | Calculadora de itens (`add-invoice-item-calculator`) | Grupos 1 a 4 nos PRs #132, #133, #134 e #136: listas oficiais em paridade, estado, erros por item, leitura da memória, arquivos, link e a tela. Falta a conferência visual do dono (4.5) |
-| Segurança | Cabeçalhos conferidos no site e toda semana (`headers.yml`, passou pelo GitHub depois que o dono desligou o Bot Fight Mode), proteção da `main` verificada, gitleaks antes de cada commit (`uvx pre-commit install`), `docs/seguranca.md` (PRs #135 e #137). Grupo `add-security-hardening` completo |
+| Segurança | Cabeçalhos conferidos no site e toda semana (`headers.yml`, passou pelo GitHub depois que o dono desligou o Bot Fight Mode), proteção da `main` verificada, gitleaks antes de cada commit (`uv tool install pre-commit` e depois `pre-commit install`), `docs/seguranca.md` (PRs #135 e #137). Grupo `add-security-hardening` completo |
 
 ### O que falta para o dono
 
