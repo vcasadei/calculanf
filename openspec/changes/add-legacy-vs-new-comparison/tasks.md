@@ -45,7 +45,7 @@
 ## 7. Comparison core (#52)
 
 - [x] 7.1 Create `src/comparativo/comparar.ts`: year-by-year totals with shares, both readings (same final price, same net amount) and customer credits by regime
-- [ ] 7.2 Create `src/comparativo/passos.ts`: plain-language steps and legal basis for every amount
+- [x] 7.2 Create `src/comparativo/passos.ts`: plain-language steps and legal basis for every amount (each step with its source; the official engine's own memory under each CBS/IBS step; tests check that every step with an amount has a legal basis)
 - [x] 7.3 Test the R$ 10.000,00 services in Lucro Presumido case for all 8 years and both readings, with the expected values calculated by hand in the test
 - [x] 7.4 Tests covering scenarios: Same final price, Taxes go up, B2B services (customer credit today by regime and in 2033, "Não sei" assumes Lucro Presumido)
 - [x] 7.5 Document the formulas of both readings and the credits in `docs/comparativo.md`, with a worked example

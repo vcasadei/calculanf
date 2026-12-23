@@ -59,7 +59,7 @@ test.describe('comparativo', () => {
     await abrir(page, '#atividade=servicos-geral&valor=20.000%2C00&uf=SP&regime=simples&empresaNova=sim&receitaSimples=14&folhaSimples=5.000%2C00&foraDoDas=nao&clientes=consumidores');
     await expect(titulo(page)).toBeVisible();
     await expect(page.locator('.resultado__simples')).toContainText('média dos meses de atividade vezes 12');
-    await expect(page.getByText(/Anexo IV: o INSS da empresa \(CPP\) é pago fora do DAS, 20% da folha = R\$ 1\.000,00 por mês/).first()).toBeAttached();
+    await expect(page.getByText(/Anexo IV: o INSS da empresa \(CPP\) é pago fora do DAS, 20% da folha: R\$ 1\.000,00 por mês/).first()).toBeAttached();
   });
 
   test('Screen reader: the chart is one image with every year in its name, and the table repeats the numbers', async ({ page }) => {
@@ -187,7 +187,7 @@ test.describe('comparativo', () => {
       await page.setViewportSize({ width: 794, height: 1123 });
       await page.emulateMedia({ media: 'print' });
       await expect(page.getByText('O que este cálculo não considera')).toBeVisible();
-      await expect(page.locator('.resultado details[open]')).toHaveCount(2);
+      await expect(page.locator('.resultado > details.detalhes[open]')).toHaveCount(2);
       const fundo = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
       expect(fundo, 'o papel impresso é sempre claro').not.toBe('rgb(0, 0, 0)');
       const sobra = await page.evaluate(() => (document.querySelector('.tabela')?.getBoundingClientRect().right ?? 0) - (document.querySelector('.resultado')?.getBoundingClientRect().right ?? 0));

@@ -10,6 +10,7 @@ O código está em `src/comparativo/`. Os dados legais ficam em `src/comparativo
 | `transicao.ts` | O que vale em cada ano de 2026 a 2033: PIS/Cofins, IPI, fração do ICMS/ISS, CBS e IBS. Também aplica as alíquotas de referência editadas |
 | `legado.ts` | Impostos de hoje fora do Simples: PIS/Cofins pelo regime, ICMS com crédito das compras, IPI e ISS |
 | `simples.ts` | DAS do Simples, a parte de impostos sobre o consumo, fator R e MEI |
+| `passos.ts` | O passo a passo em linguagem simples, cada valor com a sua base legal e, na CBS e no IBS, a memória do motor oficial |
 | `novo.ts` | CBS e IBS pelo motor oficial da Receita, que roda no navegador |
 | `comparar.ts` | As duas leituras, ano a ano, e o crédito do cliente |
 | `perguntas.ts` | As perguntas, as suposições do "Não sei" e a conversão das respostas |
