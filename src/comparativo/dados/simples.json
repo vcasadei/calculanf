@@ -3202,6 +3202,30 @@
         }
       }
     ],
+    "sublimite": [
+      {
+        "valor": "3600000",
+        "inicio": "2018-01-01",
+        "fim": null,
+        "fonte": {
+          "norma": "LC 123/2006",
+          "artigo": "art. 13-A (incluído pela LC 155/2016)",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+        }
+      }
+    ],
+    "cppAnexoIV": [
+      {
+        "valor": "0.20",
+        "inicio": "2018-01-01",
+        "fim": null,
+        "fonte": {
+          "norma": "Lei 8.212/1991",
+          "artigo": "art. 22, I e III; fora do DAS no Anexo IV pela LC 123/2006, art. 18, § 5º-C",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm"
+        }
+      }
+    ],
     "rbt12MesesDeslocados": [
       {
         "valor": "0",

@@ -9,6 +9,8 @@ import { valorEm, type DadosComparativo } from './dados.ts';
 import type { Regime } from './legado.ts';
 import { ATIVIDADES, atividadePorId } from './novo.ts';
 import { aliquotasDasReferencias, PRIMEIRO_ANO, referenciasPadrao } from './transicao.ts';
+import type { AtividadeSimples } from '../data/lookups/atividades-simples.ts';
+import { anexoDaAtividade } from './simples.ts';
 
 /** States with the IBGE code of their capital, the default municipality. */
 export const UFS: readonly { uf: string; nome: string; capital: number }[] = [
@@ -63,10 +65,16 @@ export function icmsPadrao(dados: DadosComparativo, uf: string): { pontos: BigDe
  * The comparison's questions.
  * @param municipios - Municipalities of a state (from the official database), for the municipality question.
  * @param dados - The comparison data, for the values shown in the editable rate fields.
+ * @param atividadesSimples - Kinds of revenue of the Simples from the official table (empty until the database loads).
  * @returns The questions, in the order the assistant asks them.
  */
-export function perguntasComparativo(municipios: (uf: string) => Opcao[], dados: DadosComparativo): Pergunta[] {
+export function perguntasComparativo(municipios: (uf: string) => Opcao[], dados: DadosComparativo, atividadesSimples: readonly AtividadeSimples[] = []): Pergunta[] {
   const ref = referenciasPadrao(dados);
+  const receitaSimples = (r: Respostas): AtividadeSimples | undefined => atividadesSimples.find((a) => String(a.id) === r.receitaSimples);
+  const pedeFolha = (r: Respostas): boolean => {
+    const a = receitaSimples(r);
+    return r.regime === 'simples' && a !== undefined && (a.anexoComFatorR !== null || a.anexo === 'IV');
+  };
   return [
     {
       id: 'atividade', rotulo: 'O que você vende?', tipo: 'escolha',
@@ -102,15 +110,27 @@ export function perguntasComparativo(municipios: (uf: string) => Opcao[], dados:
       },
     },
     {
-      id: 'rbt12', rotulo: 'Quanto a empresa faturou nos últimos 12 meses?', tipo: 'dinheiro', visivel: (r) => r.regime === 'simples',
+      id: 'empresaNova', rotulo: 'A empresa tem menos de 12 meses de atividade?', tipo: 'escolha', opcoes: SIM_NAO, visivel: (r) => r.regime === 'simples',
+      ajuda: 'Nos primeiros meses, o Simples usa a média do faturamento dos meses de atividade vezes 12 (LC 123/2006, art. 18, § 2º).',
+    },
+    {
+      id: 'rbt12', rotulo: 'Quanto a empresa faturou nos últimos 12 meses?', tipo: 'dinheiro', visivel: (r) => r.regime === 'simples' && r.empresaNova !== 'sim',
       ajuda: 'No Simples, a alíquota depende do faturamento dos últimos 12 meses.',
       naoSei: { ondeEncontrar: 'Aparece no extrato do PGDAS-D como "RBT12".', suposicao: 'Faturamento de 12 meses suposto: 12 vezes o faturamento mensal informado.' },
     },
     {
-      id: 'anexo', rotulo: 'Em que anexo do Simples a empresa está?', tipo: 'escolha', visivel: (r) => r.regime === 'simples',
-      ajuda: 'O anexo define as alíquotas do Simples. Comércio costuma estar no Anexo I, indústria no II, serviços no III, IV ou V.',
-      opcoes: ['I', 'II', 'III', 'IV', 'V'].map((a) => ({ valor: a, rotulo: `Anexo ${a}` })),
+      id: 'receitaSimples', rotulo: 'Que tipo de receita a empresa tem no Simples?', tipo: 'escolha', visivel: (r) => r.regime === 'simples',
+      ajuda: 'O tipo de receita define o anexo do Simples, pela tabela oficial da Receita. Nos serviços sujeitos ao fator R, o anexo depende da folha de pagamento.',
+      opcoes: atividadesSimples.map((a) => ({
+        valor: String(a.id),
+        rotulo: `${a.descricao} (${a.anexoComFatorR === null ? `Anexo ${a.anexo}` : `Anexo ${a.anexoComFatorR} ou ${a.anexo}, pelo fator R`})`,
+      })),
       naoSei: { ondeEncontrar: 'Aparece no extrato do PGDAS-D. O contador também sabe.', suposicao: 'Anexo suposto: Anexo I para mercadorias e Anexo III para serviços.' },
+    },
+    {
+      id: 'folhaSimples', rotulo: 'Quanto a empresa paga por mês de salários e pró-labore, com encargos?', tipo: 'dinheiro', visivel: pedeFolha,
+      ajuda: 'No fator R, a folha de 12 meses dividida pelo faturamento decide entre o Anexo III e o V. No Anexo IV, o INSS da empresa (CPP) é pago fora do DAS, sobre a folha.',
+      naoSei: { ondeEncontrar: 'Está na folha de pagamento ou no eSocial. O contador também sabe.', suposicao: 'Folha não informada: no fator R usamos o anexo sem ele, e no Anexo IV o INSS da empresa aparece sem valor.' },
     },
     {
       id: 'foraDoDas', rotulo: 'A partir de 2027, a empresa vai pagar CBS e IBS fora do DAS?', tipo: 'escolha', opcoes: SIM_NAO, visivel: (r) => r.regime === 'simples',
@@ -189,9 +209,10 @@ const fracao = (v: string | undefined): BigDecimal | null => {
  * @param perguntas - The questions (for the assumption texts).
  * @param r - The answers.
  * @param dados - The comparison data (ICMS of the state, reference rates).
+ * @param atividadesSimples - Kinds of revenue of the Simples from the official table.
  * @returns The input, or null while a required answer is missing or invalid, and the assumptions.
  */
-export function converterRespostas(perguntas: readonly Pergunta[], r: Respostas, dados: DadosComparativo): Conversao {
+export function converterRespostas(perguntas: readonly Pergunta[], r: Respostas, dados: DadosComparativo, atividadesSimples: readonly AtividadeSimples[] = []): Conversao {
   const suposicoes: string[] = [];
   const supor = (id: string): void => {
     const s = perguntas.find((p) => p.id === id)?.naoSei?.suposicao;
@@ -210,20 +231,34 @@ export function converterRespostas(perguntas: readonly Pergunta[], r: Respostas,
 
   let simples: EntradaComparacao['simples'] = null;
   if (regime === 'simples') {
-    let rbt12 = dinheiro(r.rbt12);
+    const proporcional = r.empresaNova === 'sim';
+    let rbt12 = proporcional ? valor.multiply(Big(12)) : dinheiro(r.rbt12);
     if (rbt12 === null) {
       if (r.rbt12 !== NAO_SEI && r.regime !== NAO_SEI) return { entrada: null, suposicoes };
       rbt12 = valor.multiply(Big(12));
       supor('rbt12');
     }
-    let anexo = r.anexo;
-    if (anexo === undefined || !['I', 'II', 'III', 'IV', 'V'].includes(anexo)) {
-      if (anexo !== NAO_SEI && r.regime !== NAO_SEI) return { entrada: null, suposicoes };
+    const tipoReceita = atividadesSimples.find((a) => String(a.id) === r.receitaSimples);
+    let anexo: 'I' | 'II' | 'III' | 'IV' | 'V';
+    let folhaMes: BigDecimal | null = null;
+    let escolha: ReturnType<typeof anexoDaAtividade> | null = null;
+    if (tipoReceita === undefined) {
+      if (r.receitaSimples !== NAO_SEI && r.regime !== NAO_SEI) return { entrada: null, suposicoes };
       anexo = atividade.tipo === 'mercadorias' ? 'I' : 'III';
-      supor('anexo');
+      supor('receitaSimples');
+    } else {
+      if (tipoReceita.anexoComFatorR !== null || tipoReceita.anexo === 'IV') {
+        folhaMes = dinheiro(r.folhaSimples);
+        if (folhaMes === null) {
+          if (r.folhaSimples !== NAO_SEI) return { entrada: null, suposicoes };
+          supor('folhaSimples');
+        }
+      }
+      escolha = anexoDaAtividade(dados, `${String(PRIMEIRO_ANO + 1)}-07-01`, tipoReceita, folhaMes?.multiply(Big(12)) ?? null, rbt12);
+      anexo = escolha.anexo;
     }
     if (r.foraDoDas === NAO_SEI) supor('foraDoDas');
-    simples = { anexo: anexo as 'I' | 'II' | 'III' | 'IV' | 'V', rbt12, cbsIbsForaDoDas: r.foraDoDas === 'sim' };
+    simples = { anexo, rbt12, cbsIbsForaDoDas: r.foraDoDas === 'sim', proporcional, folhaMes, tipoReceita: tipoReceita?.descricao, fatorR: escolha?.fatorR ?? null };
   }
 
   let aliquotaIss: BigDecimal | null = null;

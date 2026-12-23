@@ -8,6 +8,7 @@ import { dadosOficiais } from '../../comparativo/dados/index.ts';
 import { criarCalculoNovo, MotorRecusouError } from '../../comparativo/novo.ts';
 import { converterRespostas, perguntasComparativo } from '../../comparativo/perguntas.ts';
 import { BancoCorrompidoError, FalhaDownloadDadosError } from '../../data/loader.ts';
+import { listarAtividadesSimples, type AtividadeSimples } from '../../data/lookups/atividades-simples.ts';
 import type { Engine } from '../../engine/index.ts';
 import { serializar } from '../../lib/serializar.ts';
 import type { Opcao, Respostas } from '../../lib/simulador.ts';
@@ -18,7 +19,7 @@ export type Pedido = { tipo: 'preparar' } | { tipo: 'calcular'; id: number; resp
 
 /** What the worker answers. */
 export type Resposta =
-  | { tipo: 'pronto'; municipios: [string, Opcao[]][]; versaoBanco: string | null }
+  | { tipo: 'pronto'; municipios: [string, Opcao[]][]; atividadesSimples: AtividadeSimples[]; versaoBanco: string | null }
   | { tipo: 'falha'; mensagem: string }
   | { tipo: 'resultado'; id: number; resultado: unknown; suposicoes: string[] }
   | { tipo: 'vazio'; id: number }
@@ -27,20 +28,23 @@ export type Resposta =
 const dados = dadosOficiais();
 let motor: Engine | null = null;
 let municipios = new Map<string, Opcao[]>();
+let atividadesSimples: AtividadeSimples[] = [];
 
 const responder = (r: Resposta): void => { (self as unknown as { postMessage: (m: Resposta) => void }).postMessage(r); };
 
 async function preparar(): Promise<void> {
-  const pronto = await prepararMotor();
+  const pronto = await prepararMotor(true);
   motor = pronto.motor;
   municipios = pronto.municipios;
-  responder({ tipo: 'pronto', municipios: [...municipios], versaoBanco: motor.versaoDados });
+  // The official table of kinds of revenue starts in 2027; the same annexes apply to 2026.
+  if (pronto.banco !== null) atividadesSimples = listarAtividadesSimples(pronto.banco, '2027-01-01');
+  responder({ tipo: 'pronto', municipios: [...municipios], atividadesSimples, versaoBanco: motor.versaoDados });
 }
 
 function calcular(id: number, respostas: Respostas): void {
   if (motor === null) return;
-  const perguntas = perguntasComparativo((uf) => municipios.get(uf) ?? [], dados);
-  const { entrada, suposicoes } = converterRespostas(perguntas, respostas, dados);
+  const perguntas = perguntasComparativo((uf) => municipios.get(uf) ?? [], dados, atividadesSimples);
+  const { entrada, suposicoes } = converterRespostas(perguntas, respostas, dados, atividadesSimples);
   if (entrada === null) { responder({ tipo: 'vazio', id }); return; }
   try {
     responder({ tipo: 'resultado', id, resultado: serializar(comparar(dados, criarCalculoNovo(motor), entrada)), suposicoes });

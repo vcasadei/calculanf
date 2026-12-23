@@ -45,6 +45,19 @@ function Passos({ t, ano }: { t: Tributacao; ano: number }): JSX.Element {
           (<a href={t.das.fontes[0]?.url} rel="noopener" target="_blank">{t.das.fontes[0]?.norma}</a>)
         </li>
       )}
+      {t.das?.cppForaDoDas != null && (
+        <li>
+          Anexo IV: o INSS da empresa (CPP) é pago fora do DAS, {percentual(t.das.cppForaDoDas.aliquota, 0)} da folha
+          {t.das.cppForaDoDas.valor === null ? ' (folha não informada)' : <> = {moeda(t.das.cppForaDoDas.valor)} por mês</>}. Não é imposto sobre o consumo e não muda com a reforma{' '}
+          (<a href={t.das.cppForaDoDas.fonte.url} rel="noopener" target="_blank">{t.das.cppForaDoDas.fonte.norma}, {t.das.cppForaDoDas.fonte.artigo}</a>)
+        </li>
+      )}
+      {t.das?.acimaDoSublimite != null && (
+        <li>
+          O faturamento de 12 meses passa de {moeda(t.das.acimaDoSublimite.sublimite)} (sublimite): o ICMS e o ISS saem do DAS e são pagos pelas regras normais do estado e do município. Esses valores não entraram no cálculo, então os impostos de hoje aparecem menores do que são{' '}
+          (<a href={t.das.acimaDoSublimite.fonte.url} rel="noopener" target="_blank">{t.das.acimaDoSublimite.fonte.norma}, {t.das.acimaDoSublimite.fonte.artigo}</a>)
+        </li>
+      )}
       {t.novo !== null && (
         <>
           <li>CBS ({ano}): {t.novo.memoria.cbs} {t.novoInformativo && <em>Em 2026 é um teste: compensado com PIS/Cofins, não soma ao imposto.</em>}</li>
@@ -85,6 +98,21 @@ export default function Resultado({ r, suposicoes, versoes }: Props): JSX.Elemen
         <p>
           Seu cliente empresa recupera {moeda(creditoHoje.credito)} de crédito hoje (custo final {moeda(creditoHoje.custoLiquido)}) e {moeda(credito2033.credito)} em 2033 (custo final {moeda(credito2033.custoLiquido)}).
           {creditoHoje.supoeRevenda && ' O crédito de ICMS supõe que ele compra para revender ou produzir.'}
+        </p>
+      )}
+
+      {r.simples != null && r.hoje.das !== null && (
+        <p class="resultado__simples">
+          Anexo {r.hoje.das.anexo} do Simples
+          {r.simples.tipoReceita !== null && <>, pela tabela oficial da Receita para “{r.simples.tipoReceita}”</>}.
+          {r.simples.fatorR !== null && (
+            <>
+              {' '}Fator R: folha de 12 meses ÷ faturamento de 12 meses = {percentual(r.simples.fatorR.fator, 2)},{' '}
+              {r.simples.fatorR.anexo === 'III' ? `a partir de ${percentual(r.simples.fatorR.limiar, 0)}: Anexo III.` : <>abaixo de {percentual(r.simples.fatorR.limiar, 0)}: Anexo V. Com {moeda(r.simples.fatorR.faltaMensal)} a mais de folha por mês, seria o Anexo III.</>}{' '}
+              (<a href={r.simples.fatorR.fonte.url} rel="noopener" target="_blank">{r.simples.fatorR.fonte.norma}, {r.simples.fatorR.fonte.artigo}</a>)
+            </>
+          )}
+          {r.simples.proporcional && <> Empresa com menos de 12 meses: o faturamento de 12 meses é a média dos meses de atividade vezes 12 (LC 123/2006, art. 18, § 2º).</>}
         </p>
       )}
 

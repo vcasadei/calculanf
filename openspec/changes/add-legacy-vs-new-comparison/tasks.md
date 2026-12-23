@@ -32,9 +32,9 @@
 
 ## 5. Simples Nacional and MEI (#50)
 
-- [ ] 5.1 Create `src/comparativo/simples.ts`: bracket, effective rate, split, proportional revenue in the first months, limit, fator R, annex from `ATIVIDADE_SIMPLES_NACIONAL` from 2027, IBS/CBS inside or outside the DAS, MEI
-- [ ] 5.2 Tests covering scenarios: Second bracket of Annex III, First months of activity, Revenue above the Simples limit, Ratio at 28%, Ratio below 28%, Annex chosen from the official table (with the real database), Outside the DAS, MEI service provider, Table changed by a new law
-- [ ] 5.3 Test covering scenario: Simples Nacional (today's consumption share of the DAS in the legacy estimate)
+- [x] 5.1 Create `src/comparativo/simples.ts`: bracket, effective rate, split, proportional revenue in the first months, limit, fator R, annex from `ATIVIDADE_SIMPLES_NACIONAL` from 2027, IBS/CBS inside or outside the DAS, MEI; owner decisions of 23/12/2026: annex from the official table by kind of revenue, CPP outside the DAS in Annex IV, sub-limit only as information, MEI limit not proportional
+- [x] 5.2 Tests covering scenarios: Second bracket of Annex III, First months of activity, Revenue above the Simples limit, Ratio at 28%, Ratio below 28%, Annex chosen from the official table (with the real database), Outside the DAS, MEI service provider, Table changed by a new law; plus Visitor picks the kind of revenue, Annex IV with and without payroll, Revenue above the sub-limit, MEI in its first year
+- [x] 5.3 Test covering scenario: Simples Nacional (today's consumption share of the DAS in the legacy estimate)
 
 ## 6. New system through the official engine (#51)
 

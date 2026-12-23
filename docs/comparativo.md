@@ -34,6 +34,19 @@ Nas duas, a busca usa o método da secante: até 8 passos, com tolerância de um
 
 Em 2026, a CBS de 0,9% e o IBS de 0,1% são um teste: o resultado mostra os valores, mas eles não somam ao imposto, porque são compensados com PIS/Cofins (LC 214, art. 348). O teste não vale para o Simples.
 
+## Simples Nacional
+
+Regras decididas pelo dono em 23/12/2026.
+
+| Ponto | Como o comparativo faz |
+| --- | --- |
+| Anexo | O visitante escolhe o tipo de receita da tabela oficial da Receita (`ATIVIDADE_SIMPLES_NACIONAL`). O anexo vem dela, e vale também para 2026 |
+| Fator R | Nos serviços sujeitos ao fator R, pergunta a folha do mês com pró-labore. Folha de 12 meses ÷ faturamento de 12 meses: a partir de 28%, Anexo III; abaixo, Anexo V, com quanto falta de folha. Sem a folha, usa o Anexo V e avisa |
+| Anexo IV | O INSS da empresa (CPP) é pago fora do DAS: 20% da folha, mostrado à parte. Não é imposto sobre o consumo e não muda com a reforma |
+| Menos de 12 meses | O faturamento de 12 meses é o do mês vezes 12 (média dos meses × 12, LC 123/2006, art. 18, § 2º) |
+| Sublimite (R$ 3,6 milhões) | Só informativo: acima dele o ICMS e o ISS saem do DAS e não são calculados. O resultado avisa que os impostos de hoje aparecem menores |
+| MEI | O limite do primeiro ano não é proporcional |
+
 ## Crédito do cliente empresa
 
 | Cliente | Crédito hoje | Crédito na reforma |
