@@ -8,6 +8,7 @@ import type { JSX } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { dadosOficiais } from '../../comparativo/dados/index.ts';
 import { folha } from '../../lib/folha.ts';
+import { registrarSimulacao } from '../../lib/medicao.ts';
 import { desserializar } from '../../lib/serializar.ts';
 import { codificarRespostas, decodificarRespostas, type Opcao, type Respostas } from '../../lib/simulador.ts';
 import { dadosPmeOficiais } from '../../pme/dados/index.ts';
@@ -75,6 +76,11 @@ export default function SimuladorPme(): JSX.Element {
   }, [respostas, estado]);
 
   const responder = (id: string, valor: string): void => { setRespostas((r) => ({ ...r, [id]: valor })); };
+
+  useEffect(() => {
+    if (resultado === null) return;
+    registrarSimulacao({ calculadora: 'pme', perfil: respostas.perfil ?? 'nenhum', categoria: resultado.r.principal.recomendacao?.melhor.opcao ?? 'nenhuma' });
+  }, [resultado]);
 
   return (
     <div class="comparativo pme">

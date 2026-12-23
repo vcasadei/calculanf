@@ -5,6 +5,7 @@
  * page goes without its fragment unless the visitor ticks the box, and personal data is removed.
  */
 import type { JSX } from 'preact';
+import { registrar } from '../lib/medicao.ts';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { carregarTurnstile, TURNSTILE_SITE_KEY } from '../lib/turnstile.ts';
 import { LIMITES_RELATO, removerDadosPessoais } from '../lib/relato.ts';
@@ -111,6 +112,7 @@ export default function RelatarErro(): JSX.Element {
       setEsperado('');
       setIncluir(false);
       setEstado({ tipo: 'ok', numero: corpo.numero, url: corpo.url });
+      registrar('formulario', { tipo: 'erro' });
     } catch (erro) {
       setEstado({ tipo: 'erro', texto: erro instanceof Error ? erro.message : 'Não conseguimos registrar agora. Tente de novo mais tarde.' });
     } finally {

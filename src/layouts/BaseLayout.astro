@@ -80,6 +80,10 @@ const parallaxHTML = renderParallaxHTML(generateParallaxSymbols(42));
     <!-- Canonical -->
     <link rel="canonical" href={canonicalUrl} />
 
+    <!-- Anonymous usage events (add-usage-analytics): no page views (data-auto-track="false"),
+         only on the production domain, only what src/lib/medicao.ts allows. Page views come from
+         Cloudflare Web Analytics, injected at the edge. Neither sets cookies. -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="ad4d86e7-4fdb-4d70-82b9-2ff827ad7f57" data-auto-track="false" data-domains="calculanf.com.br,www.calculanf.com.br" data-do-not-track="true"></script>
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>

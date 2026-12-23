@@ -6,6 +6,7 @@
 import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
 import type { Respostas } from '../../lib/simulador.ts';
+import { registrar } from '../../lib/medicao.ts';
 import { cnpjValido, consultarCnpj, MENSAGENS_CNPJ, respostasDoCnpj, type DadosCnpj } from '../../pme/cnpj.ts';
 
 const sim = (v: boolean | null): string => (v === null ? 'não informado' : v ? 'sim' : 'não');
@@ -49,7 +50,7 @@ export default function Cnpj({ preencher }: { preencher: (r: Respostas) => void 
             <dt>Município</dt><dd>{estado.dados.municipio} ({estado.dados.uf})</dd>
           </dl>
           <p>O anexo do Simples não vem do CNPJ: ele depende do tipo de receita, e o perfil que você escolher já o preenche.</p>
-          <button type="button" class="botao" onClick={() => { preencher(respostasDoCnpj(estado.dados)); setEstado({ tipo: 'usado' }); }}>Usar estes dados</button>
+          <button type="button" class="botao" onClick={() => { preencher(respostasDoCnpj(estado.dados)); setEstado({ tipo: 'usado' }); registrar('cnpj', { usou: 'sim' }); }}>Usar estes dados</button>
         </div>
       )}
     </details>
