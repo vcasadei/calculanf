@@ -3,6 +3,7 @@
  * violation in either theme, the keyboard reaches the main content with a visible focus, and the
  * About page links to the versions in use.
  */
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
 
@@ -13,7 +14,7 @@ const PAGINAS = [
 ];
 
 async function axe(page: Page): Promise<string[]> {
-  await page.addScriptTag({ path: axePath });
+  await page.evaluate(readFileSync(axePath, 'utf8')); // evaluate is not subject to the CSP
   return page.evaluate(async () => {
     const r = await (window as unknown as { axe: { run: (c: unknown, o: unknown) => Promise<{ violations: { id: string; nodes: { target: string[] }[] }[] }> } })
       .axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });

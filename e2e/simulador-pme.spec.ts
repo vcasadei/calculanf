@@ -2,6 +2,7 @@
  * The small business simulator end to end, with the official database and engine running in the
  * browser (change add-small-business-simulator, tasks 9.1 and 9.2).
  */
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
 
@@ -135,7 +136,7 @@ test.describe('simulador PME', () => {
       await expect(titulo(page)).toBeVisible();
       await page.getByText('Preencher com meu CNPJ (opcional)').click();
       await page.locator('.campo__ajuda-botao').first().click();
-      await page.addScriptTag({ path: axePath });
+      await page.evaluate(readFileSync(axePath, 'utf8')); // evaluate is not subject to the CSP
       const violacoes = await page.evaluate(async () => {
         const r = await (window as unknown as { axe: { run: (c: unknown, o: unknown) => Promise<{ violations: { id: string; nodes: { target: string[] }[] }[] }> } })
           .axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
