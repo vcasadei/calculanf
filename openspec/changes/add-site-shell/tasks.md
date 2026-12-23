@@ -39,7 +39,7 @@
 - [x] 6.1 Create `src/content/guides/` directory with one `.md` file per guide (e.g., `reforma-tributaria.md`, `como-usar-a-calculadora.md`); verify Astro content collections render them
 - [x] 6.2 Create `src/pages/guia/[slug].astro`: dynamic page for each guide, rendered from the content collection; verify navigation from the home page works
 - [x] 6.3 Create `src/content/glossary/` directory with glossary entries as `.md` files (e.g., `ibs.md`, `cbs.md`, `ist.md`, `regime-perg`; verify content collections render them
-- [ ] 6.4 Create `src/pages/glossario.astro`: searchable glossary listing all entries; verify the search box filters entries in real time (client-side Preact component)
+- [x] 6.4 Create `src/pages/glossario.astro`: searchable glossary listing all entries; verify the search box filters entries in real time (client-side Preact component) (done with a small inline script instead of a Preact island, since a list filter needs no hydration; e2e `glossario.spec.ts`)
 - [x] 6.5 Create `src/pages/glossario/[slug].astro`: dynamic page for each glossary entry; verify links in help text navigate to the correct entry
 
 ## 7. Result sharing components (#31)
@@ -77,7 +77,7 @@ Moved to `add-legacy-vs-new-comparison` group 9 (#54). The shell is `src/compone
 - [x] 11.2 Create `public/robots.txt` with `User-agent: *\nAllow: /`; verify
 - [x] 11.3 Ensure every page has a unique `<title>` (max 60 chars) and `<meta name="description">` (max 160 chars); verify with a build-time check
 - [x] 11.4 Ensure every page includes Open Graph and Twitter meta tags; verify the OG image is absolute
-- [ ] 11.5 Verify Core Web Vitals targets on mobile (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1) using Lighthouse CI or manual testing
+- [x] 11.5 Verify Core Web Vitals targets on mobile (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1) using Lighthouse CI or manual testing (verified 23/12/2026 with Lighthouse on the live site, phone emulation: home, comparativo, simulador-pme and calculadora-itens score 100, LCP 0,9 to 1,3 s, CLS at most 0,008; INP cannot be measured in the lab, Total Blocking Time 0 ms)
 
 ## 12. Accessibility (#36)
 
@@ -91,6 +91,6 @@ Moved to `add-legacy-vs-new-comparison` group 9 (#54). The shell is `src/compone
 - [x] 13.2 Linter passes: `npm run lint`
 - [x] 13.3 Strict type checking passes: `npm run typecheck`
 - [x] 13.4 Coverage threshold is maintained or raised: `npm run test:coverage`
-- [ ] 13.5 Verify the site renders correctly in Chrome, Firefox, and Safari (manual check on desktop and mobile)
-- [ ] 13.6 Verify the dark theme matches the brand guide (visual comparison against `docs/brand/v2/V2-Celular.dc.html`)
+- [x] 13.5 Verify the site renders correctly in Chrome, Firefox, and Safari (manual check on desktop and mobile) (verified by the owner on 23/12/2026)
+- [x] 13.6 Verify the dark theme matches the brand guide (visual comparison against `docs/brand/v2/V2-Celular.dc.html`) (verified by the owner on 23/12/2026)
 - [x] 13.7 Verify fonts load without FOIT/FOUT (using `font-display: swap`)

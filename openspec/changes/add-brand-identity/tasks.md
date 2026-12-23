@@ -48,6 +48,6 @@
 - [x] 7.2 Linter passes: `npm run lint`
 - [x] 7.3 Strict type checking passes: `npm run typecheck`
 - [x] 7.4 Coverage threshold is maintained or raised: `npm run test:coverage`
-- [ ] 7.5 Verify the logo SVG renders correctly in Chrome, Firefox, and Safari (manual check on desktop)
-- [ ] 7.6 Verify the dark theme colors match the brand guide (visual comparison against `docs/brand/v2/V2-Celular.dc.html`)
+- [x] 7.5 Verify the logo SVG renders correctly in Chrome, Firefox, and Safari (manual check on desktop) (verified by the owner on 23/12/2026)
+- [x] 7.6 Verify the dark theme colors match the brand guide (visual comparison against `docs/brand/v2/V2-Celular.dc.html`) (verified by the owner on 23/12/2026)
 - [x] 7.7 Verify fonts load without FOIT/FOUT (using `font-display: swap` and a small swap threshold)
