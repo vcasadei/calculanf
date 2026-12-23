@@ -1,4 +1,5 @@
 /** The tax assistant, phase 1 (change add-tax-assistant). */
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
 
@@ -71,7 +72,7 @@ test.describe('assistente', () => {
       await page.getByRole('button', { name: 'Perguntar' }).click();
       await page.getByLabel('Sua pergunta').fill('xyzw');
       await page.getByRole('button', { name: 'Perguntar' }).click();
-      await page.addScriptTag({ path: axePath });
+      await page.evaluate(readFileSync(axePath, 'utf8')); // evaluate is not subject to the CSP
       const violacoes = await page.evaluate(async () => {
         const r = await (window as unknown as { axe: { run: (c: unknown, o: unknown) => Promise<{ violations: { id: string; nodes: { target: string[] }[] }[] }> } })
           .axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });

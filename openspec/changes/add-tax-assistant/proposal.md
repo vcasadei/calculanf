@@ -56,6 +56,8 @@ No **BREAKING** changes.
 
 ## Open Questions
 
+All answered by the owner on 23/12/2026: every recommendation below was approved. The owner then asked for a floating mascot that reads the page and for a much larger base: that is a follow-up change (add-assistant-mascot).
+
 | # | Question | Recommendation |
 | --- | --- | --- |
 | Q1 | Start with phase 1 only, and decide on phases 2 and 3 after seeing it in use? | Yes |
