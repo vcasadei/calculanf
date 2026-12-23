@@ -60,3 +60,7 @@ What is new: Lucro Real (IRPJ/CSLL on the real profit, PIS/COFINS credits until 
 | Q2 | Should the profit be the same in both regimes, or should the simulator adjust it for PIS/COFINS until 2026? | The same profit, stated as an assumption (decision 3) |
 | Q3 | Default annex of a Simples supplier inside the DAS: Annex I for goods and III for services, editable? | Yes |
 | Q4 | Offer quarterly Lucro Real too? | No, annual only; quarterly listed as not considered |
+| Q5 | Which bracket of the Simples supplier gives the DAS share of CBS/IBS? The supplier's revenue is unknown | The first bracket of the annex (the most common case); stated in the help |
+| Q6 | The LC 224/2025 "acréscimo de 20% nos percentuais" read as relative (32% × 1,2 = 38,4%) or as points (32% + 20%)? The survey marks it PENDENTE | Relative, as the survey suggests; implemented that way |
+| Q7 | LC 224/2025 CSLL increase starts on 01/04/2026 (fourth month after publication) or 01/01/2026? The survey marks it ambiguous | 01/04/2026; implemented that way |
+| Q8 | The 30% limit of loss offset also for the CSLL (Lei 9.065/1995, art. 16), not surveyed yet | Yes, the same 30%; implemented that way, to confirm in the survey |
