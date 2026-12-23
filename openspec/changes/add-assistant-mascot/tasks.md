@@ -33,3 +33,9 @@
 - [x] 6.1 e2e: Continha opens on every page, does not cover the simulator's buttons, quotes a typed value, sends no request with it
 - [x] 6.2 axe on the panel in both themes; keyboard and screen reader names for every state
 - [x] 6.3 `docs/assistente.md` updated (Continha, context, base and review)
+
+## 7. Report from an answer
+
+- [x] 7.1 `src/lib/pedir-relato.ts`: event that opens the report filled in, and the report text for an answer or a "not found", with tests
+- [x] 7.2 The report form listens to the event; Continha shows "Resposta errada? Avise a gente" and "Pedir esta resposta"
+- [x] 7.3 e2e: both buttons open the filled form without any request; axe on the panel; docs updated

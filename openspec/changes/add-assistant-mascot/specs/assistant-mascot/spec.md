@@ -71,6 +71,19 @@ Continha MUST NOT show any text that is not a reviewed entry, a value quoted fro
 - **WHEN** Continha answers
 - **THEN** she says she did not find a reviewed answer and links the glossary, the guides and the error report, without any other text
 
+### Requirement: Report a wrong or missing answer
+Every answer from the base SHALL offer "Resposta errada? Avise a gente", and every "not found" answer SHALL offer "Pedir esta resposta". Both MUST open the site's error report already filled in with the question, the entry used (if any) and the base version, so the visitor can complete it. Nothing MUST be sent until the visitor sends the form.
+
+#### Scenario: Visitor thinks an answer is wrong
+- **AS A** visitor
+- **WHEN** they choose "Resposta errada? Avise a gente" under an answer
+- **THEN** the report form opens with the question, the entry id and the base version in "O que deu errado?", ready to complete, and no request has been made
+
+#### Scenario: Continha did not know
+- **AS A** visitor whose question had no reviewed answer
+- **WHEN** they choose "Pedir esta resposta"
+- **THEN** the report form opens with their question filled in, ready to complete
+
 ### Requirement: Error report in the menu
 The "Encontrou um problema?" entry SHALL be an item of the site menu on every page, opening the same report form, so the corner belongs to Continha.
 
