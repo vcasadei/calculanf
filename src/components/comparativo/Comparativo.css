@@ -139,6 +139,16 @@
   margin-bottom: var(--space-xs);
 }
 
+.passos__memoria summary {
+  font-size: 0.875em;
+}
+
+.passos__memoria p {
+  font-size: 0.875em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .compartilhar {
   display: flex;
   flex-wrap: wrap;

@@ -42,7 +42,6 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 
 | Item | Situação |
 | --- | --- |
-| Comparativo 7.2 (passo a passo em linguagem simples) | Sem dúvida pendente: é o próximo a fazer |
 | Simulador de empresas 1.1 | Revisão do levantamento: limite do Lucro Presumido, trava de 30% do prejuízo, adicional do IRPJ, aumento das presunções (LC 224/2025 e LC 239/2026) |
 | Medição 3.1 | Em espera por decisão do dono |
 

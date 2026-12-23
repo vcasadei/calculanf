@@ -6,10 +6,11 @@
  */
 import type { JSX } from 'preact';
 import { useEffect } from 'preact/hooks';
-import type { ResultadoComparacao, Tributacao } from '../../comparativo/comparar.ts';
+import type { ResultadoComparacao } from '../../comparativo/comparar.ts';
+import { passosDoAno, passosDoSimples, type Passo } from '../../comparativo/passos.ts';
 import { NAO_CONSIDERADO_LEGADO, type AvisoLegado } from '../../comparativo/legado.ts';
 import { rotuloAliquota } from '../../comparativo/transicao.ts';
-import { AVISO_EDUCATIVO, fraseConclusao, moeda, percentual, resumoTexto, type Versoes } from '../../comparativo/texto.ts';
+import { AVISO_EDUCATIVO, fraseConclusao, moeda, resumoTexto, type Versoes } from '../../comparativo/texto.ts';
 import Compartilhar from '../Compartilhar.tsx';
 import Grafico from './Grafico.tsx';
 
@@ -29,42 +30,16 @@ interface Props {
   versoes: Versoes;
 }
 
-function Passos({ t, ano }: { t: Tributacao; ano: number }): JSX.Element {
+function ListaPassos({ passos }: { passos: Passo[] }): JSX.Element {
   return (
     <ul class="passos">
-      {t.legado?.parcelas.filter((p) => p.aliquota.signum() !== 0).map((p) => (
-        <li key={p.tributo}>
-          {p.tributo}: {percentual(p.aliquota, 2)} sobre {moeda(p.base)} = {moeda(p.debito)}
-          {p.credito.signum() > 0 && <> − crédito de {moeda(p.credito)}</>} → <strong>{moeda(p.valor)}</strong>{' '}
-          (<a href={p.fonte.url} rel="noopener" target="_blank">{p.fonte.norma}{p.fonte.artigo === '—' ? '' : `, ${p.fonte.artigo}`}</a>)
+      {passos.map((p) => (
+        <li key={p.texto}>
+          {p.texto}
+          {p.fonte !== null && <> (<a href={p.fonte.url} rel="noopener" target="_blank">{p.fonte.norma}{p.fonte.artigo === '—' ? '' : `, ${p.fonte.artigo}`}</a>)</>}
+          {p.detalhe !== undefined && p.detalhe !== '' && <details class="passos__memoria"><summary>Memória do motor oficial</summary><p>{p.detalhe}</p></details>}
         </li>
       ))}
-      {t.das !== null && (
-        <li>
-          DAS: faixa {t.das.aliquota.faixa} do Anexo {t.das.anexo}, alíquota efetiva {percentual(t.das.aliquota.efetiva, 2)} sobre {moeda(t.valorOperacao)} = {moeda(t.das.das)}; parte de impostos sobre o consumo: <strong>{moeda(t.impostosAntigos)}</strong>{' '}
-          (<a href={t.das.fontes[0]?.url} rel="noopener" target="_blank">{t.das.fontes[0]?.norma}</a>)
-        </li>
-      )}
-      {t.das?.cppForaDoDas != null && (
-        <li>
-          Anexo IV: o INSS da empresa (CPP) é pago fora do DAS, {percentual(t.das.cppForaDoDas.aliquota, 0)} da folha
-          {t.das.cppForaDoDas.valor === null ? ' (folha não informada)' : <> = {moeda(t.das.cppForaDoDas.valor)} por mês</>}. Não é imposto sobre o consumo e não muda com a reforma{' '}
-          (<a href={t.das.cppForaDoDas.fonte.url} rel="noopener" target="_blank">{t.das.cppForaDoDas.fonte.norma}, {t.das.cppForaDoDas.fonte.artigo}</a>)
-        </li>
-      )}
-      {t.das?.acimaDoSublimite != null && (
-        <li>
-          O faturamento de 12 meses passa de {moeda(t.das.acimaDoSublimite.sublimite)} (sublimite): o ICMS e o ISS saem do DAS e são pagos pelas regras normais do estado e do município. Esses valores não entraram no cálculo, então os impostos de hoje aparecem menores do que são{' '}
-          (<a href={t.das.acimaDoSublimite.fonte.url} rel="noopener" target="_blank">{t.das.acimaDoSublimite.fonte.norma}, {t.das.acimaDoSublimite.fonte.artigo}</a>)
-        </li>
-      )}
-      {t.novo !== null && (
-        <>
-          <li>CBS ({ano}): {t.novo.memoria.cbs} {t.novoInformativo && <em>Em 2026 é um teste: compensado com PIS/Cofins, não soma ao imposto.</em>}</li>
-          <li>IBS estadual: {t.novo.memoria.ibsUF}</li>
-          <li>IBS municipal: {t.novo.memoria.ibsMun}</li>
-        </>
-      )}
     </ul>
   );
 }
@@ -76,6 +51,9 @@ export default function Resultado({ r, suposicoes, versoes }: Props): JSX.Elemen
   const credito2033 = r.anos[r.anos.length - 1]?.creditoCliente ?? null;
   const creditoHoje = r.anos[0]?.creditoCliente ?? null;
   const liquido2033 = r.anos[r.anos.length - 1]?.mesmoLiquido;
+  const primeiro = r.anos[0];
+  const ultimo = r.anos[r.anos.length - 1];
+  const passosSimples = passosDoSimples(r);
   // The printout carries the steps and what is not considered, so the closed sections open to print.
   useEffect(() => {
     const abrir = (): void => { for (const d of document.querySelectorAll<HTMLDetailsElement>('.resultado details')) d.open = true; };
@@ -101,20 +79,7 @@ export default function Resultado({ r, suposicoes, versoes }: Props): JSX.Elemen
         </p>
       )}
 
-      {r.simples != null && r.hoje.das !== null && (
-        <p class="resultado__simples">
-          Anexo {r.hoje.das.anexo} do Simples
-          {r.simples.tipoReceita !== null && <>, pela tabela oficial da Receita para “{r.simples.tipoReceita}”</>}.
-          {r.simples.fatorR !== null && (
-            <>
-              {' '}Fator R: folha de 12 meses ÷ faturamento de 12 meses = {percentual(r.simples.fatorR.fator, 2)},{' '}
-              {r.simples.fatorR.anexo === 'III' ? `a partir de ${percentual(r.simples.fatorR.limiar, 0)}: Anexo III.` : <>abaixo de {percentual(r.simples.fatorR.limiar, 0)}: Anexo V. Com {moeda(r.simples.fatorR.faltaMensal)} a mais de folha por mês, seria o Anexo III.</>}{' '}
-              (<a href={r.simples.fatorR.fonte.url} rel="noopener" target="_blank">{r.simples.fatorR.fonte.norma}, {r.simples.fatorR.fonte.artigo}</a>)
-            </>
-          )}
-          {r.simples.proporcional && <> Empresa com menos de 12 meses: o faturamento de 12 meses é a média dos meses de atividade vezes 12 (LC 123/2006, art. 18, § 2º).</>}
-        </p>
-      )}
+      {passosSimples.length > 0 && <div class="resultado__simples"><ListaPassos passos={passosSimples} /></div>}
 
       <h3>Ano a ano, de 2026 a 2033</h3>
       <Grafico anos={r.anos} />
@@ -152,9 +117,9 @@ export default function Resultado({ r, suposicoes, versoes }: Props): JSX.Elemen
       <details class="detalhes">
         <summary>Como chegamos a esses números (hoje e 2033)</summary>
         <h4>Hoje (2026)</h4>
-        <Passos t={r.hoje} ano={2026} />
+        <ListaPassos passos={primeiro === undefined ? [] : passosDoAno(r.hoje, primeiro.transicao)} />
         <h4>2033</h4>
-        <Passos t={r.ano2033} ano={2033} />
+        <ListaPassos passos={ultimo === undefined ? [] : passosDoAno(r.ano2033, ultimo.transicao)} />
         <p>Os valores de CBS e IBS vêm do motor de cálculo oficial da Receita Federal, rodando no seu navegador.</p>
       </details>
       <details class="detalhes">
