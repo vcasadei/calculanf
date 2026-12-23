@@ -4,10 +4,14 @@
  */
 import base from './base.json' with { type: 'json' };
 
-/** Where a reviewed answer comes from: a page of the site. */
+/** Where a reviewed answer comes from: a page of the site or an official or reputable source. */
 export interface Fonte {
   titulo: string;
   url: string;
+  /** When the source was published ("2023" or "2026-01"), if it says. */
+  data?: string;
+  /** When an outside source was read for the base (ISO date). */
+  consultado?: string;
 }
 
 /** One reviewed question and answer. */
@@ -17,16 +21,22 @@ export interface Entrada {
   perguntas: string[];
   /** Extra words that point to it (already without accents, lower case). */
   palavras: string[];
-  /** Text copied from the source page. */
+  /** The answer shown: a sentence of the source, or a summary that adds nothing to {@link Entrada.trecho}. */
   resposta: string;
+  /** The exact excerpt of the source that supports the answer. */
+  trecho: string;
   fonte: Fonte;
+  /** Only entries the owner reviewed are shown (assistant-mascot spec, "A large base"). */
+  revisado: boolean;
+  /** Question ids whose values, when the visitor filled them in on the page, are quoted under the answer. */
+  usa?: string[];
 }
 
 /** The result of a search: the entry found, or none. */
 export type Achado = { tipo: 'resposta'; entrada: Entrada; pontos: number } | { tipo: 'nao-sei' };
 
-/** The reviewed base shipped with the site. */
-export const BASE: readonly Entrada[] = base.entradas;
+/** The reviewed base shipped with the site: only entries marked reviewed. */
+export const BASE: readonly Entrada[] = (base.entradas as Entrada[]).filter((e) => e.revisado);
 
 /** Version of the reviewed base, shown with each answer. */
 export const VERSAO_BASE: string = base.versao;
