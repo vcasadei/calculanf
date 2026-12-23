@@ -68,7 +68,7 @@
 
 ## 9. Institutional pages (#33)
 
-- [ ] 9.1 Create `src/pages/sobre.astro`: project description, mission, and limitations; verify it links to the engine version and database version (reopened: the page shows neither version)
+- [x] 9.1 Create `src/pages/sobre.astro`: project description, mission, and limitations; verify it links to the engine version and database version (links to "Como calculamos: versões em uso"; e2e `acessibilidade.spec.ts`)
 - [x] 9.2 Create `src/pages/termos.astro`: terms of use stating the educational nature of the content; verify
 - [x] 9.3 Create `src/pages/privacidade.astro`: privacy policy confirming no simulation data is collected, form message retention (12 months), and cookie usage; verify
 - [x] 9.4 Create `src/pages/cookies.astro`: cookie policy describing theme preference cookie and any analytics cookies; verify
@@ -97,8 +97,8 @@
 
 ## 12. Accessibility (#36)
 
-- [ ] 12.1 Run `axe-core` automated accessibility checks on all pages; verify no WCAG 2.1 AA violations (contrast, keyboard navigation, heading hierarchy, accessible names); verify no contrast violations
-- [ ] 12.2 Verify all interactive elements are keyboard-navigable (tab order, focus visible, escape closes menus); verify
+- [x] 12.1 Run `axe-core` automated accessibility checks on all pages; verify no WCAG 2.1 AA violations (contrast, keyboard navigation, heading hierarchy, accessible names); verify no contrast violations
+- [ ] 12.2 Verify all interactive elements are keyboard-navigable (tab order, focus visible, escape closes menus); verify (partial: the first Tab stops have a visible focus; Escape on the menus is not tested yet)
 - [x] 12.3 Verify semantic HTML structure: proper `<header>`, `<nav>`, `<main>`, `<footer>`, heading hierarchy (h1 → h2 → h3); verified by built HTML tests
 
 ## 13. Quality Gates (#37)

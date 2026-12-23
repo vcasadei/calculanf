@@ -1,26 +1,49 @@
 ---
-title: 'Glossário — CalculaNF';
-description: 'Glossário de termos da reforma tributária em linguagem acessível.';
+/**
+ * /glossario: every entry of the `glossary` collection, in alphabetical order, with a search box
+ * that filters by name and description, accents ignored (add-site-shell task 6.4).
+ */
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const sem = (t: string): string => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+const termos = (await getCollection('glossary')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR'));
 ---
 
 <BaseLayout title="Glossário — CalculaNF" description="Glossário de termos da reforma tributária em linguagem acessível.">
   <h1>Glossário</h1>
-
   <p>Termos da reforma tributária explicados em linguagem acessível.</p>
 
-  <ul>
-    <li>
-      <a href="/glossario/ibs">IBS</a>
-      <p>Imposto sobre Bens e Serviços — estadual e municipal.</p>
-    </li>
-    <li>
-      <a href="/glossario/cbs">CBS</a>
-      <p>Contribuição sobre Bens e Serviços — federal.</p>
-    </li>
-    <li>
-      <a href="/glossario/is">IS</a>
-      <p>Imposto Seletivo — sobre produtos prejudiciais.</p>
-    </li>
+  <label for="busca-glossario">Buscar no glossário</label>
+  <input id="busca-glossario" type="search" autocomplete="off" />
+  <p id="busca-resultado" role="status">{termos.length} termos</p>
+
+  <ul class="glossario">
+    {termos.map((t) => (
+      <li data-busca={sem(`${t.data.title} ${t.data.description}`)}>
+        <a href={`/glossario/${t.id}`}>{t.data.title}</a>
+        <p>{t.data.description}</p>
+      </li>
+    ))}
   </ul>
+  <p id="busca-vazia" hidden>Nenhum termo encontrado. Tente outra palavra.</p>
 </BaseLayout>
+
+<script>
+  const campo = document.getElementById('busca-glossario') as HTMLInputElement | null;
+  const itens = [...document.querySelectorAll<HTMLLIElement>('.glossario li')];
+  const status = document.getElementById('busca-resultado');
+  const vazio = document.getElementById('busca-vazia');
+  const sem = (t: string): string => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  if (campo !== null) campo.addEventListener('input', () => {
+    const q = sem(campo.value.trim());
+    let vistos = 0;
+    for (const li of itens) {
+      const mostra = q === '' || (li.dataset.busca ?? '').includes(q);
+      li.hidden = !mostra;
+      if (mostra) vistos++;
+    }
+    if (status) status.textContent = vistos === 1 ? '1 termo' : `${String(vistos)} termos`;
+    if (vazio) vazio.hidden = vistos > 0;
+  });
+</script>
