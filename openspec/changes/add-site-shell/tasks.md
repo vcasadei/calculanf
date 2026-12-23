@@ -82,7 +82,7 @@ Moved to `add-legacy-vs-new-comparison` group 9 (#54). The shell is `src/compone
 ## 12. Accessibility (#36)
 
 - [x] 12.1 Run `axe-core` automated accessibility checks on all pages; verify no WCAG 2.1 AA violations (contrast, keyboard navigation, heading hierarchy, accessible names); verify no contrast violations
-- [ ] 12.2 Verify all interactive elements are keyboard-navigable (tab order, focus visible, escape closes menus); verify (partial: the first Tab stops have a visible focus; Escape on the menus is not tested yet)
+- [x] 12.2 Verify all interactive elements are keyboard-navigable (tab order, focus visible, escape closes menus); verify (e2e: visible focus on the first Tab stops and the Sumário menu with Enter, Tab kept inside and Escape in `acessibilidade.spec.ts`; Escape on the Continha in `continha.spec.ts` and on the report dialog in `relatar-erro.spec.ts`)
 - [x] 12.3 Verify semantic HTML structure: proper `<header>`, `<nav>`, `<main>`, `<footer>`, heading hierarchy (h1 → h2 → h3); verified by built HTML tests
 
 ## 13. Quality Gates (#37)

@@ -15,7 +15,7 @@ Proteções do site e onde fica cada configuração. Decisões completas em `ope
 | Branch `main` | Só entra por PR com os checks verdes; push direto e force push recusados, sem exceção | GitHub → Settings → Rules → Rulesets → "main" |
 | Dependências | Dependabot semanal (npm e Actions); `npm audit --audit-level=critical --omit=dev` no CI | `.github/dependabot.yml`, job `check` |
 | Código | CodeQL em todo PR e semanal; gitleaks em todo o histórico | `codeql.yml`, `gitleaks.yml` |
-| Segredos antes do commit | O gitleaks confere as mudanças preparadas e recusa o commit se achar uma chave. Instale uma vez com `uvx pre-commit install` | `.pre-commit-config.yaml` |
+| Segredos antes do commit | O gitleaks confere as mudanças preparadas e recusa o commit se achar uma chave. Instale uma vez com `uv tool install pre-commit` e depois `pre-commit install` | `.pre-commit-config.yaml` |
 | Contato para falhas | `security.txt` apontando para a página de contato; teste falha 30 dias antes de vencer | `public/.well-known/security.txt` |
 
 ## Checks obrigatórios da `main`

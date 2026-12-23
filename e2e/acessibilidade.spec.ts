@@ -50,6 +50,25 @@ test.describe('acessibilidade de todas as páginas', () => {
     }
   });
 
+  test('keyboard: the Sumário menu opens with Enter, keeps Tab inside and closes with Escape', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await page.locator('#abrir-menu').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#sumario')).toBeVisible();
+    await expect(page.locator('#abrir-menu')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#fechar-menu')).toBeFocused();
+    const total = await page.locator('#sumario').locator('a, button').count();
+    for (let i = 0; i < total + 1; i++) {
+      await page.keyboard.press('Tab');
+      await expect(page.evaluate(() => document.activeElement?.closest('#sumario') !== null)).resolves.toBe(true);
+    }
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#sumario')).toBeHidden();
+    await expect(page.locator('#abrir-menu')).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#abrir-menu')).toBeFocused();
+  });
+
   test('About links to the versions in use', async ({ page }) => {
     await page.goto('/sobre/');
     await page.getByRole('link', { name: 'Como calculamos: versões em uso' }).click();
