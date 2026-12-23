@@ -58,7 +58,7 @@
 
 ## 9. Simulator shell (moved from `add-site-shell` group 8) (#54)
 
-- [ ] 9.1 Finish `AnswerStore`, `SimulatorShell`, `InputModeToggle`, `FormField` and `GuidedAssistant` in the brand style (post-it help, "Não sei" index card, chamfered fields); verify visually in both themes
+- [ ] 9.1 The shared simulator (`src/components/simulador/Simulador.tsx`, which replaced `AnswerStore`, `SimulatorShell`, `InputModeToggle`, `FormField` and `GuidedAssistant`) in the brand style (post-it help, "Não sei" index card, chamfered fields); owner checks it visually in both themes
 - [x] 9.2 "Não sei" opens easier questions or where to find the answer before a default; tests covering scenarios: User clicks "Não sei" on revenue question, Visitor does not know the ISS rate
 - [x] 9.3 Tests covering scenarios: User switches input modes mid-calculation, User completes guided-assistant mode, User hovers over a help icon
 - [x] 9.4 Remove `ProfileSelector` if no change still needs it before change 7, or keep it untested out of the page; record the choice in `docs/proximos-passos.md`
