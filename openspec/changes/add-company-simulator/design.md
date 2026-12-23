@@ -54,6 +54,8 @@ What is new: Lucro Real (IRPJ/CSLL on the real profit, PIS/COFINS credits until 
 
 ## Open Questions
 
+All answered by the owner on 23/12/2026: every recommendation below was approved. Q6, Q7 and Q8 are legal readings, to confirm with an accountant when possible.
+
 | # | Question | Recommendation |
 | --- | --- | --- |
 | Q1 | The spec asks for "typical splits for their profile" when the visitor does not know the suppliers' regimes. No official source gives such splits. What should "Não sei" do? | Assume all purchases from the regular regime (the most credit) and show next to it the result if all were "sem crédito", as the range; change the spec scenario to that |
