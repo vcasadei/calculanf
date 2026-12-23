@@ -91,3 +91,52 @@
   text-decoration-color: var(--sublinhado);
   cursor: pointer;
 }
+
+/* Continha's panel: a narrower sheet, the conversation scrolls inside. */
+.assistente--compacto { padding: var(--space-md) var(--space-md) var(--space-sm); }
+.assistente--compacto .assistente__fala { max-width: 100%; }
+
+/* The answer comes out of the printer: it slides down like a receipt. */
+.assistente__fala--assistente { animation: assistente-imprime 420ms steps(6, end); transform-origin: top; }
+@keyframes assistente-imprime { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+.assistente__trecho {
+  margin: 0.5rem 0;
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  border-left: 3px solid var(--color-coral);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.assistente__valores {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-creme);
+  color: var(--color-ameixa);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+
+.assistente__valores div { display: flex; justify-content: space-between; gap: 1rem; }
+.assistente__valores dt { font-weight: 400; }
+.assistente__valores dd { margin: 0; font-family: var(--font-mono); white-space: nowrap; }
+
+.assistente__sugestoes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: var(--space-sm); }
+
+.assistente__sugestao {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+.assistente__sugestao:hover, .assistente__sugestao:focus-visible { background: var(--color-lima); color: var(--color-ameixa); }
+
+@media (prefers-reduced-motion: reduce) {
+  .assistente__fala--assistente { animation: none; }
+}

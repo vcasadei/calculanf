@@ -33,7 +33,7 @@ Continha SHALL have six states (ready, typing, printing, thinking, found, don't 
 - **THEN** the pose changes without any movement
 
 ### Requirement: Uses what the visitor filled in
-On a calculator page, Continha SHALL read the answers and the result currently shown, kept in memory by that page, and SHALL offer suggestions about them; an answer that uses the visitor's values MUST be a reviewed text whose marked slots are filled with those values, formatted as on the page. These values MUST NOT be sent anywhere or stored.
+On a calculator page, Continha SHALL read the answers and the result currently shown, kept in memory by that page, and SHALL offer suggestions about them; an answer that uses the visitor's values MUST be a reviewed text followed by those values quoted exactly as the page shows them. These values MUST NOT be sent anywhere or stored.
 
 #### Scenario: Small business result on screen
 - **AS A** visitor who filled in the small business simulator and sees its result
@@ -57,6 +57,19 @@ The base SHALL hold entries drawn from official or reputable sources (Ministéri
 - **AS A** visitor
 - **WHEN** an answer comes from a source published before the complementary law
 - **THEN** the answer shows the source's date next to its link
+
+### Requirement: Never invents, always cites
+Continha MUST NOT show any text that is not a reviewed entry, a value quoted from the page or her fixed phrases, and every answer MUST show its reference: the link to its source and, for a source outside the site, the exact excerpt in quotes with its dates. When nothing reviewed matches, she MUST say she does not know and show where to look.
+
+#### Scenario: Answer from an outside source
+- **AS A** visitor
+- **WHEN** the answer comes from a Receita, Fazenda or Sebrae text
+- **THEN** it shows the link, the source's words in quotes, and when the source was published and read
+
+#### Scenario: Nothing reviewed matches
+- **AS A** visitor who asks something outside the base
+- **WHEN** Continha answers
+- **THEN** she says she did not find a reviewed answer and links the glossary, the guides and the error report, without any other text
 
 ### Requirement: Error report in the menu
 The "Encontrou um problema?" entry SHALL be an item of the site menu on every page, opening the same report form, so the corner belongs to Continha.

@@ -27,6 +27,7 @@ export const PERMITIDOS = {
   'cnpj': { usou: ['sim'] },
   'compartilhar': { calculadora: CALCULADORAS, acao: ['imprimir', 'copiar', 'whatsapp', 'email', 'salvar', 'link'] },
   'formulario': { tipo: ['contato', 'sugestao', 'parceria', 'erro'] },
+  'continha': { acao: ['abrir', 'sugestao', 'pergunta'], achou: ['sim', 'nao'] },
 } as const satisfies Record<string, Record<string, readonly string[]>>;
 
 /** An event name. */

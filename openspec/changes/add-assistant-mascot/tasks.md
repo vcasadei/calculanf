@@ -19,8 +19,8 @@
 ## 4. Page context
 
 - [ ] 4.1 `src/lib/contexto-pagina.ts`: publish/subscribe in memory, cleared on unload, with tests
-- [ ] 4.2 Publish the context from the PME, company, comparison and item simulators
-- [ ] 4.3 Templated entries (`modelo`, `requer`) filled with the page's formatters, and suggestions per page
+- [ ] 4.2 Publish the context from the shared simulator (PME, company and comparison)
+- [ ] 4.3 Entries quote the values they use (`usa`), the summary of what was filled in, and suggestions per page
 
 ## 5. Larger base
 

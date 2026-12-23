@@ -1,0 +1,140 @@
+/* Continha floating in the corner and her panel: a receipt sheet with chamfered corners, not a
+   rounded chat bubble (brand "Caderneta & Recibo"). */
+.continha {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.continha > * { pointer-events: auto; }
+
+.continha__botao {
+  width: 4.75rem;
+  height: 6.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 10px rgba(42, 30, 59, 0.25));
+  transition: transform 160ms ease;
+}
+
+.continha__botao:hover { transform: translateY(-3px); }
+
+.continha__botao:focus-visible {
+  outline: 3px solid var(--color-coral);
+  outline-offset: 4px;
+}
+
+.continha__desenho { width: 100%; height: 100%; }
+
+.continha__dica {
+  margin: 0;
+  max-width: 14rem;
+  padding: 0.55rem 0.8rem;
+  background: var(--color-lima);
+  color: var(--color-ameixa);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  animation: continha-dica 240ms ease-out;
+}
+
+@keyframes continha-dica { from { opacity: 0; transform: translateY(6px); } }
+
+.continha__painel {
+  order: -1;
+  width: min(25rem, calc(100vw - 2rem));
+  max-height: min(36rem, calc(100vh - 9rem));
+  display: flex;
+  flex-direction: column;
+  background: var(--folha);
+  color: var(--tinta);
+  filter: var(--sombra-folha);
+  clip-path: var(--cut-prancheta);
+}
+
+.continha__painel[hidden] { display: none; }
+
+.continha__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem 0.5rem 1.25rem;
+  border-bottom: 1px dashed var(--linha);
+}
+
+.continha__topo h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+}
+
+.continha__topo h2:focus { outline: none; }
+
+.continha__fechar {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.continha__fechar:focus-visible { outline: 3px solid var(--color-coral); }
+
+.continha__painel .assistente {
+  margin: 0;
+  max-width: none;
+  overflow-y: auto;
+  clip-path: none;
+}
+
+.continha__carregando { padding: 1rem 1.25rem; }
+
+/* /assistente: Continha beside the full conversation. */
+.continha-pagina {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+  max-width: 58rem;
+  margin: 0 auto;
+}
+
+.continha-pagina__mascote { position: sticky; top: 6rem; height: 12rem; margin-top: var(--space-lg); }
+
+@media (max-width: 40rem) {
+  /* On phones she peeks from the edge and the panel is a sheet from the bottom. */
+  .continha { right: 0.5rem; bottom: 0; }
+  .continha__botao { width: 3.75rem; height: 5rem; transform: translateY(38%); }
+  .continha__botao:hover { transform: translateY(30%); }
+  .continha--aberta .continha__botao { transform: none; }
+  .continha__painel {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: 82vh;
+    clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%, 0 18px);
+  }
+  .continha--aberta .continha__botao { display: none; }
+  .continha-pagina { grid-template-columns: 1fr; }
+  .continha-pagina__mascote { position: static; height: 7rem; width: 6rem; margin: 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .continha__botao, .continha__dica { transition: none; animation: none; }
+}
+
+@media print { .continha { display: none; } }
+
+.continha__painel .assistente--compacto { display: flex; flex-direction: column; min-height: 0; }
+.continha__painel .assistente__conversa { margin-bottom: var(--space-sm); }

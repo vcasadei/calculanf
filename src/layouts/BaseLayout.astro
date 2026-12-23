@@ -12,6 +12,7 @@ import '../styles/parallax.css';
 import '../styles/print.css';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
+import Continha from '../components/continha/Continha.tsx';
 import RelatarErro from '../components/RelatarErro.tsx';
 import Folha from '../components/Folha.astro';
 import { generateParallaxSymbols, renderParallaxHTML } from '../lib/parallax.ts';
@@ -97,6 +98,7 @@ const parallaxHTML = renderParallaxHTML(generateParallaxSymbols(42));
 
     <Footer />
     <RelatarErro client:idle />
+    {!Astro.url.pathname.startsWith('/assistente') && <Continha client:idle />}
 
     <script>
       import '../components/parallax-scroll.ts';
