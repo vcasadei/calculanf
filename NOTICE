@@ -1,0 +1,14 @@
+CalculaNF
+Copyright 2026 Vitor Casadei
+https://calculanf.com.br
+https://github.com/vcasadei/calculanf
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Any copy, fork or derived work, in source or in a published site or app, must keep this
+NOTICE and credit "CalculaNF, by Vitor Casadei" with a link to https://calculanf.com.br or
+to the repository.
+
+The calculation rules and tables come from the Receita Federal's calculadora-rtc-regime-regular
+(MIT License, Copyright (c) 2026 Receita Federal do Brasil). Third-party notices are in
+LICENSES/.

@@ -10,6 +10,7 @@
 
 ![Cookies: nenhum](https://img.shields.io/badge/cookies-nenhum-brightgreen)
 ![Dados pessoais: nenhum](https://img.shields.io/badge/dados%20pessoais-nenhum-brightgreen)
+[![Licença: Apache 2.0](https://img.shields.io/badge/licen%C3%A7a-Apache%202.0-blue)](LICENSE)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)
 ![Preact](https://img.shields.io/badge/Preact-673AB8?logo=preact&logoColor=white)
@@ -160,6 +161,20 @@ escrever pela [página de contato](https://calculanf.com.br/contato/).
 
 ## Aviso
 
-Conteúdo educativo: não substitui a orientação de um contador ou advogado. As licenças de
-terceiros estão em [LICENSES/](LICENSES/) e na página
+## Licença
+
+O código, os textos e as imagens do CalculaNF estão sob a [Apache License 2.0](LICENSE).
+Você pode usar, copiar, modificar e redistribuir, inclusive para fins comerciais, desde que:
+
+| Obrigação | Como cumprir |
+| --- | --- |
+| Atribuir a autoria | Manter o aviso de copyright e o arquivo [NOTICE](NOTICE), e dar crédito a "CalculaNF, por Vitor Casadei" com link para <https://calculanf.com.br> ou para este repositório |
+| Manter a licença | Incluir uma cópia do [LICENSE](LICENSE) em qualquer redistribuição |
+| Indicar mudanças | Marcar nos arquivos alterados que eles foram modificados |
+| Não usar a marca | A licença não dá direito ao nome nem à marca CalculaNF: um fork precisa de outro nome |
+
+As regras e tabelas de cálculo vêm da calculadora oficial da Receita Federal (licença MIT). As
+licenças de terceiros estão em [LICENSES/](LICENSES/) e na página
 [Licenças](https://calculanf.com.br/licencas/).
+
+Conteúdo educativo: não substitui a orientação de um contador ou advogado.
