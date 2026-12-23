@@ -39,7 +39,7 @@
   max-width: 14rem;
   padding: 0.55rem 0.8rem;
   background: var(--color-lima);
-  color: var(--color-ameixa);
+  color: #2A1E3B; /* fixed: the fill is light in both themes */
   font-family: var(--font-heading);
   font-size: 0.95rem;
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);

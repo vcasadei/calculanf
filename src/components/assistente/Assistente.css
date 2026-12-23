@@ -112,13 +112,14 @@
 .assistente__valores {
   margin: 0.5rem 0;
   padding: 0.5rem 0.75rem;
-  background: var(--color-creme);
-  color: var(--color-ameixa);
+  background: #F1E6CC;
+  color: #2A1E3B; /* fixed: the fill is light in both themes */
   font-family: var(--font-ui);
   font-size: 0.9rem;
 }
 
 .assistente__valores div { display: flex; justify-content: space-between; gap: 1rem; }
+.assistente__valores dt, .assistente__valores dd { color: inherit; }
 .assistente__valores dt { font-weight: 400; }
 .assistente__valores dd { margin: 0; font-family: var(--font-mono); white-space: nowrap; }
 
@@ -135,7 +136,7 @@
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
 }
 
-.assistente__sugestao:hover, .assistente__sugestao:focus-visible { background: var(--color-lima); color: var(--color-ameixa); }
+.assistente__sugestao:hover, .assistente__sugestao:focus-visible { background: var(--color-lima); color: #2A1E3B; /* fixed: the fill is light in both themes */ }
 
 @media (prefers-reduced-motion: reduce) {
   .assistente__fala--assistente { animation: none; }

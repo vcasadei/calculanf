@@ -69,6 +69,7 @@ export default function Continha({ modo = 'flutuante' }: { modo?: 'flutuante' | 
   const [Assistente, setAssistente] = useState<ComponentType<PropsAssistente> | null>(null);
   const botao = useRef<HTMLButtonElement>(null);
   const titulo = useRef<HTMLHeadingElement>(null);
+  const devolverFoco = useRef(false);
 
   // The conversation (and the base) loads only when needed: at once on her page, on first open elsewhere.
   useEffect(() => {
@@ -91,6 +92,11 @@ export default function Continha({ modo = 'flutuante' }: { modo?: 'flutuante' | 
   }, []);
 
   useEffect(() => {
+    // After closing, the focus goes back to her button once it is shown again (phones hide it while open).
+    if (!aberto && devolverFoco.current) {
+      devolverFoco.current = false;
+      botao.current?.focus();
+    }
     if (!aberto) return undefined;
     titulo.current?.focus();
     const tecla = (e: KeyboardEvent): void => { if (e.key === 'Escape') fechar(); };
@@ -105,8 +111,8 @@ export default function Continha({ modo = 'flutuante' }: { modo?: 'flutuante' | 
     registrar('continha', { acao: 'abrir' });
   };
   const fechar = (): void => {
+    devolverFoco.current = true;
     setAberto(false);
-    botao.current?.focus();
   };
 
   if (modo === 'pagina') {
