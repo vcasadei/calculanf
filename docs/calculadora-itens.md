@@ -27,3 +27,35 @@ As respostas oficiais vêm do job `references` do CI (`tests/parity/dados-aberto
 | Ordem | Primeiro as cClassTrib ligadas ao NCM ou à NBS escolhidos; depois a ordem do código |
 | Limite | 30 resultados, com aviso quando há mais |
 | Nada encontrado | "Nenhum código encontrado para esta data. Tente com menos palavras ou só o começo do código." |
+
+## Estado da operação
+
+A tela guarda a operação como a própria requisição oficial (`OperacaoInput`), em `src/itens/estado.ts`. Os números ficam como foram digitados (sem ponto flutuante), e campos que a tela não mostra, mas vieram de um arquivo importado, são mantidos.
+
+| Ação | Regra |
+| --- | --- |
+| Nova operação | `id` "calculanf-itens", `versao` "1.0.0" (a API exige os dois), a data do fato gerador e um item com `numero` 1 |
+| Adicionar e duplicar | O item novo recebe o maior número + 1; a cópia fica logo depois do original |
+| Remover | Os outros itens mantêm seus números |
+| Números digitados | Aceita "1.234,56" e "1234.56". O que não for número vai como texto, e o motor responde com o erro oficial do campo |
+| Campo apagado | Sai da requisição |
+
+## Erros
+
+A mensagem é sempre a oficial, sem mudança; `src/itens/erros.ts` só decide onde ela aparece.
+
+| Erro | Onde aparece |
+| --- | --- |
+| Campo inválido de um item (`[itens[1].cClassTrib: ...]`) | No item 2, junto ao campo |
+| Campo inválido da operação (`[uf: ...]`) | No bloco da operação |
+| Erro de negócio (422) que cita o código de um único item (cClassTrib, NCM, NBS ou CST) | Naquele item |
+| Qualquer outro | Num aviso acima dos itens |
+
+## Memória de cálculo
+
+| Modo | Conteúdo |
+| --- | --- |
+| Original | O texto `memoriaCalculo` oficial de cada tributo, sem mudança |
+| Leitura simples | Base, alíquota, redução (com a alíquota efetiva), diferimento e valor de cada tributo, e para o Imposto Seletivo também a alíquota específica e a quantidade. Os números são os do resultado oficial, só formatados em português; nada é calculado. Outros grupos do resultado (tributação regular, compra governamental etc.) são citados pelo nome, com remissão ao original |
+
+O teste `leitura.test.ts` percorre todas as respostas oficiais gravadas e falha se a leitura mostrar algum número que o resultado oficial não tem.
