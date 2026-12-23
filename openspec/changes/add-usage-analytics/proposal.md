@@ -51,7 +51,8 @@ No **BREAKING** changes.
   are added to the allow-list in `edge-security`.
 - **Dependencies:** none in code (both are loaded as external scripts).
 
-## Open questions (answer before design)
+## Decisions taken in review
 
-1. Minimum group size for aggregated reports (proposed: groups with fewer than
-   20 simulations are merged into "outros").
+1. The owner approved the proposal and the spec as written (22/12/2026).
+2. Minimum group size for aggregated reports: 20 simulations; smaller groups are merged into "outros".
+3. If the free plan limit is reached, events are sampled instead of paying.
