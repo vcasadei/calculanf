@@ -1,6 +1,6 @@
 # Próximos passos
 
-Estado em 22/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
+Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 
 ## Onde está o trabalho
 
@@ -12,7 +12,26 @@ Estado em 22/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Paridade | 553/553 respostas iguais às da API oficial |
 | Dados | Release `data-0d4b073da96db8d015e50736d1552bbc7623224e`; upstream sem commit novo desde então |
 | Formulários | Worker `calculanf-forms` em `/api/forms`: Turnstile, limite de 10 envios por hora por e-mail (KV `calculanf-forms-limites`) e envio pelo binding `send_email` |
-| Calculadoras | `/comparativo` no ar; `/simulador-pme` com tela no PR #76. Simulador empresa e itens da nota ainda "em breve" |
+| Calculadoras | `/comparativo`, `/simulador-pme` e `/simulador-empresa` no ar. Itens da nota ainda "em breve" |
+| Assistente | Continha flutuando em todas as páginas (PR #112). A base publicada tem 19 respostas; 93 rascunhos esperam revisão |
+
+## 23/12/2026
+
+| Item | Estado |
+| --- | --- |
+| Simuladores em produção recusavam o banco ("dados corrompidos") | Corrigido no PR #113: o `version.json` da release tinha sido trocado pelo de outro build. O deploy agora publica o hash do banco que serve e avisa quando a release discorda. O arquivo da release continua com o hash errado: o dono pode substituí-lo (`gh release upload ... version.json --clobber`) quando quiser |
+| A CSP bloqueava o script do tema | Corrigido no PR #113: o pós-build acrescenta o hash de cada script inline. O único script ainda bloqueado é injetado pelo próprio Cloudflare (detecção de bots) e não afeta o site |
+| Continha (`add-assistant-mascot`) | No ar (PR #112). Grupos #114 a #119 concluídos |
+| "Encontrou um problema?" | Saiu da bola flutuante e foi para o menu (barra no computador, Sumário no celular). Ajuste de largura da barra no PR #120 |
+
+### O que falta para o dono
+
+| Item | Como |
+| --- | --- |
+| Revisar os 93 rascunhos da Continha | `docs/assistente-base.md`: resposta e trecho lado a lado. Aprovar com `node scripts/assistente-base.ts aprovar <id>...`. Atenção às respostas que resumem mais do que o trecho diz: o site mostra o trecho entre aspas, mas a resposta precisa ser fiel |
+| Conferir a Continha no celular e no computador | Animações, dica de 6 s, painel e "O que eu preenchi nesta página?" |
+| Dependabot | PRs #105 a #109 verdes (recomendado aceitar); #110 (TypeScript 7) quebra o build (recomendado fechar e migrar depois) |
+| Pendências anteriores | Regra de cabeçalhos no Cloudflare (segurança 1.2 e 1.3), proteção da branch `main` (3.4), `.pre-commit-config.yaml` do gitleaks (3.3), token da API do Umami (medição 3.1) |
 
 ## O que mudou em 22/12/2026 (segunda rodada)
 

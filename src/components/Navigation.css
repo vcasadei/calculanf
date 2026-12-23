@@ -331,3 +331,14 @@
   font: 400 12px/1.45 var(--font-ui);
   color: var(--tinta-suave);
 }
+
+/* The report entry shares the bar with the links: no link wraps, and on narrower desktops the
+   gaps shrink and the entry takes two short lines. */
+.nav__links a { white-space: nowrap; }
+.nav__relatar { max-width: 7.5rem; line-height: 1.15; text-align: left; height: auto; padding: 0 4px; font-size: 13px; }
+
+@media (min-width: 1100px) and (max-width: 1399px) {
+  .nav__inner { gap: var(--space-md); }
+  .nav__links ul { gap: 0; }
+  .nav__links a { padding-left: 9px; padding-right: 9px; }
+}
