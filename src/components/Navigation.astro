@@ -45,9 +45,13 @@ const eAtual = (href: string): boolean => atual === href || atual.startsWith(`${
       <button type="button" data-tema="auto" aria-pressed="false">Auto</button>
     </div>
 
+    <button type="button" class="nav__relatar" data-relatar>Encontrou um problema?</button>
+
     <button class="nav__burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sumario" id="abrir-menu">
       <i></i><i></i><i></i>
     </button>
+
+    <button type="button" class="nav__relatar--mobile" data-relatar>Encontrou um problema?</button>
   </div>
 </header>
 
@@ -78,7 +82,7 @@ const eAtual = (href: string): boolean => atual === href || atual.startsWith(`${
       <button type="button" data-tema="dark" aria-pressed="false">Escuro</button>
       <button type="button" data-tema="auto" aria-pressed="false">Auto</button>
     </div>
-    <span class="sumario__links"><a href="/contato">Contato</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a></span>
+    <span class="sumario__links"><button type="button" class="sumario__relatar" data-relatar>Encontrou um problema?</button><a href="/contato">Contato</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a></span>
     <span class="sumario__nota">calculanf.com.br · sem cadastro, sem coleta de dados</span>
   </div>
 </div>
