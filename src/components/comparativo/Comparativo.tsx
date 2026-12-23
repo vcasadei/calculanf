@@ -10,6 +10,7 @@ import type { ResultadoComparacao } from '../../comparativo/comparar.ts';
 import { dadosOficiais } from '../../comparativo/dados/index.ts';
 import { perguntasComparativo } from '../../comparativo/perguntas.ts';
 import { folha } from '../../lib/folha.ts';
+import { registrarSimulacao } from '../../lib/medicao.ts';
 import { desserializar } from '../../lib/serializar.ts';
 import { codificarRespostas, decodificarRespostas, type Opcao, type Respostas } from '../../lib/simulador.ts';
 import Simulador from '../simulador/Simulador.tsx';
@@ -75,6 +76,12 @@ export default function Comparativo(): JSX.Element {
   }, [respostas, estado]);
 
   const responder = (id: string, valor: string): void => { setRespostas((r) => ({ ...r, [id]: valor })); };
+
+  useEffect(() => {
+    if (resultado === null) return;
+    const s = resultado.r.inelegivel === null ? resultado.r.diferenca.signum() : 0;
+    registrarSimulacao({ calculadora: 'comparativo', categoria: resultado.r.inelegivel !== null ? 'nenhuma' : s > 0 ? 'sobe' : s < 0 ? 'desce' : 'igual' });
+  }, [resultado]);
 
   return (
     <div class="comparativo">

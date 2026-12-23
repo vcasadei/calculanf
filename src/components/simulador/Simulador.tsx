@@ -5,6 +5,7 @@
  */
 import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
+import { calculadoraDaPagina, definirModo, registrar } from '../../lib/medicao.ts';
 import { faltando, NAO_SEI, opcoesDe, perguntasVisiveis, validar, type Pergunta, type Respostas } from '../../lib/simulador.ts';
 import './Simulador.css';
 
@@ -90,7 +91,11 @@ interface Props {
 }
 
 /** Form and guided-assistant modes over the same answers. */
-export default function Simulador({ perguntas, respostas, responder }: Props): JSX.Element {
+export default function Simulador({ perguntas, respostas, responder: responderFora }: Props): JSX.Element {
+  const responder = (id: string, valor: string): void => {
+    if (valor === NAO_SEI) registrar('nao-sei', { calculadora: calculadoraDaPagina(location.pathname), pergunta: id });
+    responderFora(id, valor);
+  };
   const [modo, setModo] = useState<'formulario' | 'assistente'>('formulario');
   const [passo, setPasso] = useState(0);
   const visiveis = perguntasVisiveis(perguntas, respostas);
@@ -99,6 +104,7 @@ export default function Simulador({ perguntas, respostas, responder }: Props): J
 
   const trocar = (m: 'formulario' | 'assistente'): void => {
     setModo(m);
+    definirModo(m);
     if (m === 'assistente') {
       const primeira = visiveis.findIndex((p) => restantes.includes(p.id));
       setPasso(primeira < 0 ? 0 : primeira);

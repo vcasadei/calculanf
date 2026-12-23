@@ -1,5 +1,6 @@
 /** Share buttons shared by the results of the simulators. */
 import type { JSX } from 'preact';
+import { calculadoraDaPagina, registrar } from '../lib/medicao.ts';
 import { useState } from 'preact/hooks';
 
 /**
@@ -25,14 +26,15 @@ export default function Compartilhar({ texto, link, assunto }: { texto: string; 
     a.click();
     URL.revokeObjectURL(url);
   };
+  const medir = (acao: string): void => { registrar('compartilhar', { calculadora: calculadoraDaPagina(location.pathname), acao }); };
   return (
     <div class="compartilhar">
-      <button type="button" class="botao-sec" onClick={() => { window.print(); }}>Imprimir ou PDF</button>
-      <button type="button" class="botao-sec" onClick={() => void copiar(texto, 'Resumo copiado.')}>Copiar resumo</button>
-      <a class="botao-sec" href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener">WhatsApp</a>
-      <a class="botao-sec" href={`mailto:?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(texto)}`}>E-mail</a>
-      <button type="button" class="botao-sec" onClick={salvar}>Salvar .txt</button>
-      <button type="button" class="botao-sec" onClick={() => void copiar(link, 'Link copiado: quem abrir vê o mesmo cálculo.')}>Copiar link</button>
+      <button type="button" class="botao-sec" onClick={() => { medir('imprimir'); window.print(); }}>Imprimir ou PDF</button>
+      <button type="button" class="botao-sec" onClick={() => { medir('copiar'); void copiar(texto, 'Resumo copiado.'); }}>Copiar resumo</button>
+      <a class="botao-sec" href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener" onClick={() => { medir('whatsapp'); }}>WhatsApp</a>
+      <a class="botao-sec" href={`mailto:?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(texto)}`} onClick={() => { medir('email'); }}>E-mail</a>
+      <button type="button" class="botao-sec" onClick={() => { medir('salvar'); salvar(); }}>Salvar .txt</button>
+      <button type="button" class="botao-sec" onClick={() => { medir('link'); void copiar(link, 'Link copiado: quem abrir vê o mesmo cálculo.'); }}>Copiar link</button>
       <p role="status" class="compartilhar__status">{status}</p>
     </div>
   );

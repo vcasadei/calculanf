@@ -3,6 +3,7 @@
  * `/api/forms`, which checks Turnstile and e-mails the owner. Tasks 10.5–10.7.
  */
 import type { JSX } from 'preact';
+import { registrar } from '../lib/medicao.ts';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { carregarTurnstile, TURNSTILE_SITE_KEY } from '../lib/turnstile.ts';
 import './MessageForm.css';
@@ -73,6 +74,7 @@ export default function MessageForm({ acao, organizacao = false, rotuloMensagem 
       if (!r.ok) throw new Error(corpo.erro ?? 'Não conseguimos enviar agora. Tente de novo mais tarde.');
       form.reset();
       setEstado({ tipo: 'ok' });
+      registrar('formulario', { tipo: acao });
     } catch (erro) {
       setEstado({ tipo: 'erro', texto: erro instanceof Error ? erro.message : 'Não conseguimos enviar agora.' });
     } finally {
