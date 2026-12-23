@@ -24,6 +24,16 @@ export interface DadosDiretos {
   inssPatronal: ValorLegal[];
   inssSocio: ValorLegal[];
   tetoInss: ValorLegal[];
+  /** Relative increase of the Presumido IRPJ presumption on the revenue above the yearly limit (LC 224/2025). */
+  acrescimoPresuncaoIrpj: ValorLegal[];
+  /** The same for the CSLL presumption. */
+  acrescimoPresuncaoCsll: ValorLegal[];
+  /** Yearly revenue above which the increase applies (R$ 5 milhões). */
+  limiteAcrescimoAnual: ValorLegal[];
+  /** Yearly revenue above which Lucro Presumido is not allowed (R$ 78 milhões). */
+  limitePresumidoAnual: ValorLegal[];
+  /** Share of the profit that past losses may offset in Lucro Real (30%). */
+  limiteCompensacao: ValorLegal[];
 }
 
 /** One bracket of the monthly income tax table; `ate` null is the last bracket. */
@@ -129,6 +139,11 @@ export function validarDadosPme(bruto: unknown): DadosPme {
     inssPatronal: s(d, 'inssPatronal', 'diretos'),
     inssSocio: s(d, 'inssSocio', 'diretos'),
     tetoInss: s(d, 'tetoInss', 'diretos'),
+    acrescimoPresuncaoIrpj: s(d, 'acrescimoPresuncaoIrpj', 'diretos'),
+    acrescimoPresuncaoCsll: s(d, 'acrescimoPresuncaoCsll', 'diretos'),
+    limiteAcrescimoAnual: s(d, 'limiteAcrescimoAnual', 'diretos'),
+    limitePresumidoAnual: s(d, 'limitePresumidoAnual', 'diretos'),
+    limiteCompensacao: s(d, 'limiteCompensacao', 'diretos'),
   };
   const p = objeto(o.pessoa, 'pessoa');
   const pessoa: DadosPessoa = {

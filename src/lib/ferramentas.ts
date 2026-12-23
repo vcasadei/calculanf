@@ -43,7 +43,7 @@ export const FERRAMENTAS: readonly Ferramenta[] = [
     pergunta: 'Lucro Presumido ou Real?',
     descricao: 'CBS e IBS no Lucro Presumido e no Lucro Real, com os créditos das compras.',
     cor: 'var(--color-pastel-azul)',
-    disponivel: false,
+    disponivel: true,
   },
   {
     href: '/calculadora-itens',

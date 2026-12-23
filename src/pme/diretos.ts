@@ -3,7 +3,7 @@
  * payroll (spec `direct-taxes-calculation`). Amounts are per month; the simulation assumes equal
  * months (design decision 3), so the quarterly IRPJ additional is the monthly excess × 10%.
  */
-import { Big, type BigDecimal } from 'bigdecimal.js';
+import { Big, RoundingMode, type BigDecimal } from 'bigdecimal.js';
 import { centavos, valorObrigatorio, type Fonte, type ValorLegal } from '../comparativo/dados.ts';
 import type { DadosPme } from './dados.ts';
 
@@ -68,6 +68,8 @@ export interface ResultadoPresumido {
  * IRPJ and CSLL of a month in Lucro Presumido: the activity's presumption on revenue, 15%, the 10%
  * additional on the presumed profit above R$ 20.000,00 a month, and the CSLL presumption at 9%.
  * Services up to R$ 120.000,00 a year presume 16% for IRPJ, except regulated professions (D7).
+ * On the part of the revenue above R$ 5 milhões a year, the presumptions grow by the LC 224/2025
+ * increase (10%, 20% from LC 239/2026), read as relative: 32% × 1,2 = 38,4% (company design, decision 8).
  * @param dados - The simulator's data.
  * @param leitor - Reads the values of the simulated date.
  * @param atividade - What the company sells.
@@ -86,22 +88,89 @@ export function calcularPresumido(dados: DadosPme, leitor: Leitor, atividade: At
   const limite = leitor.pegar(d.limiteAdicionalMensal, 'limite do adicional do IRPJ');
   const aCsll = leitor.pegar(d.csll, 'alíquota da CSLL');
 
-  const baseIrpj = centavos(receitaMes.multiply(presIrpj.valor));
-  const baseCsll = centavos(receitaMes.multiply(presCsll.valor));
+  const limiteAcr = leitor.pegar(d.limiteAcrescimoAnual, 'limite do acréscimo de presunção');
+  const excessoMes = receitaMes.subtract(limiteAcr.valor.divide(DOZE, 10, RoundingMode.HALF_EVEN));
+  const temAcrescimo = excessoMes.compareTo(ZERO) > 0;
+  const acrIrpj = temAcrescimo ? leitor.pegar(d.acrescimoPresuncaoIrpj, 'acréscimo da presunção do IRPJ') : null;
+  const acrCsll = temAcrescimo ? leitor.pegar(d.acrescimoPresuncaoCsll, 'acréscimo da presunção da CSLL') : null;
+  const extraIrpj = acrIrpj === null ? ZERO : centavos(excessoMes.multiply(presIrpj.valor).multiply(acrIrpj.valor));
+  const extraCsll = acrCsll === null ? ZERO : centavos(excessoMes.multiply(presCsll.valor).multiply(acrCsll.valor));
+  const baseIrpj = centavos(receitaMes.multiply(presIrpj.valor)).add(extraIrpj);
+  const baseCsll = centavos(receitaMes.multiply(presCsll.valor)).add(extraCsll);
   const irpj = centavos(baseIrpj.multiply(aIrpj.valor));
   const excesso = baseIrpj.subtract(limite.valor);
   const adicional = excesso.compareTo(ZERO) > 0 ? centavos(excesso.multiply(aAdicional.valor)) : ZERO;
   const csll = centavos(baseCsll.multiply(aCsll.valor));
   const passos: Passo[] = [
-    { rotulo: 'Lucro presumido para o IRPJ', base: receitaMes, aliquota: presIrpj.valor, valor: baseIrpj, fonte: presIrpj.fonte },
-    { rotulo: 'IRPJ', base: baseIrpj, aliquota: aIrpj.valor, valor: irpj, fonte: aIrpj.fonte },
+    { rotulo: 'Lucro presumido para o IRPJ', base: receitaMes, aliquota: presIrpj.valor, valor: baseIrpj.subtract(extraIrpj), fonte: presIrpj.fonte },
   ];
-  if (adicional.compareTo(ZERO) > 0) passos.push({ rotulo: 'Adicional do IRPJ, sobre o que passa de R$ 20.000,00 por mês', base: excesso, aliquota: aAdicional.valor, valor: adicional, fonte: aAdicional.fonte });
+  if (acrIrpj !== null) passos.push({ rotulo: 'Acréscimo da presunção do IRPJ sobre a receita acima de R$ 5 milhões por ano', base: excessoMes, aliquota: presIrpj.valor.multiply(acrIrpj.valor), valor: extraIrpj, fonte: acrIrpj.fonte });
   passos.push(
-    { rotulo: 'Lucro presumido para a CSLL', base: receitaMes, aliquota: presCsll.valor, valor: baseCsll, fonte: presCsll.fonte },
-    { rotulo: 'CSLL', base: baseCsll, aliquota: aCsll.valor, valor: csll, fonte: aCsll.fonte },
+    { rotulo: 'IRPJ', base: baseIrpj, aliquota: aIrpj.valor, valor: irpj, fonte: aIrpj.fonte },
   );
+  if (adicional.compareTo(ZERO) > 0) passos.push({ rotulo: 'Adicional do IRPJ, sobre o que passa de R$ 20.000,00 por mês', base: excesso, aliquota: aAdicional.valor, valor: adicional, fonte: aAdicional.fonte });
+  passos.push({ rotulo: 'Lucro presumido para a CSLL', base: receitaMes, aliquota: presCsll.valor, valor: baseCsll.subtract(extraCsll), fonte: presCsll.fonte });
+  if (acrCsll !== null) passos.push({ rotulo: 'Acréscimo da presunção da CSLL sobre a receita acima de R$ 5 milhões por ano', base: excessoMes, aliquota: presCsll.valor.multiply(acrCsll.valor), valor: extraCsll, fonte: acrCsll.fonte });
+  passos.push({ rotulo: 'CSLL', base: baseCsll, aliquota: aCsll.valor, valor: csll, fonte: aCsll.fonte });
   return { irpj, adicional, csll, total: irpj.add(adicional).add(csll), baseIrpj, passos };
+}
+
+/** IRPJ and CSLL of a year in Lucro Real. */
+export interface ResultadoReal {
+  /** Profit before IRPJ and CSLL, as given. */
+  lucro: BigDecimal;
+  /** Past losses used this year (at most 30% of the profit). */
+  compensado: BigDecimal;
+  /** Taxable profit: profit − compensation; zero on a loss. */
+  base: BigDecimal;
+  irpj: BigDecimal;
+  adicional: BigDecimal;
+  csll: BigDecimal;
+  total: BigDecimal;
+  /** The profit is zero or negative: nothing is due and the loss carries forward (not simulated). */
+  prejuizo: boolean;
+  passos: Passo[];
+}
+
+/**
+ * IRPJ and CSLL of a year in Lucro Real annual (spec `direct-taxes-calculation`, "IRPJ and CSLL in
+ * Lucro Real"): past losses offset up to 30% of the profit, IRPJ 15% on the taxable profit, the
+ * 10% additional on the part above R$ 20.000,00 × 12 and CSLL 9%. Additions and exclusions of the
+ * Lalur are not simulated (company design, non-goals).
+ * @param dados - The simulator's data.
+ * @param leitor - Reads the values of the simulated date.
+ * @param lucroAno - Profit of the year before IRPJ and CSLL.
+ * @param prejuizoAnterior - Past losses available to offset (zero when none).
+ * @returns The taxes and their steps.
+ */
+export function calcularReal(dados: DadosPme, leitor: Leitor, lucroAno: BigDecimal, prejuizoAnterior: BigDecimal): ResultadoReal {
+  const d = dados.diretos;
+  const aIrpj = leitor.pegar(d.irpj, 'alíquota do IRPJ');
+  const aAdicional = leitor.pegar(d.adicionalIrpj, 'adicional do IRPJ');
+  const limite = leitor.pegar(d.limiteAdicionalMensal, 'limite do adicional do IRPJ');
+  const aCsll = leitor.pegar(d.csll, 'alíquota da CSLL');
+  if (lucroAno.compareTo(ZERO) <= 0) {
+    return { lucro: lucroAno, compensado: ZERO, base: ZERO, irpj: ZERO, adicional: ZERO, csll: ZERO, total: ZERO, prejuizo: true, passos: [
+      { rotulo: 'Sem lucro no ano: IRPJ e CSLL zerados', base: lucroAno, aliquota: null, valor: ZERO, fonte: aIrpj.fonte },
+    ] };
+  }
+  const passos: Passo[] = [];
+  let compensado = ZERO;
+  if (prejuizoAnterior.compareTo(ZERO) > 0) {
+    const trava = leitor.pegar(d.limiteCompensacao, 'limite de compensação de prejuízo');
+    const maximo = centavos(lucroAno.multiply(trava.valor));
+    compensado = prejuizoAnterior.compareTo(maximo) < 0 ? prejuizoAnterior : maximo;
+    passos.push({ rotulo: 'Compensação de prejuízos anteriores (até 30% do lucro)', base: lucroAno, aliquota: trava.valor, valor: compensado, fonte: trava.fonte });
+  }
+  const base = lucroAno.subtract(compensado);
+  const irpj = centavos(base.multiply(aIrpj.valor));
+  const excesso = base.subtract(limite.valor.multiply(DOZE));
+  const adicional = excesso.compareTo(ZERO) > 0 ? centavos(excesso.multiply(aAdicional.valor)) : ZERO;
+  const csll = centavos(base.multiply(aCsll.valor));
+  passos.push({ rotulo: 'IRPJ sobre o lucro real', base, aliquota: aIrpj.valor, valor: irpj, fonte: aIrpj.fonte });
+  if (adicional.compareTo(ZERO) > 0) passos.push({ rotulo: 'Adicional do IRPJ, sobre o que passa de R$ 240.000,00 no ano', base: excesso, aliquota: aAdicional.valor, valor: adicional, fonte: aAdicional.fonte });
+  passos.push({ rotulo: 'CSLL sobre o lucro real', base, aliquota: aCsll.valor, valor: csll, fonte: aCsll.fonte });
+  return { lucro: lucroAno, compensado, base, irpj, adicional, csll, total: irpj.add(adicional).add(csll), prejuizo: false, passos };
 }
 
 /**
