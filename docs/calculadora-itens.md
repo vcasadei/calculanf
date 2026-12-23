@@ -59,3 +59,13 @@ A mensagem é sempre a oficial, sem mudança; `src/itens/erros.ts` só decide on
 | Leitura simples | Base, alíquota, redução (com a alíquota efetiva), diferimento e valor de cada tributo, e para o Imposto Seletivo também a alíquota específica e a quantidade. Os números são os do resultado oficial, só formatados em português; nada é calculado. Outros grupos do resultado (tributação regular, compra governamental etc.) são citados pelo nome, com remissão ao original |
 
 O teste `leitura.test.ts` percorre todas as respostas oficiais gravadas e falha se a leitura mostrar algum número que o resultado oficial não tem.
+
+## Arquivos e link
+
+| Ação | Regra (`src/itens/arquivo.ts`) |
+| --- | --- |
+| Exportar a requisição | `calculanf-requisicao-AAAA-MM-DD.json`, no formato da requisição oficial, com os números como foram digitados |
+| Exportar a resposta | `calculanf-resposta-AAAA-MM-DD.json`, a resposta do motor sem mudança |
+| Importar | O arquivo é lido no navegador (limite de 1 MB) pelo mesmo caminho do motor (`lerJson`, `lerOperacao`, `validarOperacao`). Um arquivo inválido recebe a mesma mensagem que a API daria, com o nome do campo, e a tela continua com o que já estava |
+| Link | A requisição comprimida (deflate) em base64url, depois de `#op=`. O que vem depois do `#` não vai para nenhum servidor. Acima de 4.000 caracteres, a tela oferece o arquivo em vez do link |
+| Link quebrado | "O link está incompleto ou foi alterado. Peça um link novo a quem enviou." |

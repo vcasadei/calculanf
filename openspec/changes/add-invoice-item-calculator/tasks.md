@@ -16,9 +16,9 @@
 
 ## 3. Import, export and link (#129)
 
-- [ ] 3.1 `src/itens/arquivo.ts`: export request and response; import through `lerOperacao`/`validarOperacao`; tests covering scenarios: Export and re-import, Invalid file
-- [ ] 3.2 Share link in the fragment with a size limit; test that the link restores the operation
-- [ ] 3.3 Update `docs/calculadora-itens.md` (files and link)
+- [x] 3.1 `src/itens/arquivo.ts`: export request and response; import through `lerOperacao`/`validarOperacao`; tests covering scenarios: Export and re-import, Invalid file
+- [x] 3.2 Share link in the fragment with a size limit; test that the link restores the operation
+- [x] 3.3 Update `docs/calculadora-itens.md` (files and link)
 
 ## 4. Screen (#130)
 
