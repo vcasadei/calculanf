@@ -42,7 +42,7 @@ jobs:
     outputs:
       commit: ${{ steps.commit.outputs.sha }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           repository: ReceitaFederal/calculadora-rtc-regime-regular
           ref: main
@@ -61,7 +61,7 @@ jobs:
     outputs:
       skip: ${{ steps.check.outputs.skip }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Check for existing release
         id: check
         run: |
@@ -92,7 +92,7 @@ jobs:
       CALCULANF_DB: data/calculadora.db
       CALCULANF_REFERENCES: data/references
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: 26
@@ -130,7 +130,7 @@ jobs:
     outputs:
       published: ${{ steps.publish.outputs.ok }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - uses: actions/download-artifact@v4
         with:
@@ -176,7 +176,7 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v5
         with:
