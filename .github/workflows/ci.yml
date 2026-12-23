@@ -126,7 +126,18 @@ jobs:
           mkdir -p "dist/dados/$tag" release-data
           gh release download "$tag" -p calculadora.db.zip -p version.json -D release-data
           unzip -q release-data/calculadora.db.zip -d "dist/dados/$tag"
-          cp release-data/version.json node_modules/sql.js/dist/sql-wasm.wasm "dist/dados/$tag/"
+          cp node_modules/sql.js/dist/sql-wasm.wasm "dist/dados/$tag/"
+          # The browser checks the database against this checksum, so it must describe the bytes
+          # served here. A release whose version.json was replaced by another build once made every
+          # simulator refuse the database as corrupted (23/12/2026); warn and serve the real hash.
+          node -e '
+            const fs = require("fs"), crypto = require("crypto");
+            const [info, banco, saida] = process.argv.slice(1);
+            const v = JSON.parse(fs.readFileSync(info, "utf8"));
+            const real = crypto.createHash("sha256").update(fs.readFileSync(banco)).digest("hex");
+            if (v.sha256 !== real) console.log("::warning::version.json of the release says sha256 " + v.sha256 + ", the database has " + real + "; serving the real one");
+            fs.writeFileSync(saida, JSON.stringify({ ...v, sha256: real }, null, 2) + "\n");
+          ' release-data/version.json "dist/dados/$tag/calculadora.db" "dist/dados/$tag/version.json"
           printf '{"versao":"%s","banco":"/dados/%s/calculadora.db","runtime":"/dados/%s/sql-wasm.wasm","info":"/dados/%s/version.json"}\n' "$tag" "$tag" "$tag" "$tag" > dist/dados/atual.json
           ls -la "dist/dados/$tag"
       - uses: actions/upload-pages-artifact@v3
