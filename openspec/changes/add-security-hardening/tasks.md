@@ -2,7 +2,7 @@
 
 ## 1. Content Security Policy and headers
 
-- [ ] 1.1 Turn on `security.csp` in `astro.config.mjs` with the sources of design decision 2; e2e fails on any `securitypolicyviolation`; verify every e2e test passes
+- [x] 1.1 Turn on `security.csp` in `astro.config.mjs` with the sources of design decision 2; e2e fails on any `securitypolicyviolation`; verify every e2e test passes
 - [ ] 1.2 Cloudflare Response Header Transform Rule (or the fallback Worker) with the headers of design decision 3; verify with `curl -I`
 - [ ] 1.3 `scripts/check-headers.ts` with tests, run after publishing and weekly
 

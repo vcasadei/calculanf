@@ -1,12 +1,21 @@
 ---
 /**
- * /simulador-empresa: the tool's "em breve" page. Task group 5.
+ * /simulador-empresa: the company simulator (change add-company-simulator, group 5).
  */
-import EmBreve from '../components/EmBreve.astro';
-import { FERRAMENTAS } from '../lib/ferramentas.ts';
-
-const ferramenta = FERRAMENTAS.find((f) => f.href === '/simulador-empresa');
-if (!ferramenta) throw new Error('Ferramenta /simulador-empresa não cadastrada');
+import SimuladorEmpresa from '../components/empresa/SimuladorEmpresa.tsx';
+import Folha from '../components/Folha.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<EmBreve ferramenta={ferramenta} />
+<BaseLayout
+  title="Simulador de empresas: Lucro Presumido ou Lucro Real? — CalculaNF"
+  description="Compare o Lucro Presumido e o Lucro Real com a CBS e o IBS da reforma, os créditos por tipo de fornecedor e o IRPJ e a CSLL, de 2026 a 2033."
+  folha={false}
+>
+  <Folha class="pagina" semente="/simulador-empresa/">
+    <span class="rotulo">Simulador</span>
+    <h1>Simulador de empresas: <em>Lucro Presumido ou Lucro Real?</em></h1>
+    <p>Compare os dois regimes com a CBS e o IBS da reforma, os créditos das compras por tipo de fornecedor e o IRPJ e a CSLL. O cálculo roda no seu navegador: os valores que você digita não saem do seu computador.</p>
+  </Folha>
+  <SimuladorEmpresa client:load />
+</BaseLayout>

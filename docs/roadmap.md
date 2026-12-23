@@ -28,7 +28,7 @@ As changes 1 e 2 não dependem uma da outra e podem andar em paralelo.
 
 | Change | Ideia |
 |---|---|
-| `add-tax-assistant` | Assistente com IA que responde perguntas em português no navegador. Detalhes na seção "Assistente com IA". *Nice to have*: só depois que o site estiver no ar. |
+| `add-tax-assistant` | Assistente que indica a calculadora certa e responde dúvidas com os textos revisados do site. Fase 1 (sem IA) em `/assistente`; fases 2 e 3 com IA no navegador, na seção "Assistente com IA". |
 
 ## Experiência do usuário
 

@@ -158,5 +158,85 @@
         "url": "https://www.gov.br/previdencia/pt-br/noticias/2026/janeiro/beneficios-com-valor-acima-do-salario-minimo-sao-reajustados-em-3-9"
       }
     }
+  ],
+  "acrescimoPresuncaoIrpj": [
+    {
+      "valor": "0.10",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31",
+      "fonte": {
+        "norma": "LC 224/2025",
+        "artigo": "art. 4º, § 4º, VII, e § 5º; efeitos no art. 14",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp224.htm"
+      }
+    },
+    {
+      "valor": "0.20",
+      "inicio": "2027-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "LC 239/2026",
+        "artigo": "art. 4º (nova redação do art. 4º, § 4º, VII, da LC 224/2025); efeitos no art. 15",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm"
+      }
+    }
+  ],
+  "acrescimoPresuncaoCsll": [
+    {
+      "valor": "0.10",
+      "inicio": "2026-04-01",
+      "fim": "2027-02-28",
+      "fonte": {
+        "norma": "LC 224/2025",
+        "artigo": "art. 4º, § 4º, VII, e § 5º; efeitos no art. 14",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp224.htm"
+      }
+    },
+    {
+      "valor": "0.20",
+      "inicio": "2027-03-01",
+      "fim": null,
+      "fonte": {
+        "norma": "LC 239/2026",
+        "artigo": "art. 4º (nova redação do art. 4º, § 4º, VII, da LC 224/2025); efeitos no art. 15",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm"
+      }
+    }
+  ],
+  "limiteAcrescimoAnual": [
+    {
+      "valor": "5000000",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "LC 224/2025",
+        "artigo": "art. 4º, § 5º",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp224.htm"
+      }
+    }
+  ],
+  "limitePresumidoAnual": [
+    {
+      "valor": "78000000",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 9.718/1998",
+        "artigo": "art. 13, caput (redação da Lei 12.814/2013)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
+      }
+    }
+  ],
+  "limiteCompensacao": [
+    {
+      "valor": "0.30",
+      "inicio": "2026-01-01",
+      "fim": null,
+      "fonte": {
+        "norma": "Lei 9.065/1995",
+        "artigo": "arts. 15 (IRPJ) e 16 (CSLL)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9065.htm"
+      }
+    }
   ]
 }

@@ -7,6 +7,9 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: 'e2e',
   timeout: 60_000,
+  // The official engine (sql.js + the database) takes up to ~10 s to load when the whole suite runs
+  // in parallel on one machine; 5 s, the default, made results look missing.
+  expect: { timeout: 20_000 },
   retries: process.env.CI === undefined ? 0 : 1,
   reporter: process.env.CI === undefined ? 'list' : [['list'], ['html', { open: 'never' }]],
   use: { baseURL: 'http://127.0.0.1:4330', trace: 'retain-on-failure' },
