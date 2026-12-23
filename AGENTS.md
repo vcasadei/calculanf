@@ -32,8 +32,8 @@ O contexto completo está em [`openspec/config.yaml`](openspec/config.yaml), e o
 4. **Toda dependência nova precisa de aprovação explícita do dono.** As aprovadas até agora:
    - TypeScript, Vite, Vitest, @vitest/coverage-v8 e ESLint;
    - sql.js e bigdecimal.js;
-   - Astro, Preact e Wrangler;
-   - Playwright e axe-core;
+   - Astro, Preact, @astrojs/sitemap e Wrangler;
+   - Playwright, axe-core, @lhci/cli e serve (Lighthouse no CI);
    - fontes self-hosted.
 5. **Commits:**
    - Conventional Commits, em inglês.
