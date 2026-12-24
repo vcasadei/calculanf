@@ -15,6 +15,16 @@ Estado em 24/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Calculadoras | `/comparativo`, `/simulador-pme`, `/simulador-empresa` e `/calculadora-itens` no ar |
 | Assistente | Continha flutuando em todas as páginas (PR #112). Base `assistente-2026.12.3` com 111 respostas revisadas (PR #121); 1 rascunho guardado (`sebrae-faq--aliquota-ibs-cbs`, estimativa de 26% a 28% superada pela alíquota fixada pelo Senado) |
 
+## 24/12/2026: cenários da Continha (grupo 8 de `add-assistant-form-filling`)
+
+| Item | Estado |
+| --- | --- |
+| Lista | `e2e/cenarios-continha.ts`: os 24 cenários da spec (frase, página de partida, perguntas da Continha, linhas do recibo, o que o simulador recebe) |
+| Teste | `e2e/cenarios-continha.spec.ts`: digita, responde às perguntas, confere o recibo linha a linha, preenche e confere a URL do simulador. 48 passam (computador e celular) |
+| Imagens | `CAPTURAR=1 npx playwright test e2e/cenarios-continha.spec.ts --project=desktop` grava `docs/imagens/cenarios/NN.jpg` (JPEG 80, recibo ao lado do formulário) |
+| Página | `node scripts/cenarios-doc.ts` escreve `docs/assistente-cenarios.md`; `scripts/lib/cenarios-doc.test.ts` falha se a página estiver velha ou faltar imagem |
+| Diferenças da spec | Cenários 19 e 24 têm uma pergunta antes do recibo: "50 mil" está numa parte da frase sem "vendo"/"faturo" (design, decisão 3: valor sem gatilho na oração é perguntado) e "25 mil" não diz o período (spec: "Amount with no period"). O cenário 21 pergunta qual dos dois valores vale, como a spec pede. Os cenários 11 e 22 preenchem só o que a frase diz; a atividade (11) e o perfil (22) são perguntados pelo próprio simulador, no modo uma pergunta por vez |
+
 ## 24/12/2026: impressão e PDF
 
 O resultado impresso (ou salvo em PDF) virou a "Nota da simulação" do guia da marca (`docs/brand/guia.md`, "Saídas" e "Impressão"; modelo em `docs/brand/v2/V2-Recibo.dc.html`).
