@@ -26,4 +26,9 @@ describe('textoRelatoContinha', () => {
     expect(t).toContain('"e o IPVA?" (base v1)');
     expect(t.endsWith('O que eu queria saber: ')).toBe(true);
   });
+
+  it('carries the sentence Continha did not understand, for the visitor to see and send', () => {
+    const t = textoRelatoContinha({ tipo: 'nao-entendi', pergunta: 'tenho um negócio', versao: 'v1' });
+    expect(t).toBe('A Continha não entendeu esta frase.\nFrase: "tenho um negócio" (base v1)\nO que eu queria preencher: ');
+  });
 });

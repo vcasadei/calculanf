@@ -41,3 +41,12 @@ describe('valoresCitados', () => {
     if (cbs !== undefined) expect(valoresCitados(cbs, contexto)).toEqual([]);
   });
 });
+
+describe('ofereceFrase', () => {
+  it('is offered on the home page and on every simulator only', async () => {
+    const { ofereceFrase, SUGESTAO_FRASE } = await import('./sugestoes.ts');
+    expect(SUGESTAO_FRASE).toBe('Descreva sua empresa em uma frase');
+    expect(['/', '/simulador-pme/', '/simulador-empresa', '/comparativo/'].map(ofereceFrase)).toEqual([true, true, true, true]);
+    expect(['/guias/', '/calculadora-itens/', '/assistente'].map(ofereceFrase)).toEqual([false, false, false]);
+  });
+});

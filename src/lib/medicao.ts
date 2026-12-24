@@ -27,7 +27,7 @@ export const PERMITIDOS = {
   'cnpj': { usou: ['sim'] },
   'compartilhar': { calculadora: CALCULADORAS, acao: ['imprimir', 'copiar', 'whatsapp', 'email', 'salvar', 'link'] },
   'formulario': { tipo: ['contato', 'sugestao', 'parceria', 'erro'] },
-  'continha': { acao: ['abrir', 'sugestao', 'pergunta', 'relatar'], achou: ['sim', 'nao'] },
+  'continha': { acao: ['abrir', 'sugestao', 'pergunta', 'relatar', 'recibo', 'preencher', 'nao-entendi'], achou: ['sim', 'nao'] },
   'itens': { acao: ['calcular', 'importar', 'exportar', 'buscar'], itens: ['1', '2-5', '6+'] },
 } as const satisfies Record<string, Record<string, readonly string[]>>;
 

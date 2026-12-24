@@ -160,3 +160,65 @@
 @media (prefers-reduced-motion: reduce) {
   .assistente__fala--assistente { animation: none; }
 }
+
+/* The "Entendi" receipt: a printed slip with a serrated foot, monospaced amounts. */
+.recibo-continha {
+  margin: var(--space-md) 0;
+  padding: var(--space-md) var(--space-md) calc(var(--space-md) + 8px);
+  background: var(--color-pastel-amarelo);
+  color: var(--color-ameixa-noite);
+  clip-path: var(--cut-ticket);
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 51% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat;
+}
+
+.recibo-continha h3 {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  border-bottom: 1px dashed currentColor;
+  padding-bottom: var(--space-xs, 0.25rem);
+}
+
+.recibo-continha h3:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.recibo-continha__motivo { font-size: 0.9rem; margin: 0 0 var(--space-sm); }
+
+.recibo-continha__linhas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+
+.recibo-continha__linha { display: grid; gap: 0.2rem; min-width: 0; }
+.recibo-continha__linha label { font-weight: 600; font-size: 0.9rem; }
+
+.recibo-continha__valor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs, 0.25rem) var(--space-sm);
+}
+
+.recibo-continha__entrada { display: inline-flex; align-items: center; gap: 0.25rem; font-variant-numeric: tabular-nums; }
+.recibo-continha__entrada input { width: 10rem; max-width: 100%; }
+.recibo-continha__valor select { flex: 1 1 0; width: 0; min-width: 8rem; }
+.recibo-continha__antes { font-variant-numeric: tabular-nums; }
+.recibo-continha__origem { font-size: 0.8rem; }
+
+.recibo-continha__nao-usados { margin-top: var(--space-sm); font-size: 0.85rem; }
+.recibo-continha__nao-usados p { margin: 0; font-weight: 600; }
+.recibo-continha__nao-usados ul { margin: 0.25rem 0 0; padding-left: 1.2rem; }
+
+.recibo-continha__botoes { display: flex; gap: var(--space-sm); margin-top: var(--space-md); flex-wrap: wrap; }
+
+.assistente__escolhas { display: flex; flex-wrap: wrap; gap: var(--space-xs, 0.25rem) var(--space-sm); margin-top: var(--space-sm); }
+
+/* On the yellow slip every text keeps the slip's dark ink, in both themes. */
+.recibo-continha h3,
+.recibo-continha .link,
+.recibo-continha label,
+.recibo-continha__origem { color: var(--color-ameixa-noite); }
+.recibo-continha .link { text-decoration: underline; }
