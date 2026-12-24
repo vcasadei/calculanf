@@ -76,7 +76,7 @@ The recognizer SHALL map the description of the business to the PME profiles and
 - **THEN** Continha keeps the other values and asks the simulator's own profile or activity question
 
 ### Requirement: Choosing the simulator
-From what was recognized, Continha SHALL choose the simulator: the company simulator when the sentence compares Presumido and Real ("Presumido ou Real?", "migrar para o Real") or the revenue is above R$ 4,8 milhões a year; a regime named only as the current one ("estou no Presumido") fills the regime question and does not choose; the PME simulator for pró-labore, "levar para casa", "pagar menos imposto", or revenue up to that or not said; the comparison for "hoje e depois da reforma" or a year of the transition; the item calculator for a product's tax. When the rules point to two simulators, Continha MUST ask which one, naming both.
+From what was recognized, Continha SHALL choose the simulator: the company one when the sentence compares Presumido and Real or the revenue is above R$ 4,8 milhões a year; the PME one for pró-labore, "levar para casa", "pagar menos imposto", or a revenue up to that or not said; the comparison for before and after the reform; the item calculator for a product's tax. A regime named only as the current one MUST NOT choose. When two simulators fit, Continha MUST ask, naming both.
 
 #### Scenario: Pró-labore question
 - **AS A** visitor
