@@ -13,9 +13,9 @@ function pagina(caminho: string): string {
   return hash === '' ? `\`/${nome}\`` : `\`/${nome}\`, com o formulário já preenchido`;
 }
 
-/** A table cell: no line breaks, and a pipe cannot end the cell. */
+/** A table cell: no line breaks, and neither a pipe nor a backslash can end the cell. */
 function celula(texto: string): string {
-  return texto.replace(/\|/g, '\\|').replace(/\n/g, ' ');
+  return texto.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 }
 
 /** The screenshot's file name. */

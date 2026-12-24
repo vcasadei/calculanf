@@ -37,6 +37,10 @@ describe('paginaCenarios', () => {
     expect(md).toContain('| Quanto? | R$ 10.000,00 | R$ 25.000,00 |');
   });
 
+  it('escapes backslashes before pipes in a cell', () => {
+    expect(paginaCenarios([{ ...base, frase: 'a \\| b' }])).toContain('> a \\\\\\| b');
+  });
+
   it('names the endings without a receipt', () => {
     const md = paginaCenarios([{ ...base, fim: 'itens', pagina: '/calculadora-itens/' }, { ...base, numero: 4, fim: 'nao-entendi', linhas: [] }]);
     expect(md).toContain('| Vai para | Calculadora de itens da nota |');
