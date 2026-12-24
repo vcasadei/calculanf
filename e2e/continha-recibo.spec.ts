@@ -51,6 +51,25 @@ test.describe('Continha fills the forms', () => {
     await expect(page.locator('.simulador__modos').getByRole('button', { name: 'Uma pergunta por vez' })).toHaveAttribute('aria-pressed', 'true');
   });
 
+  test('After filling, one question at a time does not skip a required question, and lists what is missing', async ({ page }) => {
+    await abrir(page, '/');
+    await dizer(page, 'sou desenvolvedor PJ, ganho 15 mil por mês de faturamento');
+    await recibo(page).getByRole('button', { name: 'Preencher' }).click();
+    await page.waitForURL(/\/simulador-pme\?modo=assistente#/);
+    const guiado = page.locator('.simulador__assistente');
+    const proxima = guiado.getByRole('button', { name: 'Próxima' });
+    await expect(guiado.locator('.campo__exigida')).toHaveText('obrigatória');
+    await expect(proxima).toBeDisabled();
+    await expect(guiado.getByText('Responda esta pergunta para seguir.')).toBeVisible();
+    const falta = page.locator('.simulador__falta');
+    const rotulo = (await guiado.locator('.campo__topo label').innerText()).trim();
+    await expect(falta.getByRole('button', { name: rotulo })).toBeVisible();
+    const outra = falta.getByRole('listitem').last().getByRole('button');
+    const nome = (await outra.innerText()).trim();
+    await outra.click();
+    await expect(guiado.locator('.campo__topo label')).toHaveText(nome);
+  });
+
   test('Correcting an open form: old → new, the field changes and every other answer stays', async ({ page }) => {
     await abrir(page, PME);
     await expect(page.getByLabel('Quanto você fatura por mês?').first()).toHaveValue('10.000,00');

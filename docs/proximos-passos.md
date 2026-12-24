@@ -15,6 +15,14 @@ Estado em 24/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Calculadoras | `/comparativo`, `/simulador-pme`, `/simulador-empresa` e `/calculadora-itens` no ar |
 | Assistente | Continha flutuando em todas as páginas (PR #112). Base `assistente-2026.12.3` com 111 respostas revisadas (PR #121); 1 rascunho guardado (`sebrae-faq--aliquota-ibs-cbs`, estimativa de 26% a 28% superada pela alíquota fixada pelo Senado) |
 
+## 24/12/2026: perguntas obrigatórias no modo "uma pergunta por vez"
+
+| Item | Estado |
+| --- | --- |
+| Problema | Depois da Continha preencher, o simulador abria em "uma pergunta por vez" e "Próxima" pulava perguntas obrigatórias vazias; no fim, "Faltam 4 respostas" sem dizer quais |
+| Correção | Cada pergunta mostra "obrigatória" ou "opcional"; "Próxima" fica desativado enquanto a pergunta obrigatória está vazia ou inválida; a lista das que faltam traz o nome de cada uma e leva até ela |
+| Testes | `src/lib/simulador.test.ts` (`obrigatoria`) e `e2e/continha-recibo.spec.ts` (frase de desenvolvedor PJ → PME guiado) |
+
 ## 24/12/2026: corpus da Continha (grupo 7 de `add-assistant-form-filling`)
 
 | Item | Estado |

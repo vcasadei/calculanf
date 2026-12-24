@@ -58,6 +58,16 @@ export function perguntasVisiveis(perguntas: readonly Pergunta[], r: Respostas):
 }
 
 /**
+ * Whether the simulator needs this question answered to calculate ("Não sei" counts as an answer).
+ * @param p - The question.
+ * @param r - The answers.
+ * @returns True when the question is required.
+ */
+export function obrigatoria(p: Pergunta, r: Respostas): boolean {
+  return !(typeof p.opcional === 'function' ? p.opcional(r) : p.opcional === true);
+}
+
+/**
  * The visible, required questions not answered yet (the assistant asks the first one).
  * @param perguntas - All questions.
  * @param r - The answers.
@@ -65,7 +75,7 @@ export function perguntasVisiveis(perguntas: readonly Pergunta[], r: Respostas):
  */
 export function faltando(perguntas: readonly Pergunta[], r: Respostas): string[] {
   return perguntasVisiveis(perguntas, r)
-    .filter((p) => !(typeof p.opcional === 'function' ? p.opcional(r) : p.opcional === true) && (r[p.id] ?? '') === '')
+    .filter((p) => obrigatoria(p, r) && (r[p.id] ?? '') === '')
     .map((p) => p.id);
 }
 
