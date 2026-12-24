@@ -10,10 +10,10 @@ Approved by the owner on 23/12/2026: proposal, specs, design, and the exception 
 
 ## 2. Business and the reviewed word list
 
-- [ ] 2.1 `src/assistente/palavras.json` (reviewed) and `palavras-rascunho.json` (drafts) with profiles, professions, activities and city nicknames (the kind of Simples revenue stays the comparison's own question); `negocio.ts` with the longest-match rule and regime, new company and clients (decision 4)
-- [ ] 2.2 `scripts/assistente-palavras.ts tabela|aprovar` and `docs/assistente-palavras.md`; test that `palavras.json` holds only `revisado: true` entries and no term in two entries
-- [ ] 2.3 Tests covering scenarios: Business found in the list, Business not in the list, Regime, new company and clients
-- [ ] 2.4 Owner review of the word list drafts (`docs/assistente-palavras.md`)
+- [x] 2.1 `src/assistente/palavras.json` (reviewed) and `palavras-rascunho.json` (drafts) with profiles, professions, activities and city nicknames (the kind of Simples revenue stays the comparison's own question); `negocio.ts` with the longest-match rule and regime, new company and clients (decision 4)
+- [x] 2.2 `scripts/assistente-palavras.ts tabela|aprovar` and `docs/assistente-palavras.md`; test that `palavras.json` holds only `revisado: true` entries and no term in two entries
+- [x] 2.3 Tests covering scenarios: Business found in the list, Business not in the list, Regime, new company and clients
+- [x] 2.4 Review of the word list drafts (`docs/assistente-palavras.md`), delegated by the owner on 2026-12-24
 
 ## 3. Places
 
