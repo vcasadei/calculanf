@@ -1,0 +1,6798 @@
+[
+ {
+  "frase": "soi tech, faturo 20k por mes com prolabore",
+  "etiquetas": [
+   "calc:pme",
+   "valor:k",
+   "periodo:mes",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "20.000,00"
+   }
+  }
+ },
+ {
+  "frase": "quero abrir meu estúdio de software, prolabore de 15k mensal",
+  "etiquetas": [
+   "calc:pme",
+   "valor:k",
+   "periodo:mes",
+   "medida:prolabore",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "regimeAtual": "nova",
+    "prolabore": "15.000,00"
+   }
+  }
+ },
+ {
+  "frase": "clinica medica, lucro de 150k mas prolabore é 8k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:prolabore",
+   "medida:lucro"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“150k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "faturo 30k no mes, to querendo tirar meu prolabore",
+  "etiquetas": [
+   "calc:pme",
+   "valor:k",
+   "periodo:mes",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "30.000,00"
+   }
+  }
+ },
+ {
+  "frase": "sou dev freelancer, ganho 12k por mes como prolabore",
+  "etiquetas": [
+   "calc:pme",
+   "valor:k",
+   "periodo:mes",
+   "medida:prolabore",
+   "perfil:tech"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "tech",
+    "prolabore": "12.000,00"
+   }
+  }
+ },
+ {
+  "frase": "abri uma loja de roupas, prolabore de 5 mil no mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:prolabore",
+   "empresa-nova",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "prolabore": "5.000,00"
+   }
+  }
+ },
+ {
+  "frase": "meu consultorio faz 25k por mes, quanto de prolabore pagar?",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:mes",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “25k”?"
+  }
+ },
+ {
+  "frase": "empresa de tecnologia, faturo 50k, prolabore fixo de 10k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“50k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "tenho uma papelaria, lucro de 3k no mes, prolabore quanto cabe?",
+  "etiquetas": [
+   "calc:pme",
+   "valor:k",
+   "periodo:mes",
+   "medida:prolabore",
+   "medida:lucro",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio"
+   }
+  }
+ },
+ {
+  "frase": "estudio de design, faturo 22k por mes, prolabore de 7k",
+  "etiquetas": [
+   "calc:pme",
+   "valor:k",
+   "periodo:mes",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "22.000,00",
+    "prolabore": "7.000,00"
+   }
+  }
+ },
+ {
+  "frase": "abrir MEI em tecnologia, prolabore não existe né?",
+  "etiquetas": [
+   "calc:base",
+   "medida:prolabore",
+   "empresa-nova",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "clinica odontologica, receita 45k, prolabore 12k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“45k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "sou programador, ganho 28k por mes, como calculo prolabore?",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:mes",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “28k”?"
+  }
+ },
+ {
+  "frase": "minha empresa de software fatura 35k, prolabore de 9k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“35k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "farmacia de manipulacao, prolabore de 6k mensais",
+  "etiquetas": [
+   "calc:pme",
+   "valor:k",
+   "periodo:mes",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "prolabore": "6.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturo 15k no mes com minha loja, prolabore de 5k",
+  "etiquetas": [
+   "calc:pme",
+   "valor:k",
+   "periodo:mes",
+   "medida:receita",
+   "medida:prolabore",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "15.000,00",
+    "prolabore": "5.000,00"
+   }
+  }
+ },
+ {
+  "frase": "sou psicologa, atendimento 20k por mes, prolabore 8k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:mes",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “20k”?"
+  }
+ },
+ {
+  "frase": "abrir empresa de jogos, prolabore inicial de 10k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:prolabore",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“10k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "tech startup, faturo 40k, prolabore 15k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“40k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "meu consultorio medico faz 25k, prolabore de 10k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “25k”?"
+  }
+ },
+ {
+  "frase": "sou consultor de ti, ganho 30k mensais, prolabore 12k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:mes",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “30k”?"
+  }
+ },
+ {
+  "frase": "loja de eletronicos, prolabore de 7k por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:k",
+   "periodo:mes",
+   "medida:prolabore",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "prolabore": "7.000,00"
+   }
+  }
+ },
+ {
+  "frase": "abri pet shop, faturo 18k, prolabore 6k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“18k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "clinica de estetica, receita 32k, prolabore 11k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“32k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "sou dev fullstack, ganho 22k por mes, prolabore 8k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:mes",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “22k”?"
+  }
+ },
+ {
+  "frase": "empresa de marketing digital, faturo 25k, prolabore 9k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“25k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "meu negocio de saude faz 20k, prolabore 7k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “20k”?"
+  }
+ },
+ {
+  "frase": "abrir agencia de jogos, prolabore de 15k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:prolabore",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“15k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "tech company, faturo 55k, prolabore 20k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“55k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "farmacia, prolabore de 8k por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:k",
+   "periodo:mes",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "prolabore": "8.000,00"
+   }
+  }
+ },
+ {
+  "frase": "sou arquiteto, ganho 24k, prolabore 9k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “24k”?"
+  }
+ },
+ {
+  "frase": "minha loja de roupas fatura 16k, prolabore 6k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“16k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "abrir clinica, faturo 30k, prolabore 10k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“30k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "dev mobile, ganho 26k mensais, prolabore 10k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:mes",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “26k”?"
+  }
+ },
+ {
+  "frase": "empresa de software, receita 42k, prolabore 14k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“42k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "meu consultorio de psicologia faz 18k, prolabore 7k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “18k”?"
+  }
+ },
+ {
+  "frase": "sou consultor de tecnologia, faturo 35k, prolabore 12k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“35k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "abrir pet shop digital, prolabore de 5k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:prolabore",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“5k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "tech startup, faturo 48k, prolabore 18k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“48k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "clinica veterinaria, receita 22k, prolabore 8k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“22k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "sou enfermeiro PJ, ganho 15k por mes, prolabore 6k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:mes",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “15k”?"
+  }
+ },
+ {
+  "frase": "empresa de design, faturo 28k, prolabore 11k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“28k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "meu negocio de saude faz 33k, prolabore 12k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “33k”?"
+  }
+ },
+ {
+  "frase": "abrir loja de games, prolabore de 7k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:prolabore",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“7k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "tech company, faturo 60k, prolabore 22k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“60k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "farmacia de bairro, prolabore de 9k mensais",
+  "etiquetas": [
+   "calc:pme",
+   "valor:k",
+   "periodo:mes",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "prolabore": "9.000,00"
+   }
+  }
+ },
+ {
+  "frase": "sou dev backend, ganho 21k, prolabore 8k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “21k”?"
+  }
+ },
+ {
+  "frase": "minha empresa de tecnologia fatura 38k, prolabore 13k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita",
+   "medida:prolabore"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“38k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "sou advogado e faturei vinte mil reais no ultimo ano na area tributaria",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:ano",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "receita": "1.666,67",
+    "rbt12": "20.000,00"
+   }
+  }
+ },
+ {
+  "frase": "meu escritorio de contabilidade teve um lucro de trinta milhoes e quinhentos mil no periodo de 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "valor:milhoes",
+   "periodo:doze-meses",
+   "medida:lucro",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade"
+   }
+  }
+ },
+ {
+  "frase": "engenharia civil, faturo um milhao e duzentos mil reais nos ultimos 12 meses e quero saber o impacto",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "valor:milhoes",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra",
+    "receita": "100.000,00",
+    "rbt12": "1.200.000,00"
+   }
+  }
+ },
+ {
+  "frase": "atendo clientes como advogado e meu faturamento foi de setenta e cinco mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "receita": "6.250,00",
+    "rbt12": "75.000,00"
+   }
+  }
+ },
+ {
+  "frase": "socio de contabilidade com receita de duzentos mil e quinhentos reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade",
+    "receita": "16.708,33",
+    "rbt12": "200.500,00"
+   }
+  }
+ },
+ {
+  "frase": "projeto de engenharia gerou quarenta e cinco mil reais de receita nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra",
+    "receita": "3.750,00",
+    "rbt12": "45.000,00"
+   }
+  }
+ },
+ {
+  "frase": "meu buro de advocacia fechou o ano com oitenta mil reais em 12 meses",
+  "etiquetas": [
+   "calc:base",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “oitenta mil”?"
+  }
+ },
+ {
+  "frase": "empresa de contabilidade com faturamento de um milhao e meio nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "valor:milhoes",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade",
+    "receita": "125.000,00",
+    "rbt12": "1.500.000,00"
+   }
+  }
+ },
+ {
+  "frase": "engenheiro autônomo, gastei duzentos mil em materiais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:base",
+   "valor:extenso",
+   "periodo:doze-meses"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “duzentos mil”?"
+  }
+ },
+ {
+  "frase": "advogada PJ, minhas compras foram de trinta mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:compras",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "compras": "2.500,00"
+   }
+  }
+ },
+ {
+  "frase": "engenheira eletricista, faturei cem mil reais nos ultimos 12 meses no setor industrial",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra",
+    "receita": "8.333,33",
+    "rbt12": "100.000,00"
+   }
+  }
+ },
+ {
+  "frase": "socio de advocacia empresarial, receita de doze milhoes e duzentos mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:extenso",
+   "valor:milhoes",
+   "periodo:doze-meses",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "atividade": "profissoes-intelectuais",
+    "receita": "12.200.000,00"
+   }
+  }
+ },
+ {
+  "frase": "escritorio contador, prolabore de sessenta mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:prolabore",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade",
+    "prolabore": "5.000,00"
+   }
+  }
+ },
+ {
+  "frase": "engenharia mecanica, folha de pagamento de noventa mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:folha",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra",
+    "folha": "7.500,00"
+   }
+  }
+ },
+ {
+  "frase": "sou advogado e a margem de lucro foi de quarenta e oito mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:lucro",
+   "medida:margem",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia"
+   }
+  }
+ },
+ {
+  "frase": "empresa de contabilidade com prejuizo de dez mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:prejuizo",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade"
+   }
+  }
+ },
+ {
+  "frase": "engenheiro civil com compras de oitenta mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:compras",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra",
+    "compras": "6.666,67"
+   }
+  }
+ },
+ {
+  "frase": "advogado trabalhista, faturei vinte e oito mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "receita": "2.333,33",
+    "rbt12": "28.000,00"
+   }
+  }
+ },
+ {
+  "frase": "engenharia de software, receita de tres milhoes e duzentos mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "valor:milhoes",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:tech"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "tech",
+    "receita": "266.666,67",
+    "rbt12": "3.200.000,00"
+   }
+  }
+ },
+ {
+  "frase": "meu buro tem duzentos e cinquenta mil de faturamento nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "20.833,33",
+    "rbt12": "250.000,00"
+   }
+  }
+ },
+ {
+  "frase": "advogada com folha de tres mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:folha",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "folha": "250,00"
+   }
+  }
+ },
+ {
+  "frase": "empresa de contabilidade, prolabore de cem mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:prolabore",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade",
+    "prolabore": "8.333,33"
+   }
+  }
+ },
+ {
+  "frase": "engenheiro com lucro de duzentos mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:lucro",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra"
+   }
+  }
+ },
+ {
+  "frase": "advocacia societaria, faturei quinhentos mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "receita": "41.666,67",
+    "rbt12": "500.000,00"
+   }
+  }
+ },
+ {
+  "frase": "contabilidade de pequenos negocios, compras de quinze mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:compras",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade",
+    "compras": "1.250,00"
+   }
+  }
+ },
+ {
+  "frase": "engenheira ambiental, receita de oitocentos mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra",
+    "receita": "66.666,67",
+    "rbt12": "800.000,00"
+   }
+  }
+ },
+ {
+  "frase": "meu escritorio de advocacia teve um faturamento de quarenta e dois mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "receita": "3.500,00",
+    "rbt12": "42.000,00"
+   }
+  }
+ },
+ {
+  "frase": "empresa de contabilidade com margem de sessenta por cento nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:percentual",
+   "periodo:doze-meses",
+   "medida:margem",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade"
+   }
+  }
+ },
+ {
+  "frase": "engenheiro de produção, faturei um milhao e duzentos mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "valor:milhoes",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra",
+    "receita": "100.000,00",
+    "rbt12": "1.200.000,00"
+   }
+  }
+ },
+ {
+  "frase": "advogada criminalista, prolabore de setenta mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:prolabore",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "prolabore": "5.833,33"
+   }
+  }
+ },
+ {
+  "frase": "contador com folha de noventa mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:folha",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade",
+    "folha": "7.500,00"
+   }
+  }
+ },
+ {
+  "frase": "engenharia civil com prejuizo de vinte mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:prejuizo",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra"
+   }
+  }
+ },
+ {
+  "frase": "sociedade de advogados, receita de dois milhoes e quinhentos mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "valor:milhoes",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "receita": "208.333,33",
+    "rbt12": "2.500.000,00"
+   }
+  }
+ },
+ {
+  "frase": "escritorio de contabilidade, compras de vinte e cinco mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:compras",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade",
+    "compras": "2.083,33"
+   }
+  }
+ },
+ {
+  "frase": "engenheiro mecatronico, faturamento de oitocentos mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra",
+    "receita": "66.666,67",
+    "rbt12": "800.000,00"
+   }
+  }
+ },
+ {
+  "frase": "advogado com lucro de cento e trinta mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:lucro",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia"
+   }
+  }
+ },
+ {
+  "frase": "empresa de contabilidade, prolabore de quarenta e cinco mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:prolabore",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade",
+    "prolabore": "3.750,00"
+   }
+  }
+ },
+ {
+  "frase": "engenheira química, faturei trezentos mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra",
+    "receita": "25.000,00",
+    "rbt12": "300.000,00"
+   }
+  }
+ },
+ {
+  "frase": "meu buro de advocacia gastou trinta mil em compras nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:compras",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "compras": "2.500,00"
+   }
+  }
+ },
+ {
+  "frase": "contadora com margem de 35 por cento nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:percentual",
+   "periodo:doze-meses",
+   "medida:margem",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade"
+   }
+  }
+ },
+ {
+  "frase": "engenheiro civil com receita de quinhentos mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra",
+    "receita": "41.666,67",
+    "rbt12": "500.000,00"
+   }
+  }
+ },
+ {
+  "frase": "advogado com folha de doze mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:folha",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "folha": "1.000,00"
+   }
+  }
+ },
+ {
+  "frase": "empresa de contabilidade com faturamento de seiscentos mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade",
+    "receita": "50.000,00",
+    "rbt12": "600.000,00"
+   }
+  }
+ },
+ {
+  "frase": "engenheiro com prolabore de oitenta e cinco mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:prolabore",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra",
+    "prolabore": "7.083,33"
+   }
+  }
+ },
+ {
+  "frase": "sociedade de advocacia, faturamento de cinco milhoes e cem mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:extenso",
+   "valor:milhoes",
+   "periodo:doze-meses",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "atividade": "profissoes-intelectuais",
+    "receita": "5.100.000,00"
+   }
+  }
+ },
+ {
+  "frase": "escritorio contador, lucro de noventa mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:lucro",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade"
+   }
+  }
+ },
+ {
+  "frase": "engenharia de dados, faturei trezentos mil nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra",
+    "receita": "25.000,00",
+    "rbt12": "300.000,00"
+   }
+  }
+ },
+ {
+  "frase": "advogada com prejuizo de cinco mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:prejuizo",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia"
+   }
+  }
+ },
+ {
+  "frase": "empresa de contabilidade, folha de quarenta mil reais nos ultimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:reais",
+   "valor:extenso",
+   "periodo:doze-meses",
+   "medida:folha",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade",
+    "folha": "3.333,33"
+   }
+  }
+ },
+ {
+  "frase": "quero abrir uma loja de doces artesanais e faturei 12000 no primeiro mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita",
+   "empresa-nova",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "12.000,00",
+    "regimeAtual": "nova"
+   }
+  }
+ },
+ {
+  "frase": "abri mei hoje pra vender queijo mineiro tem alguma dica pro simples",
+  "etiquetas": [
+   "calc:base",
+   "medida:receita",
+   "empresa-nova",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "meu faturamento foi 15500 no mes passado so com venda de balas",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "15.500,00"
+   }
+  }
+ },
+ {
+  "frase": "estou no mei vendendo sorvete qual a melhor forma de declarar",
+  "etiquetas": [
+   "calc:base",
+   "medida:receita",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "vou iniciar minha padaria em casa faturo uns 8000",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem",
+   "medida:receita",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“8000” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "recebi 25000 de vendas de biscoitos artesanais esse mes preciso pagar mais impostos",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "25.000,00"
+   }
+  }
+ },
+ {
+  "frase": "acabei de registrar a empresa de geleias preciso saber se posso continuar no mei",
+  "etiquetas": [
+   "calc:base",
+   "empresa-nova",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "faturei 18200 com venda de chocolates no ultimo mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "18.200,00"
+   }
+  }
+ },
+ {
+  "frase": "quero abrir um negocio de café gourmet e ja faturo 9500 mensais",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "9.500,00",
+    "regimeAtual": "nova"
+   }
+  }
+ },
+ {
+  "frase": "sou mei de alimentos e meu limite e quase alcançando com 20000 por mes",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:mes"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “20000”?"
+  }
+ },
+ {
+  "frase": "tenho um pequeno atacadão de frios faturo 35000 por mes posso migrar pro presumido",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita",
+   "regime:presumido"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "35.000,00",
+    "regimeAtual": "presumido"
+   }
+  }
+ },
+ {
+  "frase": "mei vendendo salgadinhos congelados o lucro liquido ficou em 7500",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem",
+   "medida:receita",
+   "medida:lucro"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“7500” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "vamos abrir a loja de temperos especiais em março com capital de 15000",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “15000”?"
+  }
+ },
+ {
+  "frase": "faturamento de 22000 em vendas de pães artesanais no ultimo mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "22.000,00"
+   }
+  }
+ },
+ {
+  "frase": "estou pensando em formalizar minha venda de azeites mas ainda estou no mei",
+  "etiquetas": [
+   "calc:pme",
+   "medida:receita",
+   "nada",
+   "perfil:mei",
+   "regime:mei"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "mei",
+    "regimeAtual": "mei"
+   }
+  }
+ },
+ {
+  "frase": "minha confeitaria teve receita de 28000 neste mês atual",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "28.000,00"
+   }
+  }
+ },
+ {
+  "frase": "acabei de pegar o alvará para vender comida caseira quanto pagarei no simples",
+  "etiquetas": [
+   "calc:base",
+   "medida:receita",
+   "lugar:estado",
+   "empresa-nova",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "vendas de mel orgânico somaram 19500 no mês passado",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "19.500,00"
+   }
+  }
+ },
+ {
+  "frase": "quero abrir uma cafeteria mas o investimento inicial foi de 30000",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “30000”?"
+  }
+ },
+ {
+  "frase": "sou pequeno produtor de laticínios no mei o faturamento mensal é 14000",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita",
+   "perfil:mei",
+   "regime:mei"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "mei",
+    "receita": "14.000,00",
+    "regimeAtual": "mei"
+   }
+  }
+ },
+ {
+  "frase": "abri uma mercearia fina com 20000 de venda no primeiro mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "20.000,00"
+   }
+  }
+ },
+ {
+  "frase": "meu faturamento com vendas de vinhos foi 45000 esse mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "45.000,00"
+   }
+  }
+ },
+ {
+  "frase": "tenho uma pequena fábrica de massas e faturei 26000 em abril",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "26.000,00"
+   }
+  }
+ },
+ {
+  "frase": "vou iniciar a venda de chás especiais como pessoa fisica ou ja abro me",
+  "etiquetas": [
+   "calc:base",
+   "medida:receita",
+   "empresa-nova",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "recebi 17000 de clientes fixos por vendas de frutas no mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "17.000,00"
+   }
+  }
+ },
+ {
+  "frase": "estou no regime simples de uma cafeteria e faturo 23000 mensais",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "23.000,00"
+   }
+  }
+ },
+ {
+  "frase": "abrir empresa de iogurtes naturais com faturamento projetado de 12000",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem",
+   "medida:receita",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“12000” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "vendas de café torrado e moído deram 21000 no ultimo trimestre",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“21000” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "mei exportando chocolates o faturamento anual se aproxima de 240000",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:ano",
+   "medida:receita",
+   "perfil:mei",
+   "regime:mei"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "mei",
+    "receita": "20.000,00",
+    "rbt12": "240.000,00",
+    "regimeAtual": "mei"
+   }
+  }
+ },
+ {
+  "frase": "quero formalizar minha venda de temperos e faturo 9000 por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "9.000,00"
+   }
+  }
+ },
+ {
+  "frase": "minha panificadora teve lucro de 8500 no mês passado",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:lucro"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "acabei de registrar o cnpj para venda de doces finos",
+  "etiquetas": [
+   "calc:base",
+   "medida:receita",
+   "lugar:estado",
+   "empresa-nova",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "faturei 29000 com vendas de cervejas artesanais no mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "29.000,00"
+   }
+  }
+ },
+ {
+  "frase": "estou migrando do mei para simples nacional minha loja de queijos",
+  "etiquetas": [
+   "calc:pme",
+   "lugar:estado",
+   "nada",
+   "perfil:mei",
+   "regime:mei"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "mei",
+    "atividadeMei": "mercadorias-geral",
+    "regimeAtual": "mei"
+   }
+  }
+ },
+ {
+  "frase": "investi 18000 na abertura da empresa de molhos caseiros",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “18000”?"
+  }
+ },
+ {
+  "frase": "vendas de pimenta e especiarias somaram 16500 em junho",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "16.500,00"
+   }
+  }
+ },
+ {
+  "frase": "meu faturamento com salgadinhos foi 24000 este mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "24.000,00"
+   }
+  }
+ },
+ {
+  "frase": "abrir uma confeitaria online com investimento de 10000",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “10000”?"
+  }
+ },
+ {
+  "frase": "soi produtor de mel e faturei 13500 no ultimo mes civil",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "13.500,00"
+   }
+  }
+ },
+ {
+  "frase": "tenho uma pequena industria de sucos e faturo 32000 por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "32.000,00"
+   }
+  }
+ },
+ {
+  "frase": "quero abrir uma loja de petiscos e faturo 11500 como informal",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem",
+   "medida:receita",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“11500” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "vendas de bebidas alcoholicas deram 38000 no mes passado",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "38.000,00"
+   }
+  }
+ },
+ {
+  "frase": "acabei de abrir empresa de café e meu faturamento é 19000",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem",
+   "medida:receita",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“19000” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "estou no mei vendendo chocolates o limite de 6750 ja ultrapassei",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“6750” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "meu faturamento com vendas de queijos foi 27000 no mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "27.000,00"
+   }
+  }
+ },
+ {
+  "frase": "vou abrir uma mercearia de produtos orgânicos com 14000 iniciais",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “14000”?"
+  }
+ },
+ {
+  "frase": "vendas de doces nordestinos somaram 22500 em maio",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:sem",
+   "medida:receita",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "22.500,00"
+   }
+  }
+ },
+ {
+  "frase": "tenho uma pequena fabrica de bolachas e faturo 31000 mensais",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "31.000,00"
+   }
+  }
+ },
+ {
+  "frase": "meu faturamento anual passa de 5 milhoes e to no regime presumido, qual a diferenca pro real?",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "5.000.000,00"
+   }
+  }
+ },
+ {
+  "frase": "estou no real e meu lucro foi negativo, quanto de prejuizo posso compensar?",
+  "etiquetas": [
+   "calc:base",
+   "medida:lucro",
+   "medida:prejuizo",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "faturamento de 10 milhoes por ano, margem de lucro de 12%, como calcula o imposto no presumido?",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:milhoes",
+   "valor:percentual",
+   "periodo:ano",
+   "medida:receita",
+   "medida:lucro",
+   "medida:margem",
+   "regime:presumido"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "10.000.000,00",
+    "regimeAtual": "presumido",
+    "lucro": "1.200.000,00"
+   }
+  }
+ },
+ {
+  "frase": "tenho 3 milhoes em receita anual mas tenho prejuizo operacional, me ajuda a entender o real?",
+  "etiquetas": [
+   "calc:pme",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita",
+   "medida:prejuizo"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "250.000,00",
+    "rbt12": "3.000.000,00"
+   }
+  }
+ },
+ {
+  "frase": "passando de 4,8 milhoes, tenho que migrar do presumido para o real, certo?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “4,8 milhoes”?"
+  }
+ },
+ {
+  "frase": "minha margem de lucro e de 25%, mas no real o imposto sobe, vale a pena?",
+  "etiquetas": [
+   "calc:base",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:lucro",
+   "medida:margem"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "fatores como custo de insumos afetam muito no regime real, tenho 8 milhoes de fat.",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:receita",
+   "medida:compras"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“8 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "estou com prejuizo de 200 mil este ano, isso reduz meu imposto no real?",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:ano",
+   "medida:prejuizo"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "regra dos 4,8 milhoes, se passar tenho que ir pro real, estou no presumido.",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “4,8 milhoes”?"
+  }
+ },
+ {
+  "frase": "minha empresa tem 15 milhoes de faturamento e margem de lucro de 8%, qual imposto pago?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:receita",
+   "medida:lucro",
+   "medida:margem"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“15 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "no presumido calcula por cima da receita, no real pelo lucro real, qual a melhor?",
+  "etiquetas": [
+   "calc:base",
+   "medida:receita",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "tenho prejuizo acumulado de 500 mil, posso abater do lucro do ano que vem no real?",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:lucro",
+   "medida:prejuizo"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "faturamento anual de 20 milhoes, estou no presumido, vou pagar muito mais no real?",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "20.000.000,00"
+   }
+  }
+ },
+ {
+  "frase": "minha margem de lucro e baixa, apenas 5%, no real pode ser melhor que no presumido?",
+  "etiquetas": [
+   "calc:base",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:lucro",
+   "medida:margem"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "preciso saber se meus 12 milhoes de receita anual me obrigam ao regime real.",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "12.000.000,00"
+   }
+  }
+ },
+ {
+  "frase": "estou no real e meu lucro foi de 1 milhão, mas paguei muito imposto, como funciona?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:lucro"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“1 milhão” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "tenho 6 milhoes de faturamento e margem de 10%, estou no presumido, e se for pro real?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:receita",
+   "medida:margem"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“6 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "prejuizo fiscal no ano passado de 300 mil, uso ele no calculo do real?",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:ano",
+   "medida:prejuizo"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "com 4,9 milhoes de fat anual, ja estou no limite do presumido, qual o risco?",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita",
+   "regime:presumido"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "4.900.000,00",
+    "regimeAtual": "presumido"
+   }
+  }
+ },
+ {
+  "frase": "minha margem de lucro e de 20%, no presumido pago menos ou no real?",
+  "etiquetas": [
+   "calc:base",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:lucro",
+   "medida:margem"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "Qual simulador você quer usar?"
+  }
+ },
+ {
+  "frase": "tenho uma industria com 25 milhoes de receita e lucro de 3 milhoes, qual regime?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:receita",
+   "medida:lucro"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“25 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "estou no real e tive prejuizo de 150 mil, isso ajuda a pagar menos no proximo?",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:prejuizo"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "faturamento de 18 milhoes, estou no presumido, a transicao pro real e automatica?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“18 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "margem de lucro de 15% em 20 milhoes de fat, qual imposto sai mais barato?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:receita",
+   "medida:lucro",
+   "medida:margem"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“20 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "no real posso abater custos, no presumido nao. tenho 9 milhoes de receita.",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“9 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "meu lucro foi negativo, prejuizo de 40 mil, no presumido pago imposto mesmo assim?",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:sem",
+   "medida:lucro",
+   "medida:prejuizo",
+   "regime:presumido"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "regimeAtual": "presumido"
+   }
+  }
+ },
+ {
+  "frase": "passando dos 5 milhoes, tenho que auditar minhas contas pro regime real.",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “5 milhoes”?"
+  }
+ },
+ {
+  "frase": "tenho 7 milhoes de fat e margem de lucro de 6%, estou no presumido, e se mudar?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:receita",
+   "medida:lucro",
+   "medida:margem"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“7 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "prejuizo de 2 milhoes acumulado, posso usar no real para reduzir base de calculo?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:prejuizo",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "com 11 milhoes de receita anual, o presumido ja esta acima do simples, qual o real?",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "11.000.000,00"
+   }
+  }
+ },
+ {
+  "frase": "minha margem de lucro e alta, 30%, no presumido pago muito menos que no real?",
+  "etiquetas": [
+   "calc:base",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:lucro",
+   "medida:margem"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "faturamento de 14 milhoes, estou no real, meu lucro foi de 2 milhoes, quanto paguei?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:receita",
+   "medida:lucro"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“14 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "tenho 4,85 milhoes de fat, estou no limite, preciso preparar mudanca pro real?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“4,85 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "no real o imposto e sobre o lucro, no presumido sobre a venda. tenho 16 milhoes.",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:receita",
+   "medida:lucro"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “16 milhoes”?"
+  }
+ },
+ {
+  "frase": "prejuizo de 50 mil no trimestre, isso afeta meu calculo anual no regime real?",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:ano",
+   "medida:prejuizo"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "minha empresa tem 22 milhoes de receita e margem de 9%, qual a melhor opcao?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:receita",
+   "medida:margem"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“22 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "estou no presumido com 8 milhoes de fat, se o lucro cair, devo migrar pro real?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:receita",
+   "medida:lucro"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“8 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "lucro de 1,5 milhoes em 10 milhoes de fat, estou no real, estou pagando certo?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:receita",
+   "medida:lucro"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“1,5 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "tenho 3,5 milhoes de receita, ainda posso ficar no presumido ou ja forco pro real?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“3,5 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "minha margem de lucro e de 18%, no presumido pago fixo, no real varia, qual o melhor?",
+  "etiquetas": [
+   "calc:base",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:lucro",
+   "medida:margem"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "prejuizo de 100 mil no ano, consigo carregar esse saldo pro proximo no real?",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:ano",
+   "medida:prejuizo"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "faturo 19 milhoes por ano, estou no presumido, a carga tributaria e muito maior no real?",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "19.000.000,00"
+   }
+  }
+ },
+ {
+  "frase": "com lucro de 4 milhoes e receita de 20 milhoes, como calcula o imposto no real?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:receita",
+   "medida:lucro"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“4 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "minha margem de lucro e pequena, 7%, no presumido pago menos porque nao tem custo?",
+  "etiquetas": [
+   "calc:pme",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:lucro",
+   "medida:margem",
+   "regime:presumido"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "regimeAtual": "presumido"
+   }
+  }
+ },
+ {
+  "frase": "tenho 6,5 milhoes de faturamento, passei do limite do presumido, qual o next step?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“6,5 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "prejuizo de 25 mil em um mes, isso influencia o calculo anual do regime real?",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:ano",
+   "medida:prejuizo"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "empresa de servicos com 13 milhoes de fat e lucro de 1,2 milhoes, qual imposto?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:receita",
+   "medida:lucro"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“13 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "estou no real com 9 milhoes de receita, minha margem de lucro e de 11%, e muito?",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:receita",
+   "medida:lucro",
+   "medida:margem"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“9 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "se eu tiver prejuizo, no presumido continuo pagando imposto, no real nao, verdade?",
+  "etiquetas": [
+   "calc:base",
+   "medida:prejuizo",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "como fica meu imposto se eu migrar pro regime real depois da reforma em 2029?",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "estou no simples nacional e tenho 500k de compras mensais, como muda a alíquota em 2027?",
+  "etiquetas": [
+   "calc:comparativo",
+   "valor:digitos",
+   "valor:k",
+   "periodo:mes",
+   "medida:compras",
+   "regime:simples"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "comparativo",
+   "valores": {
+    "regime": "simples"
+   }
+  }
+ },
+ {
+  "frase": "minha fabrica de moveis tem folha de 120 mil e quer saber o impacto da reforma tributaria",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:folha"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“120 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "hoje eu pago 6% no simples mas com a reforma isso vai dobrar ou cai?",
+  "etiquetas": [
+   "calc:comparativo",
+   "valor:percentual",
+   "periodo:sem",
+   "regime:simples"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "comparativo",
+   "valores": {
+    "regime": "simples"
+   }
+  }
+ },
+ {
+  "frase": "vendo eletronicos e compro insumos de 80 mil por mes, como sera o calculo em 2033?",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "medida:compras"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "nao entendi nada sobre o split payment pra minha empresa de engenharia civil",
+  "etiquetas": [
+   "calc:pme",
+   "nada",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "outra"
+   }
+  }
+ },
+ {
+  "frase": "como fica a carga tributaria pra quem ta no simples se faturar 300 mil por mes?",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "regime:simples"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "300.000,00",
+    "regimeAtual": "simples"
+   }
+  }
+ },
+ {
+  "frase": "tenho uma industria de cosméticos e preciso saber o impacto da CBS na minha margem",
+  "etiquetas": [
+   "calc:base",
+   "medida:margem",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "meu faturamento e 1,2 milhoes por ano e quero saber a diferenca entre o sistema atual e o novo",
+  "etiquetas": [
+   "calc:pme",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "100.000,00",
+    "rbt12": "1.200.000,00"
+   }
+  }
+ },
+ {
+  "frase": "como funciona a alíquota zero para a cesta basica depois da reforma?",
+  "etiquetas": [
+   "calc:base",
+   "lugar:estado",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "estou no simples nacional com 40 mil de folha de pagamento, vai mudar muito em 2029?",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "valor:mil",
+   "periodo:sem",
+   "medida:folha"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“40 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "preciso comparar quanto pago hoje no presunido versus como ficaria no novo modelo",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "minha empresa de tecnologia tem receita de 2 milhoes e pergunta sobre a reforma",
+  "etiquetas": [
+   "calc:base",
+   "valor:milhoes",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“2 milhoes” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "como a reforma afeta quem tem alta folha de pagamento no simples nacional?",
+  "etiquetas": [
+   "calc:base",
+   "medida:folha",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "tenho uma padaria e quero saber se o imposto sobre compras de farinha vai aumentar",
+  "etiquetas": [
+   "calc:base",
+   "medida:compras",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "faturamento de 250 mil por mes no simples, como sera a alíquota efetiva em 2027?",
+  "etiquetas": [
+   "calc:comparativo",
+   "valor:digitos",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "regime:simples"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "comparativo",
+   "valores": {
+    "valor": "250.000,00",
+    "regime": "simples"
+   }
+  }
+ },
+ {
+  "frase": "meu cliente e uma industria automobilistica e pergunta sobre o impacto da CBS",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "estou no simples e tenho 100k de compras mensais, isso muda o DAS?",
+  "etiquetas": [
+   "calc:pme",
+   "valor:k",
+   "periodo:mes",
+   "medida:compras",
+   "regime:simples"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "regimeAtual": "simples",
+    "compras": "100.000,00"
+   }
+  }
+ },
+ {
+  "frase": "como fica o imposto para quem tem 50% de margem de lucro no novo regime?",
+  "etiquetas": [
+   "calc:base",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:lucro",
+   "medida:margem",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "vendo para varejo e a reforma vai mudar a incidencia do IBS",
+  "etiquetas": [
+   "calc:pme",
+   "medida:receita",
+   "lugar:estado",
+   "nada",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio"
+   }
+  }
+ },
+ {
+  "frase": "qual a diferenca de imposto pra minha empresa de alimentacao entre 2024 e 2033?",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "tenho uma construtora com folha de 80 mil e compras de 200k, como calculo em 2029?",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "valor:mil",
+   "valor:k",
+   "periodo:sem",
+   "medida:folha",
+   "medida:compras"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“80 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "no simples nacional, a reforma traz alíquota única ou mantem as faixas?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "minha loja de roupas tem 60 mil de compras por mes, qual sera o tributo em 2033?",
+  "etiquetas": [
+   "calc:comparativo",
+   "valor:digitos",
+   "valor:mil",
+   "periodo:mes",
+   "medida:compras"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "comparativo",
+   "valores": {
+    "atividade": "mercadorias-geral",
+    "compras": "60.000,00"
+   }
+  }
+ },
+ {
+  "frase": "como o split payment funciona pra quem ta no regime real de imposto?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "estou no simples com 90 mil de folha e quero saber o impacto da reforma",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:folha"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“90 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "meu faturamento e 450 mil por mes e pergunto sobre a transicao para o novo sistema",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "5.400.000,00"
+   }
+  }
+ },
+ {
+  "frase": "como fica o imposto para industria de medicamentos depois da reforma tributaria?",
+  "etiquetas": [
+   "calc:base",
+   "lugar:estado",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "tenho 150 mil em compras mensais no simples, como sera o calculo em 2027?",
+  "etiquetas": [
+   "calc:comparativo",
+   "valor:digitos",
+   "valor:mil",
+   "periodo:mes",
+   "medida:compras",
+   "regime:simples"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "comparativo",
+   "valores": {
+    "regime": "simples"
+   }
+  }
+ },
+ {
+  "frase": "qual sera a alíquota media para quem tem 30% de margem no novo sistema?",
+  "etiquetas": [
+   "calc:base",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:margem",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "vendo para empresas e a reforma muda a base de calculo do ISS?",
+  "etiquetas": [
+   "calc:base",
+   "medida:receita",
+   "lugar:estado",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "minha empresa de serviços tem 35 mil de folha e quer saber da reforma",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:folha"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“35 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "como funciona a compensação de créditos no novo modelo tributario?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "estou no simples e faturei 280 mil no ultimo mes, como sera o imposto em 2033?",
+  "etiquetas": [
+   "calc:comparativo",
+   "valor:digitos",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "regime:simples"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "comparativo",
+   "valores": {
+    "valor": "280.000,00",
+    "regime": "simples"
+   }
+  }
+ },
+ {
+  "frase": "tenho uma industria de alimentos e compras de 180 mil por mes, impacto na reforma?",
+  "etiquetas": [
+   "calc:comparativo",
+   "valor:mil",
+   "periodo:mes",
+   "medida:compras"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "comparativo",
+   "valores": {
+    "atividade": "mercadorias-geral",
+    "compras": "180.000,00"
+   }
+  }
+ },
+ {
+  "frase": "como fica a carga tributaria para quem tem 1,5 milhoes de faturamento anual?",
+  "etiquetas": [
+   "calc:pme",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "125.000,00",
+    "rbt12": "1.500.000,00"
+   }
+  }
+ },
+ {
+  "frase": "no simples nacional, o fator R muda com a reforma tributaria?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "minha loja de eletronicos tem 70 mil de compras mensais, como calcula em 2029?",
+  "etiquetas": [
+   "calc:comparativo",
+   "valor:digitos",
+   "valor:mil",
+   "periodo:mes",
+   "medida:compras"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "comparativo",
+   "valores": {
+    "atividade": "mercadorias-geral",
+    "compras": "70.000,00"
+   }
+  }
+ },
+ {
+  "frase": "qual a diferenca entre o imposto atual e o novo para uma empresa de engenharia?",
+  "etiquetas": [
+   "calc:base",
+   "lugar:estado",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "estou no simples com 110 mil de folha de pagamento, o que muda em 2027?",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "valor:mil",
+   "periodo:sem",
+   "medida:folha"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“110 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "como a reforma afeta o imposto sobre compras de matéria prima na industria?",
+  "etiquetas": [
+   "calc:base",
+   "medida:compras",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "tenho 200 mil de faturamento mensal no simples e quero comparar com o novo sistema",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "regime:simples"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "200.000,00",
+    "regimeAtual": "simples"
+   }
+  }
+ },
+ {
+  "frase": "como fica o imposto para quem tem 40% de margem bruta no novo regime?",
+  "etiquetas": [
+   "calc:base",
+   "valor:percentual",
+   "periodo:sem",
+   "medida:margem",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "vendo para consumidor final e a reforma muda a incidencia do IBS?",
+  "etiquetas": [
+   "calc:base",
+   "medida:receita",
+   "lugar:estado",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "minha empresa de tecnologia tem 25 mil de folha e pergunta sobre o impacto",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:folha"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“25 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "qual o impacto da reforma para quem ta no simples com 95 mil de compras mensais?",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:compras",
+   "lugar:estado",
+   "regime:simples"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "regimeAtual": "simples",
+    "compras": "95.000,00"
+   }
+  }
+ },
+ {
+  "frase": "como funciona a alíquota padrão para serviços depois da reforma?",
+  "etiquetas": [
+   "calc:base",
+   "lugar:estado",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "estou no simples e faturei 320 mil no ultimo ano, como sera em 2033?",
+  "etiquetas": [
+   "calc:comparativo",
+   "valor:digitos",
+   "valor:mil",
+   "periodo:ano",
+   "medida:receita",
+   "regime:simples"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "comparativo",
+   "valores": {
+    "valor": "26.666,67",
+    "regime": "simples",
+    "rbt12": "320.000,00"
+   }
+  }
+ },
+ {
+  "frase": "tenho uma industria de papel e compras de 130 mil por mes, qual o novo imposto?",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:compras"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "compras": "130.000,00"
+   }
+  }
+ },
+ {
+  "frase": "como fica a carga tributaria para quem tem 2 milhoes de faturamento anual?",
+  "etiquetas": [
+   "calc:pme",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "166.666,67",
+    "rbt12": "2.000.000,00"
+   }
+  }
+ },
+ {
+  "frase": "quanto de imposto tem no preço da minha pizza?",
+  "etiquetas": [
+   "calc:itens",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "pizza"
+  }
+ },
+ {
+  "frase": "o que é o fator r exato?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "me ajuda com imposto",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "quanto incide de imposto numa venda de software?",
+  "etiquetas": [
+   "calc:itens",
+   "medida:receita",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "software"
+  }
+ },
+ {
+  "frase": "como funciona o split payment na pratica?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "tenho um negocio de venda de roupas e quero pagar menos",
+  "etiquetas": [
+   "calc:base",
+   "medida:receita",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "imposto em venda de autopeças?",
+  "etiquetas": [
+   "calc:itens",
+   "medida:receita",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "autopecas"
+  }
+ },
+ {
+  "frase": "qual a diferenca entre simples e presumido de novo?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "minha loja de eletronicos fatura 30k",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“30k” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "quanto de icms tem na nota de um celular?",
+  "etiquetas": [
+   "calc:itens",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "celular"
+  }
+ },
+ {
+  "frase": "o que muda com a reforma pro simples?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "preciso de ajuda pra saber quanto pago",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "imposto na venda de ração para pets?",
+  "etiquetas": [
+   "calc:itens",
+   "medida:receita",
+   "lugar:estado",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "racao"
+  }
+ },
+ {
+  "frase": "como calcula o lucro real novamente?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "abri uma cafeteria e nao sei por onde comecar",
+  "etiquetas": [
+   "calc:base",
+   "empresa-nova",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "quanto de pis/cofins tem num servico de tatuagem?",
+  "etiquetas": [
+   "calc:itens",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "tatuagem"
+  }
+ },
+ {
+  "frase": "explicar fator r pro leigo",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "meu escritorio de contabilidade tem 2 funcionarios",
+  "etiquetas": [
+   "calc:pme",
+   "periodo:sem",
+   "medida:folha",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade"
+   }
+  }
+ },
+ {
+  "frase": "imposto sobre venda de remédios?",
+  "etiquetas": [
+   "calc:itens",
+   "medida:receita",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "remedios"
+  }
+ },
+ {
+  "frase": "qual a alíquota base do presumido?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "ajuda com calculo de imposto por favor",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "quanto incide no preço de um notebook?",
+  "etiquetas": [
+   "calc:itens",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "notebook"
+  }
+ },
+ {
+  "frase": "o que é retenção na fonte?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "tenho uma loja de móveis e quero simular",
+  "etiquetas": [
+   "calc:pme",
+   "nada",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio"
+   }
+  }
+ },
+ {
+  "frase": "imposto em venda de alimentos industrializados?",
+  "etiquetas": [
+   "calc:itens",
+   "medida:receita",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "alimentos industrializados"
+  }
+ },
+ {
+  "frase": "diferença entre lucro presumido e real?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "quero saber quanto de imposto pago",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "quanto de imposto tem na venda de um carro usado?",
+  "etiquetas": [
+   "calc:itens",
+   "medida:receita",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "carro usado"
+  }
+ },
+ {
+  "frase": "como funciona a base de calculo do pis?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "meu cliente é uma industria de roupas",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "imposto sobre venda de frutas frescas?",
+  "etiquetas": [
+   "calc:itens",
+   "medida:receita",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "frutas frescas"
+  }
+ },
+ {
+  "frase": "o que é csll?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "tenho um serviço de limpeza e preciso de ajuda",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "quanto incide de imposto num consultório médico?",
+  "etiquetas": [
+   "calc:itens",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "consultorio medico"
+  }
+ },
+ {
+  "frase": "como se calcula o iiss?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "minha empresa de construção civil precisa de ajuda",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "imposto na venda de equipamentos médicos?",
+  "etiquetas": [
+   "calc:itens",
+   "medida:receita",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "equipamentos medicos"
+  }
+ },
+ {
+  "frase": "o que é apuração trimestral?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "quero otimizar meus impostos",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "quanto de imposto tem no preço de um curso online?",
+  "etiquetas": [
+   "calc:itens",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "curso online"
+  }
+ },
+ {
+  "frase": "qual a base de calculo do cofins?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "abri uma papelaria e nao sei o regime",
+  "etiquetas": [
+   "calc:base",
+   "empresa-nova",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "imposto em venda de livros?",
+  "etiquetas": [
+   "calc:itens",
+   "medida:receita",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "livros"
+  }
+ },
+ {
+  "frase": "o que é substituição tributária?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "tenho um negócio de alimentação e quero pagar menos",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "quanto incide no preço de um tênis?",
+  "etiquetas": [
+   "calc:itens",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "tenis"
+  }
+ },
+ {
+  "frase": "como funciona o lucro real na pratica?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "me ajuda a calcular",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "imposto sobre venda de medicamentos?",
+  "etiquetas": [
+   "calc:itens",
+   "medida:receita",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "itens",
+   "busca": "medicamentos"
+  }
+ },
+ {
+  "frase": "o que é faturamento bruto?",
+  "etiquetas": [
+   "calc:base",
+   "medida:receita",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "tenho uma loja em sao paulo e faturamento de 50 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:estado",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "50.000,00",
+    "uf": "SP"
+   }
+  }
+ },
+ {
+  "frase": "sou de belo horizonte, trabalho com construcao civil e tenho 120 mil em receita mensal",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "120.000,00",
+    "uf": "MG",
+    "municipio": "3106200"
+   }
+  }
+ },
+ {
+  "frase": "morando em curitiba, meu escritorio de contabilidade roda 35 mil por mes",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:mes"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “35 mil”?"
+  }
+ },
+ {
+  "frase": "estou em minas gerais, prestando servicos de TI com 80 mil faturamento anual",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:ano",
+   "medida:receita",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "6.666,67",
+    "rbt12": "80.000,00",
+    "uf": "MG"
+   }
+  }
+ },
+ {
+  "frase": "trabalho em belo jardim, uma cidade pequena, e ganho uns 8 mil por mes como mecânico",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:mes"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “8 mil”?"
+  }
+ },
+ {
+  "frase": "tenho uma padaria na zona sul do rio, vendo cerca de 60 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "60.000,00"
+   }
+  }
+ },
+ {
+  "frase": "sou de sao luis ma e meu escritorio de advocacia tem faturamento de 45 mil mensal",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "receita": "45.000,00",
+    "uf": "MA",
+    "municipio": "2111300"
+   }
+  }
+ },
+ {
+  "frase": "trabalho em belo vale, interior de mg, e fatura 22 mil por mes com consultoria",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "22.000,00",
+    "uf": "MG",
+    "municipio": "3106408"
+   }
+  }
+ },
+ {
+  "frase": "estou em curitiba prestando servicos de limpeza, com receita de 15 mil no mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "15.000,00",
+    "uf": "PR",
+    "municipio": "4106902"
+   }
+  }
+ },
+ {
+  "frase": "sou de belo oriente e tenho uma loja de roupas faturando 30 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "30.000,00",
+    "uf": "MG",
+    "municipio": "3106309"
+   }
+  }
+ },
+ {
+  "frase": "trabalho em sao goncalo, no estado do rio, com 55 mil em vendas mensais",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "55.000,00",
+    "uf": "RJ",
+    "municipio": "3304904"
+   }
+  }
+ },
+ {
+  "frase": "moradora de belo monte, trabalho com doces e vendo 18 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "18.000,00",
+    "uf": "AL",
+    "municipio": "2700904"
+   }
+  }
+ },
+ {
+  "frase": "estou em curitiba, prestador de servicos de transporte, faturando 40 mil no mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:servicos"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "servicos",
+    "receita": "40.000,00",
+    "uf": "PR",
+    "municipio": "4106902"
+   }
+  }
+ },
+ {
+  "frase": "tenho empresa em belo horizonte de 200 funcionarios e receita de 800 mil por mes",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "medida:folha",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "9.600.000,00",
+    "uf": "MG",
+    "municipio": "3106200",
+    "folha": "2.400,00"
+   }
+  }
+ },
+ {
+  "frase": "trabalho em sao pedro, interior de sp, e fatura 12 mil em serviços mensais",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "12.000,00",
+    "uf": "SP",
+    "municipio": "3550407"
+   }
+  }
+ },
+ {
+  "frase": "sou de belo campo, mas atendo todo o estado de goias, com 25 mil por mes",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:mes",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “25 mil”?"
+  }
+ },
+ {
+  "frase": "estou em curitiba com uma loja de eletronicos, vendo 90 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "90.000,00",
+    "uf": "PR",
+    "municipio": "4106902"
+   }
+  }
+ },
+ {
+  "frase": "morador de belo alvorecer, trabalho com agricultura e vendo 35 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "35.000,00"
+   }
+  }
+ },
+ {
+  "frase": "tenho um negocio em sao bernardo, estado de sp, faturando 65 mil no mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "65.000,00",
+    "uf": "SP"
+   }
+  }
+ },
+ {
+  "frase": "trabalho em belo vale, prestador de servicos de TI, com 28 mil de receita mensal",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:servicos"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "servicos",
+    "receita": "28.000,00",
+    "uf": "MG",
+    "municipio": "3106408"
+   }
+  }
+ },
+ {
+  "frase": "estou em curitiba, advocacia empresarial, faturamento de 50 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "receita": "50.000,00",
+    "uf": "PR",
+    "municipio": "4106902"
+   }
+  }
+ },
+ {
+  "frase": "sou de belo horizonte, loja de moveis, vendo 75 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "75.000,00",
+    "uf": "MG",
+    "municipio": "3106200"
+   }
+  }
+ },
+ {
+  "frase": "trabalho em sao carlos, interior de sp, com 19 mil em servicos mensais",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:mes"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “19 mil”?"
+  }
+ },
+ {
+  "frase": "estou em belo jardim, prestando servicos de manutencao, fatura 10 mil no mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "10.000,00",
+    "uf": "PE",
+    "municipio": "2601706"
+   }
+  }
+ },
+ {
+  "frase": "moradora de curitiba, escritora, vendo livros e faturando 22 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "22.000,00",
+    "uf": "PR",
+    "municipio": "4106902"
+   }
+  }
+ },
+ {
+  "frase": "tenho empresa em belo oriente, com 15 mil de receita mensal em servicos",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "15.000,00",
+    "uf": "MG",
+    "municipio": "3106309"
+   }
+  }
+ },
+ {
+  "frase": "trabalho em sao joao, no interior de mg, faturando 33 mil por mes",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:homonimo"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "Qual São João?"
+  }
+ },
+ {
+  "frase": "estou em curitiba, prestador de servicos de limpeza, vendo 14 mil no mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:servicos"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "servicos",
+    "receita": "14.000,00",
+    "uf": "PR",
+    "municipio": "4106902"
+   }
+  }
+ },
+ {
+  "frase": "sou de belo monte, trabalho com artesanato e fatura 8 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "8.000,00",
+    "uf": "AL",
+    "municipio": "2700904"
+   }
+  }
+ },
+ {
+  "frase": "trabalho em sao goncalo, estado do rio, com 42 mil em vendas mensais",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "42.000,00",
+    "uf": "RJ",
+    "municipio": "3304904"
+   }
+  }
+ },
+ {
+  "frase": "estou em belo vale, loja de roupas, faturamento de 55 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "55.000,00",
+    "uf": "MG",
+    "municipio": "3106408"
+   }
+  }
+ },
+ {
+  "frase": "morador de curitiba, mecânico, ganhando 26 mil por mes",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:mes"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “26 mil”?"
+  }
+ },
+ {
+  "frase": "tenho um negocio em belo horizonte, advocacia, com 60 mil de receita mensal",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "receita": "60.000,00",
+    "uf": "MG",
+    "municipio": "3106200"
+   }
+  }
+ },
+ {
+  "frase": "trabalho em sao luis, ma, prestando servicos de TI, faturando 31 mil no mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "31.000,00",
+    "uf": "MA",
+    "municipio": "2111300"
+   }
+  }
+ },
+ {
+  "frase": "estou em curitiba, padaria, vendo 48 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "48.000,00",
+    "uf": "PR",
+    "municipio": "4106902"
+   }
+  }
+ },
+ {
+  "frase": "sou de belo campo, prestador de servicos, fatura 17 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:servicos"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "servicos",
+    "receita": "17.000,00",
+    "uf": "BA",
+    "municipio": "2903508"
+   }
+  }
+ },
+ {
+  "frase": "trabalho em sao pedro, sp, com 21 mil em vendas mensais",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:homonimo"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "Qual São Pedro?"
+  }
+ },
+ {
+  "frase": "estou em belo jardim, loja de eletronicos, vendo 38 mil no mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "38.000,00",
+    "uf": "PE",
+    "municipio": "2601706"
+   }
+  }
+ },
+ {
+  "frase": "morador de curitiba, escritorio de contabilidade, faturando 44 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade",
+    "receita": "44.000,00",
+    "uf": "PR",
+    "municipio": "4106902"
+   }
+  }
+ },
+ {
+  "frase": "tenho empresa em belo oriente, com 29 mil de receita mensal em servicos",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "29.000,00",
+    "uf": "MG",
+    "municipio": "3106309"
+   }
+  }
+ },
+ {
+  "frase": "trabalho em sao carlos, mg, faturando 25 mil por mes como engenheiro",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:homonimo"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "Qual São Carlos?"
+  }
+ },
+ {
+  "frase": "estou em belo horizonte, prestador de servicos de transporte, vendo 37 mil no mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:servicos"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "servicos",
+    "receita": "37.000,00",
+    "uf": "MG",
+    "municipio": "3106200"
+   }
+  }
+ },
+ {
+  "frase": "sou de curitiba, loja de moveis, faturamento de 62 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "62.000,00",
+    "uf": "PR",
+    "municipio": "4106902"
+   }
+  }
+ },
+ {
+  "frase": "trabalho em sao goncalo, estado do rio, com 16 mil em servicos mensais",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:mes"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “16 mil”?"
+  }
+ },
+ {
+  "frase": "estou em belo vale, padaria, vendo 27 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "27.000,00",
+    "uf": "MG",
+    "municipio": "3106408"
+   }
+  }
+ },
+ {
+  "frase": "morador de curitiba, advocacia empresarial, faturando 52 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "receita": "52.000,00",
+    "uf": "PR",
+    "municipio": "4106902"
+   }
+  }
+ },
+ {
+  "frase": "tenho um negocio em belo horizonte, TI, com 34 mil de receita mensal",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "34.000,00",
+    "uf": "MG",
+    "municipio": "3106200"
+   }
+  }
+ },
+ {
+  "frase": "trabalho em sao luis, ma, com 23 mil em vendas mensais de roupas",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "23.000,00",
+    "uf": "MA",
+    "municipio": "2111300"
+   }
+  }
+ },
+ {
+  "frase": "estou em curitiba, prestador de servicos de manutencao, fatura 19 mil no mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:servicos"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "servicos",
+    "receita": "19.000,00",
+    "uf": "PR",
+    "municipio": "4106902"
+   }
+  }
+ },
+ {
+  "frase": "sou de belo campo, loja de alimentos, vendo 32 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "32.000,00",
+    "uf": "BA",
+    "municipio": "2903508"
+   }
+  }
+ },
+ {
+  "frase": "minha loja tem 50 mil de venda mensal e 600 mil no ano",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "periodo:ano",
+   "medida:receita",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "50.000,00",
+    "rbt12": "600.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturamos 30k por mes e 400k por ano olha a conta",
+  "etiquetas": [
+   "calc:base",
+   "valor:k",
+   "periodo:mes",
+   "periodo:ano",
+   "medida:receita",
+   "conflito"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "A frase dá dois valores diferentes para “Quanto você fatura por mês?”. Qual está certo?"
+  }
+ },
+ {
+  "frase": "tenho 12 mil de giro mas nao sei se é mensal ou anual",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:mes",
+   "periodo:ano"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “12 mil”?"
+  }
+ },
+ {
+  "frase": "empresa nova com 25 mil de receita inicial",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“25 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "queria abrir meu me e ja tenho 18 mil estimados",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “18 mil”?"
+  }
+ },
+ {
+  "frase": "vendo para empresas b2b e tenho 45 mil de receita",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“45 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "meu foco e consumidor final com 22 mil de faturamento",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“22 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "atendo apenas pj e a receita gira em torno de 35 mil",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“35 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "somos 80 mil de receita anual projetada",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "6.666,67",
+    "rbt12": "80.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturo 150 mil por ano na minha prestacao de servico",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "12.500,00",
+    "rbt12": "150.000,00"
+   }
+  }
+ },
+ {
+  "frase": "no ano passado demos 220 mil de receita",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "18.333,33",
+    "rbt12": "220.000,00"
+   }
+  }
+ },
+ {
+  "frase": "previsao de 10 mil de receita para o proximo ano",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“10 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "a receita do ano atual deve bater 95 mil",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "7.916,67",
+    "rbt12": "95.000,00"
+   }
+  }
+ },
+ {
+  "frase": "giro de 300 mil anual mas confuso com as contas",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:ano"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “300 mil”?"
+  }
+ },
+ {
+  "frase": "dizem que é 25 mil mas na verdade é 28 mil de receita",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“25 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "venda para varejo com 40 mil de receita mensal",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:estado",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "40.000,00"
+   }
+  }
+ },
+ {
+  "frase": "atendimento b2b com faturamento de 60 mil",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“60 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "projeto de 70 mil de receita anual para o escritorio",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:ano",
+   "medida:receita",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "5.833,33",
+    "rbt12": "70.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturo 120 mil ano passado e 130 mil este ano",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:ano",
+   "medida:receita",
+   "conflito"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "A frase dá dois valores diferentes para “Quanto você fatura por mês?”. Qual está certo?"
+  }
+ },
+ {
+  "frase": "abertura de empresa com base de 20 mil receita",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“20 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "cliente final pagando e gerando 25 mil de receita",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“25 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "receita anual estimada em 160 mil",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "13.333,33",
+    "rbt12": "160.000,00"
+   }
+  }
+ },
+ {
+  "frase": "temos 90 mil de faturamento mas o livro diz 85 mil",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“90 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "so atendo grandes empresas com 100 mil de receita",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“100 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "previsao anual de 110 mil para minha clinica",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:ano",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “110 mil”?"
+  }
+ },
+ {
+  "frase": "minha loja gira 28 mil e o socio diz 32 mil",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “28 mil”?"
+  }
+ },
+ {
+  "frase": "abrir MEI com expectativa de 15 mil de receita",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita",
+   "empresa-nova"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“15 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "atendo varejo com 45 mil de faturamento mensal",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "45.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturo 140 mil por ano na construcao civil",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "11.666,67",
+    "rbt12": "140.000,00"
+   }
+  }
+ },
+ {
+  "frase": "foco b2b com 55 mil de receita anual",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "4.583,33",
+    "rbt12": "55.000,00"
+   }
+  }
+ },
+ {
+  "frase": "projeto de abertura com 22 mil de receita inicial",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“22 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "venda para pf com 30 mil de giro",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“30 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "receita anual de 180 mil para consultoria",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:ano",
+   "medida:receita",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "15.000,00",
+    "rbt12": "180.000,00"
+   }
+  }
+ },
+ {
+  "frase": "dizem 200 mil mas o balanco mostra 180 mil",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "O que é “200 mil”?"
+  }
+ },
+ {
+  "frase": "abertura de ltda com 35 mil de receita prevista",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“35 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "atendo apenas pj com 65 mil de faturamento",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“65 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "faturo 125 mil por ano no comercio",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:ano",
+   "medida:receita",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "10.416,67",
+    "rbt12": "125.000,00"
+   }
+  }
+ },
+ {
+  "frase": "receita de 40 mil mas o contador diz 38 mil",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:sem",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "“40 mil” é por mês ou por ano?"
+  }
+ },
+ {
+  "frase": "Sou de Curitiba, PR, e faturo R$ 30.000 por mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "valor:reais",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:sigla",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "30.000,00",
+    "uf": "PR",
+    "municipio": "4106902"
+   }
+  }
+ },
+ {
+  "frase": "moro em sampa e faturo 40 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "lugar:apelido"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "40.000,00",
+    "uf": "SP",
+    "municipio": "3550308"
+   }
+  }
+ },
+ {
+  "frase": "moro em bh, tenho uma loja e vendo 25 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "lugar:apelido",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "25.000,00",
+    "uf": "MG",
+    "municipio": "3106200"
+   }
+  }
+ },
+ {
+  "frase": "moro em floripa e faturo 18 mil por mes com software",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "lugar:apelido"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "18.000,00",
+    "uf": "SC",
+    "municipio": "4205407"
+   }
+  }
+ },
+ {
+  "frase": "tenho um restaurante em poa e faturo 60 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "lugar:apelido"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "60.000,00",
+    "uf": "RS",
+    "municipio": "4314902"
+   }
+  }
+ },
+ {
+  "frase": "moro em bsb e faturo 12 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:cidade",
+   "lugar:apelido"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "12.000,00",
+    "uf": "DF",
+    "municipio": "5300108"
+   }
+  }
+ },
+ {
+  "frase": "em Bom Jesus faturo 10 mil por mes",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:homonimo"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "Qual Bom Jesus?"
+  }
+ },
+ {
+  "frase": "moro em Bom Jesus, RS, e faturo 15 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:sigla",
+   "lugar:cidade"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "15.000,00",
+    "uf": "RS",
+    "municipio": "4302303"
+   }
+  }
+ },
+ {
+  "frase": "moro no Paraná e faturo 20 mil por mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "20.000,00",
+    "uf": "PR"
+   }
+  }
+ },
+ {
+  "frase": "tenho uma loja em Minas Gerais e vendo 45 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:estado",
+   "perfil:comercio"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "comercio",
+    "receita": "45.000,00",
+    "uf": "MG"
+   }
+  }
+ },
+ {
+  "frase": "fico em Santa Catarina, faturo 35 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "35.000,00",
+    "uf": "SC"
+   }
+  }
+ },
+ {
+  "frase": "Sou médico em Recife, PE, faturo 50 mil por mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:sigla",
+   "lugar:cidade",
+   "perfil:saude"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "saude",
+    "receita": "50.000,00",
+    "uf": "PE",
+    "municipio": "2611606"
+   }
+  }
+ },
+ {
+  "frase": "faturamos 12 milhões por ano no Lucro Real",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita",
+   "regime:real"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "12.000.000,00",
+    "regimeAtual": "real"
+   }
+  }
+ },
+ {
+  "frase": "estou no lucro real e faturo 9 milhões por ano",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita",
+   "regime:real"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "9.000.000,00",
+    "regimeAtual": "real"
+   }
+  }
+ },
+ {
+  "frase": "somos do lucro real, receita de 30 milhões por ano e lucro de 3 milhões por ano",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita",
+   "regime:real"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "30.000.000,00",
+    "regimeAtual": "real",
+    "lucro": "3.000.000,00"
+   }
+  }
+ },
+ {
+  "frase": "Lucro Presumido ou Real? Faturo 8 milhões por ano",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "8.000.000,00"
+   }
+  }
+ },
+ {
+  "frase": "vale migrar para o real? faturamos 6 milhões por ano, estou no presumido",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita",
+   "lugar:estado"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "6.000.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturo 900 mil por mes, compensa o presumido ou o real?",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "10.800.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturamos 1 milhão por mês, pelo presumido",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:milhoes",
+   "periodo:mes",
+   "medida:receita",
+   "regime:presumido"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "12.000.000,00",
+    "regimeAtual": "presumido"
+   }
+  }
+ },
+ {
+  "frase": "quero comparar presumido ou real com receita de 15 milhões por ano e margem de 10%",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:milhoes",
+   "valor:percentual",
+   "periodo:ano",
+   "medida:receita",
+   "medida:margem"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "15.000.000,00",
+    "lucro": "1.500.000,00"
+   }
+  }
+ },
+ {
+  "frase": "como fica minha empresa no simples em 2027 faturando 40 mil por mes",
+  "etiquetas": [
+   "calc:comparativo",
+   "valor:digitos",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "regime:simples"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "comparativo",
+   "valores": {
+    "valor": "40.000,00",
+    "regime": "simples"
+   }
+  }
+ },
+ {
+  "frase": "estou no simples, faturo 50 mil por mes, como fica antes e depois da reforma?",
+  "etiquetas": [
+   "calc:comparativo",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "regime:simples"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "comparativo",
+   "valores": {
+    "valor": "50.000,00",
+    "regime": "simples"
+   }
+  }
+ },
+ {
+  "frase": "sou MEI, como vai ficar em 2027?",
+  "etiquetas": [
+   "calc:base",
+   "valor:digitos",
+   "periodo:sem"
+  ],
+  "esperado": {
+   "tipo": "nao-entendi"
+  }
+ },
+ {
+  "frase": "tenho loja no presumido, quanto pago em 2029 com 100 mil por mes de faturamento?",
+  "etiquetas": [
+   "calc:comparativo",
+   "valor:digitos",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "regime:presumido"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "comparativo",
+   "valores": {
+    "atividade": "mercadorias-geral",
+    "valor": "100.000,00",
+    "regime": "presumido"
+   }
+  }
+ },
+ {
+  "frase": "como fica em 2028 no lucro real? vendo 2 milhões por mês",
+  "etiquetas": [
+   "calc:empresa",
+   "valor:digitos",
+   "valor:milhoes",
+   "periodo:mes",
+   "medida:receita",
+   "regime:real"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "empresa",
+   "valores": {
+    "receita": "24.000.000,00",
+    "regimeAtual": "real"
+   }
+  }
+ },
+ {
+  "frase": "sou dentista e faturo 30 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "perfil:saude"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "saude",
+    "receita": "30.000,00"
+   }
+  }
+ },
+ {
+  "frase": "sou advogado, faturo 25 mil por mês e tiro 10 mil de pró-labore",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "medida:prolabore",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "advocacia",
+    "receita": "25.000,00",
+    "prolabore": "10.000,00"
+   }
+  }
+ },
+ {
+  "frase": "sou contador e faturo 20 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "perfil:profissoes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "profissoes",
+    "profissao": "contabilidade",
+    "receita": "20.000,00"
+   }
+  }
+ },
+ {
+  "frase": "sou psicólogo, faturo 15 mil por mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "perfil:saude"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "saude",
+    "receita": "15.000,00"
+   }
+  }
+ },
+ {
+  "frase": "tenho uma empresa de limpeza e faturo 40 mil por mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "40.000,00"
+   }
+  }
+ },
+ {
+  "frase": "presto serviços de manutenção e faturo 22 mil por mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "22.000,00"
+   }
+  }
+ },
+ {
+  "frase": "sou eletricista e faturo 9 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "9.000,00"
+   }
+  }
+ },
+ {
+  "frase": "tenho uma oficina mecânica e faturo 35 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "perfil:servicos"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "servicos",
+    "receita": "35.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturo 20 mil por mes, 10 mil vem de clientes empresas e o resto de consumidor final",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "conflito"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "A frase dá dois valores diferentes para “Quanto você fatura por mês?”. Qual está certo?"
+  }
+ },
+ {
+  "frase": "só vendo para empresas, faturo 80 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:estado",
+   "clientes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "80.000,00",
+    "clientes": "empresas"
+   }
+  }
+ },
+ {
+  "frase": "vendo só para consumidor final, faturo 30 mil por mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "lugar:estado",
+   "clientes"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "30.000,00",
+    "clientes": "consumidores"
+   }
+  }
+ },
+ {
+  "frase": "meu prejuízo foi de 50 mil no ano, faturo 2 milhões por ano",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita",
+   "medida:prejuizo"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "166.666,67",
+    "rbt12": "2.000.000,00"
+   }
+  }
+ },
+ {
+  "frase": "tenho lucro de 20% e faturo 60 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "valor:percentual",
+   "periodo:mes",
+   "medida:receita",
+   "medida:lucro"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "60.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturo 40 mil por mes e lucro 8 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "medida:lucro"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "40.000,00"
+   }
+  }
+ },
+ {
+  "frase": "pago 15 mil de salários por mês e faturo 70 mil",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "medida:folha"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "70.000,00",
+    "folha": "15.000,00"
+   }
+  }
+ },
+ {
+  "frase": "compro 30 mil por mês de mercadoria e vendo 60 mil por mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "medida:compras"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "60.000,00",
+    "compras": "30.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturo R$ 25.000,00 por mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "valor:reais",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "25.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturo 25.000 por mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:digitos",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "25.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturo vinte mil por mês",
+  "etiquetas": [
+   "calc:pme",
+   "valor:extenso",
+   "periodo:mes",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "20.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturo 1,5 milhão por ano",
+  "etiquetas": [
+   "calc:pme",
+   "valor:milhoes",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "125.000,00",
+    "rbt12": "1.500.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturei 300 mil nos últimos 12 meses",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:doze-meses",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "25.000,00",
+    "rbt12": "300.000,00"
+   }
+  }
+ },
+ {
+  "frase": "faturo 20 mil por mês, ou seja, 300 mil por ano",
+  "etiquetas": [
+   "calc:base",
+   "valor:mil",
+   "periodo:mes",
+   "periodo:ano",
+   "medida:receita",
+   "conflito"
+  ],
+  "esperado": {
+   "tipo": "perguntar",
+   "pergunta": "A frase dá dois valores diferentes para “Quanto você fatura por mês?”. Qual está certo?"
+  }
+ },
+ {
+  "frase": "faturo 20 mil por mês e 240 mil por ano",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "periodo:ano",
+   "medida:receita"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "receita": "20.000,00",
+    "rbt12": "240.000,00"
+   }
+  }
+ },
+ {
+  "frase": "quanto pago?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "o que é o Simples Nacional?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "qual a alíquota do IBS?",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "oi",
+  "etiquetas": [
+   "calc:base",
+   "nada"
+  ],
+  "esperado": {
+   "tipo": "pergunta-base"
+  }
+ },
+ {
+  "frase": "quero abrir uma empresa de software, vou faturar 20 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "empresa-nova",
+   "perfil:tech"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "tech",
+    "receita": "20.000,00",
+    "regimeAtual": "nova"
+   }
+  }
+ },
+ {
+  "frase": "sou MEI e faturo 6 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "perfil:mei",
+   "regime:mei"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "mei",
+    "receita": "6.000,00",
+    "regimeAtual": "mei"
+   }
+  }
+ },
+ {
+  "frase": "sou MEI de serviços e faturo 5 mil por mes",
+  "etiquetas": [
+   "calc:pme",
+   "valor:mil",
+   "periodo:mes",
+   "medida:receita",
+   "perfil:mei",
+   "regime:mei"
+  ],
+  "esperado": {
+   "tipo": "recibo",
+   "simulador": "pme",
+   "valores": {
+    "perfil": "mei",
+    "receita": "5.000,00",
+    "regimeAtual": "mei"
+   }
+  }
+ }
+]

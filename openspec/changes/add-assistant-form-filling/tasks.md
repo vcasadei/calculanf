@@ -41,8 +41,8 @@ Approved by the owner on 23/12/2026: proposal, specs, design, and the exception 
 
 ## 7. Corpus
 
-- [ ] 7.1 `corpus.json` with at least 300 sentences, drafted with the local model and checked line by line; `corpus.test.ts` names the sentence, the expected and the obtained fields on failure
-- [ ] 7.2 Coverage test of the tags, and the 20 ms budget; test covering scenarios: A rule change breaks a sentence, Corpus coverage
+- [x] 7.1 `corpus.json` with at least 300 sentences, drafted with the local model and checked line by line; `corpus.test.ts` names the sentence, the expected and the obtained fields on failure
+- [x] 7.2 Coverage test of the tags, and the 20 ms budget; test covering scenarios: A rule change breaks a sentence, Corpus coverage
 
 ## 8. Documented scenarios
 

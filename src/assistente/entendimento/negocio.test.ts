@@ -4,6 +4,15 @@ import type { ArquivoPalavras, Regime, Trecho } from './negocio.ts';
 import { lerNegocio } from './negocio.ts';
 import { tokenizar } from './texto.ts';
 
+describe('naming both regimes', () => {
+  it('compares Presumido and Real even with words between them', () => {
+    const n = lerNegocio(tokenizar('no presumido pago menos ou no real?'), revisada);
+    expect(n.comparaPresumidoReal).not.toBeNull();
+    expect(n.regimeAtual).toBeNull();
+    expect(lerNegocio(tokenizar('estou no real'), revisada).comparaPresumidoReal).toBeNull();
+  });
+});
+
 const draft = revisada as ArquivoPalavras;
 
 function check(frase: string, expected: {

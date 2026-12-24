@@ -57,10 +57,10 @@ envia uma frase.
 | --- | --- | --- |
 | Texto | `texto.ts` | Tokens sem acento e em minúsculas, com a posição na frase original |
 | Valores | `valores.ts` | "20 mil", "15k", "R$ 1.200.000,00", "um milhão e meio", "30%", em decimal exato |
-| Medida e período | `contexto.ts` | Liga cada valor ao gatilho do seu trecho (faturo, compro, pró-labore, folha, lucro, prejuízo, margem) e ao período escrito ao lado dele; sem período, herda o único período da frase |
+| Medida e período | `contexto.ts` | Liga cada valor ao gatilho do seu trecho (faturo, "fat", vendi, compro, pró-labore, folha, lucro, prejuízo, margem) e ao período escrito ao lado dele ("por mês", "este mês", "no ano passado", "em maio", "nos 12 meses"); sem período, herda o único período da frase. Valor sem gatilho só herda a medida da frase se ela veio antes dele |
 | Negócio | `negocio.ts` + `src/assistente/palavras.json` | O ramo pelo termo mais longo da lista revisada, o regime atual, "presumido ou real", empresa nova, clientes e se a frase fala da própria empresa |
-| Lugar | `lugares.ts` + `municipios.json` | Sigla de estado só em maiúsculas; nome de estado ou cidade logo depois de "em", "de", "no", "na", "moro em"; apelidos da lista revisada. O `municipios.json` (5.572 municípios) só é baixado quando a frase pode citar um lugar |
-| Simulador | `escolha.ts` | Produto → itens; acima do limite do Simples → empresas; Presumido x Real → empresas; anos da transição ou "reforma" → comparativo; pró-labore → PME; dois possíveis → pergunta |
+| Lugar | `lugares.ts` + `municipios.json` | Sigla de estado em maiúsculas, ou minúscula depois de "estado de"/"interior de"; nome de estado ou cidade logo depois de "em", "de", "no", "na", "moro em" (depois de "de" solto, cidade de uma palavra só com maiúscula ou com "sou de", "morador de": "vendas de pimenta" não é Pimenta, MG); nomes de mês nunca são lugar; apelidos da lista revisada. O `municipios.json` (5.572 municípios) só é baixado quando a frase pode citar um lugar |
+| Simulador | `escolha.ts` | Produto ("quanto de imposto tem na pizza", "imposto na venda de livros", até duas palavras) → itens; os dois regimes na mesma frase contam como Presumido x Real; acima do limite do Simples → empresas; Presumido x Real → empresas; anos da transição ou "reforma" → comparativo; pró-labore → PME; dois possíveis → pergunta |
 | Recibo | `recibo.ts` | Cada fato vira o campo do simulador escolhido, com os rótulos e as opções dele, as conversões e os conflitos |
 | Tudo junto | `entender.ts` | Pergunta da base, "Não entendi", pergunta, itens ou recibo |
 | No navegador | `navegador.ts` | Dados oficiais, limite do Simples em vigor, download dos municípios e a URL do simulador preenchido |
@@ -71,6 +71,15 @@ envia uma frase.
 | No simulador escolhido | Preenche o formulário aberto; as respostas que a frase não cita ficam. Se falta alguma, ele passa para "uma pergunta por vez" |
 | Em outra página | Abre o simulador escolhido já preenchido pelo fragmento da URL, em "uma pergunta por vez" quando falta resposta |
 | Pergunta de produto | Oferece a calculadora de itens com a busca (`#busca=geladeira`) |
+
+O corpus (`src/assistente/entendimento/corpus.json`, 437 frases) prende esse comportamento: cada frase tem o resultado esperado e etiquetas da lista fechada em `scripts/lib/corpus-continha.ts`. `corpus.test.ts` falha se uma mudança de regra muda o resultado de uma frase, se falta frase para alguma etiqueta ou resultado, ou se a frase de 300 caracteres passa de 20 ms.
+
+| Passo | Comando |
+| --- | --- |
+| 1. Rascunho | Modelo local escreve frases em JSONL (`frase`, `etiquetas`) |
+| 2. Resultado atual | `node scripts/corpus-continha.ts revisar <rascunho.jsonl> <saida.jsonl>` (precisa de `data/calculadora.db`) |
+| 3. Revisão | Linha por linha: aceitar o resultado, corrigir a regra (só erro claro de leitura) ou tirar a frase |
+| 4. Juntar | `node scripts/corpus-continha.ts juntar <revisado.jsonl>` (troca a frase igual que já existir) |
 
 A lista de palavras se revisa como a base: `docs/assistente-palavras.md`, gerada por
 `node scripts/assistente-palavras.ts tabela`, e `aprovar <id>` para mover um rascunho para a lista usada.

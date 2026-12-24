@@ -15,6 +15,15 @@ Estado em 24/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Calculadoras | `/comparativo`, `/simulador-pme`, `/simulador-empresa` e `/calculadora-itens` no ar |
 | Assistente | Continha flutuando em todas as páginas (PR #112). Base `assistente-2026.12.3` com 111 respostas revisadas (PR #121); 1 rascunho guardado (`sebrae-faq--aliquota-ibs-cbs`, estimativa de 26% a 28% superada pela alíquota fixada pelo Senado) |
 
+## 24/12/2026: corpus da Continha (grupo 7 de `add-assistant-form-filling`)
+
+| Item | Estado |
+| --- | --- |
+| Corpus | `src/assistente/entendimento/corpus.json`: 437 frases (382 do rascunho do Qwen local revisadas linha a linha, 12 descartadas por descreverem o teste em vez de falar como gente; 55 escritas à mão para cobrir etiquetas e resultados que faltavam). Etiquetas refeitas a partir da frase e do resultado, porque as do rascunho vinham erradas |
+| Testes | `corpus.test.ts`: uma frase por teste, cobertura das etiquetas e dos resultados, orçamento de 20 ms |
+| Regras ajustadas (leitura, não negócio) | Produto depois de "quanto de imposto tem no/na", "quanto incide", "imposto na venda de" (até duas palavras; nunca regime ou "empresa"); período em "este mês", "no primeiro mês", "ano passado", "em maio", "nos 12 meses"; gatilhos "fat", "faturou", "vendi", "vendeu", "vendendo"; os dois regimes na mesma frase contam como "Presumido ou Real"; valor sem gatilho só herda a medida dita antes dele ("ganho 22k, pró-labore 8k" pergunta o que é 22k); "de" solto + palavra minúscula não é cidade ("vendas de pimenta"); mês não é lugar; sigla minúscula depois de "estado de"/"interior de"; a pergunta de homônimo usa o nome oficial ("Qual Bom Jesus?") |
+| Para o dono conferir | "sou MEI, como vai ficar em 2027?" dá "Não entendi" (o comparativo não tem MEI); "compro 80 mil por mês, como fica em 2033?" também, porque compras só aparece depois da atividade. São regras de negócio: ficaram como estão |
+
 ## 24/12/2026: cenários da Continha (grupo 8 de `add-assistant-form-filling`)
 
 | Item | Estado |

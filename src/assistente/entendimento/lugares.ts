@@ -149,7 +149,9 @@ function indice(municipios: readonly Municipio[]): Map<string, Municipio[]> {
 }
 
 const MAX_TOKENS = 6;
-const NAO_E_LUGAR = new Set(['presumido', 'real', 'simples', 'lucro', 'mei']);
+const NAO_E_LUGAR = new Set(['presumido', 'real', 'simples', 'lucro', 'mei', 'janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']);
+/** Words that make the "de" after them a place ("sou de", "moradora de"). */
+const DE_LUGAR = new Set(['sou', 'somos', 'moro', 'morador', 'moradora', 'moradores', 'natural', 'aqui', 'venho', 'vim', 'cidade', 'interior', 'regiao', 'sediada', 'sediado']);
 const PISTAS_DE_NOME_NOVO = new Set(['em', 'moro em', 'fica em']);
 
 /**
@@ -196,6 +198,16 @@ export function lerLugar(frase: string, tokens: readonly Token[], municipios: re
     }
   });
 
+  // Rule 2 too: a lowercase abbreviation said as a state ("estado de sp", "interior de mg").
+  tokens.forEach((t, i) => {
+    const sigla = t.texto.toUpperCase();
+    const antes = [tokens[i - 2]?.texto, tokens[i - 1]?.texto];
+    if (result.uf === null && ESTADOS.some((e) => e.sigla === sigla) && ['estado', 'interior'].includes(antes[0] ?? '') && ['de', 'do'].includes(antes[1] ?? '')) {
+      result.uf = { sigla, origem: trecho(i, 1) };
+      marcar(i, 1);
+    }
+  });
+
   // Rule 4 (anywhere): a token that is a whole nickname.
   tokens.forEach((t, i) => {
     const codigo = porApelido.get(chave(t.texto));
@@ -218,6 +230,13 @@ export function lerLugar(frase: string, tokens: readonly Token[], municipios: re
       continue;
     }
     if (cidade === null || result.municipio !== null || result.homonimo !== null) continue;
+    // After a bare "de", one lowercase word is a thing, not a place ("vendas de pimenta" is no
+    // Pimenta, MG): it needs a capital letter, a name of two words or more, or a place word before
+    // the "de" ("sou de curitiba", "morador de curitiba").
+    const inicioNome = tokens[cue.end]?.inicio ?? 0;
+    const minuscula = frase.charAt(inicioNome) === frase.charAt(inicioNome).toLowerCase();
+    const antesDoDe = tokens[cue.start - 1]?.texto ?? '';
+    if (tokens[cue.start]?.texto === 'de' && cue.end - cue.start === 1 && cidade.count === 1 && minuscula && !DE_LUGAR.has(antesDoDe)) continue;
     const origem = trecho(cue.end, cidade.count);
     marcar(cue.end, cidade.count);
     const opcoes = cidade.valor;

@@ -148,9 +148,15 @@ describe('recibo: lines, conversions and the simulator rules', () => {
     expect(receita.tipo === 'recibo' && linha(receita, 'receita')?.valor).toBe('15.000,00');
   });
 
+  it('an amount with no measure takes the only measure only when that was said before it', () => {
+    const r = entender('ganho 22k por mes, prolabore 8k por mes', dados);
+    expect(r.tipo === 'perguntar' && r.pergunta.texto).toBe('O que é “22k”?');
+  });
+
   it('a homonym city is asked, and the chosen one fills state and city', () => {
-    const r = entender('tenho uma loja em Bom Jesus e faturo 30 mil por mês', dados);
+    const r = entender('tenho uma loja em bom jesus e faturo 30 mil por mês', dados);
     if (r.tipo !== 'perguntar') throw new Error(r.tipo);
+    expect(r.pergunta.texto).toBe('Qual Bom Jesus?');
     expect(r.pergunta.opcoes.map((o) => o.rotulo)).toEqual(['Bom Jesus (PI)', 'Bom Jesus (RS)']);
     const depois = entender('tenho uma loja em Bom Jesus e faturo 30 mil por mês', dados, r.pergunta.opcoes[1]?.escolha);
     if (depois.tipo !== 'recibo') throw new Error(depois.tipo);

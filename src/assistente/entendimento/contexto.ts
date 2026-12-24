@@ -34,6 +34,12 @@ const TRIGGER_MAP: Record<string, Medida> = {
   faturando: 'receita',
   faturamento: 'receita',
   faturei: 'receita',
+  faturou: 'receita',
+  // "8 milhoes de fat": the short form people type for faturamento.
+  fat: 'receita',
+  vendi: 'receita',
+  vendeu: 'receita',
+  vendendo: 'receita',
   vendo: 'receita',
   vende: 'receita',
   vendemos: 'receita',
@@ -221,6 +227,32 @@ function detectPeriodInClause(clause: readonly Token[]): Periodo | null {
     }
   }
 
+  return periodoPorExtenso(clause);
+}
+
+/** Words before "mês" or "ano" that name one month or one year ("esse mês", "no último ano"). */
+const ESTE = new Set(['esse', 'este', 'neste', 'nesse', 'ultimo', 'primeiro', 'atual']);
+/** The months, as the visitor writes them: an amount "em abril" is that month's. */
+const MESES = new Set(['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']);
+
+/**
+ * Periods said in other words: "esse mês", "no primeiro mês", "mês passado", "em abril" (a month);
+ * "este ano", "no último ano", "ano passado" (a year); "no período de 12 meses", "nos 12 meses"
+ * (the last twelve months). "Trimestre", "semana" and "dia" are not periods a simulator asks, so
+ * they stay unknown and Continha asks.
+ * @param clause - The tokens of the clause.
+ * @returns The period, or null.
+ */
+function periodoPorExtenso(clause: readonly Token[]): Periodo | null {
+  const t = clause.map((k) => k.texto);
+  for (let i = 0; i < t.length; i++) {
+    const p = t[i] ?? '';
+    const antes = t[i - 1] ?? '';
+    const depois = t[i + 1] ?? '';
+    if ((p === 'mes' || p === 'ano') && (ESTE.has(antes) || depois === 'passado' || depois === 'atual')) return p;
+    if ((p === 'em' || p === 'no' || p === 'de') && MESES.has(depois)) return 'mes';
+    if ((p === '12' || p === 'doze') && depois === 'meses' && ['de', 'nos', 'os'].includes(antes)) return 'doze-meses';
+  }
   return null;
 }
 

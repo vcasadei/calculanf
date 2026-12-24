@@ -19,6 +19,17 @@ describe('choosing the simulator', () => {
     expect(produtoPerguntado(palavras('faturo 20 mil'))).toBeNull();
   });
 
+  it('A product after the other ways of asking: up to two words, never a regime or the business', () => {
+    expect(produtoPerguntado(palavras('quanto de imposto tem no preço da minha pizza?'))).toBe('pizza');
+    expect(produtoPerguntado(palavras('quanto incide de imposto numa venda de software?'))).toBe('software');
+    expect(produtoPerguntado(palavras('imposto em venda de alimentos industrializados?'))).toBe('alimentos industrializados');
+    expect(produtoPerguntado(palavras('quanto de pis/cofins tem num servico de tatuagem?'))).toBe('tatuagem');
+    expect(produtoPerguntado(palavras('quanto de imposto tem na venda de um carro usado?'))).toBe('carro usado');
+    expect(produtoPerguntado(palavras('quanto de imposto eu pago no simples?'))).toBeNull();
+    expect(produtoPerguntado(palavras('quanto de imposto na minha empresa?'))).toBeNull();
+    expect(produtoPerguntado(palavras('imposto na reforma'))).toBeNull();
+  });
+
   it('Pró-labore question: the PME simulator', () => {
     expect(escolherSimulador(fatos('qual o melhor pró-labore para levar mais para casa?', { receitaAnual: Big('240000') }), LIMITE)).toMatchObject({ simulador: 'pme' });
   });
