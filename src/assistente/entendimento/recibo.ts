@@ -101,8 +101,10 @@ function prepararValores(v: readonly ValorSituado[], e: Escolhas, frase: string)
   for (const x of lista) {
     const trecho = frase.slice(x.inicio, x.fim);
     if (x.medida === null && x.tipo === 'dinheiro') {
-      // An amount with no trigger takes the sentence's only measure (scenario 21); otherwise asked.
-      if (medidas.size === 1 && unica !== undefined) { x.medida = unica; continue; }
+      // An amount with no trigger continues the sentence's only measure when that measure was said
+      // before it ("faturo 20 mil por mês, uns 500 mil por ano", scenario 21); otherwise it is asked
+      // ("ganho 22k, prolabore 8k": "22k" is not the pró-labore said after it).
+      if (medidas.size === 1 && unica !== undefined && todos.some((y) => y.medida === unica && y.inicio < x.inicio)) { x.medida = unica; continue; }
       return {
         valores: lista,
         pergunta: {
@@ -223,7 +225,7 @@ export function montarRecibo(e: EntradaRecibo): Recibo {
     const h = e.lugar.homonimo;
     return {
       tipo: 'perguntar',
-      pergunta: { texto: `Qual ${h.nome}?`, opcoes: h.opcoes.map(([cd, nome, uf]) => ({ rotulo: `${nome} (${uf})`, escolha: { ...e.escolhas, municipio: cd } })) },
+      pergunta: { texto: `Qual ${h.opcoes[0]?.[1] ?? h.nome}?`, opcoes: h.opcoes.map(([cd, nome, uf]) => ({ rotulo: `${nome} (${uf})`, escolha: { ...e.escolhas, municipio: cd } })) },
     };
   }
   const naoUsados: string[] = [];

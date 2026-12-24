@@ -19,6 +19,15 @@ const get = <T>(arr: readonly T[], i: number): T => {
 };
 
 describe('situarValores', () => {
+  it('reads the period from words around the amount, and the short revenue words', () => {
+    expect(first(situar('faturei 12000 no primeiro mes')).periodo).toBe('mes');
+    expect(first(situar('vendas de 22500 em maio')).periodo).toBe('mes');
+    expect(first(situar('a receita do ano atual deve bater 95 mil')).periodo).toBe('ano');
+    expect(first(situar('vendi 300 mil nos doze meses')).periodo).toBe('doze-meses');
+    expect(first(situar('tenho 7 milhoes de fat')).medida).toBe('receita');
+    expect(first(situar('tenho 7 milhoes de fat')).periodo).toBeNull();
+  });
+
   it('faturo 20 mil por mês → receita, mes, não herdado', () => {
     const resultados = situar('faturo 20 mil por mês');
     expect(resultados).toHaveLength(1);

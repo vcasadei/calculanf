@@ -76,6 +76,20 @@ const COMPARACAO = [
   'lucro presumido ou real', 'migrar para o real', 'migrar para o presumido', 'mudar para o real',
   'mudar para o presumido', 'vale o real', 'vale migrar para o real',
 ];
+/**
+ * The two regimes named in one sentence ("no presumido pago menos ou no real?"): that is comparing
+ * them too (design decision 6, rule 2), even without "ou" or "migrar" right between them.
+ * @param tokens - The sentence's tokens.
+ * @returns The words from the first regime to the last, or null.
+ */
+function presumidoEReal(tokens: readonly Token[]): Trecho | null {
+  const p = tokens.findIndex((t) => t.texto === 'presumido');
+  const r = tokens.findIndex((t) => t.texto === 'real');
+  if (p < 0 || r < 0) return null;
+  const [a, b] = p < r ? [p, r] : [r, p];
+  return trechoDe(tokens, a, b - a + 1);
+}
+
 const NOVA = ['vou abrir', 'quero abrir', 'acabei de abrir', 'empresa nova', 'abrindo'];
 const CLIENTES = [
   { valor: 'empresas' as const, padroes: ['so atendo empresas', 'atendo empresas', 'vendo para empresas', 'clientes sao empresas', 'b2b'] },
@@ -118,7 +132,7 @@ export function lerNegocio(tokens: readonly Token[], palavras: ArquivoPalavras):
   }
   achados.sort((a, b) => b.count - a.count || a.start - b.start);
   const best = achados[0];
-  const comparaPresumidoReal = maisLongo(tokens, COMPARACAO);
+  const comparaPresumidoReal = maisLongo(tokens, COMPARACAO) ?? presumidoEReal(tokens);
   let clientes: Negocio['clientes'] = null;
   for (const c of CLIENTES) {
     const origem = maisLongo(tokens, c.padroes);

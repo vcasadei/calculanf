@@ -28,17 +28,41 @@ const tem = (texto: string, padroes: readonly string[]): boolean => padroes.some
 
 const REFORMA = ['depois da reforma', 'com a reforma', 'apos a reforma', 'antes e depois', 'hoje e depois', 'como fica hoje', 'pagar a mais', 'vou pagar depois', 'na reforma', 'reforma tributaria'];
 const PME = ['pro-labore', 'prolabore', 'pro labore', 'levar para casa', 'levar mais', 'pagar menos', 'menos imposto', 'pago menos'];
-const PRODUTO = /^ quanto de imposto (?:tem |vem |paga |incide )?(?:num|numa|em um|em uma|de um|de uma|no|na|sobre um|sobre uma|sobre o|sobre a) ([a-z-]+) /;
+/** How a product's tax is asked: "quanto de imposto", "quanto de ICMS", "quanto incide", "imposto na venda de". */
+const ABERTURA = / (?:quanto (?:de )?(?:imposto|impostos|tributo|tributos|icms|iss|ipi|cbs|ibs|pis|cofins)|quanto incide|imposto(?= (?:em|na|no|sobre|da|do) (?:a |o )?(?:venda|compra) de ))/;
+/** Words between the opening and the product ("tem no preço da minha"). */
+const ENCHIMENTO = new Set(['tem', 'vem', 'paga', 'incide', 'cobra', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas', 'num', 'numa', 'um', 'uma', 'o', 'a', 'os', 'as', 'sobre', 'imposto', 'impostos', 'cofins', 'pis', 'icms', 'preco', 'valor', 'venda', 'vendas', 'compra', 'nota', 'meu', 'minha', 'meus', 'minhas', 'servico', 'servicos', 'produto', 'produtos', 'cada']);
+/** The words that link the opening to a product; without one, the words after it are not a product ("quanto de imposto eu pago"). */
+const LIGA = new Set(['de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas', 'num', 'numa', 'um', 'uma', 'o', 'a', 'os', 'as', 'sobre']);
+/** Words that end the product's name. */
+const FIM = new Set(['de', 'do', 'da', 'com', 'por', 'para', 'pra', 'que', 'e', 'ou', 'no', 'na', 'em', 'reais', 'mil', 'depois', 'hoje', 'agora']);
+/** Words a product's name never starts with: the tax question is about the business, not a product. */
+const NAO_PRODUTO = new Set(['simples', 'mei', 'presumido', 'real', 'lucro', 'empresa', 'negocio', 'faturamento', 'regime', 'reforma', 'mes', 'ano', 'eu', 'vou', 'pago', 'pagar', 'pagaria']);
 
 /**
- * The product a sentence asks the tax of ("quanto de imposto tem num notebook").
+ * The product a sentence asks the tax of ("quanto de imposto tem num notebook", "quanto incide no
+ * preço de um tênis", "imposto na venda de livros"): its first one or two words.
  * @param palavras - The normalized words.
  * @returns The product word, or null.
  */
 export function produtoPerguntado(palavras: readonly string[]): string | null {
   const t = junto(palavras);
-  const i = t.indexOf(' quanto de imposto ');
-  return i < 0 ? null : (PRODUTO.exec(t.slice(i))?.[1] ?? null);
+  const abertura = ABERTURA.exec(t);
+  if (abertura === null) return null;
+  const resto = t.slice(abertura.index + abertura[0].length).trim().split(' ').filter((p) => p !== '');
+  let i = 0;
+  let ligado = false;
+  while (i < resto.length && (ENCHIMENTO.has(resto[i] ?? '') || /^[^a-z0-9]+$/.test(resto[i] ?? ''))) {
+    if (LIGA.has(resto[i] ?? '')) ligado = true;
+    i++;
+  }
+  const nome: string[] = [];
+  for (const p of resto.slice(i)) {
+    if (FIM.has(p) || !/^[a-z-]+$/.test(p) || nome.length === 2) break;
+    nome.push(p);
+  }
+  const [primeira] = nome;
+  return !ligado || primeira === undefined || NAO_PRODUTO.has(primeira) ? null : nome.join(' ');
 }
 
 /**

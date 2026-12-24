@@ -12,6 +12,23 @@ const M: Municipio[] = [
 ];
 const A = [{ termo: 'bh', municipio: 3106200, revisado: true }, { termo: 'floripa', municipio: 4205407, revisado: true }];
 
+describe('lerLugar - lowercase words', () => {
+  it('a lowercase word after a bare "de" is no city, unless the "de" says where someone is', () => {
+    const P: Municipio[] = [[3150505, 'Pimenta', 'MG'], [4106902, 'Curitiba', 'PR']];
+    const ler = (f: string) => lerLugar(f, tokenizar(f), P, []);
+    expect(ler('vendas de pimenta somaram 16500').municipio).toBeNull();
+    expect(ler('sou de Pimenta').municipio?.codigo).toBe(3150505);
+    expect(ler('moradora de curitiba').municipio?.codigo).toBe(4106902);
+    expect(ler('vendo 20 mil em Junho').naoReconhecido).toBeNull();
+  });
+
+  it('a lowercase abbreviation said as a state', () => {
+    expect(lerLugar('trabalho no interior de mg', tokenizar('trabalho no interior de mg'), M, A).uf?.sigla).toBe('MG');
+    expect(lerLugar('fica no estado de sp', tokenizar('fica no estado de sp'), M, A).uf?.sigla).toBe('SP');
+    expect(lerLugar('trabalho em ti de sp', tokenizar('trabalho em ti de sp'), M, A).uf).toBeNull();
+  });
+});
+
 describe('ESTADOS', () => {
   it('has 27 states', () => {
     expect(ESTADOS.length).toBe(27);
