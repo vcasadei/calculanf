@@ -209,7 +209,8 @@ O navegador não consegue ler o `calculadora.db.zip` das releases do GitHub. Por
 | --- | --- |
 | 1 | Acha a release `data-*` mais recente |
 | 2 | Descompacta `calculadora.db` em `dist/dados/<tag>/`, junto com `version.json` e o `sql-wasm.wasm` do sql.js |
-| 3 | Grava `dist/dados/atual.json` com a versão e os três caminhos |
+| 3 | Gera `municipios.json` (código IBGE, nome e UF de cada município em vigor, cerca de 55 KB comprimido) do mesmo banco, para a Continha reconhecer cidades |
+| 4 | Grava `dist/dados/atual.json` com a versão e os quatro caminhos |
 
 | No navegador | O que acontece |
 | --- | --- |
