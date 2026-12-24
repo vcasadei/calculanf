@@ -93,7 +93,7 @@ of `assistant-form-filling`)
 
 ## Open Questions
 
-All answered by the owner on 23/12/2026: every recommendation below was approved.
+All answered by the owner on 23/12/2026: every recommendation below was approved. Writing the specs refined Q3: a regime named only as the current one ("estou no Presumido") fills the regime question and does not choose the simulator; only comparing Presumido and Real, or revenue above R$ 4,8 milhões, chooses the company simulator (to confirm with the specs).
 
 | # | Question | Recommendation |
 | --- | --- | --- |

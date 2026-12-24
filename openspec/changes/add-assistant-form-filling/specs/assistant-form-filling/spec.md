@@ -76,7 +76,7 @@ The recognizer SHALL map the description of the business to the PME profiles and
 - **THEN** Continha keeps the other values and asks the simulator's own profile or activity question
 
 ### Requirement: Choosing the simulator
-From what was recognized, Continha SHALL choose the simulator: the company simulator when Presumido or Real is named or the revenue is above R$ 4,8 milhões a year; the PME simulator for pró-labore, "levar para casa", "pagar menos imposto", or revenue up to that or not said; the comparison for "hoje e depois da reforma" or a year of the transition; the item calculator for a product's tax. When the rules point to two simulators, Continha MUST ask which one, naming both.
+From what was recognized, Continha SHALL choose the simulator: the company simulator when the sentence compares Presumido and Real ("Presumido ou Real?", "migrar para o Real") or the revenue is above R$ 4,8 milhões a year; a regime named only as the current one ("estou no Presumido") fills the regime question and does not choose; the PME simulator for pró-labore, "levar para casa", "pagar menos imposto", or revenue up to that or not said; the comparison for "hoje e depois da reforma" or a year of the transition; the item calculator for a product's tax. When the rules point to two simulators, Continha MUST ask which one, naming both.
 
 #### Scenario: Pró-labore question
 - **AS A** visitor
@@ -88,9 +88,14 @@ From what was recognized, Continha SHALL choose the simulator: the company simul
 - **WHEN** they type "quanto vou pagar depois da reforma?" with their sales
 - **THEN** Continha chooses the comparison
 
+#### Scenario: Current regime only
+- **AS A** visitor
+- **WHEN** they type "dentista no Lucro Presumido com faturamento de 1,2 milhão por ano"
+- **THEN** Continha chooses the PME simulator and fills "Como sua empresa paga impostos hoje?" with Lucro Presumido
+
 #### Scenario: Two simulators fit
 - **AS A** visitor
-- **WHEN** they name the Lucro Presumido and ask about the best pró-labore
+- **WHEN** they ask "é melhor Presumido ou Real?" and also about the best pró-labore, with a revenue up to R$ 4,8 milhões a year
 - **THEN** Continha asks whether they want the PME or the company simulator, naming both
 
 #### Scenario: Revenue above the Simples limit
@@ -234,7 +239,7 @@ The repository SHALL keep a corpus of at least 300 sentences with the fields eac
 #### Scenario: Documented scenario 10
 - **AS A** visitor
 - **WHEN** they type "Dentista no Lucro Presumido com faturamento de 1,2 milhão por ano"
-- **THEN** PME · saúde · Presumido · últimos 12 meses R$ 1.200.000 · por mês R$ 100.000 (1,2 milhão ÷ 12)
+- **THEN** PME (Presumido is the current regime) · saúde · Presumido · últimos 12 meses R$ 1.200.000 · por mês R$ 100.000 (1,2 milhão ÷ 12)
 
 #### Scenario: Documented scenario 11
 - **AS A** visitor
