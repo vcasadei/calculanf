@@ -79,6 +79,13 @@ test.describe('calculadora de itens', () => {
     await expect(item2.getByLabel('Base de cálculo (R$)')).toHaveValue('200');
   });
 
+  test('Continha opens the calculator with a product search (#busca=)', async ({ page }) => {
+    await page.goto('/calculadora-itens/#busca=arroz');
+    const busca = page.getByRole('region', { name: 'Item 1' }).getByRole('group', { name: 'Buscar NCM (mercadoria)' });
+    await expect(busca.getByRole('searchbox')).toHaveValue('arroz', { timeout: 30_000 });
+    await expect(busca.getByRole('list', { name: 'Códigos encontrados' }).getByRole('button').first()).toContainText(/arroz/i);
+  });
+
   test('Search by description: NBS codes for "consultoria" on the date, and nothing found', async ({ page }) => {
     await abrir(page);
     const item = page.getByRole('region', { name: 'Item 1' });

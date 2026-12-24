@@ -1,4 +1,11 @@
-# CalculaNF
+<h1 align="center">
+  <a href="https://calculanf.com.br">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/banner-escuro.png">
+      <img src="docs/imagens/banner-claro.png" alt="CalculaNF: a reforma tributária, em reais, para quem não é especialista" width="100%">
+    </picture>
+  </a>
+</h1>
 
 [![Site](https://img.shields.io/website?url=https%3A%2F%2Fcalculanf.com.br&label=site&up_message=no%20ar&down_message=fora%20do%20ar)](https://calculanf.com.br)
 [![Deploy](https://img.shields.io/endpoint?url=https%3A%2F%2Fcalculanf.com.br%2Fbadges%2Fversao.json)](https://github.com/vcasadei/calculanf/deployments/github-pages)

@@ -17,7 +17,7 @@ Approved by the owner on 23/12/2026: proposal, specs, design, and the exception 
 
 ## 3. Places
 
-- [ ] 3.1 `municipios.json` written next to the database by the CI `pages` job and by `scripts/dados-no-site.ts`, with its path in `atual.json` (decision 5); check that the deployed file lists 5.570 municipalities
+- [x] 3.1 `municipios.json` written next to the database by the CI `pages` job and by `scripts/dados-no-site.ts`, with its path in `atual.json` (decision 5); check that the deployed file lists the 5.572 entries of the official database (live on 23/12/2026: 5.572, Belo Horizonte 3106200 MG)
 - [ ] 3.2 `lugares.ts`: states (upper-case abbreviations only), cities from the file, nicknames from the word list, homonyms asked; tests covering scenarios: Places, Abbreviation of a state
 
 ## 4. Choosing and the receipt
@@ -28,9 +28,9 @@ Approved by the owner on 23/12/2026: proposal, specs, design, and the exception 
 
 ## 5. Filling the forms
 
-- [ ] 5.1 `pedirPreenchimento` / `assinarPreenchimento` in `src/lib/contexto-pagina.ts`; `Simulador.tsx` answers in question order and switches to assistant mode at the first missing question (decision 8)
-- [ ] 5.2 Item calculator: `#busca=<termo>` fills the product search; the old link format still loads (test)
-- [ ] 5.3 Tests covering scenarios: Correcting an open form, Missing answers, From the home page
+- [x] 5.1 `pedirPreenchimento` / `assinarPreenchimento` in `src/lib/contexto-pagina.ts`; `Simulador.tsx` answers in question order and switches to assistant mode at the first missing question (decision 8)
+- [x] 5.2 Item calculator: `#busca=<termo>` fills the product search; the old link format still loads (test)
+- [ ] 5.3 Tests covering scenarios: Correcting an open form, Missing answers, From the home page (end to end through the receipt, with group 6; the channel has its unit test)
 
 ## 6. Continha's receipt
 

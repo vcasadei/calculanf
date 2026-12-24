@@ -147,7 +147,9 @@ jobs:
             if (v.sha256 !== real) console.log("::warning::version.json of the release says sha256 " + v.sha256 + ", the database has " + real + "; serving the real one");
             fs.writeFileSync(saida, JSON.stringify({ ...v, sha256: real }, null, 2) + "\n");
           ' release-data/version.json "dist/dados/$tag/calculadora.db" "dist/dados/$tag/version.json"
-          printf '{"versao":"%s","banco":"/dados/%s/calculadora.db","runtime":"/dados/%s/sql-wasm.wasm","info":"/dados/%s/version.json"}\n' "$tag" "$tag" "$tag" "$tag" > dist/dados/atual.json
+          # Continha's municipality list, from the same database (assistant-form-filling design, decision 5).
+          node scripts/municipios-json.ts "dist/dados/$tag/calculadora.db" "dist/dados/$tag/municipios.json"
+          printf '{"versao":"%s","banco":"/dados/%s/calculadora.db","runtime":"/dados/%s/sql-wasm.wasm","info":"/dados/%s/version.json","municipios":"/dados/%s/municipios.json"}\n' "$tag" "$tag" "$tag" "$tag" "$tag" > dist/dados/atual.json
           ls -la "dist/dados/$tag"
       - uses: actions/download-artifact@v4
         with:
