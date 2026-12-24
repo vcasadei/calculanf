@@ -1,0 +1,54 @@
+/* The printed note: invoice-like boxes with uneven ink borders, labels in small caps (brand
+   "Nota da simulação", docs/brand/v2/V2-Recibo.dc.html). Print only. */
+.nota-impressao { display: none; }
+
+@media print {
+  .nota-impressao { display: block; color: #2A1E3B; }
+
+  .nota-impressao__grade {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 4pt;
+    margin-bottom: 10pt;
+  }
+
+  .nota-impressao__caixa {
+    display: flex;
+    flex-direction: column;
+    gap: 2pt;
+    padding: 5pt 7pt;
+    border-style: solid;
+    border-color: #2A1E3B;
+    border-width: 1.3px 0.8px 1.6px 1px;
+    break-inside: avoid;
+  }
+
+  .nota-impressao__emitente { grid-column: span 7; }
+  .nota-impressao__fiscal { grid-column: span 5; background: #2A1E3B; color: #FFFDF8; }
+  .nota-impressao__fiscal .nota-impressao__rotulo { color: #D4FF3A; }
+  .nota-impressao__inteira { grid-column: span 12; }
+
+  .nota-impressao__rotulo {
+    font: 600 7pt/1.2 'Public Sans', sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #54486A;
+  }
+
+  .nota-impressao__marca { display: flex; align-items: center; gap: 6pt; font-family: Newsreader, serif; font-size: 18pt; font-weight: 500; }
+  .nota-impressao__marca b { font-weight: 700; color: #B8432A; }
+  .nota-impressao__miudo { font-size: 8pt; color: #54486A; }
+  .nota-impressao__mono { font-family: 'IBM Plex Mono', monospace; font-size: 10pt; }
+
+  .nota-impressao__dados {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2pt 10pt;
+    margin: 0;
+    font-size: 8.5pt;
+  }
+  .nota-impressao__dados div { break-inside: avoid; }
+  .nota-impressao__dados dt { color: #54486A; }
+  .nota-impressao__dados dd { margin: 0; font-family: 'IBM Plex Mono', monospace; }
+
+}
