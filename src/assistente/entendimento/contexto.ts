@@ -225,6 +225,22 @@ function detectPeriodInClause(clause: readonly Token[]): Periodo | null {
 }
 
 /**
+ * The period written for one amount: between it and the next amount of the clause, or else
+ * between the previous amount and it ("20 mil por mês e 300 mil por ano" gives each its own).
+ * @param clause - The amount's clause.
+ * @param valor - The amount.
+ * @param valores - All the amounts of the sentence.
+ * @returns The period, or null when the clause names none for it.
+ */
+function periodoDoValor(clause: readonly Token[], valor: Valor, valores: readonly Valor[]): Periodo | null {
+  const proximo = valores.filter((v) => v.inicio > valor.inicio).reduce((a, v) => (v.inicio < a ? v.inicio : a), Number.POSITIVE_INFINITY);
+  const anterior = valores.filter((v) => v.fim <= valor.inicio).reduce((a, v) => (v.fim > a ? v.fim : a), Number.NEGATIVE_INFINITY);
+  const depois = clause.filter((t) => t.inicio >= valor.fim && t.inicio < proximo);
+  const antes = clause.filter((t) => t.inicio >= anterior && t.fim <= valor.inicio);
+  return detectPeriodInClause(depois) ?? detectPeriodInClause(antes);
+}
+
+/**
  * Finds which clause contains the value (by matching token positions).
  * @param value - The value to locate.
  * @param clauses - The list of clauses.
@@ -367,7 +383,7 @@ export function situarValores(
 
     // prejuizo and margem never have a period
     if (medida !== 'prejuizo' && medida !== 'margem') {
-      const clausePeriod = detectPeriodInClause(clause);
+      const clausePeriod = periodoDoValor(clause, valor, valores);
       if (clausePeriod !== null) {
         periodo = clausePeriod;
         periodoHerdado = false;
