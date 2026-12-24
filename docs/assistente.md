@@ -48,6 +48,8 @@ O botão "Encontrou um problema?" abre o relato de erro, que vira uma issue púb
 
 ## Entender uma frase
 
+Exemplos com imagens: [Cenários da Continha](assistente-cenarios.md) (24 frases, cada uma também um teste de ponta a ponta; a página é escrita por `node scripts/cenarios-doc.ts` e as imagens por `CAPTURAR=1 npx playwright test e2e/cenarios-continha.spec.ts --project=desktop`).
+
 Tudo fica em `src/assistente/entendimento/`, em módulos pequenos e puros. O módulo só é baixado quando a pessoa
 envia uma frase.
 

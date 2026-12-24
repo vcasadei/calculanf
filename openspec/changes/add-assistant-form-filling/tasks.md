@@ -46,6 +46,6 @@ Approved by the owner on 23/12/2026: proposal, specs, design, and the exception 
 
 ## 8. Documented scenarios
 
-- [ ] 8.1 `e2e/cenarios-continha.ts` with the 24 scenarios and `e2e/cenarios-continha.spec.ts`; all pass
-- [ ] 8.2 Screenshots with `CAPTURAR=1` in `docs/imagens/cenarios/`; `scripts/cenarios-doc.ts` writes `docs/assistente-cenarios.md`, and a test fails if it is out of date; test covering scenario: A scenario's screenshot is out of date
-- [ ] 8.3 Links from the README and `docs/assistente.md`; `docs/proximos-passos.md` updated
+- [x] 8.1 `e2e/cenarios-continha.ts` with the 24 scenarios and `e2e/cenarios-continha.spec.ts`; all pass
+- [x] 8.2 Screenshots with `CAPTURAR=1` in `docs/imagens/cenarios/`; `scripts/cenarios-doc.ts` writes `docs/assistente-cenarios.md`, and a test fails if it is out of date; test covering scenario: A scenario's screenshot is out of date
+- [x] 8.3 Links from the README and `docs/assistente.md`; `docs/proximos-passos.md` updated

@@ -44,7 +44,7 @@ pessoa digita sai do computador dela.
 | [Simulador PME](https://calculanf.com.br/simulador-pme/) | MEI, Simples ou regime regular: o que custa menos para mim e para a empresa? | [docs/simulador-pme.md](docs/simulador-pme.md) |
 | [Simulador de empresas](https://calculanf.com.br/simulador-empresa/) | Lucro Presumido ou Lucro Real? | [docs/simulador-empresa.md](docs/simulador-empresa.md) |
 | [Itens da nota](https://calculanf.com.br/calculadora-itens/) | Quanto de CBS, IBS e IS tem em cada item de uma nota? | [docs/calculadora-itens.md](docs/calculadora-itens.md) |
-| [Assistente e Continha](https://calculanf.com.br/assistente/) | Por onde começo? O que é fator R? | [docs/assistente.md](docs/assistente.md) |
+| [Assistente e Continha](https://calculanf.com.br/assistente/) | Por onde começo? O que é fator R? "Sou programador e faturo 15 mil por mês" | [docs/assistente.md](docs/assistente.md) e [24 cenários com imagens](docs/assistente-cenarios.md) |
 | [Guias](https://calculanf.com.br/guias/) e [glossário](https://calculanf.com.br/glossario/) | O que é CBS, IBS, Imposto Seletivo? | Textos do site |
 
 | Comparativo | Simulador PME |
@@ -86,6 +86,7 @@ No celular, com o tema escuro:
 | [Dados do simulador de empresas](docs/dados-empresa.md) | Limites e alíquotas do Presumido e do Real, com as fontes |
 | [Itens da nota](docs/calculadora-itens.md) | Listas oficiais de códigos, memória de cálculo, arquivos e link |
 | [Assistente e Continha](docs/assistente.md) | Regras das respostas, base revisada, como aprovar rascunhos |
+| [Cenários da Continha](docs/assistente-cenarios.md) | 24 frases de exemplo, o recibo de cada uma e o formulário que ela preenche |
 
 ### Para manter o site
 
