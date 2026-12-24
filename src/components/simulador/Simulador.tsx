@@ -7,7 +7,7 @@ import type { JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { assinarPreenchimento, contextoDoSimulador, publicarContexto } from '../../lib/contexto-pagina.ts';
 import { calculadoraDaPagina, definirModo, registrar } from '../../lib/medicao.ts';
-import { faltando, NAO_SEI, opcoesDe, perguntasVisiveis, validar, type Pergunta, type Respostas } from '../../lib/simulador.ts';
+import { faltando, NAO_SEI, obrigatoria, opcoesDe, perguntasVisiveis, validar, type Pergunta, type Respostas } from '../../lib/simulador.ts';
 import './Simulador.css';
 
 interface PropsPergunta {
@@ -26,11 +26,13 @@ export function CampoPergunta({ p, respostas, responder }: PropsPergunta): JSX.E
   const id = `campo-${p.id}`;
   const opcoes = opcoesDe(p, respostas);
   const padrao = p.padrao?.(respostas) ?? null;
+  const exigida = obrigatoria(p, respostas);
 
   return (
     <div class="campo">
       <div class="campo__topo">
         <label for={id}>{p.rotulo}</label>
+        <span class={exigida ? 'campo__exigida' : 'campo__opcional'} aria-hidden="true">{exigida ? 'obrigatória' : 'opcional'}</span>
         <button type="button" class="campo__ajuda-botao" aria-expanded={ajuda} aria-controls={`${id}-ajuda`} onClick={() => { setAjuda(!ajuda); }}>
           <span aria-hidden="true">?</span>
           <span class="sr-only">Ajuda sobre: {p.rotulo}</span>
@@ -42,7 +44,7 @@ export function CampoPergunta({ p, respostas, responder }: PropsPergunta): JSX.E
           Você respondeu "Não sei". <button type="button" class="link-botao" onClick={() => { responder(p.id, ''); }}>Responder agora</button>
         </p>
       ) : p.tipo === 'escolha' ? (
-        <select id={id} value={valor} onChange={(e) => { responder(p.id, e.currentTarget.value); }}>
+        <select id={id} value={valor} aria-required={exigida} onChange={(e) => { responder(p.id, e.currentTarget.value); }}>
           <option value="">Escolha…</option>
           {opcoes.map((o) => <option key={o.valor} value={o.valor}>{o.rotulo}</option>)}
         </select>
@@ -50,7 +52,7 @@ export function CampoPergunta({ p, respostas, responder }: PropsPergunta): JSX.E
         <div class="campo__entrada">
           {p.tipo === 'dinheiro' && <span aria-hidden="true">R$</span>}
           <input
-            id={id} inputMode="decimal" autoComplete="off" value={valor} aria-invalid={erro !== null}
+            id={id} inputMode="decimal" autoComplete="off" value={valor} aria-invalid={erro !== null} aria-required={exigida}
             aria-describedby={erro === null ? undefined : `${id}-erro`}
             onInput={(e) => { responder(p.id, e.currentTarget.value); }}
             placeholder={padrao?.valor ?? (p.tipo === 'dinheiro' ? '10.000,00' : '5')}
@@ -102,6 +104,15 @@ export default function Simulador({ perguntas, respostas, responder: responderFo
   const visiveis = perguntasVisiveis(perguntas, respostas);
   const atual = visiveis[Math.min(passo, visiveis.length - 1)];
   const restantes = faltando(perguntas, respostas);
+  // One question at a time moves on only when the question on screen has a valid answer, or is
+  // optional and left empty: skipping required ones left the visitor not knowing what was missing.
+  const valorAtual = atual === undefined ? '' : respostas[atual.id] ?? '';
+  const bloqueada = atual !== undefined && (validar(atual, valorAtual, respostas) !== null || (valorAtual === '' && obrigatoria(atual, respostas)));
+  const irPara = (id: string): void => {
+    const i = visiveis.findIndex((p) => p.id === id);
+    if (modo === 'assistente') { setPasso(i); return; }
+    document.getElementById(`campo-${id}`)?.focus();
+  };
 
   const trocar = (m: 'formulario' | 'assistente'): void => {
     setModo(m);
@@ -158,11 +169,21 @@ export default function Simulador({ perguntas, respostas, responder: responderFo
           <CampoPergunta key={atual.id} p={atual} respostas={respostas} responder={responder} />
           <div class="simulador__nav">
             <button type="button" class="botao-sec" disabled={passo === 0} onClick={() => { setPasso(passo - 1); }}>Anterior</button>
-            {passo < visiveis.length - 1 && <button type="button" class="botao" onClick={() => { setPasso(passo + 1); }}>Próxima</button>}
+            {passo < visiveis.length - 1 && <button type="button" class="botao" disabled={bloqueada} aria-describedby={bloqueada ? 'simulador-bloqueio' : undefined} onClick={() => { setPasso(passo + 1); }}>Próxima</button>}
           </div>
+          {bloqueada && <p id="simulador-bloqueio" class="simulador__bloqueio">Responda esta pergunta para seguir.{atual.naoSei !== undefined && ' Se não souber, use "Não sei".'}</p>}
         </div>
       )}
-      {restantes.length > 0 && <p class="simulador__falta">Faltam {restantes.length} resposta(s) para calcular.</p>}
+      {restantes.length > 0 && (
+        <div class="simulador__falta">
+          <p>Faltam {restantes.length} resposta(s) obrigatória(s) para calcular:</p>
+          <ul>
+            {restantes.map((id) => (
+              <li key={id}><button type="button" class="link-botao" onClick={() => { irPara(id); }}>{visiveis.find((p) => p.id === id)?.rotulo ?? id}</button></li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

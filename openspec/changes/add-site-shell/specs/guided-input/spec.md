@@ -29,6 +29,13 @@ The small business and company simulators and the comparison SHALL offer two inp
 - **THEN** the assistant shows the next unanswered question
 - **AND** all previously entered values are preserved
 
+#### Scenario: User tries to skip a required question
+- **AS A** user in guided-assistant mode
+- **WHEN** the question on screen is required and empty, or has an invalid answer
+- **THEN** "Próxima" is disabled and a line says to answer it (or to use "Não sei" when the question has it)
+- **AND** every question is marked "obrigatória" or "opcional", in both modes
+- **AND** the missing required questions are listed by name, each one leading to its question
+
 #### Scenario: User completes guided-assistant mode
 - **AS A** user in guided-assistant mode
 - **WHEN** I answer the last question

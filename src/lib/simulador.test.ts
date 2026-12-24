@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  codificarRespostas, decodificarRespostas, faltando, lerDinheiro, lerPercentual, NAO_SEI, opcoesDe, perguntasVisiveis, validar, type Pergunta,
+  codificarRespostas, decodificarRespostas, faltando, lerDinheiro, obrigatoria, lerPercentual, NAO_SEI, opcoesDe, perguntasVisiveis, validar, type Pergunta,
 } from './simulador.ts';
 
 const perguntas: Pergunta[] = [
@@ -49,5 +49,15 @@ describe('answer store rules (spec guided-input)', () => {
     const f = codificarRespostas({ tipo: 'b', valor: '10.000,00', iss: '', x: '1' });
     expect(f).toBe('tipo=b&valor=10.000%2C00&x=1');
     expect(decodificarRespostas(`#${f}`, perguntas)).toEqual({ tipo: 'b', valor: '10.000,00' });
+  });
+});
+
+describe('obrigatoria', () => {
+  const base: Pergunta = { id: 'x', rotulo: 'X', tipo: 'dinheiro', ajuda: '' };
+  it('a question is required unless it says it is optional, now or for these answers', () => {
+    expect(obrigatoria(base, {})).toBe(true);
+    expect(obrigatoria({ ...base, opcional: true }, {})).toBe(false);
+    expect(obrigatoria({ ...base, opcional: (r) => r.uf === 'SP' }, { uf: 'SP' })).toBe(false);
+    expect(obrigatoria({ ...base, opcional: (r) => r.uf === 'SP' }, { uf: 'RJ' })).toBe(true);
   });
 });
