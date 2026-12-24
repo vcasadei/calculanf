@@ -1,0 +1,426 @@
+import { type Token } from './texto.ts';
+import { type Valor } from './valores.ts';
+
+export type Medida =
+  | 'receita'
+  | 'prolabore'
+  | 'folha'
+  | 'compras'
+  | 'custos'
+  | 'lucro'
+  | 'margem'
+  | 'prejuizo';
+export type Periodo = 'mes' | 'ano' | 'doze-meses';
+
+/** An amount placed in its clause: what it measures and its period, with the words that said so. */
+export interface ValorSituado extends Valor {
+  medida: Medida | null;
+  periodo: Periodo | null;
+  /** Span of the trigger word in the original, or null. */
+  gatilho: { inicio: number; fim: number } | null;
+  /** True when the period came from the rest of the sentence, not from the amount's clause. */
+  periodoHerdado: boolean;
+}
+
+/**
+ * Map of trigger words to their measure.
+ */
+const TRIGGER_MAP: Record<string, Medida> = {
+  faturo: 'receita',
+  fatura: 'receita',
+  faturamos: 'receita',
+  faturam: 'receita',
+  faturar: 'receita',
+  faturando: 'receita',
+  faturamento: 'receita',
+  faturei: 'receita',
+  vendo: 'receita',
+  vende: 'receita',
+  vendemos: 'receita',
+  vendas: 'receita',
+  venda: 'receita',
+  gero: 'receita',
+  gera: 'receita',
+  geramos: 'receita',
+  receita: 'receita',
+  'pro-labore': 'prolabore',
+  prolabore: 'prolabore',
+  tiro: 'prolabore',
+  tiramos: 'prolabore',
+  retirada: 'prolabore',
+  folha: 'folha',
+  salarios: 'folha',
+  salario: 'folha',
+  funcionarios: 'folha',
+  empregados: 'folha',
+  compro: 'compras',
+  compra: 'compras',
+  compramos: 'compras',
+  compras: 'compras',
+  insumos: 'compras',
+  gasto: 'custos',
+  gastos: 'custos',
+  gastamos: 'custos',
+  custo: 'custos',
+  custos: 'custos',
+  despesas: 'custos',
+  aluguel: 'custos',
+  lucro: 'lucro',
+  lucros: 'lucro',
+  lucramos: 'lucro',
+  margem: 'margem',
+  prejuizo: 'prejuizo',
+  prejuizos: 'prejuizo',
+};
+
+/**
+ * Checks if a token text is a trigger word.
+ * @param texto - The normalized token text.
+ * @returns The measure if it's a trigger, or null.
+ */
+function isTrigger(texto: string): Medida | null {
+  return TRIGGER_MAP[texto] ?? null;
+}
+
+/**
+ * Splits tokens into clauses at punctuation and "e" before a trigger word.
+ * @param tokens - All tokens.
+ * @returns The list of clauses.
+ */
+function splitClauses(tokens: readonly Token[]): Token[][] {
+  const clauses: Token[][] = [];
+  let currentClause: Token[] = [];
+
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens.at(i);
+    if (token === undefined) break;
+    const t = token.texto;
+
+    // Punctuation always splits
+    if (t === '.' || t === ';' || t === '?' || t === '!' || t === ',') {
+      if (currentClause.length > 0) {
+        clauses.push(currentClause);
+        currentClause = [];
+      }
+      continue;
+    }
+
+    // "e" before a trigger word splits
+    if (t === 'e' && i + 1 < tokens.length) {
+      const next = tokens.at(i + 1);
+      if (next !== undefined && isTrigger(next.texto) !== null) {
+        if (currentClause.length > 0) {
+          clauses.push(currentClause);
+          currentClause = [];
+        }
+        continue;
+      }
+    }
+
+    currentClause.push(token);
+  }
+
+  if (currentClause.length > 0) {
+    clauses.push(currentClause);
+  }
+
+  return clauses;
+}
+
+/**
+ * Detects a period trigger within a clause.
+ * @param clause - The tokens of the clause.
+ * @returns The period, or null.
+ */
+function detectPeriodInClause(clause: readonly Token[]): Periodo | null {
+  for (let i = 0; i < clause.length; i++) {
+    const token = clause.at(i);
+    if (token === undefined) break;
+    const t = token.texto;
+
+    // "por mes", "ao mes", "no mes"
+    if (t === 'por' && i + 1 < clause.length) {
+      const next = clause.at(i + 1);
+      if (next?.texto === 'mes') return 'mes';
+    }
+    if (t === 'ao' && i + 1 < clause.length) {
+      const next = clause.at(i + 1);
+      if (next?.texto === 'mes') return 'mes';
+    }
+    if (t === 'no' && i + 1 < clause.length) {
+      const next = clause.at(i + 1);
+      if (next?.texto === 'mes') return 'mes';
+    }
+
+    // "por ano", "ao ano", "no ano"
+    if (t === 'por' && i + 1 < clause.length) {
+      const next = clause.at(i + 1);
+      if (next?.texto === 'ano') return 'ano';
+    }
+    if (t === 'ao' && i + 1 < clause.length) {
+      const next = clause.at(i + 1);
+      if (next?.texto === 'ano') return 'ano';
+    }
+    if (t === 'no' && i + 1 < clause.length) {
+      const next = clause.at(i + 1);
+      if (next?.texto === 'ano') return 'ano';
+    }
+
+    // mensal, mensais, mensalmente
+    if (
+      t === 'mensal' ||
+      t === 'mensais' ||
+      t === 'mensalmente'
+    )
+      return 'mes';
+
+    // anual, anuais, anualmente
+    if (t === 'anual' || t === 'anuais' || t === 'anualmente') return 'ano';
+
+    // "/ mes", "/ ano"
+    if (t === '/' && i + 1 < clause.length) {
+      const next = clause.at(i + 1);
+      if (next?.texto === 'mes') return 'mes';
+      if (next?.texto === 'ano') return 'ano';
+    }
+  }
+
+  // "ultimos 12 meses", "ultimos doze meses"
+  for (let i = 0; i < clause.length; i++) {
+    const ti = clause.at(i);
+    if (ti === undefined) break;
+    if (ti.texto === 'ultimos' && i + 1 < clause.length) {
+      const ti1 = clause.at(i + 1);
+      const ti2 = clause.at(i + 2);
+      if (
+        ti1 !== undefined &&
+        ti2 !== undefined &&
+        (ti1.texto === '12' || ti1.texto === 'doze') &&
+        ti2.texto === 'meses'
+      ) {
+        return 'doze-meses';
+      }
+    }
+  }
+
+  // "nos ultimos 12 meses"
+  for (let i = 0; i < clause.length; i++) {
+    const ti = clause.at(i);
+    if (ti === undefined) break;
+    if (ti.texto === 'nos' && i + 1 < clause.length) {
+      const ti1 = clause.at(i + 1);
+      const ti2 = clause.at(i + 2);
+      const ti3 = clause.at(i + 3);
+      if (
+        ti1 !== undefined &&
+        ti1.texto === 'ultimos' &&
+        ti2 !== undefined &&
+        ti3 !== undefined &&
+        (ti2.texto === '12' || ti2.texto === 'doze') &&
+        ti3.texto === 'meses'
+      ) {
+        return 'doze-meses';
+      }
+    }
+  }
+
+  // "em 12 meses"
+  for (let i = 0; i < clause.length; i++) {
+    const ti = clause.at(i);
+    if (ti === undefined) break;
+    if (ti.texto === 'em' && i + 1 < clause.length) {
+      const ti1 = clause.at(i + 1);
+      const ti2 = clause.at(i + 2);
+      if (
+        ti1 !== undefined &&
+        ti1.texto === '12' &&
+        ti2 !== undefined &&
+        ti2.texto === 'meses'
+      ) {
+        return 'doze-meses';
+      }
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Finds which clause contains the value (by matching token positions).
+ * @param value - The value to locate.
+ * @param clauses - The list of clauses.
+ * @returns The clause containing the value, or null.
+ */
+function findValueClause(
+  value: Valor,
+  clauses: Token[][],
+): Token[] | null {
+  for (const clause of clauses) {
+    for (const t of clause) {
+      if (t.inicio >= value.inicio && t.inicio < value.fim) {
+        return clause;
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * Finds the nearest trigger word to a value within a clause.
+ * Prefers the nearest trigger before the value; if none, the nearest after.
+ * @param clause - The clause tokens.
+ * @param value - The value.
+ * @returns The trigger info, or null.
+ */
+function findNearestTrigger(
+  clause: readonly Token[],
+  value: Valor,
+): { medida: Medida; inicio: number; fim: number } | null {
+  let best:
+    | { medida: Medida; inicio: number; fim: number; dist: number }
+    | null = null;
+
+  for (let i = 0; i < clause.length; i++) {
+    const token = clause.at(i);
+    if (token === undefined) break;
+    const t = token.texto;
+
+    // Single-token trigger
+    let medida = isTrigger(t);
+
+    // Two-token trigger: "pro labore"
+    const triggerStart = token.inicio;
+    let triggerEnd = token.fim;
+    if (medida === null && t === 'pro' && i + 1 < clause.length) {
+      const next = clause.at(i + 1);
+      if (next?.texto === 'labore') {
+        medida = 'prolabore';
+        triggerEnd = next.fim;
+        i++; // Skip the next token
+      }
+    }
+
+    if (medida === null) continue;
+
+    // Calculate distance: closest edge of trigger to closest edge of value
+    let dist: number;
+    if (triggerEnd <= value.inicio) {
+      dist = value.inicio - triggerEnd;
+    } else if (triggerStart >= value.fim) {
+      dist = triggerStart - value.fim;
+    } else {
+      // Overlapping: distance is 0
+      dist = 0;
+    }
+
+    if (!best || dist < best.dist) {
+      best = { medida, inicio: triggerStart, fim: triggerEnd, dist };
+    }
+  }
+
+  return best ? { medida: best.medida, inicio: best.inicio, fim: best.fim } : null;
+}
+
+/**
+ * Finds all periods in the sentence (across all clauses).
+ * @param clauses - The list of clauses.
+ * @returns A set of distinct periods found.
+ */
+function findAllPeriods(clauses: Token[][]): Set<Periodo> {
+  const periods = new Set<Periodo>();
+  for (const clause of clauses) {
+    const p = detectPeriodInClause(clause);
+    if (p !== null) {
+      periods.add(p);
+    }
+  }
+  return periods;
+}
+
+/**
+ * Places each amount in its clause: finds the measure (trigger) and period.
+ * @param tokens - All tokens.
+ * @param valores - The values to place.
+ * @returns The values with their measure, period, and trigger span.
+ */
+export function situarValores(
+  tokens: readonly Token[],
+  valores: readonly Valor[],
+): ValorSituado[] {
+  const clauses = splitClauses(tokens);
+  const allPeriods = findAllPeriods(clauses);
+  const results: ValorSituado[] = [];
+
+  for (const valor of valores) {
+    const clause = findValueClause(valor, clauses);
+
+    // Percentual: only measure is "margem" (with "margem" trigger in clause)
+    if (valor.tipo === 'percentual') {
+      let medida: Medida | null = null;
+      let gatilho: { inicio: number; fim: number } | null = null;
+
+      if (clause) {
+        const trigger = findNearestTrigger(clause, valor);
+        if (trigger && trigger.medida === 'margem') {
+          medida = 'margem';
+          gatilho = { inicio: trigger.inicio, fim: trigger.fim };
+        }
+      }
+
+      results.push({
+        ...valor,
+        medida,
+        periodo: null,
+        periodoHerdado: false,
+        gatilho,
+      });
+      continue;
+    }
+
+    // Find the nearest trigger in the clause
+    let medida: Medida | null = null;
+    let gatilho: { inicio: number; fim: number } | null = null;
+
+    if (clause) {
+      const trigger = findNearestTrigger(clause, valor);
+      if (trigger) {
+        medida = trigger.medida;
+        gatilho = { inicio: trigger.inicio, fim: trigger.fim };
+      }
+    }
+
+    // Determine period
+    let periodo: Periodo | null = null;
+    let periodoHerdado = false;
+
+    // prejuizo and margem never have a period
+    if (medida !== 'prejuizo' && medida !== 'margem') {
+      if (clause) {
+        const clausePeriod = detectPeriodInClause(clause);
+        if (clausePeriod !== null) {
+          periodo = clausePeriod;
+          periodoHerdado = false;
+        } else if (allPeriods.size === 1) {
+          // Inherit from sentence
+          const periodArray = [...allPeriods];
+          periodo = periodArray[0] ?? null;
+          periodoHerdado = true;
+        }
+      } else if (allPeriods.size === 1) {
+        const periodArray = [...allPeriods];
+        periodo = periodArray[0] ?? null;
+        periodoHerdado = true;
+      }
+    }
+
+    results.push({
+      ...valor,
+      medida,
+      periodo,
+      periodoHerdado,
+      gatilho,
+    });
+  }
+
+  return results;
+}
