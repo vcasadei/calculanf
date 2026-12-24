@@ -83,3 +83,20 @@ describe('share link', () => {
     expect(await lerFragmento('op=%%%')).toEqual({ ok: false, mensagem: 'O link está incompleto ou foi alterado. Peça um link novo a quem enviou.' });
   });
 });
+
+describe('product search from Continha (#busca=)', () => {
+  it('reads the search text, decoded, trimmed and cut at 80 characters', async () => {
+    const { lerBusca } = await import('./arquivo.ts');
+    expect(lerBusca('#busca=notebook')).toBe('notebook');
+    expect(lerBusca('#busca=caf%C3%A9%20em%20gr%C3%A3os')).toBe('café em grãos');
+    expect(lerBusca(`#busca=${'a'.repeat(100)}`)).toHaveLength(80);
+  });
+
+  it('is null for the share link, an empty search or a broken escape, so the old links still load', async () => {
+    const { lerBusca } = await import('./arquivo.ts');
+    expect(lerBusca('#op=abc')).toBeNull();
+    expect(lerBusca('#busca=%20')).toBeNull();
+    expect(lerBusca('#busca=%E0%A4%A')).toBeNull();
+    expect(lerBusca('')).toBeNull();
+  });
+});

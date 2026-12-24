@@ -20,6 +20,8 @@ interface Props {
   erro: string | null;
   buscar: Buscar;
   mudar: (codigo: string) => void;
+  /** Opens the search with this text (Continha's `#busca=`). */
+  consultaInicial?: string | undefined;
 }
 
 const DICAS: Record<ListaDeCodigos, string> = {
@@ -29,12 +31,19 @@ const DICAS: Record<ListaDeCodigos, string> = {
 };
 
 /** The field and its search panel. */
-export default function BuscaCodigo({ id, rotulo, lista, valor, erro, buscar, mudar }: Props): JSX.Element {
+export default function BuscaCodigo({ id, rotulo, lista, valor, erro, buscar, mudar, consultaInicial }: Props): JSX.Element {
   const [aberta, setAberta] = useState(false);
   const [consulta, setConsulta] = useState('');
   const [resultado, setResultado] = useState<ResultadoBusca<CodigoComDescricao> | null>(null);
   const ultimo = useRef(0);
   const campoBusca = useRef<HTMLInputElement>(null);
+
+  // Continha's search arrives once the worker is ready.
+  useEffect(() => {
+    if (consultaInicial === undefined) return;
+    setConsulta(consultaInicial);
+    setAberta(true);
+  }, [consultaInicial]);
 
   useEffect(() => {
     if (!aberta) return;

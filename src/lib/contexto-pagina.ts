@@ -78,4 +78,32 @@ export function contextoDoSimulador(calculadora: string, perguntas: readonly Per
   return { calculadora, respostas: saida, resultado: {} };
 }
 
+/** Answers Continha asks the open simulator to fill (assistant-form-filling design, decision 8). */
+export type PedidoPreenchimento = Readonly<Record<string, string>>;
+
+type OuvintePreenchimento = (pedido: PedidoPreenchimento) => void;
+const preenchedores = new Set<OuvintePreenchimento>();
+
+/**
+ * Asks the open simulator to fill these answers; kept in memory only, like the context.
+ * @param pedido - Answers by question id, as the simulator stores them.
+ * @returns Whether a simulator on this page received the request.
+ */
+export function pedirPreenchimento(pedido: PedidoPreenchimento): boolean {
+  for (const p of preenchedores) p(pedido);
+  return preenchedores.size > 0;
+}
+
+/**
+ * Subscribes a simulator to fill requests.
+ * @param ouvinte - Called with each request.
+ * @returns A function that cancels the subscription.
+ */
+export function assinarPreenchimento(ouvinte: OuvintePreenchimento): () => void {
+  preenchedores.add(ouvinte);
+  return () => {
+    preenchedores.delete(ouvinte);
+  };
+}
+
 if (typeof window !== 'undefined') window.addEventListener('pagehide', () => { publicarContexto(null); });
