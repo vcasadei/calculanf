@@ -1,6 +1,7 @@
 /**
  * Renders the PNG icons (browser tab, Android, iPhone, manifest) and the link preview image
- * (`og-image.png`, 1200 × 630) from the brand symbol in
+ * (`og-image.png`, 1200 × 630) and the README banners (`docs/imagens/banner-*.png`, light and
+ * dark) from the brand symbol in
  * `public/favicon.svg`, using Playwright's Chromium. The symbol sits on the paper colour, inside
  * the safe zone of a maskable icon, so Android can crop it into a circle.
  *
@@ -57,4 +58,26 @@ await pagina.setContent(`<style>
 await pagina.evaluate(() => document.fonts.ready);
 await pagina.screenshot({ path: join('public', 'og-image.png') });
 console.log('og-image.png');
+// README banner, as the site header writes the name, in both themes (README picks by the reader's).
+const temas = [
+  { arquivo: 'banner-claro.png', fundo: FUNDO, tinta: '#2A1E3B', nf: '#B8432A' },
+  { arquivo: 'banner-escuro.png', fundo: '#1C1727', tinta: '#F3EEF8', nf: '#FF7A57' },
+] as const;
+const banner = await navegador.newPage({ viewport: { width: 1280, height: 300 }, deviceScaleFactor: 2 });
+for (const t of temas) {
+  const svg = simbolo.replace('<svg ', '<svg width="200" height="200" ').replace('stroke="#2A1E3B"', `stroke="${t.tinta}"`);
+  await banner.setContent(`<style>
+  @font-face { font-family: N; font-weight: 500; src: url(${fonte('newsreader/Newsreader-Medium.woff2')}); }
+  @font-face { font-family: P; font-weight: 400; src: url(${fonte('public-sans/PublicSans-Regular.woff2')}); }
+  body { margin: 0; width: 1280px; height: 300px; background: ${t.fundo}; color: ${t.tinta}; font-family: P; display: flex; align-items: center; justify-content: center; gap: 40px; }
+  svg { flex: none; }
+  h1 { font-family: N; font-weight: 500; font-size: 120px; margin: 0; line-height: 1; }
+  h1 span { color: ${t.nf}; }
+  p { font-size: 30px; margin: 16px 0 0; }
+  i { display: block; width: 120px; height: 10px; background: #D4FF3A; margin-top: 20px; }
+</style><body>${svg}<div><h1>Calcula<span>NF</span></h1><p>A reforma tributária, em reais, para quem não é especialista.</p><i></i></div></body>`);
+  await banner.evaluate(() => document.fonts.ready);
+  await banner.screenshot({ path: join('docs', 'imagens', t.arquivo) });
+  console.log(t.arquivo);
+}
 await navegador.close();
