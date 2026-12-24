@@ -133,3 +133,59 @@
     color: var(--color-ameixa-noite);
   }
 }
+
+/* The printed result is a "Nota da simulação": a plain A4 sheet with boxed sections, no clipboard,
+   charts, cut shapes or long URLs; sections may break across pages instead of leaving blank ones. */
+@media print {
+  @page { size: A4; margin: 12mm 12mm 16mm; }
+
+  body { background: #FFFFFF !important; }
+
+  /* The page intro and the empty clipboard of the form are replaced by the note's header. */
+  body:has(.nota-impressao) .folha.pagina,
+  .prancheta,
+  .grafico,
+  .continha,
+  .compartilhar,
+  .relatar,
+  details > summary::marker {
+    display: none !important;
+  }
+
+  /* No URL after each link: the legal basis is already written out. */
+  a::after { content: none !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+
+  /* Paper and cut shapes off: plain sheet. */
+  .folha,
+  .folha-sombra,
+  .comparativo__resultado {
+    background: none !important;
+    clip-path: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Boxes like an invoice; a box may continue on the next page. */
+  .pme__opcao,
+  .resultado__numeros > *,
+  .pme__destaque,
+  .fita {
+    clip-path: none !important;
+    background: none !important;
+    border: 1px solid #2A1E3B !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .pme__opcao,
+  .result-section,
+  .legal-section,
+  .itens__memoria {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  h1, h2, h3, h4, summary { break-after: avoid; }
+  tr, li, .resultado__numeros { break-inside: avoid; }
+  .fita { padding: 4pt 8pt !important; }
+}

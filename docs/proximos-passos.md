@@ -1,6 +1,6 @@
 # Próximos passos
 
-Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
+Estado em 24/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 
 ## Onde está o trabalho
 
@@ -14,6 +14,30 @@ Estado em 23/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Formulários | Worker `calculanf-forms` em `/api/forms`: Turnstile, limite de 10 envios por hora por e-mail (KV `calculanf-forms-limites`) e envio pelo binding `send_email` |
 | Calculadoras | `/comparativo`, `/simulador-pme`, `/simulador-empresa` e `/calculadora-itens` no ar |
 | Assistente | Continha flutuando em todas as páginas (PR #112). Base `assistente-2026.12.3` com 111 respostas revisadas (PR #121); 1 rascunho guardado (`sebrae-faq--aliquota-ibs-cbs`, estimativa de 26% a 28% superada pela alíquota fixada pelo Senado) |
+
+## 24/12/2026: impressão e PDF
+
+O resultado impresso (ou salvo em PDF) virou a "Nota da simulação" do guia da marca (`docs/brand/guia.md`, "Saídas" e "Impressão"; modelo em `docs/brand/v2/V2-Recibo.dc.html`).
+
+| Antes | Agora |
+| --- | --- |
+| Prancheta vazia com o prendedor na primeira página | Some na impressão, junto com a introdução da página |
+| Cada opção do PME forçava uma página nova (8 páginas, metade quase vazias) | As caixas seguem na mesma página e só os títulos, linhas de tabela e blocos pequenos evitam quebra |
+| Fundo de papel, recortes, fita amarela serrilhada e gráfico | Folha branca; caixas com borda de tinta e rótulo em versalete; o gráfico sai (a tabela ano a ano fica) |
+| Endereço completo depois de cada link | Só o texto da base legal |
+| Sem cabeçalho nem data | Cabeçalho de nota: "Emitida por CalculaNF", "Sem valor fiscal" com a data, o simulador e os dados informados |
+| Rodapé só no fim | Em toda página, na margem: calculanf.com.br, data, fonte (calculadora oficial RTC da Receita Federal), versão do banco, aviso educativo e "página N / total" |
+| Passos fechados (memória do motor) não saíam | Abertos ao imprimir e fechados de novo depois; os campos avançados de entrada ficam fechados |
+| Calculadora de itens impressa como formulário | Cada campo vira uma caixa com rótulo e valor; botões e avisos de tela saem |
+
+| Onde | O quê |
+| --- | --- |
+| `src/components/NotaImpressao.tsx` + `.css` | Cabeçalho e rodapé, só na impressão |
+| `src/lib/nota-impressao.ts` | Nome do simulador, data, linha do rodapé, abrir os passos (testes em `nota-impressao.test.ts`) |
+| `src/styles/print.css` | Regras gerais da nota (A4, margens, o que some) |
+| `e2e/impressao.spec.ts` | PME, empresas e comparativo: cabeçalho, nada de prancheta, gráfico ou URL, passos abertos, rodapé; o PDF do PME cabe em até 6 páginas |
+
+PDFs conferidos página a página: PME com 6 páginas (eram 8, com páginas quase vazias), empresas 4, comparativo 3, itens 3.
 
 ## 23/12/2026
 

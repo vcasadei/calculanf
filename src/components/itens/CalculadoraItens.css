@@ -170,8 +170,51 @@
     display: none;
   }
 
-  .itens__memoria {
+  /* The filled fields print as the note's boxes: a small label over the value, no input chrome. */
+  .itens .campo {
+    padding: 3pt 6pt;
+    border: 0.8px solid #2A1E3B;
     break-inside: avoid;
+  }
+
+  .itens .campo label,
+  .itens .campo__topo {
+    font: 600 7pt/1.2 'Public Sans', sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #54486A;
+  }
+
+  .itens input,
+  .itens select,
+  .itens textarea {
+    appearance: none;
+    border: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    background: none !important;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5pt;
+  }
+
+  .itens input::-webkit-calendar-picker-indicator { display: none; }
+
+  /* Screen-only controls and notes; closed sections hold nothing to print. */
+  .itens button,
+  .itens__operacao > .fita,
+  .itens__avancados:not([open]) {
+    display: none !important;
+  }
+
+  .itens__detalhe {
+    background: none;
+    clip-path: none;
+    border: 0.8px solid #2A1E3B;
+  }
+
+  .itens .campo__padrao,
+  .itens__codigo-linha .campo__padrao {
+    display: none;
   }
 }
 

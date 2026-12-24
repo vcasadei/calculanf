@@ -14,6 +14,7 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import Continha from '../components/continha/Continha.tsx';
 import RelatarErro from '../components/RelatarErro.tsx';
+import NotaImpressao from '../components/NotaImpressao.tsx';
 import Folha from '../components/Folha.astro';
 import { generateParallaxSymbols, renderParallaxHTML } from '../lib/parallax.ts';
 
@@ -93,6 +94,7 @@ const parallaxHTML = renderParallaxHTML(generateParallaxSymbols(42));
     <Navigation />
 
     <main class="main-content" id="conteudo">
+      <NotaImpressao client:only="preact" />
       {emFolha ? <Folha class="pagina"><slot /></Folha> : <slot />}
     </main>
 
