@@ -13,7 +13,7 @@
   - the rate for percentages;
   - the 7-digit IBGE code for the municipality.
 - The municipality list is in the official database. The browser only has it once a simulator's worker has loaded the database (several MB), which the home page never does.
-- Activities are coarse: `src/comparativo/atividades.json` has 7, the PME has 6 profiles and 3 professions. The Simples activities come from the official table (`src/data/lookups/atividades-simples.ts`).
+- Activities are coarse: `src/comparativo/atividades.json` has 7, the PME has 6 profiles and 3 professions. The Simples activities come from the official table (`src/data/lookups/atividades-simples.ts`), which only a worker with the database has: Continha leaves that question to the comparison simulator.
 - No new dependency (proposal). Amounts use bigdecimal.js, already in the site.
 
 ## Goals / Non-Goals
@@ -39,7 +39,7 @@
 | `texto.ts` | Sentence → tokens normalized (lower case, no accents) with the start and end of each in the original, so any match can quote the original words |
 | `valores.ts` | Tokens → amounts (BigDecimal) and percentages, each with its span |
 | `contexto.ts` | Amounts → measure (revenue, pró-labore, salaries, purchases, costs, profit, margin, loss) and period, per clause |
-| `negocio.ts` | Tokens → profile, profession, activity, Simples activity, regime, new company, clients, from the reviewed word list |
+| `negocio.ts` | Tokens → profile, profession, activity, regime, new company, clients, from the reviewed word list |
 | `lugares.ts` | Tokens → state and city |
 | `escolha.ts` | Facts → simulator, or a question naming two |
 | `recibo.ts` | Facts + simulator questions → receipt lines, conversions, conflicts and pending questions |
@@ -72,7 +72,7 @@ Alternative considered: one large rule file. It was rejected because a failing c
 
 ### 4. The word list, reviewed like the base
 
-- `src/assistente/palavras.json` holds the reviewed entries: `{ id, termos, perfil?, profissao?, atividade?, atividadeSimples?, revisado: true }`.
+- `src/assistente/palavras.json` holds the reviewed entries: `{ id, termos, perfil?, profissao?, atividade?, revisado: true }`.
 - `palavras-rascunho.json` holds the drafts; the site never loads it. The same file also has the city nicknames ("BH", "Floripa", "Sampa", "POA") with their IBGE code.
 - `scripts/assistente-palavras.ts tabela|aprovar <id>` works as `assistente-base.ts` does: it writes the review table `docs/assistente-palavras.md`, and `aprovar` moves an entry over with `revisado: true`.
 - A unit test fails if `palavras.json` has an entry without `revisado: true`, or a term in two entries.

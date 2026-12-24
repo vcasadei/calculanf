@@ -48,7 +48,7 @@ The recognizer SHALL read amounts in the forms people write them, digits or word
 - **THEN** Continha asks "Esse valor é por mês ou por ano?" before filling
 
 ### Requirement: Business, regime and place
-The recognizer SHALL map the description of the business to the PME profiles and professions, the activities of the company simulator and the comparison, and the official Simples activity list, only through a word list the owner reviewed (`revisado: true`); entries in review MUST NOT ship. It SHALL also recognize the current regime, a new company, the kind of clients, and the state and city from the official municipality list.
+The recognizer SHALL map the description of the business to the PME profiles and professions, and the activities of the company simulator and the comparison, only through a word list the owner reviewed (`revisado: true`); entries in review MUST NOT ship. The kind of Simples revenue is left to the comparison's own question, which lists the official table. It SHALL also recognize the current regime, a new company, the kind of clients, and the state and city from the official municipality list.
 
 #### Scenario: Regime, new company and clients
 - **AS A** visitor
