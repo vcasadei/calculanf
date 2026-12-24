@@ -93,6 +93,8 @@ of `assistant-form-filling`)
 
 ## Open Questions
 
+All answered by the owner on 23/12/2026: every recommendation below was approved.
+
 | # | Question | Recommendation |
 | --- | --- | --- |
 | Q1 | Which calculators does it fill in this change? | PME, company and comparison. The item calculator needs a product code (NCM or NBS) search, a different problem: leave it to a later change and, for now, answer "quanto de imposto num notebook" by opening the item calculator with the search filled |
