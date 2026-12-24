@@ -8,7 +8,7 @@ import type { JSX, TargetedEvent } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { ValorJson } from '../../engine/json.ts';
 import type { RespostaCalculo } from '../../engine/index.ts';
-import { exportarRequisicao, exportarResposta, fragmentoDoLink, importarRequisicao, lerFragmento, nomeArquivo, TAMANHO_MAXIMO_ARQUIVO } from '../../itens/arquivo.ts';
+import { exportarRequisicao, exportarResposta, fragmentoDoLink, importarRequisicao, lerBusca, lerFragmento, nomeArquivo, TAMANHO_MAXIMO_ARQUIVO } from '../../itens/arquivo.ts';
 import type { CodigoComDescricao, ResultadoBusca } from '../../itens/busca-codigos.ts';
 import { dataDaOperacao, type DetalheClassificacao } from '../../itens/consultas.ts';
 import { posicionarErros, type ErrosPosicionados } from '../../itens/erros.ts';
@@ -54,6 +54,8 @@ export default function CalculadoraItens(): JSX.Element {
   const [calculando, setCalculando] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
   const [linkGrande, setLinkGrande] = useState(false);
+  // Continha may open the page with a product search (`#busca=`), read once on arrival.
+  const [buscaInicial] = useState(() => (typeof location === 'undefined' ? null : lerBusca(location.hash)));
   const [detalhes, setDetalhes] = useState<Map<string, DetalheClassificacao>>(new Map());
   const trabalhador = useRef<Worker | null>(null);
   const pendentes = useRef(new Map<number, (r: Resposta) => void>());
@@ -243,7 +245,8 @@ export default function CalculadoraItens(): JSX.Element {
           <div class="folha" style={folha(`itens-item-${String(i % 4)}`).estilo}>
             <ItemCartao indice={i} op={op} erros={calculo?.tipo === 'erro' ? calculo.erros.porItem.get(i) ?? [] : []}
               detalhe={detalhes.get(lerCampo(op, ['itens', i, 'cClassTrib'])) ?? null} buscar={buscarPara(i)} mudar={mudar}
-              duplicar={() => { setOp((o) => duplicarItem(o, i)); }} remover={itens.length > 1 ? () => { setOp((o) => removerItem(o, i)); } : null} />
+              duplicar={() => { setOp((o) => duplicarItem(o, i)); }} remover={itens.length > 1 ? () => { setOp((o) => removerItem(o, i)); } : null}
+              buscaInicial={i === 0 && estado.tipo === 'pronto' ? buscaInicial ?? undefined : undefined} />
           </div>
         </div>
       ))}

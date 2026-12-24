@@ -5,7 +5,7 @@
  */
 import type { JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { contextoDoSimulador, publicarContexto } from '../../lib/contexto-pagina.ts';
+import { assinarPreenchimento, contextoDoSimulador, publicarContexto } from '../../lib/contexto-pagina.ts';
 import { calculadoraDaPagina, definirModo, registrar } from '../../lib/medicao.ts';
 import { faltando, NAO_SEI, opcoesDe, perguntasVisiveis, validar, type Pergunta, type Respostas } from '../../lib/simulador.ts';
 import './Simulador.css';
@@ -116,6 +116,23 @@ export default function Simulador({ perguntas, respostas, responder: responderFo
   useEffect(() => {
     publicarContexto(contextoDoSimulador(calculadoraDaPagina(location.pathname) ?? 'outra', perguntas, respostas));
   }, [perguntas, respostas]);
+
+  // Continha fills this form after the visitor confirms her receipt (assistant-form-filling
+  // design, decision 8): in question order, so conditional questions appear before their answers,
+  // then one question at a time from the first one still missing.
+  const preenchido = useRef(false);
+  useEffect(() => assinarPreenchimento((pedido) => {
+    for (const p of perguntas) {
+      const valor = pedido[p.id];
+      if (valor !== undefined) responderFora(p.id, valor);
+    }
+    preenchido.current = true;
+  }), [perguntas, responderFora]);
+  useEffect(() => {
+    if (!preenchido.current) return;
+    preenchido.current = false;
+    if (restantes.length > 0) trocar('assistente');
+  }, [respostas]);
 
   // `?modo=assistente` (from the assistant page) starts one question at a time, at the first
   // unanswered one; the answers of the fragment may arrive a render later.

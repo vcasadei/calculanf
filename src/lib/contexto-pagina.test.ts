@@ -40,3 +40,15 @@ describe('contexto-pagina', () => {
     } });
   });
 });
+
+describe('fill requests from Continha', () => {
+  it('reach every subscribed simulator until it unsubscribes, and say whether one listened', async () => {
+    const { assinarPreenchimento, pedirPreenchimento } = await import('./contexto-pagina.ts');
+    const recebidos: Record<string, string>[] = [];
+    const cancelar = assinarPreenchimento((p) => { recebidos.push({ ...p }); });
+    expect(pedirPreenchimento({ receita: '20.000' })).toBe(true);
+    cancelar();
+    expect(pedirPreenchimento({ receita: '30.000' })).toBe(false);
+    expect(recebidos).toEqual([{ receita: '20.000' }]);
+  });
+});

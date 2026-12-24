@@ -18,6 +18,8 @@ interface Props {
   mudar: Mudar;
   duplicar: () => void;
   remover: (() => void) | null;
+  /** Product search to open in the NCM field (Continha's `#busca=`). */
+  buscaInicial?: string | undefined;
 }
 
 const AVANCADOS: [string, string][] = [
@@ -55,7 +57,7 @@ function DetalheCodigo({ d }: { d: DetalheClassificacao }): JSX.Element {
 }
 
 /** The item card. */
-export default function ItemCartao({ indice, op, erros, detalhe, buscar, mudar, duplicar, remover }: Props): JSX.Element {
+export default function ItemCartao({ indice, op, erros, detalhe, buscar, mudar, duplicar, remover, buscaInicial }: Props): JSX.Element {
   const base = ['itens', indice] as const;
   const id = (campo: string): string => `item-${String(indice)}-${campo}`;
   const erro = (campo: string): string | null => {
@@ -75,7 +77,7 @@ export default function ItemCartao({ indice, op, erros, detalhe, buscar, mudar, 
       </div>
       {doItem.length > 0 && <p class="campo__erro" role="alert">{doItem.map((e) => (e.campo === '' ? e.mensagem : `${e.campo}: ${e.mensagem}`)).join(' ')}</p>}
       <div class="itens__grade">
-        <BuscaCodigo id={id('ncm')} rotulo="NCM (mercadoria)" lista="ncm" valor={lerCampo(op, [...base, 'ncm'])} erro={erro('ncm')} buscar={buscar}
+        <BuscaCodigo id={id('ncm')} rotulo="NCM (mercadoria)" lista="ncm" valor={lerCampo(op, [...base, 'ncm'])} erro={erro('ncm')} buscar={buscar} consultaInicial={buscaInicial}
           mudar={(c) => { mudar([...base, 'ncm'], c.trim() === '' ? null : c.trim()); }} />
         <BuscaCodigo id={id('nbs')} rotulo="NBS (serviço)" lista="nbs" valor={lerCampo(op, [...base, 'nbs'])} erro={erro('nbs')} buscar={buscar}
           mudar={(c) => { mudar([...base, 'nbs'], c.trim() === '' ? null : c.trim()); }} />

@@ -70,6 +70,26 @@ export function exportarResposta(roc: unknown): string {
 
 const PREFIXO_LINK = 'op=';
 
+/** Fragment prefix Continha uses to open the calculator with a product search (assistant-form-filling design, decision 8). */
+const PREFIXO_BUSCA = 'busca=';
+
+/**
+ * The product search Continha asked for in the fragment (`#busca=notebook`).
+ * @param fragmento - `location.hash`.
+ * @returns The search text (at most 80 characters), or null when the fragment is not a search.
+ */
+export function lerBusca(fragmento: string): string | null {
+  const f = fragmento.replace(/^#/, '');
+  if (!f.startsWith(PREFIXO_BUSCA)) return null;
+  let texto: string;
+  try {
+    texto = decodeURIComponent(f.slice(PREFIXO_BUSCA.length)).trim();
+  } catch {
+    return null;
+  }
+  return texto === '' ? null : texto.slice(0, 80);
+}
+
 function paraBase64Url(bytes: Uint8Array): string {
   let s = '';
   for (const b of bytes) s += String.fromCharCode(b);
