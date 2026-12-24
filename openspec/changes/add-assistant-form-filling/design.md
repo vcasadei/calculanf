@@ -147,7 +147,7 @@ Two rules that hit with different results (for example 2 and 4 with revenue up t
 - "Preencher" and "Cancelar" close it.
 - Focus moves to the receipt's heading, and the receipt is announced by the panel's existing live region.
 - "Perguntar" and "não entendi" use the panel's existing question and "não sei" states.
-- The "Avise a gente" link of "não entendi" opens the error report **without** the sentence, so nothing typed leaves the browser unless the visitor types it again in the report.
+- The "Avise a gente" link of "não entendi" opens the error report with the sentence in its text, editable and visible, sent only when the visitor presses send (the one exception to the sentence staying in the browser, approved by the owner on 23/12/2026).
 
 ### 10. Question or scenario
 
@@ -184,5 +184,5 @@ Definitional openings with no amount ("o que é", "como funciona", "qual a difer
 - **The sentence:** it lives in the component's state and in the function arguments only, and is never written to storage, the URL, the network or `registrar`. An e2e test types a sentence with a unique marker and checks that the marker does not appear in:
   - the URL;
   - `localStorage` and `sessionStorage`;
-  - any request made by the page.
-- **Personal data:** none collected. The error report linked from "não entendi" is not prefilled with the sentence.
+  - any request made by the page, unless the visitor sends it in an error report.
+- **Personal data:** none collected. The error report linked from "não entendi" carries the sentence only when the visitor sends it, as any report the visitor writes.

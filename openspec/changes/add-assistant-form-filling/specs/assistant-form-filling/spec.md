@@ -163,7 +163,12 @@ Continha MUST ask instead of choosing when two values for one field disagree, wh
 - **THEN** Continha says "Não entendi" and asks the triage's first question
 
 ### Requirement: The sentence stays in the browser
-The visitor's sentence MUST stay in the page's memory only: it MUST NOT be stored in local storage or cookies, put in the URL, sent to any server or counted by the usage analytics. Only the confirmed answers MAY go into the URL fragment, as the triage does, and leaving the page SHALL clear the sentence and the receipt.
+The visitor's sentence MUST stay in the page's memory only: it MUST NOT be stored in local storage or cookies, put in the URL, sent to any server or counted by the usage analytics. Only the confirmed answers MAY go into the URL fragment, as the triage does, and leaving the page SHALL clear the sentence and the receipt. The one exception: the "Avise a gente" of "Não entendi" MAY put the sentence in the error report, which shows it and sends only when the visitor presses send.
+
+#### Scenario: Reporting a sentence not understood
+- **AS A** visitor who got "Não entendi"
+- **WHEN** they press "Avise a gente"
+- **THEN** the error report opens with the sentence in its text, editable, and nothing is sent until they press send
 
 #### Scenario: Leaving the page
 - **AS A** visitor with a receipt open
