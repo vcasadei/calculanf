@@ -9,12 +9,15 @@ import type { JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { BASE, buscar, VERSAO_BASE, type Fonte } from '../../assistente/busca.ts';
 import type { EstadoContinha } from '../../assistente/continha.ts';
-import { PERGUNTA_RESUMO, sugestoesDaPagina, valoresCitados } from '../../assistente/sugestoes.ts';
-import { assinarContexto, type ContextoPagina, type ValorDaPagina } from '../../lib/contexto-pagina.ts';
+import { ofereceFrase, PERGUNTA_RESUMO, SUGESTAO_FRASE, sugestoesDaPagina, valoresCitados } from '../../assistente/sugestoes.ts';
+import type { Escolhas } from '../../assistente/entendimento/recibo.ts';
+import type { Resposta } from '../../assistente/entendimento/navegador.ts';
+import { assinarContexto, pedirPreenchimento, type ContextoPagina, type ValorDaPagina } from '../../lib/contexto-pagina.ts';
 import { registrar } from '../../lib/medicao.ts';
 import { pedirRelato, textoRelatoContinha, type FalaContinha } from '../../lib/pedir-relato.ts';
 import { proximoPasso, validarReceita, type RespostasTriagem } from '../../assistente/triagem.ts';
-import { NAO_SEI } from '../../lib/simulador.ts';
+import { NAO_SEI, type Pergunta, type Respostas } from '../../lib/simulador.ts';
+import ReciboContinha from './ReciboContinha.tsx';
 import './Assistente.css';
 
 /** One line of the conversation. */
@@ -28,7 +31,18 @@ type Fala =
     valores?: ValorDaPagina[];
     /** What to put in a report about this answer, when it came from the base or she did not know. */
     relato?: FalaContinha;
+    /** A question about the sentence: each option reads it again with the visitor's answer. */
+    opcoes?: { rotulo: string; frase: string; escolha: Escolhas }[];
+    /** "Não entendi": offer the triage's first question. */
+    triagem?: boolean;
   };
+
+/** The receipt on screen, with the simulator's questions for its selects. */
+type ReciboAberto = Extract<Resposta, { tipo: 'recibo' }> & { perguntas: readonly Pergunta[] };
+
+/** The module that understands sentences, loaded only when the visitor sends one. */
+const carregarEntendimento = () => import('../../assistente/entendimento/navegador.ts');
+const hoje = (): string => new Date().toISOString().slice(0, 10);
 
 /** Props: Continha's panel is compact and follows the conversation with its states. */
 interface Props {
@@ -54,6 +68,8 @@ function LinhaFonte({ f }: { f: Fonte }): JSX.Element {
   );
 }
 
+const NAO_ENTENDI = 'Não entendi. Posso ajudar a achar o caminho com uma pergunta de cada vez, ou você pode escrever de outro jeito, por exemplo: “sou programador e faturo 15 mil por mês”.';
+
 const NAO_ENCONTREI = 'Não encontrei essa resposta nos textos revisados do site. Prefiro não arriscar: veja o glossário e os guias, ou peça esta resposta no botão abaixo.';
 
 /** The assistant island. */
@@ -62,8 +78,10 @@ export default function Assistente({ compacto = false, aoMudar }: Props): JSX.El
   const [falas, setFalas] = useState<Fala[]>([]);
   const [texto, setTexto] = useState('');
   const [erro, setErro] = useState<string | null>(null);
+  const [recibo, setRecibo] = useState<ReciboAberto | null>(null);
   const fim = useRef<HTMLDivElement>(null);
   const passo = proximoPasso(triagem);
+  const passoInicial = proximoPasso({});
   const [contexto, setContexto] = useState<ContextoPagina | null>(null);
   useEffect(() => assinarContexto(setContexto), []);
   const caminho = typeof location === 'undefined' ? '/' : location.pathname;
@@ -114,19 +132,89 @@ export default function Assistente({ compacto = false, aoMudar }: Props): JSX.El
         : { de: 'assistente', texto: titulo === '' ? 'Você preencheu nesta página:' : `Você preencheu nesta página, e o resultado diz: "${titulo}"`, valores,
           fonte: { titulo: 'Esta página', url: `${caminho}#resultado-titulo` } };
     } else {
-      const achado = buscar(p);
-      resposta = achado.tipo === 'resposta'
-        ? { de: 'assistente', texto: achado.entrada.resposta, fonte: achado.entrada.fonte, valores: valoresCitados(achado.entrada, contexto),
-          relato: { tipo: 'resposta', pergunta: p, id: achado.entrada.id, versao: VERSAO_BASE },
-          ...(achado.entrada.trecho === achado.entrada.resposta ? {} : { trecho: achado.entrada.trecho }) }
-        : { de: 'assistente', texto: NAO_ENCONTREI, naoSei: true, relato: { tipo: 'nao-sei', pergunta: p, versao: VERSAO_BASE } };
-      registrar('continha', { acao: 'pergunta', achou: achado.tipo === 'resposta' ? 'sim' : 'nao' });
+      setTexto('');
+      setRecibo(null);
+      mudar('pensando');
+      void entenderFrase(p, {}, [...falas, { de: 'visitante', texto: p }]);
+      return;
     }
     setFalas([...falas, { de: 'visitante', texto: p }, resposta]);
     setTexto('');
     mudar('pensando');
+    setTimeout(() => { mudar('achei'); }, 700);
+  };
+
+  // A question for the reviewed base, as before Continha could fill forms.
+  const responderDaBase = (p: string, antes: Fala[]): void => {
+    const achado = buscar(p);
+    const resposta: Fala = achado.tipo === 'resposta'
+      ? { de: 'assistente', texto: achado.entrada.resposta, fonte: achado.entrada.fonte, valores: valoresCitados(achado.entrada, contexto),
+        relato: { tipo: 'resposta', pergunta: p, id: achado.entrada.id, versao: VERSAO_BASE },
+        ...(achado.entrada.trecho === achado.entrada.resposta ? {} : { trecho: achado.entrada.trecho }) }
+      : { de: 'assistente', texto: NAO_ENCONTREI, naoSei: true, relato: { tipo: 'nao-sei', pergunta: p, versao: VERSAO_BASE } };
+    registrar('continha', { acao: 'pergunta', achou: achado.tipo === 'resposta' ? 'sim' : 'nao' });
+    setFalas([...antes, resposta]);
     const final: EstadoContinha = resposta.naoSei === true ? 'naosei' : 'achei';
     setTimeout(() => { mudar(final); }, 700);
+  };
+
+  // A sentence about the visitor's business: a receipt, a question about it, or "não entendi".
+  // The sentence stays in this component's state only (spec "The sentence stays in the browser").
+  const entenderFrase = async (frase: string, escolhas: Escolhas, antes: Fala[]): Promise<void> => {
+    let nav: Awaited<ReturnType<typeof carregarEntendimento>>;
+    let r: Resposta;
+    try {
+      nav = await carregarEntendimento();
+      r = await nav.entenderFrase(frase, escolhas, contexto, hoje());
+    } catch {
+      responderDaBase(frase, antes);
+      return;
+    }
+    if (r.tipo === 'pergunta-base') { responderDaBase(frase, antes); return; }
+    if (r.tipo === 'nao-entendi') {
+      setFalas([...antes, { de: 'assistente', texto: NAO_ENTENDI, naoSei: true, triagem: true, relato: { tipo: 'nao-entendi', pergunta: frase, versao: VERSAO_BASE } }]);
+      registrar('continha', { acao: 'nao-entendi' });
+      mudar('naosei');
+      return;
+    }
+    if (r.tipo === 'perguntar') {
+      setFalas([...antes, { de: 'assistente', texto: r.pergunta.texto, opcoes: r.pergunta.opcoes.map((o) => ({ ...o, frase })) }]);
+      mudar('achei');
+      return;
+    }
+    if (r.tipo === 'itens') {
+      setFalas([...antes, { de: 'assistente', texto: 'Isso é com a calculadora de itens da nota: ela mostra os impostos de um produto pelo código oficial.', link: { url: nav.urlItens(r.busca), botao: 'Abrir a calculadora de itens' } }]);
+      mudar('achei');
+      return;
+    }
+    setFalas(antes);
+    setRecibo({ ...r, perguntas: nav.perguntasDe(r.simulador) });
+    registrar('continha', { acao: 'recibo' });
+    mudar('imprimindo');
+  };
+
+  const escolher = (o: { rotulo: string; frase: string; escolha: Escolhas }): void => {
+    mudar('pensando');
+    void entenderFrase(o.frase, o.escolha, [...falas, { de: 'visitante', texto: o.rotulo }]);
+  };
+
+  const preencher = async (respostas: Respostas): Promise<void> => {
+    if (recibo === null) return;
+    const nav = await carregarEntendimento();
+    const s = recibo.simulador;
+    setRecibo(null);
+    registrar('continha', { acao: 'preencher' });
+    if (nav.simuladorDaPagina(caminho) === s && pedirPreenchimento(respostas)) {
+      setFalas([...falas, { de: 'assistente', texto: 'Pronto, preenchi o formulário. O resultado é sempre do simulador, com a fonte de cada conta.' }]);
+      mudar('achei');
+      return;
+    }
+    location.assign(nav.urlPreenchida(s, respostas, nav.perguntasDe(s)));
+  };
+
+  const cancelarRecibo = (): void => {
+    setRecibo(null);
+    setFalas([...falas, { de: 'assistente', texto: 'Tudo bem, não mudei nada.' }]);
   };
 
   const enviarReceita = (): void => {
@@ -145,13 +233,15 @@ export default function Assistente({ compacto = false, aoMudar }: Props): JSX.El
   };
 
   const recomecar = (): void => {
+    setRecibo(null);
     setTriagem({});
     setFalas([]);
     setTexto('');
     setErro(null);
   };
 
-  const livre = (compacto && passo.tipo !== 'dinheiro') || passo.tipo === 'duvida' || passo.tipo === 'destino';
+  // The free input takes questions and sentences about the business everywhere but the revenue step.
+  const livre = passo.tipo !== 'dinheiro';
 
   return (
     <section class={compacto ? 'assistente assistente--compacto' : 'assistente'} aria-label="Assistente">
@@ -177,13 +267,27 @@ export default function Assistente({ compacto = false, aoMudar }: Props): JSX.El
             ) : null}
             {f.de === 'assistente' && f.relato !== undefined ? (
               <button type="button" class="link assistente__relatar" onClick={() => { relatar(f.relato as FalaContinha); }}>
-                {f.relato.tipo === 'resposta' ? 'Resposta errada? Avise a gente' : 'Pedir esta resposta'}
+                {f.relato.tipo === 'resposta' ? 'Resposta errada? Avise a gente' : f.relato.tipo === 'nao-entendi' ? 'Avise a gente' : 'Pedir esta resposta'}
               </button>
+            ) : null}
+            {f.de === 'assistente' && f.opcoes !== undefined && i === falas.length - 1 ? (
+              <div class="assistente__escolhas" role="group" aria-label={f.texto}>
+                {f.opcoes.map((o) => <button key={o.rotulo} type="button" class="botao-sec" onClick={() => { escolher(o); }}>{o.rotulo}</button>)}
+              </div>
+            ) : null}
+            {f.de === 'assistente' && f.triagem === true && i === falas.length - 1 && passoInicial.tipo === 'escolha' ? (
+              <div class="assistente__escolhas" role="group" aria-label={passoInicial.rotulo}>
+                {passoInicial.opcoes.map((o) => <button key={o.valor} type="button" class="botao-sec" onClick={() => { setTriagem({}); responder('caminho', o.valor, o.rotulo); }}>{o.rotulo}</button>)}
+              </div>
             ) : null}
             {f.de === 'assistente' && f.link !== undefined ? <a class="botao" href={f.link.url}>{f.link.botao}</a> : null}
           </li>
         ))}
       </ol>
+      {recibo !== null ? (
+        <ReciboContinha key={recibo.linhas.map((l) => `${l.id}=${l.valor}`).join('|')} simulador={recibo.simulador} motivo={recibo.motivo} linhas={recibo.linhas} naoUsados={recibo.naoUsados}
+          perguntas={recibo.perguntas} aoPreencher={(r) => { void preencher(r); }} aoCancelar={cancelarRecibo} />
+      ) : null}
       <div ref={fim} />
 
       <div class="assistente__entrada">
@@ -214,8 +318,11 @@ export default function Assistente({ compacto = false, aoMudar }: Props): JSX.El
           </form>
         ) : null}
 
-        {sugestoes.length > 0 ? (
+        {sugestoes.length > 0 || (livre && !enxuto && ofereceFrase(caminho)) ? (
           <div class="assistente__sugestoes" role="group" aria-label="Sugestões para esta página">
+            {livre && !enxuto && ofereceFrase(caminho) ? (
+              <button type="button" class="assistente__sugestao" onClick={() => { registrar('continha', { acao: 'sugestao' }); document.getElementById('assistente-pergunta')?.focus(); }}>{SUGESTAO_FRASE}</button>
+            ) : null}
             {sugestoes.map((q) => (
               <button key={q} type="button" class="assistente__sugestao" onClick={() => { registrar('continha', { acao: 'sugestao' }); perguntar(q); }}>{q}</button>
             ))}
@@ -223,9 +330,9 @@ export default function Assistente({ compacto = false, aoMudar }: Props): JSX.El
         ) : null}
         {livre ? (
           <form onSubmit={(e) => { e.preventDefault(); perguntar(texto); }}>
-            <label for="assistente-pergunta">Sua pergunta</label>
+            <label for="assistente-pergunta">Sua pergunta, ou sua empresa em uma frase</label>
             <div class="assistente__linha">
-              <input id="assistente-pergunta" autocomplete="off" value={texto} placeholder="Ex.: o que é fator R?" onInput={(e) => { setTexto(e.currentTarget.value); }} />
+              <input id="assistente-pergunta" autocomplete="off" value={texto} placeholder="Ex.: sou programador e faturo 15 mil por mês" onInput={(e) => { setTexto(e.currentTarget.value); }} />
               <button type="submit" class="botao">Perguntar</button>
             </div>
           </form>

@@ -45,3 +45,18 @@ export function valoresCitados(entrada: Entrada, contexto: ContextoPagina | null
     return v === undefined ? [] : [v];
   });
 }
+
+/** The suggestion that invites a sentence about the visitor's business (assistant-form-filling spec). */
+export const SUGESTAO_FRASE = 'Descreva sua empresa em uma frase';
+
+const PAGINAS_DA_FRASE = new Set(['/', '/simulador-pme', '/simulador-empresa', '/comparativo']);
+
+/**
+ * Whether a page offers "Descreva sua empresa em uma frase": the home page and every simulator.
+ * @param caminho - The page's path.
+ * @returns True on those pages.
+ */
+export function ofereceFrase(caminho: string): boolean {
+  const limpo = caminho.length > 1 ? caminho.replace(/\/+$/, '') : caminho;
+  return PAGINAS_DA_FRASE.has(limpo);
+}

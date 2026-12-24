@@ -16,7 +16,7 @@ Mudança `add-usage-analytics`. Toda a lista do que pode ser enviado está em `s
 | `cnpj` | usou=sim | Ao usar os dados do CNPJ |
 | `compartilhar` | calculadora, acao | Em cada botão de compartilhar |
 | `formulario` | tipo | Após o envio com sucesso |
-| `continha` | acao (abrir, sugestao, pergunta, relatar), achou (sim, nao) | Ao abrir a Continha, tocar numa sugestão, perguntar ou abrir o relato de uma resposta. Nunca o texto da pergunta, da resposta ou um valor |
+| `continha` | acao (abrir, sugestao, pergunta, relatar, recibo, preencher, nao-entendi), achou (sim, nao) | Ao abrir a Continha, tocar numa sugestão, perguntar, abrir o relato de uma resposta, mostrar o recibo "Entendi", preencher um simulador por ele ou não entender uma frase. Nunca o texto da pergunta, da frase, da resposta ou um valor |
 | `itens` | acao (calcular, importar, exportar, buscar), itens (1, 2-5, 6+) | Na calculadora de itens, ao calcular, importar ou exportar um arquivo e ao buscar um código. Nunca o código, o valor, o `id` da operação ou o número exato de itens |
 
 Valores fora da lista são descartados antes do envio (testado em `src/lib/medicao.test.ts`). O e2e `e2e/medicao.spec.ts` confere que não há cookie, armazenamento ou pedido com valores digitados, e que o site funciona com os serviços bloqueados.

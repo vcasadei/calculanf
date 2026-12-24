@@ -38,7 +38,8 @@ export type Entendimento =
 
 const DEFINICAO = /^(o que (e|sao|significa)|como funciona|qual (e )?a diferenca|para que serve|quando)\b/;
 const INTENCAO = ['pagar menos', 'menos imposto', 'levar para casa', 'minha empresa', 'meu negocio', 'um negocio', 'abrir empresa', 'reforma'];
-const NOMES: Record<Simulador, string> = { pme: 'Simulador PME (pequena empresa e MEI)', empresa: 'Simulador de empresas (Lucro Presumido ou Real)', comparativo: 'Comparativo (hoje e depois da reforma)', itens: 'Calculadora de itens da nota' };
+/** Each simulator's name, as Continha says it. */
+export const NOMES: Readonly<Record<Simulador, string>> = { pme: 'Simulador PME (pequena empresa e MEI)', empresa: 'Simulador de empresas (Lucro Presumido ou Real)', comparativo: 'Comparativo (hoje e depois da reforma)', itens: 'Calculadora de itens da nota' };
 
 /** The yearly revenue the choice looks at: the first revenue amount with a period. */
 function receitaAnual(valores: readonly ValorSituado[]): BigDecimal | null {

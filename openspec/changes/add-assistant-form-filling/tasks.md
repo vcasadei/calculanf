@@ -30,14 +30,14 @@ Approved by the owner on 23/12/2026: proposal, specs, design, and the exception 
 
 - [x] 5.1 `pedirPreenchimento` / `assinarPreenchimento` in `src/lib/contexto-pagina.ts`; `Simulador.tsx` answers in question order and switches to assistant mode at the first missing question (decision 8)
 - [x] 5.2 Item calculator: `#busca=<termo>` fills the product search; the old link format still loads (test)
-- [ ] 5.3 Tests covering scenarios: Correcting an open form, Missing answers, From the home page (end to end through the receipt, with group 6; the channel has its unit test)
+- [x] 5.3 Tests covering scenarios: Correcting an open form, Missing answers, From the home page (end to end through the receipt, with group 6; the channel has its unit test)
 
 ## 6. Continha's receipt
 
-- [ ] 6.1 The "Entendi" receipt in the panel and on `/assistente`: editable lines, origin, "Tirar", changed lines marked, "Preencher" and "Cancelar", focus and announcement (decision 9); axe passes in both themes
-- [ ] 6.2 "Perguntar" and "Não entendi" states; "Avise a gente" opens the report with the sentence, editable, sent only on send; suggestion "Descreva sua empresa em uma frase" on the home page and the simulators
-- [ ] 6.3 e2e covering scenarios: Visitor fixes a line, Visitor gives up, Reporting a sentence not understood, Leaving the page, Opening another simulator (the sentence's marker absent from the URL, storage and requests)
-- [ ] 6.4 Update `docs/assistente.md` (parts, rules, the exception)
+- [x] 6.1 The "Entendi" receipt in the panel and on `/assistente`: editable lines, origin, "Tirar", changed lines marked, "Preencher" and "Cancelar", focus and announcement (decision 9); axe passes in both themes
+- [x] 6.2 "Perguntar" and "Não entendi" states; "Avise a gente" opens the report with the sentence, editable, sent only on send; suggestion "Descreva sua empresa em uma frase" on the home page and the simulators
+- [x] 6.3 e2e covering scenarios: Visitor fixes a line, Visitor gives up, Reporting a sentence not understood, Leaving the page, Opening another simulator (the sentence's marker absent from the URL, storage and requests)
+- [x] 6.4 Update `docs/assistente.md` (parts, rules, the exception)
 
 ## 7. Corpus
 

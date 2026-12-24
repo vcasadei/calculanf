@@ -4,7 +4,8 @@ A Continha é a mascote do site: uma calculadora de mesa com impressora. Ela flu
 abre o assistente num painel. Em `/assistente` ela fica ao lado da conversa completa.
 
 O assistente indica a calculadora certa e responde dúvidas **só** com textos revisados, sempre com a fonte.
-Não usa modelo de IA.
+Ele também entende uma frase sobre a empresa ("sou programador e faturo 15 mil por mês"), mostra o recibo
+"Entendi" e preenche o simulador. Não usa modelo de IA: tudo são regras e listas revisadas.
 
 | Página do assistente | Continha num simulador |
 | --- | --- |
@@ -25,6 +26,11 @@ O botão "Encontrou um problema?" abre o relato de erro, que vira uma issue púb
 | Só o que o dono revisou | Rascunhos ficam em `rascunhos.json`, que o site não carrega. A base publicada só aceita `revisado: true` |
 | Valores da página só citados | A Continha repete o que a pessoa preencheu, como a página mostra. Quem calcula é o motor |
 | Nada sai do navegador | O contexto da página fica só na memória (`src/lib/contexto-pagina.ts`) e some ao sair da página |
+| A frase fica no navegador | A frase digitada fica só no estado do componente: não vai para a URL, o armazenamento, a rede nem a medição. Só as respostas confirmadas vão para o fragmento da URL, como na triagem. Teste com marcador em `e2e/continha-recibo.spec.ts` |
+| A única exceção | O "Avise a gente" do "Não entendi" põe a frase no relato de erro. A pessoa vê e pode editar o texto, e nada é enviado antes de ela apertar enviar (aprovado pelo dono em 23/12/2026) |
+| Nada preenchido sem confirmação | O recibo mostra cada campo com o rótulo do simulador, o valor, as palavras de onde veio e a conta, se houve. Só "Preencher" muda o formulário |
+| Nunca adivinha | Dois valores diferentes para o mesmo campo, período faltando, cidade com nome repetido em outros estados ou dois simuladores possíveis viram pergunta. Sem nada reconhecido: "Não entendi" e a primeira pergunta da triagem |
+| Só converte, não calcula | As únicas contas são mês × 12, ano ÷ 12 e margem × faturamento = lucro, sempre mostradas no recibo. O resultado é do motor |
 
 ## Partes
 
@@ -38,7 +44,34 @@ O botão "Encontrou um problema?" abre o relato de erro, que vira uma issue púb
 | Estados | `src/assistente/continha.ts` | Seis estados, três animações cada; sorteia uma e nunca repete a última |
 | Desenho | `src/components/continha/desenho.ts` e `.css` | SVG e as 18 animações, gerados do canvas de design. Com "reduzir movimento", só a pose parada |
 | Mascote | `src/components/continha/Continha.tsx` | Botão no canto, painel, dica de 6 s uma vez por visita (início e calculadoras). No celular, aparece só o topo e o painel sobe de baixo |
-| Contexto | `src/lib/contexto-pagina.ts` | Os simuladores publicam as respostas válidas, com o rótulo e o texto da página |
+| Contexto | `src/lib/contexto-pagina.ts` | Os simuladores publicam as respostas válidas, com o rótulo e o texto da página; `pedirPreenchimento` leva as respostas do recibo ao simulador aberto |
+
+## Entender uma frase
+
+Tudo fica em `src/assistente/entendimento/`, em módulos pequenos e puros. O módulo só é baixado quando a pessoa
+envia uma frase.
+
+| Etapa | Arquivo | O que faz |
+| --- | --- | --- |
+| Texto | `texto.ts` | Tokens sem acento e em minúsculas, com a posição na frase original |
+| Valores | `valores.ts` | "20 mil", "15k", "R$ 1.200.000,00", "um milhão e meio", "30%", em decimal exato |
+| Medida e período | `contexto.ts` | Liga cada valor ao gatilho do seu trecho (faturo, compro, pró-labore, folha, lucro, prejuízo, margem) e ao período escrito ao lado dele; sem período, herda o único período da frase |
+| Negócio | `negocio.ts` + `src/assistente/palavras.json` | O ramo pelo termo mais longo da lista revisada, o regime atual, "presumido ou real", empresa nova, clientes e se a frase fala da própria empresa |
+| Lugar | `lugares.ts` + `municipios.json` | Sigla de estado só em maiúsculas; nome de estado ou cidade logo depois de "em", "de", "no", "na", "moro em"; apelidos da lista revisada. O `municipios.json` (5.572 municípios) só é baixado quando a frase pode citar um lugar |
+| Simulador | `escolha.ts` | Produto → itens; acima do limite do Simples → empresas; Presumido x Real → empresas; anos da transição ou "reforma" → comparativo; pró-labore → PME; dois possíveis → pergunta |
+| Recibo | `recibo.ts` | Cada fato vira o campo do simulador escolhido, com os rótulos e as opções dele, as conversões e os conflitos |
+| Tudo junto | `entender.ts` | Pergunta da base, "Não entendi", pergunta, itens ou recibo |
+| No navegador | `navegador.ts` | Dados oficiais, limite do Simples em vigor, download dos municípios e a URL do simulador preenchido |
+| Tela | `src/components/assistente/ReciboContinha.tsx` | O recibo: linhas editáveis, "Tirar", "antes → depois", "Preencher" e "Cancelar" |
+
+| Onde a pessoa está | O que "Preencher" faz |
+| --- | --- |
+| No simulador escolhido | Preenche o formulário aberto; as respostas que a frase não cita ficam. Se falta alguma, ele passa para "uma pergunta por vez" |
+| Em outra página | Abre o simulador escolhido já preenchido pelo fragmento da URL, em "uma pergunta por vez" quando falta resposta |
+| Pergunta de produto | Oferece a calculadora de itens com a busca (`#busca=geladeira`) |
+
+A lista de palavras se revisa como a base: `docs/assistente-palavras.md`, gerada por
+`node scripts/assistente-palavras.ts tabela`, e `aprovar <id>` para mover um rascunho para a lista usada.
 
 ## Estados da Continha
 
@@ -46,7 +79,7 @@ O botão "Encontrou um problema?" abre o relato de erro, que vira uma issue púb
 | --- | --- | --- |
 | Pronta | Parada no canto; anima 6 s e descansa, de novo a cada 20 s | A1 pisca e balança · A2 olha a página · A3 gira o carretel |
 | Digitando | Uma escolha da triagem | B1 conta no visor · B2 teclas em onda · B3 contador |
-| Imprimindo | A triagem indicou o simulador | C1 bobina sobe · C2 imprime aos trancos · C3 a nota voa |
+| Imprimindo | A triagem indicou o simulador, ou o recibo "Entendi" saiu | C1 bobina sobe · C2 imprime aos trancos · C3 a nota voa |
 | Pensando | Logo depois da pergunta | D1 pontinhos · D2 ampulheta · D3 barra |
 | Achei | Resposta da base | E1 carimbo OK · E2 pulinho · E3 visto e estrelas |
 | Não sei | Sem resposta revisada | F1 "E" de erro · F2 balança "não" · F3 "?" e gotinha |

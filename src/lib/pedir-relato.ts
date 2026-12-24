@@ -22,7 +22,11 @@ export function pedirRelato(pre: PreRelato, alvo: EventTarget = document): void 
 }
 
 /** What Continha said, for a report about it. */
-export type FalaContinha = { tipo: 'resposta'; pergunta: string; id: string; versao: string } | { tipo: 'nao-sei'; pergunta: string; versao: string };
+export type FalaContinha =
+  | { tipo: 'resposta'; pergunta: string; id: string; versao: string }
+  | { tipo: 'nao-sei'; pergunta: string; versao: string }
+  /** A sentence Continha did not understand: the one case where the sentence may go in a report, shown and sent only by the visitor. */
+  | { tipo: 'nao-entendi'; pergunta: string; versao: string };
 
 /**
  * Writes the report text about one of Continha's answers: the question, which entry answered and
@@ -31,7 +35,7 @@ export type FalaContinha = { tipo: 'resposta'; pergunta: string; id: string; ver
  * @returns The text for "O que deu errado?".
  */
 export function textoRelatoContinha(f: FalaContinha): string {
-  return f.tipo === 'resposta'
-    ? `A Continha respondeu algo errado.\nPergunta: "${f.pergunta}"\nResposta usada: ${f.id} (base ${f.versao})\nO que está errado: `
-    : `A Continha não soube responder.\nPergunta: "${f.pergunta}" (base ${f.versao})\nO que eu queria saber: `;
+  if (f.tipo === 'resposta') return `A Continha respondeu algo errado.\nPergunta: "${f.pergunta}"\nResposta usada: ${f.id} (base ${f.versao})\nO que está errado: `;
+  if (f.tipo === 'nao-entendi') return `A Continha não entendeu esta frase.\nFrase: "${f.pergunta}" (base ${f.versao})\nO que eu queria preencher: `;
+  return `A Continha não soube responder.\nPergunta: "${f.pergunta}" (base ${f.versao})\nO que eu queria saber: `;
 }
