@@ -4,9 +4,9 @@ Approved by the owner on 23/12/2026: proposal, specs, design, and the exception 
 
 ## 1. Text, amounts and periods
 
-- [ ] 1.1 `src/assistente/entendimento/texto.ts`: normalized tokens with their span in the original sentence; tests on accents, case and punctuation
-- [ ] 1.2 `valores.ts`: digits, multipliers, "R$"/"reais", words up to millions with "e meio", percentages, in BigDecimal (decision 2); test covering scenario: Amount forms
-- [ ] 1.3 `contexto.ts`: clauses, measure triggers and period inheritance (decision 3); tests covering scenarios: Periods and measures, Amount with no period, Monthly amount into a yearly field
+- [x] 1.1 `src/assistente/entendimento/texto.ts`: normalized tokens with their span in the original sentence; tests on accents, case and punctuation
+- [x] 1.2 `valores.ts`: digits, multipliers, "R$"/"reais", words up to millions with "e meio", percentages, in BigDecimal (decision 2); test covering scenario: Amount forms
+- [x] 1.3 `contexto.ts`: clauses, measure triggers and period inheritance (decision 3); tests covering scenarios: Periods and measures, Amount with no period, Monthly amount into a yearly field
 
 ## 2. Business and the reviewed word list
 
