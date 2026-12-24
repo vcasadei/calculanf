@@ -1,85 +1,60 @@
-#!/usr/bin/env node
-
-// Generates simple solid-color PNG icons for favicon and app icon use.
-// The actual icons should be designed from the SVG symbol.
-//
-// Usage: node scripts/generate-icons.ts
-
-import { writeFileSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
-import { deflateSync, crc32 } from "node:zlib";
-
 /**
- * Generate a minimal solid-color PNG.
- * @param width - Width in pixels.
- * @param height - Height in pixels.
- * @param r - Red (0-255).
- * @param g - Green (0-255).
- * @param b - Blue (0-255).
- * @returns PNG file as Buffer.
+ * Renders the PNG icons (browser tab, Android, iPhone, manifest) and the link preview image
+ * (`og-image.png`, 1200 × 630) from the brand symbol in
+ * `public/favicon.svg`, using Playwright's Chromium. The symbol sits on the paper colour, inside
+ * the safe zone of a maskable icon, so Android can crop it into a circle.
+ *
+ * Usage: node scripts/generate-icons.ts
  */
-function solidPng(width: number, height: number, r: number, g: number, b: number): Buffer {
-  const rowSize = Math.floor((width * 3 + 3) / 4) * 4;
-  const rawDataLen = rowSize * height;
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { chromium } from '@playwright/test';
 
-  const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+/** Paper background of the light theme (`docs/brand/`). */
+export const FUNDO = '#FFFDF8';
 
-  // IHDR chunk
-  const ihdrData = Buffer.alloc(13);
-  ihdrData.writeUInt32BE(width, 0);
-  ihdrData.writeUInt32BE(height, 4);
-  ihdrData[8] = 8; // bit depth
-  ihdrData[9] = 2; // color type: RGB
-  ihdrData[10] = 0; // compression
-  ihdrData[11] = 0; // filter
-  ihdrData[12] = 0; // interlace
-  const ihdr = makeChunk("IHDR", ihdrData);
+/** Each icon: file name, size in pixels and the share of the side the symbol fills. */
+export const ICONES = [
+  { arquivo: 'favicon-16x16.png', lado: 16, escala: 1 },
+  { arquivo: 'favicon-32x32.png', lado: 32, escala: 1 },
+  { arquivo: 'apple-touch-icon.png', lado: 180, escala: 0.8 },
+  { arquivo: 'icon-192.png', lado: 192, escala: 0.62 },
+  { arquivo: 'icon-512.png', lado: 512, escala: 0.62 },
+] as const;
 
-  // IDAT chunk (image data)
-  const raw = Buffer.alloc(rawDataLen);
-  for (let i = 0; i < rawDataLen; i += 3) {
-    raw[i] = r;
-    raw[i + 1] = g;
-    raw[i + 2] = b;
-  }
+// From the <svg> tag on (drops the comment before it). The page renders in the light scheme, so
+// the dark-mode rule inside the symbol does not apply.
+const arquivoSimbolo = readFileSync(join('public', 'favicon.svg'), 'utf8');
+const simbolo = arquivoSimbolo.slice(arquivoSimbolo.indexOf('<svg '));
 
-  // Filtered data: each row starts with filter byte 0 (none)
-  const filtered = Buffer.alloc(rawDataLen + height);
-  for (let y = 0; y < height; y++) {
-    filtered[y * (rowSize + 1) + 0] = 0; // filter: none
-    raw.copy(filtered, y * (rowSize + 1) + 1, y * rowSize, y * rowSize + width * 3);
-  }
-
-  const compressed = deflateSync(filtered);
-  const idat = makeChunk("IDAT", compressed);
-
-  // IEND chunk
-  const iend = makeChunk("IEND", Buffer.alloc(0));
-
-  return Buffer.concat([signature, ihdr, idat, iend]);
+const navegador = await chromium.launch();
+const pagina = await navegador.newPage();
+for (const { arquivo, lado, escala } of ICONES) {
+  await pagina.setViewportSize({ width: lado, height: lado });
+  const svg = simbolo.replace('<svg ', `<svg width="${String(lado * escala)}" height="${String(lado * escala)}" `);
+  await pagina.setContent(`<body style="margin:0;width:${String(lado)}px;height:${String(lado)}px;display:grid;place-items:center;background:${FUNDO}">${svg}</body>`);
+  await pagina.screenshot({ path: join('public', arquivo), omitBackground: false });
+  console.log(arquivo);
 }
-
-function makeChunk(type: string, data: Buffer): Buffer {
-  const len = Buffer.alloc(4);
-  len.writeUInt32BE(data.length, 0);
-  const typeBuf = Buffer.from(type, "ascii");
-  const crc = crc32(Buffer.concat([typeBuf, data]));
-  const crcBuf = Buffer.alloc(4);
-  crcBuf.writeUInt32BE(crc >>> 0, 0);
-  return Buffer.concat([len, typeBuf, data, crcBuf]);
-}
-
-const outDir = join(process.cwd(), "public");
-mkdirSync(outDir, { recursive: true });
-
-// Favicon sizes
-writeFileSync(join(outDir, "favicon-16x16.png"), solidPng(16, 16, 42, 30, 59)); // ameixa
-writeFileSync(join(outDir, "favicon-32x32.png"), solidPng(32, 32, 42, 30, 59)); // ameixa
-
-// App icons
-writeFileSync(join(outDir, "apple-touch-icon.png"), solidPng(180, 180, 42, 30, 59)); // ameixa
-writeFileSync(join(outDir, "icon-192.png"), solidPng(192, 192, 42, 30, 59)); // ameixa
-writeFileSync(join(outDir, "icon-512.png"), solidPng(512, 512, 42, 30, 59)); // ameixa
-
-console.log("Generated placeholder PNG icons in public/");
-console.log("TODO: Replace with designed icons from the SVG symbol.");
+// Link preview: symbol, the name in Newsreader (self-hosted) and the promise of the site.
+const fonte = (arquivo: string): string => `data:font/woff2;base64,${readFileSync(join('public', 'fonts', arquivo)).toString('base64')}`;
+await pagina.setViewportSize({ width: 1200, height: 630 });
+await pagina.setContent(`<style>
+  @font-face { font-family: N; font-weight: 500; src: url(${fonte('newsreader/Newsreader-Medium.woff2')}); }
+  @font-face { font-family: P; font-weight: 400; src: url(${fonte('public-sans/PublicSans-Regular.woff2')}); }
+  @font-face { font-family: P; font-weight: 700; src: url(${fonte('public-sans/PublicSans-Bold.woff2')}); }
+  body { margin: 0; width: 1200px; height: 630px; background: ${FUNDO}; color: #2A1E3B; font-family: P; display: flex; align-items: center; gap: 56px; padding: 0 96px; box-sizing: border-box; }
+  svg { flex: none; }
+  h1 { font-family: N; font-weight: 500; font-size: 112px; margin: 0; line-height: 1; }
+  h1 span { color: #B8432A; }
+  p { font-size: 40px; margin: 24px 0 0; line-height: 1.25; }
+  .faixa { display: inline-block; background: #D4FF3A; font-weight: 700; font-size: 30px; padding: 6px 16px; margin-top: 32px; }
+</style><body>${simbolo.replace('<svg ', '<svg width="280" height="280" ')}<div>
+  <h1>Calcula<span>NF</span></h1>
+  <p>Calculadora da reforma tributária para quem não é especialista.</p>
+  <div class="faixa">Sem cadastro · nenhum dado sai do navegador</div>
+</div></body>`);
+await pagina.evaluate(() => document.fonts.ready);
+await pagina.screenshot({ path: join('public', 'og-image.png') });
+console.log('og-image.png');
+await navegador.close();
