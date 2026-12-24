@@ -228,7 +228,7 @@ function detectPeriodInClause(clause: readonly Token[]): Periodo | null {
  * Finds which clause contains the value (by matching token positions).
  * @param value - The value to locate.
  * @param clauses - The list of clauses.
- * @returns The clause containing the value, or null.
+ * @returns The clause containing the value, or the first clause when none matches.
  */
 function findValueClause(
   value: Valor,
