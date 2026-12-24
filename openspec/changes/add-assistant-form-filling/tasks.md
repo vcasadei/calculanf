@@ -22,9 +22,9 @@ Approved by the owner on 23/12/2026: proposal, specs, design, and the exception 
 
 ## 4. Choosing and the receipt
 
-- [ ] 4.1 `escolha.ts` (decision 6, limit read from `simples.json`); tests covering scenarios: Revenue above the Simples limit, A product, Pró-labore question, Before and after the reform, Current regime only, Two simulators fit
-- [ ] 4.2 `recibo.ts` with the fact-to-field table, conversions, conflicts and the simulators' own validation (decision 7); tests covering scenarios: Margin into profit, Conflicting values, Out of range, Receipt lines
-- [ ] 4.3 `entender.ts` and the question-or-scenario rule (decision 10); tests covering scenarios: A scenario, A question, Nothing recognized
+- [x] 4.1 `escolha.ts` (decision 6, limit read from `simples.json` by the caller, wired in group 6); tests covering scenarios: Revenue above the Simples limit, A product, Pró-labore question, Before and after the reform, Current regime only, Two simulators fit
+- [x] 4.2 `recibo.ts` with the fact-to-field table, conversions, conflicts and the simulators' own validation (decision 7); tests covering scenarios: Margin into profit, Conflicting values, Out of range, Receipt lines
+- [x] 4.3 `entender.ts` and the question-or-scenario rule (decision 10); tests covering scenarios: A scenario, A question, Nothing recognized
 
 ## 5. Filling the forms
 

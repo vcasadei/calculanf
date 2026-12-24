@@ -258,3 +258,18 @@ describe('situarValores', () => {
     expect(r.medida).toBe('margem');
   });
 });
+
+describe('situarValores: each amount its own period', () => {
+  const situar = (frase: string) => {
+    const t = tokenizar(frase);
+    return situarValores(t, lerValores(t)).map((v) => [v.valor.toString(), v.periodo]);
+  };
+
+  it('the period after an amount is its own', () => {
+    expect(situar('faturo 20 mil por mês e 300 mil por ano')).toEqual([['20000', 'mes'], ['300000', 'ano']]);
+  });
+
+  it('a period written before the amount counts when none follows it', () => {
+    expect(situar('por ano faturo 300 mil')).toEqual([['300000', 'ano']]);
+  });
+});
