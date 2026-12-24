@@ -161,4 +161,100 @@ describe('situarValores', () => {
       expect('pro labore 8 mil'.slice(r.gatilho.inicio, r.gatilho.fim)).toBe('pro labore');
     }
   });
+
+  it('faturo 200 mil últimos 12 meses → receita, doze-meses, não herdado', () => {
+    const resultados = situar('faturo 200 mil ultimos 12 meses');
+    expect(resultados).toHaveLength(1);
+    const r = first(resultados);
+    expect(r.medida).toBe('receita');
+    expect(r.periodo).toBe('doze-meses');
+    expect(r.periodoHerdado).toBe(false);
+  });
+
+  it('faturo 200 mil em 12 meses → receita, doze-meses, não herdado', () => {
+    const resultados = situar('faturo 200 mil em 12 meses');
+    expect(resultados).toHaveLength(1);
+    const r = first(resultados);
+    expect(r.medida).toBe('receita');
+    expect(r.periodo).toBe('doze-meses');
+    expect(r.periodoHerdado).toBe(false);
+  });
+
+  it('faturo 200 mil ultimos doze meses → receita, doze-meses (ramo doze)', () => {
+    const resultados = situar('faturo 200 mil ultimos doze meses');
+    expect(resultados).toHaveLength(1);
+    const r = first(resultados);
+    expect(r.medida).toBe('receita');
+    expect(r.periodo).toBe('doze-meses');
+    expect(r.periodoHerdado).toBe(false);
+  });
+
+  it('faturo 200 mil em doze meses → receita, doze-meses (ramo doze)', () => {
+    const resultados = situar('faturo 200 mil em doze meses');
+    expect(resultados).toHaveLength(1);
+    const r = first(resultados);
+    expect(r.medida).toBe('receita');
+    expect(r.periodo).toBe('doze-meses');
+    expect(r.periodoHerdado).toBe(false);
+  });
+
+  it('gasto 5 mil mensal → custos, mes', () => {
+    const resultados = situar('gasto 5 mil mensal');
+    expect(resultados).toHaveLength(1);
+    const r = first(resultados);
+    expect(r.medida).toBe('custos');
+    expect(r.periodo).toBe('mes');
+    expect(r.periodoHerdado).toBe(false);
+  });
+
+  it('custo de 10k / mes → custos, mes', () => {
+    const resultados = situar('custo de 10k / mes');
+    expect(resultados).toHaveLength(1);
+    const r = first(resultados);
+    expect(r.medida).toBe('custos');
+    expect(r.periodo).toBe('mes');
+    expect(r.periodoHerdado).toBe(false);
+  });
+
+  it('gasto 5 mil ao mes → custos, mes (ramo ao mes)', () => {
+    const resultados = situar('gasto 5 mil ao mes');
+    expect(resultados).toHaveLength(1);
+    const r = first(resultados);
+    expect(r.medida).toBe('custos');
+    expect(r.periodo).toBe('mes');
+    expect(r.periodoHerdado).toBe(false);
+  });
+
+  it('fatura 100 mil ao ano → receita, ano (ramo ao ano)', () => {
+    const resultados = situar('fatura 100 mil ao ano');
+    expect(resultados).toHaveLength(1);
+    const r = first(resultados);
+    expect(r.medida).toBe('receita');
+    expect(r.periodo).toBe('ano');
+    expect(r.periodoHerdado).toBe(false);
+  });
+
+  it('gasto 5k / ano → custos, ano (ramo /ano)', () => {
+    const resultados = situar('gasto 5k / ano');
+    expect(resultados).toHaveLength(1);
+    const r = first(resultados);
+    expect(r.medida).toBe('custos');
+    expect(r.periodo).toBe('ano');
+    expect(r.periodoHerdado).toBe(false);
+  });
+
+  it('200 mil faturo → receita, periodo null (gatilho depois do valor)', () => {
+    const resultados = situar('200 mil faturo');
+    expect(resultados).toHaveLength(1);
+    const r = first(resultados);
+    expect(r.medida).toBe('receita');
+    expect(r.periodo).toBeNull();
+  });
+
+  it('margem de lucro 30% → percentual, margem', () => {
+    const resultados = situar('margem de lucro 30%');
+    expect(resultados).toHaveLength(1);
+    const r = first(resultados);
+    expect(r.medida).toBe('margem');
+  });
 });

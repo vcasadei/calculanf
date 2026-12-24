@@ -170,4 +170,20 @@ describe('lerValores', () => {
     expect(eq(get(valores, 0).valor, Big(20000))).toBe(true);
     expect(eq(get(valores, 1).valor, Big(500000))).toBe(true);
   });
+
+  it('100abc → dinheiro 100 (token separa digitos de letras)', () => {
+    const valores = lerValores(tokenizar('100abc'));
+    expect(valores).toHaveLength(1);
+    const r = first(valores);
+    expect(r.tipo).toBe('dinheiro');
+    expect(eq(r.valor, Big(100))).toBe(true);
+  });
+
+  it('30 por cento % → percentual 30 (ramo used.has j)', () => {
+    const valores = lerValores(tokenizar('30 por cento %'));
+    expect(valores).toHaveLength(1);
+    const r = first(valores);
+    expect(r.tipo).toBe('percentual');
+    expect(eq(r.valor, Big(30))).toBe(true);
+  });
 });

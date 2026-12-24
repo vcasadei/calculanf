@@ -203,27 +203,6 @@ function detectPeriodInClause(clause: readonly Token[]): Periodo | null {
     }
   }
 
-  // "nos ultimos 12 meses"
-  for (let i = 0; i < clause.length; i++) {
-    const ti = clause.at(i);
-    if (ti === undefined) break;
-    if (ti.texto === 'nos' && i + 1 < clause.length) {
-      const ti1 = clause.at(i + 1);
-      const ti2 = clause.at(i + 2);
-      const ti3 = clause.at(i + 3);
-      if (
-        ti1 !== undefined &&
-        ti1.texto === 'ultimos' &&
-        ti2 !== undefined &&
-        ti3 !== undefined &&
-        (ti2.texto === '12' || ti2.texto === 'doze') &&
-        ti3.texto === 'meses'
-      ) {
-        return 'doze-meses';
-      }
-    }
-  }
-
   // "em 12 meses"
   for (let i = 0; i < clause.length; i++) {
     const ti = clause.at(i);
@@ -233,7 +212,7 @@ function detectPeriodInClause(clause: readonly Token[]): Periodo | null {
       const ti2 = clause.at(i + 2);
       if (
         ti1 !== undefined &&
-        ti1.texto === '12' &&
+        (ti1.texto === '12' || ti1.texto === 'doze') &&
         ti2 !== undefined &&
         ti2.texto === 'meses'
       ) {
@@ -254,15 +233,10 @@ function detectPeriodInClause(clause: readonly Token[]): Periodo | null {
 function findValueClause(
   value: Valor,
   clauses: Token[][],
-): Token[] | null {
-  for (const clause of clauses) {
-    for (const t of clause) {
-      if (t.inicio >= value.inicio && t.inicio < value.fim) {
-        return clause;
-      }
-    }
-  }
-  return null;
+): Token[] {
+  return clauses.find(clause =>
+    clause.some(t => t.inicio >= value.inicio && t.inicio < value.fim),
+  ) ?? clauses[0] as Token[];
 }
 
 /**
@@ -280,38 +254,40 @@ function findNearestTrigger(
     | { medida: Medida; inicio: number; fim: number; dist: number }
     | null = null;
 
-  for (let i = 0; i < clause.length; i++) {
-    const token = clause.at(i);
-    if (token === undefined) break;
+  for (const token of clause) {
     const t = token.texto;
 
     // Single-token trigger
     let medida = isTrigger(t);
 
     // Two-token trigger: "pro labore"
+    const idx = clause.indexOf(token);
     const triggerStart = token.inicio;
     let triggerEnd = token.fim;
-    if (medida === null && t === 'pro' && i + 1 < clause.length) {
-      const next = clause.at(i + 1);
-      if (next?.texto === 'labore') {
+    if (medida === null && t === 'pro' && idx + 1 < clause.length) {
+      const next = clause[idx + 1];
+      if (next && next.texto === 'labore') {
         medida = 'prolabore';
         triggerEnd = next.fim;
-        i++; // Skip the next token
+      }
+    }
+
+    // Skip "lucro" when part of "margem de lucro"
+    if (t === 'lucro' && idx >= 2) {
+      const prev1 = clause[idx - 1] as Token;
+      const prev2 = clause[idx - 2] as Token;
+      if (prev1.texto === 'de' && prev2.texto === 'margem') {
+        continue;
       }
     }
 
     if (medida === null) continue;
 
     // Calculate distance: closest edge of trigger to closest edge of value
-    let dist: number;
-    if (triggerEnd <= value.inicio) {
-      dist = value.inicio - triggerEnd;
-    } else if (triggerStart >= value.fim) {
-      dist = triggerStart - value.fim;
-    } else {
-      // Overlapping: distance is 0
-      dist = 0;
-    }
+    const dist =
+      triggerEnd <= value.inicio
+        ? value.inicio - triggerEnd
+        : triggerStart - value.fim;
 
     if (!best || dist < best.dist) {
       best = { medida, inicio: triggerStart, fim: triggerEnd, dist };
@@ -359,12 +335,10 @@ export function situarValores(
       let medida: Medida | null = null;
       let gatilho: { inicio: number; fim: number } | null = null;
 
-      if (clause) {
-        const trigger = findNearestTrigger(clause, valor);
-        if (trigger && trigger.medida === 'margem') {
-          medida = 'margem';
-          gatilho = { inicio: trigger.inicio, fim: trigger.fim };
-        }
+      const trigger = findNearestTrigger(clause, valor);
+      if (trigger && trigger.medida === 'margem') {
+        medida = 'margem';
+        gatilho = { inicio: trigger.inicio, fim: trigger.fim };
       }
 
       results.push({
@@ -381,12 +355,10 @@ export function situarValores(
     let medida: Medida | null = null;
     let gatilho: { inicio: number; fim: number } | null = null;
 
-    if (clause) {
-      const trigger = findNearestTrigger(clause, valor);
-      if (trigger) {
-        medida = trigger.medida;
-        gatilho = { inicio: trigger.inicio, fim: trigger.fim };
-      }
+    const trigger = findNearestTrigger(clause, valor);
+    if (trigger) {
+      medida = trigger.medida;
+      gatilho = { inicio: trigger.inicio, fim: trigger.fim };
     }
 
     // Determine period
@@ -395,20 +367,14 @@ export function situarValores(
 
     // prejuizo and margem never have a period
     if (medida !== 'prejuizo' && medida !== 'margem') {
-      if (clause) {
-        const clausePeriod = detectPeriodInClause(clause);
-        if (clausePeriod !== null) {
-          periodo = clausePeriod;
-          periodoHerdado = false;
-        } else if (allPeriods.size === 1) {
-          // Inherit from sentence
-          const periodArray = [...allPeriods];
-          periodo = periodArray[0] ?? null;
-          periodoHerdado = true;
-        }
+      const clausePeriod = detectPeriodInClause(clause);
+      if (clausePeriod !== null) {
+        periodo = clausePeriod;
+        periodoHerdado = false;
       } else if (allPeriods.size === 1) {
+        // Inherit from sentence
         const periodArray = [...allPeriods];
-        periodo = periodArray[0] ?? null;
+        periodo = periodArray[0] as Periodo;
         periodoHerdado = true;
       }
     }

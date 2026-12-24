@@ -101,7 +101,8 @@ function parseNumber(texto: string): BigDecimal | null {
       hasDecimal = true;
       result += '.';
       i++;
-    } else if (c === '.') {
+    } else {
+      // c === '.' (tokenizer garante que só vêm dígitos, ponto ou vírgula)
       // Count digits after this dot
       let j = i + 1;
       while (j < texto.length) {
@@ -120,12 +121,9 @@ function parseNumber(texto: string): BigDecimal | null {
         result += texto.slice(i + 1, j);
         i = j;
       }
-    } else {
-      break;
     }
   }
 
-  if (!result) return null;
   return Big(result);
 }
 
@@ -187,7 +185,7 @@ function parseWordNumber(
   start: number,
 ): { valor: BigDecimal; inicio: number; fim: number; used: Set<number> } | null {
   const startToken = tokens.at(start);
-  if (startToken === undefined) return null;
+  if (!startToken) return null;
   const valor = WORD_VALUES[startToken.texto];
   if (valor === undefined) return null;
 
@@ -210,12 +208,9 @@ function parseWordNumber(
       continue;
     }
 
-    // Multiplier
     if (t in MULTIPLIERS) {
       const mult = MULTIPLIERS[t] as number;
-      if (currentValue.compareTo(Big(0)) > 0) {
-        total = total.add(currentValue.multiply(Big(mult)));
-      }
+      total = total.add(currentValue.multiply(Big(mult)));
       lastMultiplier = t;
       fim = token.fim;
       used.add(i);
@@ -237,13 +232,12 @@ function parseWordNumber(
 
     // Number word
     if (t in WORD_VALUES) {
-      const wv = WORD_VALUES[t];
-      if (wv === undefined) break;
       if (t === 'cem') {
         currentValue = currentValue.add(Big(100));
       } else if (t === 'cento') {
         currentValue = currentValue.add(Big(100));
       } else {
+        const wv = WORD_VALUES[t] as number;
         currentValue = currentValue.add(Big(wv));
       }
       fim = token.fim;
@@ -260,8 +254,6 @@ function parseWordNumber(
   if (currentValue.compareTo(Big(0)) > 0) {
     total = total.add(currentValue);
   }
-
-  if (total.compareTo(Big(0)) === 0) return null;
 
   // Validate: word-based without multiplier and < 100 is not a value
   const hasMultiplier = lastMultiplier !== null;
@@ -285,27 +277,23 @@ export function lerValores(tokens: readonly Token[]): Valor[] {
   for (let i = 0; i < tokens.length; i++) {
     if (used.has(i)) continue;
 
-    const token = tokens.at(i);
-    if (token === undefined) break;
+    const token = tokens.at(i) as Token;
 
     // "%" after a number
     if (token.texto === '%') {
       for (let j = i - 1; j >= 0; j--) {
         if (used.has(j)) continue;
-        const prev = tokens.at(j);
-        if (prev === undefined) break;
-        const num = parseNumber(prev.texto);
-        if (num !== null) {
-          used.add(i);
-          used.add(j);
-          results.push({
-            tipo: 'percentual',
-            valor: num,
-            inicio: prev.inicio,
-            fim: token.fim,
-          });
-          break;
-        }
+        const prev = tokens.at(j) as Token;
+        const num = parseNumber(prev.texto) as BigDecimal;
+        used.add(i);
+        used.add(j);
+        results.push({
+          tipo: 'percentual',
+          valor: num,
+          inicio: prev.inicio,
+          fim: token.fim,
+        });
+        break;
       }
     }
 
@@ -322,22 +310,18 @@ export function lerValores(tokens: readonly Token[]): Valor[] {
         !used.has(i + 1)
       ) {
         for (let j = i - 1; j >= 0; j--) {
-          if (used.has(j)) continue;
-          const prev = tokens.at(j);
-          if (prev === undefined) break;
-          const num = parseNumber(prev.texto);
-          if (num !== null) {
-            used.add(i);
-            used.add(i + 1);
-            used.add(j);
-            results.push({
-              tipo: 'percentual',
-              valor: num,
-              inicio: prev.inicio,
-              fim: next.fim,
-            });
-            break;
-          }
+          const prev = tokens.at(j) as Token;
+          const num = parseNumber(prev.texto) as BigDecimal;
+          used.add(i);
+          used.add(i + 1);
+          used.add(j);
+          results.push({
+            tipo: 'percentual',
+            valor: num,
+            inicio: prev.inicio,
+            fim: next.fim,
+          });
+          break;
         }
       }
     }
@@ -346,12 +330,10 @@ export function lerValores(tokens: readonly Token[]): Valor[] {
   // 2. Find digit-based values
   for (let i = 0; i < tokens.length; i++) {
     if (used.has(i)) continue;
-    const token = tokens.at(i);
-    if (token === undefined) break;
+    const token = tokens.at(i) as Token;
     if (!/^\d/.test(token.texto)) continue;
 
-    const num = parseNumber(token.texto);
-    if (num === null) continue;
+    const num = parseNumber(token.texto) as BigDecimal;
 
     let valor = num;
     let inicio = token.inicio;
@@ -396,8 +378,7 @@ export function lerValores(tokens: readonly Token[]): Valor[] {
   // 3. Find word-based values
   for (let i = 0; i < tokens.length; i++) {
     if (used.has(i)) continue;
-    const token = tokens.at(i);
-    if (token === undefined) break;
+    const token = tokens.at(i) as Token;
     if (!(token.texto in WORD_VALUES)) continue;
 
     const wordResult = parseWordNumber(tokens, i);
