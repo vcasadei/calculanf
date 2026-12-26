@@ -22,6 +22,9 @@ describe('the rewritten page', () => {
     expect(trocarPolitica(PAGINA, 'N')).toBe(
       `<head><meta http-equiv="content-security-policy" content="${politicaDeAnuncios('N')}"><script nonce="N">var a = "<script>";</script><script nonce="N" type="module" src="/_astro/a.js"></script></head><p data-x="&lt;script&gt;">texto</p>`);
   });
+  it('handles an end tag with spaces, as browsers do', () => {
+    expect(trocarPolitica(`${PAGINA}<script>b()</script >`, 'N')).toContain('<script nonce="N">b()</script >');
+  });
   it('goes untouched when it does not have exactly one policy', () => {
     expect(trocarPolitica('<script>a()</script>', 'N')).toBeNull();
     expect(trocarPolitica(PAGINA + PAGINA, 'N')).toBeNull();

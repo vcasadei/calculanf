@@ -63,6 +63,7 @@ test.describe('policy of the pages with ads', () => {
     const { violacoes } = await abrir(page, true);
     await page.route('https://brasilapi.com.br/api/cnpj/v1/**', (r) => r.fulfill({ status: 503, body: '', headers: { 'access-control-allow-origin': '*' } }));
     await page.goto('/simulador-pme/');
+    await page.locator('#conteudo astro-island:not([ssr])').first().waitFor({ state: 'attached' });
     await page.getByText('Preencher com meu CNPJ (opcional)').click();
     await page.getByLabel('CNPJ', { exact: true }).fill('11222333000181');
     await page.getByRole('button', { name: 'Consultar' }).click();

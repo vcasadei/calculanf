@@ -76,6 +76,7 @@ test.describe('the ads', () => {
   test('Slow ad network: the calculator is usable before any ad', async ({ page }) => {
     await preparar(page, { atraso: 15_000 });
     await page.goto('/simulador-pme/');
+    await page.locator('#conteudo astro-island:not([ssr])').first().waitFor({ state: 'attached' });
     await page.locator('#conteudo').getByLabel('Quanto você fatura por mês?').fill('10.000,00');
     await expect(page.locator('#conteudo').getByLabel('Quanto você fatura por mês?')).toHaveValue('10.000,00');
     await expect(cheios(page)).toHaveCount(0);

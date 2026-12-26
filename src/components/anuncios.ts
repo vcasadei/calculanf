@@ -58,4 +58,6 @@ if (raiz.dataset.anuncios === 'sim') {
   window.addEventListener('scroll', agendar, { passive: true });
   window.addEventListener('resize', agendar);
   window.addEventListener('load', agendar);
+  // Fonts and results change the layout without a scroll.
+  new ResizeObserver(agendar).observe(document.body);
 }

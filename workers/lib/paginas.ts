@@ -46,7 +46,7 @@ export function trocarPolitica(html: string, nonce: string): string | null {
   if ([...html.matchAll(META)].length !== 1) return null;
   // Whole elements are matched, so a "<script" inside a script's text is left alone.
   return html
-    .replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (_t, atributos: string, corpo: string) => `<script nonce="${nonce}"${atributos}>${corpo}</script>`)
+    .replace(/<script\b([^>]*)>([\s\S]*?)(<\/script[^>]*>)/gi, (_t, atributos: string, corpo: string, fim: string) => `<script nonce="${nonce}"${atributos}>${corpo}${fim}`)
     .replace(META, () => `<meta http-equiv="content-security-policy" content="${politicaDeAnuncios(nonce)}">`);
 }
 
