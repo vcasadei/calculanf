@@ -163,8 +163,9 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  # Forms Worker (security design, decision 11): pull requests only bundle it (no token);
-  # main deploys it when workers/ or src/lib/relato.ts changed, or on a manual run.
+  # Forms Worker (security design, decision 11) and pages Worker (add-monetization, decision 4):
+  # pull requests only bundle them (no token); main deploys them when their files changed, or on a
+  # manual run.
   worker:
     needs: [check]
     runs-on: ubuntu-latest
@@ -182,7 +183,9 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Bundle without publishing
-        run: npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker"
+        run: |
+          npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker"
+          npx wrangler deploy --dry-run -c wrangler.paginas.toml --outdir "$RUNNER_TEMP/worker-paginas"
       - name: Did the Worker change?
         id: mudou
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -190,14 +193,16 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -z "${{ github.event.before }}" ] \
             || ! git cat-file -e "${{ github.event.before }}" 2>/dev/null \
-            || git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" | grep -qE '^(workers/|src/lib/relato\.ts$|wrangler\.toml$)'; then
+            || git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" | grep -qE '^(workers/|src/lib/(relato|anuncios)\.ts$|wrangler(\.paginas)?\.toml$)'; then
             echo "sim=true" >> "$GITHUB_OUTPUT"
           else
             echo "sim=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Deploy
         if: steps.mudou.outputs.sim == 'true'
-        run: npx wrangler deploy
+        run: |
+          npx wrangler deploy
+          npx wrangler deploy -c wrangler.paginas.toml
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

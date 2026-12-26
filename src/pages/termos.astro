@@ -4,6 +4,7 @@
  * Task 9.2.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ANUNCIOS_ATIVOS } from '../lib/anuncios-estado.ts';
 
 const title = 'Termos de Uso — CalculaNF';
 const description = 'Termos de uso do CalculaNF. Conteúdo educativo, não substitui orientação profissional.';
@@ -23,10 +24,24 @@ const description = 'Termos de uso do CalculaNF. Conteúdo educativo, não subst
   para orientações específicas.</p>
 
   <h2>3. Privacidade</h2>
-  <p>Os valores digitados na calculadora nunca saem do seu navegador.
-  Não coletamos dados pessoais dos cálculos.</p>
+  {ANUNCIOS_ATIVOS ? (
+    <p>O cálculo roda no seu navegador, e a CalculaNF não recebe os valores
+    digitados. Os detalhes, inclusive sobre os anúncios, estão na <a href="/privacidade">política de privacidade</a>.</p>
+  ) : (
+    <p>Os valores digitados na calculadora nunca saem do seu navegador.
+    Não coletamos dados pessoais dos cálculos.</p>
+  )}
 
-  <h2>4. Alterações</h2>
+  {ANUNCIOS_ATIVOS && (
+    <>
+      <h2>4. Anúncios</h2>
+      <p>Usamos anúncios do Google para manter o projeto em pé. Eles aparecem com o rótulo "Publicidade",
+      não são recomendação da CalculaNF e não mudam nenhum resultado. O conteúdo do anúncio e o site
+      para onde ele leva são de responsabilidade do anunciante.</p>
+    </>
+  )}
+
+  <h2>{ANUNCIOS_ATIVOS ? '5' : '4'}. Alterações</h2>
   <p>Estes termos podem ser atualizados a qualquer momento.
   A versão mais recente estará sempre disponível nesta página.</p>
 </BaseLayout>

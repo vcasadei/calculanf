@@ -14,6 +14,7 @@ import type { Escolhas } from '../../assistente/entendimento/recibo.ts';
 import type { Resposta } from '../../assistente/entendimento/navegador.ts';
 import { assinarContexto, pedirPreenchimento, type ContextoPagina, type ValorDaPagina } from '../../lib/contexto-pagina.ts';
 import { registrar } from '../../lib/medicao.ts';
+import { PROMESSAS } from '../../lib/anuncios-estado.ts';
 import { pedirRelato, textoRelatoContinha, type FalaContinha } from '../../lib/pedir-relato.ts';
 import { proximoPasso, validarReceita, type RespostasTriagem } from '../../assistente/triagem.ts';
 import { NAO_SEI, type Pergunta, type Respostas } from '../../lib/simulador.ts';
@@ -340,7 +341,7 @@ export default function Assistente({ compacto = false, aoMudar }: Props): JSX.El
 
         {falas.length > 0 ? <button type="button" class="link assistente__recomecar" onClick={recomecar}>Recomeçar</button> : null}
       </div>
-      <p class="assistente__nota">Conteúdo educativo. As respostas vêm só de textos revisados (base {VERSAO_BASE}), sempre com a fonte, e nada do que você digita sai do seu navegador.</p>
+      <p class="assistente__nota">Conteúdo educativo. As respostas vêm só de textos revisados (base {VERSAO_BASE}), sempre com a fonte, e {PROMESSAS.conversa}.</p>
     </section>
   );
 }

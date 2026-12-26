@@ -4,6 +4,7 @@
  * sheet of paper. Tasks 4.1–4.3.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROMESSAS } from '../lib/anuncios-estado.ts';
 import Anuncio from '../components/Anuncio.astro';
 import Folha from '../components/Folha.astro';
 import { FERRAMENTAS } from '../lib/ferramentas.ts';
@@ -17,7 +18,7 @@ const description = 'Calcule seu novo imposto com a reforma tributária: CBS, IB
     <span class="rotulo">Calculadora da reforma tributária</span>
     <h1 id="capa-titulo">Calcule seu <span class="marca-texto">novo imposto</span>, <em>sem complicação.</em></h1>
     <p class="capa__texto">CBS, IBS e Imposto Seletivo com as mesmas regras e tabelas da calculadora oficial da
-    Receita Federal. A conta roda no seu navegador: nada do que você digita sai daqui.</p>
+    Receita Federal. {PROMESSAS.capa}</p>
   </section>
 
   <section aria-labelledby="ferramentas-titulo" class="ferramentas">
@@ -57,7 +58,7 @@ const description = 'Calcule seu novo imposto com a reforma tributária: CBS, IB
     <h2>Como funciona</h2>
     <ol class="como__passos">
       <li><b>Dados oficiais.</b> As alíquotas e as regras vêm do banco de dados da <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" rel="noopener">calculadora RTC da Receita Federal</a>, conferidas a cada atualização.</li>
-      <li><b>Conta no seu aparelho.</b> O cálculo roda no navegador. Sem cadastro e sem coleta dos valores que você digita.</li>
+      <li><b>Conta no seu aparelho.</b> {PROMESSAS.passo}</li>
       <li><b>Tudo explicado.</b> Cada resultado mostra de onde veio cada número, a conta passo a passo e o artigo da lei.</li>
     </ol>
     <p class="fita">Conteúdo educativo, sem valor fiscal. Confirme com um contador antes de decidir.</p>

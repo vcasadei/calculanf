@@ -12,7 +12,7 @@ See `proposal.md` for motivation. Three facts of the current site shape the appr
 
 **Goals:**
 - At most two ads per page, in the page flow, never over content.
-- Visitors who do not accept get today's site: same policy, no ad request, no ad space.
+- Every visitor knows the site has ads, why, and how to help in another way.
 - No typed value in any request to the ad network.
 
 **Non-Goals:**
@@ -43,15 +43,14 @@ Fixed units placed by hand, never Google's automatic placement.
 
 *Alternative:* Auto ads. Rejected: Google chooses the number and the place, including formats that cover content.
 
-### 2. Consent: our own notice, no ads for Europe
+### 2. Ads for everyone, with the reason and the donations page
 
-- Our own notice for everyone, in the page flow at the top of `main` (it does not cover content): "Aceitar", "Recusar", "Personalizar", with the same size and color. "Personalizar" offers non-personalized ads.
-- The choice is a first-party cookie, `calculanf-anuncios`, valid for 6 months: `personalizados`, `nao-personalizados` or `recusado`. The footer link "Preferências de anúncios" reopens the notice.
-- "Recusar" means no ads at all, because non-personalized ads also use cookies.
-- After accepting on a page with no answers typed, the page reloads once so the ads can load. Otherwise they start on the next page view.
-- Visitors from the EEA, the United Kingdom and Switzerland see no ads and no notice. The notice shows before the first paint, so the page does not move, to visitors whose time zone is in the Americas; others are not asked and see no ads. The page then reads the country from Cloudflare's own `/cdn-cgi/trace` on our domain, hides the notice if it is not allowed, and does not accept a choice without it; the Worker of decision 4 checks it again (`request.cf.country`). It is not stored. Unknown country: no notice and no ads.
+- No choice, no cookie of ours and no country check. `AvisoAnuncios.astro` is one line at the top of the pages with ads: they keep the project running, they use cookies, link to the privacy page and to `/apoie`.
+- Personalized ads (AdSense default). The privacy page says how to turn personalization off at Google.
+- Europe: Google requires a certified message (<https://support.google.com/adsense/answer/13554116>). The owner publishes Google's own in the AdSense panel ("Privacy & messaging"); the ad script shows it. It covers the page while open: an exception to "never over content", only there.
+- The text never asks for clicks on ads: AdSense forbids it.
 
-*Alternative:* Google's certified message for Europe, as in the first proposal. Rejected: it loads a Google script before consent, against our own "Nothing before consent", for an audience that is almost entirely Brazilian.
+*Replaced:* our own notice with "Aceitar", "Recusar" and "Personalizar", and no ads for Europe (built in group 2, removed by the owner's decision on 26/12/2026).
 
 ### 3. Values leave the address before any ad loads
 
@@ -64,15 +63,16 @@ Fixed units placed by hand, never Google's automatic placement.
 
 *Alternative:* no ads on the calculators. The owner chose ads on every page on 26/12/2026.
 
-### 4. A Cloudflare Worker sets the policy only for those who accepted
+### 4. A Cloudflare Worker sets the policy of the pages with ads
 
-- A new Worker, `calculanf-paginas`, in front of the HTML pages (free plan, 100,000 requests a day). It changes the page only when the cookie says ads are accepted, the country is allowed and the page has a slot. It then swaps the policy for the strict one Google supports and adds the nonce to every script.
-- Everyone else receives the page untouched, with today's policy, which blocks Google's domains even if our code fails.
-- For those who accepted, the policy no longer limits where the page can connect or load images and frames from, because Google does not publish a fixed list. This is a real loss of protection, limited to them.
+- A new Worker, `calculanf-paginas`, in front of the HTML pages with ads (free plan, 100,000 requests a day). It swaps the policy for the strict one Google supports and adds the nonce to every script.
+- Pages without ads keep today's policy, which blocks Google's domains.
+- On pages with ads, for every visitor, the policy no longer limits where the page can connect or load images and frames from, because Google does not publish a fixed list. This is a real loss of protection, calculators included.
 - The new policy replaces the one in the page's `<meta>` tag, not the response header: the Cloudflare rule "Cabeçalhos de segurança" sets that header and could overwrite the Worker's. The header and its weekly check stay as they are.
-- A rewritten page is sent with `Cache-Control: private, no-store`, so one visitor's page never reaches another.
+- A rewritten page is sent with `Cache-Control: private, no-store`, so a nonce is never reused.
 - Cloudflare's Rocket Loader rewrites scripts and must be turned off. The Web Analytics script, added by Cloudflare without a nonce, may be blocked on rewritten pages; if so, the Worker adds it with the nonce.
-- The route is configured to fail open: above the daily limit, pages are served without the Worker and without ads.
+- It runs only on the pages with slots, listed one by one as routes, so scripts and images do not use the daily limit. The home page with a query string (`/?utm_source=…`) is not matched and shows no ads.
+- The routes are configured to fail open: above the daily limit, pages are served without the Worker and without ads.
 - The swap is a pure function in `workers/lib/paginas.ts`, tested without network. Deployed by the existing `worker` job.
 
 *Alternatives:* `script-src https: 'unsafe-inline'` for everyone (removes the protection of all visitors); a fixed nonce in the static page (has no security value).
@@ -82,7 +82,7 @@ Fixed units placed by hand, never Google's automatic placement.
 | Step | What | Who |
 | --- | --- | --- |
 | 1 | Address without values (decision 3). Useful even without ads | Agent |
-| 2 | Slots, notice, Worker, policy pages, all behind `ANUNCIOS_ATIVOS = false` | Agent |
+| 2 | Slots, notice, donations page, Worker, policy pages, all behind `ANUNCIOS_ATIVOS = false` | Agent |
 | 3 | Guides: 8 new, plus the 2 current ones expanded (they have about 130 words each) | Agent drafts, owner approves |
 | 4 | Create the AdSense account, send the publisher ID, turn off Auto ads and overlays, ask for approval | Owner |
 | 5 | `public/ads.txt` and the `google-adsense-account` meta tag, needed for approval; no Google script yet | Agent |
@@ -103,7 +103,7 @@ No new package dependency.
 - [Google's script can read the form fields] → Values out of the address and out of every request, tested; stated on the privacy page.
 - [AdSense rejects the site for little content] → Apply only after 10 guides, as already decided.
 - [Accidental clicks near the form suspend the account] → 32 px minimum distance, "Publicidade" label, no slot inside the islands.
-- [Few visitors accept, low revenue] → Expected. The notice does not push anyone to accept; the owner compares after 60 days.
+- [ANPD's cookie guide recommends consent for advertising cookies, and there is none in Brazil] → Accepted by the owner on 26/12/2026; the privacy page states the legal basis (legitimate interest). The consent version is in the git history (PR #178).
 - [Ads slow the page] → Loaded after the main content; Lighthouse in CI keeps measuring the site without ads, and the owner checks once with ads on.
-- [The Worker breaks a page] → Fails open, and visitors who did not accept are never rewritten. Rollback: `ANUNCIOS_ATIVOS = false` or remove the route.
+- [The Worker breaks a page] → Fails open. Rollback: `ANUNCIOS_ATIVOS = false` or remove the route.
 - [People used to copying the address] → Notice next to the result, and old links keep opening.

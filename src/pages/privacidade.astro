@@ -4,17 +4,25 @@
  * Task 9.3.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ANUNCIOS_ATIVOS } from '../lib/anuncios-estado.ts';
 
 const title = 'Privacidade — CalculaNF';
-const description = 'Política de privacidade do CalculaNF. Sem coleta de dados pessoais.';
+const description = ANUNCIOS_ATIVOS
+  ? 'Política de privacidade do CalculaNF: não recebemos os valores que você digita, e usamos anúncios do Google para manter o projeto.'
+  : 'Política de privacidade do CalculaNF. Sem coleta de dados pessoais.';
 ---
 
 <BaseLayout title={title} description={description}>
   <h1>Política de Privacidade</h1>
 
   <h2>1. Dados dos cálculos</h2>
-  <p>Os valores digitados na calculadora <strong>nunca saem do seu navegador</strong>.
-  Nenhum dado pessoal é coletado, armazenado ou transmitido.</p>
+  {ANUNCIOS_ATIVOS ? (
+    <p>O cálculo roda no seu navegador. <strong>A CalculaNF não recebe, não guarda e não envia a ninguém os valores que você digita.</strong>
+    Nas páginas com anúncios, um programa do Google também roda: veja <a href="#anuncios">Anúncios</a>.</p>
+  ) : (
+    <p>Os valores digitados na calculadora <strong>nunca saem do seu navegador</strong>.
+    Nenhum dado pessoal é coletado, armazenado ou transmitido.</p>
+  )}
 
   <h3>Consulta opcional de CNPJ</h3>
   <p>No simulador de pequenas empresas, o botão "Preencher com meu CNPJ" é opcional. Só quando você clica nele, o CNPJ digitado é enviado à <a href="https://brasilapi.com.br" rel="noopener">BrasilAPI</a>, um serviço público e gratuito mantido pela comunidade, que devolve os dados públicos do cadastro da Receita Federal.</p>
@@ -45,10 +53,29 @@ const description = 'Política de privacidade do CalculaNF. Sem coleta de dados 
   </ul>
 
   <h2>3. Cookies</h2>
-  <p>Usamos apenas cookies essenciais para:</p>
+  <p>{ANUNCIOS_ATIVOS ? 'Os essenciais guardam só:' : 'Usamos apenas cookies essenciais para:'}</p>
   <ul>
     <li>Preferência de tema (claro/escuro) — armazenada em <code>localStorage</code>.</li>
   </ul>
+
+  {ANUNCIOS_ATIVOS && (
+    <>
+      <h3 id="anuncios">Anúncios</h3>
+      <p>Usamos anúncios do Google AdSense para manter o projeto em pé e gratuito. Eles aparecem para todos, no máximo dois por página. Se você preferir ajudar de outro jeito, <a href="/apoie">faça uma doação</a>.</p>
+      <table class="tabela-simples">
+        <tbody>
+          <tr><th scope="row">O que o Google recebe</th><td>Seu endereço IP, dados do aparelho e do navegador, a página visitada e os cookies de anúncio. O Google e empresas parceiras usam isso para escolher e medir anúncios e para evitar fraude</td></tr>
+          <tr><th scope="row">Personalizados</th><td>O Google e seus parceiros usam cookies para escolher anúncios com base nas suas visitas a este e a outros sites</td></tr>
+          <tr><th scope="row">O que não enviamos ao Google</th><td>Os valores que você digita, o CNPJ e o resultado. As respostas ficam fora do endereço da página, que o Google recebe, e uma página aberta por link com respostas não carrega anúncios naquela visita</td></tr>
+          <tr><th scope="row">O que não podemos garantir</th><td>O programa do Google roda dentro da página e, tecnicamente, conseguiria ler o que está nela</td></tr>
+          <tr><th scope="row">Como desligar a personalização</th><td>Nas <a href="https://adssettings.google.com" rel="noopener">configurações de anúncios do Google</a>. Os anúncios continuam, mas deixam de usar os seus interesses. Você também pode apagar ou bloquear cookies no navegador</td></tr>
+          <tr><th scope="row">Na União Europeia, no Reino Unido e na Suíça</th><td>O Google mostra antes um aviso próprio, em que você escolhe</td></tr>
+        </tbody>
+      </table>
+      <p>A base legal é o legítimo interesse de manter o projeto (LGPD, art. 7º, IX); na Europa, o seu consentimento. Para falar sobre os seus dados, use a página <a href="/contato">Contato</a>.</p>
+      <p>Saiba mais: <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" rel="noopener">como o Google usa informações de sites parceiros</a> e a nossa <a href="/cookies">lista de cookies</a>.</p>
+    </>
+  )}
 
   <h2>4. Medição anônima</h2>
   <p>Medimos o uso do site de forma anônima e agregada, para saber quais ferramentas ajudam mais. Nenhum dos dois serviços abaixo usa cookies ou identifica você.</p>

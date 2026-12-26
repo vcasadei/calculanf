@@ -5,6 +5,7 @@
  * come from the build; the official database version is read in the browser from the published data.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROMESSAS } from '../lib/anuncios-estado.ts';
 import versaoComparativo from '../comparativo/dados/versao.json' with { type: 'json' };
 import versaoPme from '../pme/dados/versao.json' with { type: 'json' };
 
@@ -27,7 +28,7 @@ const description = 'Como a CalculaNF calcula: o motor oficial da Receita rodand
       <tr><th scope="row">Impostos de hoje (PIS, Cofins, ICMS, ISS, IPI)</th><td>Alíquotas das leis, com o artigo e o link de cada uma</td></tr>
       <tr><th scope="row">Simples Nacional e MEI</th><td>Tabelas da LC 123/2006 e valores do MEI publicados pelo governo</td></tr>
       <tr><th scope="row">IRPJ, CSLL, INSS e IR do sócio</th><td>Leis e instruções normativas da Receita, com a fonte de cada valor</td></tr>
-      <tr><th scope="row">Seus valores</th><td>Ficam no seu navegador. Nenhum valor digitado é enviado a servidor algum</td></tr>
+      <tr><th scope="row">Seus valores</th><td>{PROMESSAS.valores}</td></tr>
     </tbody>
   </table>
 

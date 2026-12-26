@@ -23,12 +23,12 @@ Ads SHALL appear only in fixed slots in the page flow: near the top and at the e
 Ads MUST NOT cover, float over or follow the content: no anchored banner, no full-screen ad between pages, no side rail and no pop-up. Site elements MUST NOT cover an ad either.
 
 #### Scenario: Scrolling on a phone
-- **AS A** visitor on a phone who accepted ads
+- **AS A** visitor on a phone
 - **WHEN** they scroll through a calculator from top to bottom
 - **THEN** no ad stays fixed on the screen or covers a question, a result or a button
 
 #### Scenario: Moving between pages
-- **AS A** visitor who accepted ads
+- **AS A** visitor
 - **WHEN** they open another page of the site
 - **THEN** the page opens directly, with no ad in between
 
@@ -65,6 +65,6 @@ Ad requests MUST NOT contain simulation values, the CNPJ, the URL fragment or an
 - **THEN** no ad request contains any typed value or any part after `#`
 
 #### Scenario: Shared link opened
-- **AS A** visitor who accepted ads
+- **AS A** visitor
 - **WHEN** they open a shared link with answers
 - **THEN** the simulation opens filled in, the address no longer shows the answers, and no ad request contains them

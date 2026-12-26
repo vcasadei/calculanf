@@ -1,44 +1,7 @@
-/* The notice: a note at the top of the page, above the sheets. */
-.aviso-anuncios { display: none; }
-
-[data-aviso-anuncios] .aviso-anuncios {
-  display: block;
+/* One line at the top of the pages with ads. */
+.aviso-anuncios {
   max-width: var(--largura-texto);
-  margin: 0 auto var(--space-xl);
-  padding: var(--space-base) var(--space-lg);
-  background: var(--folha);
-  color: var(--tinta);
-  clip-path: var(--cut-ticket);
-}
-
-.aviso-anuncios h2 { margin: 0 0 var(--space-sm); font-size: var(--size-md); }
-.aviso-anuncios h2:focus { outline: none; }
-.aviso-anuncios p { margin: 0 0 var(--space-md); font-size: var(--size-sm); }
-.aviso-anuncios__botoes { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-.aviso-anuncios__botoes .botao-sec { flex: 1 1 8rem; }
-
-.aviso-anuncios fieldset {
-  margin: var(--space-md) 0 0;
-  padding: var(--space-md);
-  border: 1.5px dashed var(--linha);
-}
-
-.aviso-anuncios fieldset label {
-  display: block;
-  margin-bottom: var(--space-sm);
+  margin: 0 auto var(--space-lg);
   font-size: var(--size-sm);
-}
-
-.aviso-anuncios-estado { max-width: var(--largura-texto); margin: 0 auto; }
-.aviso-anuncios-estado:not(:empty) { margin-bottom: var(--space-lg); }
-
-.preferencias-anuncios {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-decoration: underline 2px var(--sublinhado);
-  text-underline-offset: 3px;
-  cursor: pointer;
+  color: var(--tinta-suave);
 }

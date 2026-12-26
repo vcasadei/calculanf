@@ -1,8 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import {
-  ADSENSE, ANUNCIOS_ATIVOS, EDITOR_ADSENSE, apagarCookiesDeAnuncio, cookieDaEscolha, lerEscolha, medidaDoAnuncio, paisDoTrace, paisPermitido, partirGuia, posicoesDaPagina,
-} from './anuncios.ts';
+import { medidaDoAnuncio, partirGuia, posicoesDaPagina } from './anuncios.ts';
+import { ADSENSE, ANUNCIOS_ATIVOS, EDITOR_ADSENSE } from './anuncios-estado.ts';
 
 describe('where ads may appear', () => {
   it('two on the home page and the calculators, with or without the final slash', () => {
@@ -28,38 +27,6 @@ describe('the ad inside a long guide', () => {
   it('is absent from short guides and from guides with one section', () => {
     expect(partirGuia(secao(1, 100) + secao(2, 100))[1]).toBeNull();
     expect(partirGuia(secao(1, 900))[1]).toBeNull();
-  });
-});
-
-describe('the choice', () => {
-  it('is read among other cookies', () => {
-    expect(lerEscolha('a=1; calculanf-anuncios=nao-personalizados; b=2')).toBe('nao-personalizados');
-  });
-  it('is null when absent, unknown or from a cookie with a similar name', () => {
-    for (const c of ['', 'calculanf-anuncios=sim', 'calculanf-anuncios=', 'x-calculanf-anuncios=personalizados']) expect(lerEscolha(c)).toBeNull();
-  });
-  it('is kept for 6 months, only on HTTPS on the live site', () => {
-    expect(cookieDaEscolha('recusado', true)).toBe('calculanf-anuncios=recusado; Path=/; Max-Age=15552000; SameSite=Lax; Secure');
-    expect(cookieDaEscolha('recusado', false)).not.toContain('Secure');
-  });
-  it('withdrawing removes the ad cookies of the domain and of the host', () => {
-    const textos = apagarCookiesDeAnuncio('www.calculanf.com.br');
-    expect(textos).toContain('__gads=; Path=/; Max-Age=0');
-    expect(textos).toContain('__gads=; Path=/; Max-Age=0; Domain=.calculanf.com.br');
-  });
-});
-
-describe('countries', () => {
-  it('Brazil sees ads; Europe, the United Kingdom and Switzerland do not', () => {
-    expect(paisPermitido('BR')).toBe(true);
-    for (const p of ['PT', 'DE', 'NO', 'GB', 'CH', 'GF']) expect(paisPermitido(p)).toBe(false);
-  });
-  it('an unknown country does not', () => {
-    for (const p of [null, 'XX', 'T1', '']) expect(paisPermitido(p)).toBe(false);
-  });
-  it('comes from the Cloudflare trace', () => {
-    expect(paisDoTrace('fl=1\nip=192.0.2.1\nloc=BR\ntls=TLSv1.3\n')).toBe('BR');
-    expect(paisDoTrace('<html>não encontrado</html>')).toBeNull();
   });
 });
 

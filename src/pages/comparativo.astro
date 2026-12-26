@@ -4,6 +4,7 @@
  */
 import Comparativo from '../components/comparativo/Comparativo.tsx';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROMESSAS } from '../lib/anuncios-estado.ts';
 import Anuncio from '../components/Anuncio.astro';
 import Folha from '../components/Folha.astro';
 ---
@@ -16,7 +17,7 @@ import Folha from '../components/Folha.astro';
   <Folha class="pagina" semente="/comparativo/">
   <span class="rotulo">Calculadora</span>
   <h1>Antes e depois: <em>quanto muda o meu imposto?</em></h1>
-  <p>Responda algumas perguntas sobre a sua empresa. O cálculo roda no seu navegador: os valores que você digita não saem do seu computador.</p>
+  <p>Responda algumas perguntas sobre a sua empresa. {PROMESSAS.calculadora}</p>
   </Folha>
   <Anuncio posicao="topo" />
   <Comparativo client:load />

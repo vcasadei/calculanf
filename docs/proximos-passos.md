@@ -21,11 +21,15 @@ Estado em 26/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | --- | --- |
 | Decisões do dono | No máximo 2 anúncios por página, nunca cobrindo conteúdo; AdSense também nas calculadoras |
 | Specs e proposal | Ajustadas às decisões: saiu o banner fixo no celular |
-| Design | Aprovado pelo dono em 26/12/2026. Quem recusa e quem visita da Europa não vê anúncio |
+| Design | Aprovado pelo dono em 26/12/2026 e mudado no mesmo dia: anúncios personalizados para todos, sem opção de recusar; na Europa, o aviso do Google; página de doações `/apoie` |
 | Tasks | Aprovadas pelo dono em 26/12/2026; issues #168 a #176 (fora do quadro: o token do ambiente não tem acesso a projetos) |
 | Grupo 1 (#168) | Na `main` (PR #177): as respostas saem do endereço das calculadoras. CI completo verde (367 testes de navegador) |
-| Grupo 2 (#169) | Aviso e espaços prontos, desligados no site ([`anuncios.md`](anuncios.md)). CI completo verde (419 testes de navegador) |
-| Próximo passo | Merge do PR do grupo 2 e, depois, o grupo 3 (Worker). O pedido ao AdSense espera 10 guias; hoje há 2, com cerca de 130 palavras cada |
+| Grupo 2 (#169) | Espaços prontos, desligados no site ([`anuncios.md`](anuncios.md)). CI completo verde (419 testes de navegador) |
+| Grupo 3 (#170) | Worker `calculanf-paginas` pronto, sem rotas (não recebe tráfego) |
+| Grupo 4 (#171) | Textos de privacidade, cookies e termos aprovados pelo dono em 26/12/2026, com legítimo interesse como base legal. Aparecem quando os anúncios forem ligados |
+| Doações | `/apoie` na `main` (PR #181). Falta o dono testar o Pix com R$ 1 |
+| AdSense | Conta criada; editor `pub-6668472485599713` em `ads.txt` e na página. Ainda sem pedido de análise |
+| Próximo passo | Grupo 5 (páginas dos guias) e grupo 6 (textos dos guias). O pedido ao AdSense espera 10 guias; hoje há 2, com cerca de 130 palavras cada |
 
 ## 24/12/2026: perguntas obrigatórias no modo "uma pergunta por vez"
 
@@ -106,7 +110,7 @@ PDFs conferidos página a página: PME com 6 páginas (eram 8, com páginas quas
 | Item | Situação |
 | --- | --- |
 | Medição 3.1 | Em espera por decisão do dono |
-| Rocket Loader do Cloudflare | Ligado no painel. Ele reescreve todos os scripts e provoca uma violação de CSP em cada página. Nada quebra hoje, mas o dono pode desligar em Speed > Optimization > Content Optimization > Rocket Loader |
+| Rocket Loader do Cloudflare | Desligado pelo dono em 26/12/2026 (conferido no site). Precisa continuar desligado por causa dos anúncios |
 
 ## Conferência no site no ar (23/12/2026)
 
