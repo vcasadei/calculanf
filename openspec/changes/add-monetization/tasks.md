@@ -59,7 +59,7 @@ Drafts cite the law for every statement and are published only after the owner a
 ## 7. AdSense application (#174)
 
 - [ ] 7.1 Owner: create the AdSense account, send the publisher ID, and turn off Auto ads and the anchor, vignette and side rail formats
-- [ ] 7.2 `public/ads.txt` and the `google-adsense-account` meta tag; test that both have the same publisher ID and that no Google script loads
+- [x] 7.2 `public/ads.txt` and the `google-adsense-account` meta tag; test that both have the same publisher ID and that no Google script loads
 - [ ] 7.3 Owner: ask for approval, after 6.6; record the date and the answer in `docs/proximos-passos.md`
 
 ## 8. Turning ads on (#175)
