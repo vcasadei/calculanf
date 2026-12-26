@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  ADSENSE, ANUNCIOS_ATIVOS, apagarCookiesDeAnuncio, cookieDaEscolha, lerEscolha, medidaDoAnuncio, paisDoTrace, paisPermitido, partirGuia, posicoesDaPagina,
+  ADSENSE, ANUNCIOS_ATIVOS, EDITOR_ADSENSE, apagarCookiesDeAnuncio, cookieDaEscolha, lerEscolha, medidaDoAnuncio, paisDoTrace, paisPermitido, partirGuia, posicoesDaPagina,
 } from './anuncios.ts';
 
 describe('where ads may appear', () => {
@@ -72,6 +73,10 @@ describe('sizes', () => {
 });
 
 describe('the switch', () => {
+  it('ads.txt authorizes the same publisher as the pages', () => {
+    expect(EDITOR_ADSENSE).toMatch(/^ca-pub-\d{16}$/);
+    expect(readFileSync('public/ads.txt', 'utf8')).toBe(`google.com, ${EDITOR_ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
+  });
   it('never turns ads on without the publisher and the ad units', () => {
     if (!ANUNCIOS_ATIVOS) return;
     expect(ADSENSE.editor).toMatch(/^ca-pub-\d{16}$/);

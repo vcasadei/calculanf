@@ -27,7 +27,7 @@ Groups 1 to 5 can ship while ads are off (`ANUNCIOS_ATIVOS = false`). Groups 7 a
 - [ ] 3.2 `workers/paginas.ts` and `wrangler.paginas.toml` (`calculanf-paginas`), `Cache-Control: private, no-store` on rewritten pages, nothing logged; `npx wrangler deploy --dry-run -c wrangler.paginas.toml` passes
 - [ ] 3.3 Add it to the `worker` job of `ci.yml`, keeping the current steps; the route is created only in 8.2
 - [ ] 3.4 e2e serving pages through the rewrite function: the four calculators work with the strict policy (islands, engine worker, sql.js, CNPJ lookup), and `e2e/csp.spec.ts` still passes unchanged for everyone else
-- [ ] 3.5 Owner: turn off Rocket Loader (Speed > Optimization > Content Optimization); verify that the live HTML no longer has `rocket-loader`
+- [x] 3.5 Owner: turn off Rocket Loader (Speed > Optimization > Content Optimization); verify that the live HTML no longer has `rocket-loader`
 - [ ] 3.6 Update `docs/seguranca.md`: the two policies, who gets each, what protection is lost and how to roll back
 
 ## 4. Honest texts (#171)

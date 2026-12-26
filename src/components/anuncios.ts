@@ -46,7 +46,7 @@ async function escolher(escolha: Escolha): Promise<void> {
 /** Creates the ads in the reserved spaces and loads Google's script once. */
 function carregarAnuncios(): void {
   const espacos = [...document.querySelectorAll<HTMLElement>('[data-anuncio]')].slice(0, 2);
-  if (espacos.length === 0 || ADSENSE.editor === '') return;
+  if (espacos.length === 0 || Object.values(ADSENSE.blocos).includes('')) return;
   const janela = window as unknown as { adsbygoogle?: FilaAdsense };
   const fila: FilaAdsense = (janela.adsbygoogle ??= []);
   fila.requestNonPersonalizedAds = lerEscolha(document.cookie) === 'personalizados' ? 0 : 1;
