@@ -25,7 +25,6 @@ fontes:
     url: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1399.htm'
 simulador:
   pagina: /comparativo
-rascunho: true
 ---
 
 # O que muda em cada ano, de 2026 a 2033?

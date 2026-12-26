@@ -23,7 +23,6 @@ fontes:
 simulador:
   pagina: /simulador-pme
   respostas: perfil=saude
-rascunho: true
 ---
 
 # Médicos e profissionais de saúde: o que muda?

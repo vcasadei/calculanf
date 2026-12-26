@@ -22,7 +22,6 @@ fontes:
     url: 'https://www.serpro.gov.br/menu/noticias/noticias-2026/opcao-simples-hibrido'
 simulador:
   pagina: /simulador-pme
-rascunho: true
 ---
 
 # Simples com CBS e IBS dentro ou fora do DAS?

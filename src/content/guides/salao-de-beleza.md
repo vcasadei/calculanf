@@ -24,7 +24,6 @@ fontes:
 simulador:
   pagina: /simulador-pme
   respostas: perfil=servicos
-rascunho: true
 ---
 
 # Salão de beleza e barbearia: o que muda?

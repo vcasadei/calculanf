@@ -23,7 +23,6 @@ fontes:
 simulador:
   pagina: /simulador-pme
   respostas: perfil=mei
-rascunho: true
 ---
 
 # MEI: o que muda com a reforma?

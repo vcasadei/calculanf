@@ -23,7 +23,6 @@ fontes:
 simulador:
   pagina: /simulador-pme
   respostas: perfil=tech
-rascunho: true
 ---
 
 # PJ de tecnologia: como fica com a reforma?

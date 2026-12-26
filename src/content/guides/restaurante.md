@@ -24,7 +24,6 @@ fontes:
 simulador:
   pagina: /simulador-pme
   respostas: perfil=comercio
-rascunho: true
 ---
 
 # Restaurante, bar e lanchonete: o que muda?

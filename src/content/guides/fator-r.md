@@ -20,7 +20,6 @@ fontes:
 simulador:
   pagina: /simulador-pme
   respostas: perfil=tech
-rascunho: true
 ---
 
 # O que é o fator R?
