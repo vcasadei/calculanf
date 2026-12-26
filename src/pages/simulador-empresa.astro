@@ -3,6 +3,7 @@
  * /simulador-empresa: the company simulator (change add-company-simulator, group 5).
  */
 import SimuladorEmpresa from '../components/empresa/SimuladorEmpresa.tsx';
+import Anuncio from '../components/Anuncio.astro';
 import Folha from '../components/Folha.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -17,5 +18,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h1>Simulador de empresas: <em>Lucro Presumido ou Lucro Real?</em></h1>
     <p>Compare os dois regimes com a CBS e o IBS da reforma, os créditos das compras por tipo de fornecedor e o IRPJ e a CSLL. O cálculo roda no seu navegador: os valores que você digita não saem do seu computador.</p>
   </Folha>
+  <Anuncio posicao="topo" />
   <SimuladorEmpresa client:load />
 </BaseLayout>

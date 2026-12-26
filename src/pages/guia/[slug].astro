@@ -2,8 +2,10 @@
 /**
  * One page per guide of the `guides` collection. Task 6.2.
  */
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
+import Anuncio from '../../components/Anuncio.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { partirGuia } from '../../lib/anuncios.ts';
 
 export async function getStaticPaths() {
   const guias = await getCollection('guides');
@@ -11,12 +13,13 @@ export async function getStaticPaths() {
 }
 
 const { guia } = Astro.props;
-const { Content } = await render(guia);
+const [inicio, resto] = partirGuia(guia.rendered?.html ?? '');
 ---
 
 <BaseLayout title={`${guia.data.title} — CalculaNF`} description={guia.data.description}>
   <article class="texto">
-    <Content />
+    <Fragment set:html={inicio} />
+    {resto !== null && <><Anuncio posicao="meio" /><Fragment set:html={resto} /></>}
     <p><a href="/guias">← Todos os guias</a></p>
   </article>
 </BaseLayout>

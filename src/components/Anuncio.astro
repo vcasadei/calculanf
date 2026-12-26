@@ -1,0 +1,23 @@
+---
+/**
+ * One ad space in the page flow (change add-monetization, design decision 1). Its height is
+ * reserved by CSS before the first paint, and only for visitors who accepted ads; the ad itself is
+ * created by `anuncios.ts` after the page loads.
+ */
+import { ANUNCIOS_ATIVOS, posicoesDaPagina, type Posicao } from '../lib/anuncios.ts';
+import './Anuncio.css';
+
+interface Props {
+  /** Where in the page. A position the page may not use renders nothing. */
+  posicao: Posicao;
+}
+const { posicao } = Astro.props;
+const mostrar = ANUNCIOS_ATIVOS && posicoesDaPagina(Astro.url.pathname).includes(posicao);
+---
+
+{mostrar && (
+  <aside class:list={['anuncio', `anuncio--${posicao}`]} aria-label="Publicidade" data-anuncio={posicao}>
+    <span class="anuncio__rotulo" aria-hidden="true">Publicidade</span>
+    <div class="anuncio__bloco"></div>
+  </aside>
+)}

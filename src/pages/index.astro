@@ -4,6 +4,7 @@
  * sheet of paper. Tasks 4.1–4.3.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Anuncio from '../components/Anuncio.astro';
 import Folha from '../components/Folha.astro';
 import { FERRAMENTAS } from '../lib/ferramentas.ts';
 
@@ -49,6 +50,8 @@ const description = 'Calcule seu novo imposto com a reforma tributária: CBS, IB
       </a>
     </div>
   </section>
+
+  <Anuncio posicao="topo" />
 
   <Folha semente="/#como" class="como">
     <h2>Como funciona</h2>

@@ -4,6 +4,7 @@
  */
 import SimuladorPme from '../components/pme/SimuladorPme.tsx';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Anuncio from '../components/Anuncio.astro';
 import Folha from '../components/Folha.astro';
 ---
 
@@ -17,5 +18,6 @@ import Folha from '../components/Folha.astro';
   <h1>Simulador PME: <em>qual opção custa menos para você?</em></h1>
   <p>Compare o MEI, o Simples Nacional (com a CBS e o IBS dentro ou fora do DAS) e o Lucro Presumido, somando os impostos da empresa e os seus, como sócio. O cálculo roda no seu navegador: os valores que você digita não saem do seu computador.</p>
   </Folha>
+  <Anuncio posicao="topo" />
   <SimuladorPme client:load />
 </BaseLayout>

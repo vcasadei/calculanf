@@ -23,8 +23,9 @@ Estado em 26/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Specs e proposal | Ajustadas às decisões: saiu o banner fixo no celular |
 | Design | Aprovado pelo dono em 26/12/2026. Quem recusa e quem visita da Europa não vê anúncio |
 | Tasks | Aprovadas pelo dono em 26/12/2026; issues #168 a #176 (fora do quadro: o token do ambiente não tem acesso a projetos) |
-| Grupo 1 (#168) | Código e testes na branch `feat/168-answers-out-of-address`: as respostas saem do endereço das calculadoras |
-| Próximo passo | PR do grupo 1 e, depois, o grupo 2 (aviso e espaços). O pedido ao AdSense espera 10 guias; hoje há 2, com cerca de 130 palavras cada |
+| Grupo 1 (#168) | Na `main` (PR #177): as respostas saem do endereço das calculadoras. CI completo verde (367 testes de navegador) |
+| Grupo 2 (#169) | Aviso e espaços prontos, desligados no site ([`anuncios.md`](anuncios.md)). CI completo verde (419 testes de navegador) |
+| Próximo passo | Merge do PR do grupo 2 e, depois, o grupo 3 (Worker). O pedido ao AdSense espera 10 guias; hoje há 2, com cerca de 130 palavras cada |
 
 ## 24/12/2026: perguntas obrigatórias no modo "uma pergunta por vez"
 
