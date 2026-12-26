@@ -6,7 +6,7 @@ publicado: '2026-12-21'
 revisado: '2026-12-26'
 fontes:
   - norma: 'EC 132/2023'
-    artigo: 'ADCT, arts. 125 a 129'
+    artigo: 'art. 1º (Constituição, art. 145, § 3º) e ADCT, arts. 125 a 129'
     url: 'https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm'
   - norma: 'LC 214/2025'
     artigo: 'arts. 12, 47, 112, 113, 125, 343 a 348, 409 e 475, § 11'
@@ -41,6 +41,10 @@ Ela trata só dos impostos sobre o **consumo**. O imposto de renda, o IPTU e o I
 - **Imposto Seletivo** é um imposto a mais sobre itens que fazem mal à saúde ou ao meio ambiente. A lista tem bebidas alcoólicas, cigarros, bebidas açucaradas, veículos e apostas, entre outros ([LC 214/2025, art. 409][214]).
 
 O PIS e a Cofins acabam em 2027, e o IPI vai a zero no mesmo ano, menos para produtos que também são feitos com incentivo na Zona Franca de Manaus ([EC 132/2023, ADCT, art. 126][ec]). O ICMS e o ISS diminuem de 2029 a 2032 e acabam em 2033 ([ADCT, arts. 128 e 129][ec]).
+
+## Por que trocar?
+
+A própria reforma pôs na Constituição a regra de que o sistema de impostos deve ser simples, transparente e justo ([EC 132/2023, art. 1º: Constituição, art. 145, § 3º][ec]). Hoje, cada estado e cada cidade tem as suas regras, e parte do imposto se acumula de uma etapa para a outra. No sistema novo, a regra é a mesma no país inteiro e a empresa desconta o imposto do que comprou.
 
 ## Quais são as alíquotas
 
