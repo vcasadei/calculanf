@@ -1,25 +1,59 @@
 ---
 /**
- * One page per guide of the `guides` collection. Task 6.2.
+ * One page per published guide (change add-monetization, task group 5): the text with its
+ * calculated numbers, the activity's treatment, the simulator link, dates, sources and disclaimer.
  */
 import { getCollection } from 'astro:content';
 import Anuncio from '../../components/Anuncio.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AVISO_EDUCATIVO } from '../../comparativo/texto.ts';
+import dados from '../../guias/numeros.json' with { type: 'json' };
+import { preencherNumeros, type NumerosGuias } from '../../guias/numeros.ts';
+import { dataBr, publicado } from '../../guias/publicados.ts';
 import { partirGuia } from '../../lib/anuncios.ts';
 
 export async function getStaticPaths() {
-  const guias = await getCollection('guides');
+  const guias = await getCollection('guides', (g) => publicado(g.data, dados));
   return guias.map((guia) => ({ params: { slug: guia.id }, props: { guia } }));
 }
 
 const { guia } = Astro.props;
-const [inicio, resto] = partirGuia(guia.rendered?.html ?? '');
+const g = guia.data;
+const numeros: NumerosGuias = dados;
+const [inicio, resto] = partirGuia(preencherNumeros(guia.rendered?.html ?? '', numeros.guias[guia.id] ?? {}));
+const tratamento = g.atividade === undefined ? undefined : numeros.atividades[g.atividade];
+const simulador = `${g.simulador.pagina}${g.simulador.respostas === undefined ? '' : `#${g.simulador.respostas}`}`;
 ---
 
-<BaseLayout title={`${guia.data.title} — CalculaNF`} description={guia.data.description}>
+<BaseLayout title={`${g.title} — CalculaNF`} description={g.description}>
   <article class="texto">
     <Fragment set:html={inicio} />
     {resto !== null && <><Anuncio posicao="meio" /><Fragment set:html={resto} /></>}
+    {tratamento !== undefined && (
+      <>
+        <h2 id="tabela-oficial">O que dizem as tabelas oficiais</h2>
+        <table class="tabela-simples">
+          <tbody>
+            <tr><th scope="row">Classificação</th><td>{tratamento.descricao} (cClassTrib {tratamento.codigo})</td></tr>
+            <tr><th scope="row">Redução de CBS e IBS</th><td>{tratamento.reducao}</td></tr>
+            <tr><th scope="row">Base legal na tabela</th><td>LC 214/2025: {tratamento.baseLegal.join('; ')}</td></tr>
+            <tr><th scope="row">Exemplo em {tratamento.exemplo.ano}</th><td>Numa venda de {tratamento.exemplo.valor}, sem contar os impostos: CBS de {tratamento.exemplo.cbs} e IBS de {tratamento.exemplo.ibs}. Total de {tratamento.exemplo.total}, ou {tratamento.exemplo.aliquota}</td></tr>
+          </tbody>
+        </table>
+        <p>O exemplo usa as alíquotas de referência de {tratamento.exemplo.ano}, que ainda podem mudar, e vale para quem está fora do Simples Nacional.</p>
+      </>
+    )}
+    <p><a class="botao" href={simulador}>Simular para o meu caso</a></p>
+    <h2 id="sobre-este-guia">Sobre este guia</h2>
+    <table class="tabela-simples">
+      <tbody>
+        <tr><th scope="row">Publicado em</th><td><time datetime={g.publicado}>{dataBr(g.publicado)}</time></td></tr>
+        <tr><th scope="row">Última revisão</th><td><time datetime={g.revisado}>{dataBr(g.revisado)}</time></td></tr>
+        <tr><th scope="row">Dados usados</th><td>Tabelas oficiais {numeros.versoes.tabelas}, {numeros.versoes.comparativo} e {numeros.versoes.pme}</td></tr>
+        <tr><th scope="row">Fontes</th><td><ul>{g.fontes.map((f) => <li><a href={f.url} rel="noopener">{f.norma}</a>: {f.artigo}</li>)}</ul></td></tr>
+      </tbody>
+    </table>
+    <p>{AVISO_EDUCATIVO}</p>
     <p><a href="/guias">← Todos os guias</a></p>
   </article>
 </BaseLayout>

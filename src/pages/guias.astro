@@ -1,7 +1,15 @@
 ---
-title: 'Guias — CalculaNF';
-description: 'Guias explicativos sobre a reforma tributária e como usar a calculadora.';
+/**
+ * The list of guides, by group, from the `guides` collection (change add-monetization, task 5.2).
+ */
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { GRUPOS } from '../guias/esquema.ts';
+import numeros from '../guias/numeros.json' with { type: 'json' };
+import { publicado } from '../guias/publicados.ts';
+
+const guias = (await getCollection('guides', (g) => publicado(g.data, numeros))).sort((a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR'));
+const grupos = Object.entries(GRUPOS).map(([id, nome]) => ({ nome, guias: guias.filter((g) => g.data.grupo === id) })).filter((g) => g.guias.length > 0);
 ---
 
 <BaseLayout title="Guias — CalculaNF" description="Guias explicativos sobre a reforma tributária e como usar a calculadora.">
@@ -9,14 +17,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <p>Artigos explicativos sobre a reforma tributária e como usar a calculadora.</p>
 
-  <ul>
-    <li>
-      <a href="/guia/reforma-tributaria">O que é a Reforma Tributária?</a>
-      <p>Entenda os fundamentos da reforma tributária brasileira.</p>
-    </li>
-    <li>
-      <a href="/guia/como-usar-a-calculadora">Como usar a calculadora</a>
-      <p>Passo a passo para usar a calculadora do CalculaNF.</p>
-    </li>
-  </ul>
+  {grupos.map((g) => (
+    <>
+      <h2>{g.nome}</h2>
+      <ul>
+        {g.guias.map((x) => (
+          <li>
+            <a href={`/guia/${x.id}`}>{x.data.title}</a>
+            <p>{x.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
 </BaseLayout>

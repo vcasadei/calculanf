@@ -27,9 +27,10 @@ Estado em 26/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Grupo 2 (#169) | Espaços prontos, desligados no site ([`anuncios.md`](anuncios.md)). CI completo verde (419 testes de navegador) |
 | Grupo 3 (#170) | Worker `calculanf-paginas` pronto, sem rotas (não recebe tráfego) |
 | Grupo 4 (#171) | Textos de privacidade, cookies e termos aprovados pelo dono em 26/12/2026, com legítimo interesse como base legal. Aparecem quando os anúncios forem ligados |
-| Doações | `/apoie` na `main` (PR #181). Falta o dono testar o Pix com R$ 1 |
+| Grupo 5 (#172) | Páginas dos guias prontas ([`guias.md`](guias.md)): campos obrigatórios, fontes, números calculados pelo motor oficial e link para o simulador |
+| Doações | `/apoie` na `main` (PR #181). No ar, com o Pix testado pelo dono |
 | AdSense | Conta criada; editor `pub-6668472485599713` em `ads.txt` e na página. Ainda sem pedido de análise |
-| Próximo passo | Grupo 5 (páginas dos guias) e grupo 6 (textos dos guias). O pedido ao AdSense espera 10 guias; hoje há 2, com cerca de 130 palavras cada |
+| Próximo passo | Grupo 6: textos dos guias, um por um, com aprovação do dono. O pedido ao AdSense espera 10 guias; hoje há 2, com cerca de 130 palavras cada |
 
 ## 24/12/2026: perguntas obrigatórias no modo "uma pergunta por vez"
 

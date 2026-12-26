@@ -1,7 +1,15 @@
 ---
 title: 'Como usar a calculadora'
 description: 'Passo a passo para usar a calculadora da reforma tributária do CalculaNF.'
-date: '2026-12-21'
+grupo: pergunta
+publicado: '2026-12-21'
+revisado: '2026-12-21'
+fontes:
+  - norma: 'LC 214/2025'
+    artigo: 'regras usadas nos cálculos'
+    url: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm'
+simulador:
+  pagina: /simulador-pme
 ---
 
 # Como usar a calculadora

@@ -41,18 +41,18 @@ Groups 1 to 5 can ship while ads are off (`ANUNCIOS_ATIVOS = false`). Groups 7 a
 
 ## 5. Guide pages (#172)
 
-- [ ] 5.1 Guide fields in `src/content.config.ts`: group (profile, question or activity), publication and last-review dates, data version, sources, simulator link; `guia/[slug].astro` shows them with the educational disclaimer; the build fails without them; test covering scenario: Guide metadata
-- [ ] 5.2 `guias.astro` built from the collection, by group (today the list is written by hand)
-- [ ] 5.3 "Simular para o meu caso" opens the simulator with the profile or activity selected; e2e covering scenario: From guide to simulator
-- [ ] 5.4 Example numbers calculated in the build from the official database and the reviewed data, never typed in the text; a changed number lists the guide in the build report; test covering scenario: Rate changes
-- [ ] 5.5 Activity guides need rate treatment, worked example and legal basis, or are not generated; test covering scenario: Activity page from data
-- [ ] 5.6 Create `docs/guias.md`: how to write, review and publish a guide
+- [x] 5.1 Guide fields in `src/content.config.ts`: group (profile, question or activity), publication and last-review dates, data version, sources, simulator link; `guia/[slug].astro` shows them with the educational disclaimer; the build fails without them; test covering scenario: Guide metadata
+- [x] 5.2 `guias.astro` built from the collection, by group (today the list is written by hand)
+- [x] 5.3 "Simular para o meu caso" opens the simulator with the profile or activity selected; e2e covering scenario: From guide to simulator
+- [x] 5.4 Example numbers calculated in the build from the official database and the reviewed data, never typed in the text; a changed number lists the guide in the build report; test covering scenario: Rate changes
+- [x] 5.5 Activity guides need rate treatment, worked example and legal basis, or are not generated; test covering scenario: Activity page from data
+- [x] 5.6 Create `docs/guias.md`: how to write, review and publish a guide
 
 ## 6. Guide texts (#173)
 
 Drafts cite the law for every statement and are published only after the owner approves each one. The list is a proposal for the owner to confirm.
 
-- [ ] 6.1 Owner confirms the ten subjects
+- [x] 6.1 Owner confirms the ten subjects
 - [ ] 6.2 Expand the two current guides: "O que é a reforma tributária?" and "Como usar a calculadora"
 - [ ] 6.3 Profiles: PJ de tecnologia; MEI; médicos e profissionais de saúde
 - [ ] 6.4 Questions: "O que é o fator R?"; "Simples com CBS e IBS dentro ou fora do DAS?"; "O que muda em cada ano, de 2026 a 2033?"
@@ -68,7 +68,7 @@ Drafts cite the law for every statement and are published only after the owner a
 
 ## 8. Turning ads on (#175)
 
-- [ ] 8.1 Owner: create the ad units with the sizes of decision 1 and send their IDs; put them in `src/lib/anuncios.ts`
+- [ ] 8.1 Owner: create three responsive ad units (topo, meio, fim; the page sets the exact size) and send their IDs; put them in `src/lib/anuncios.ts`
 - [ ] 8.2 PR with `ANUNCIOS_ATIVOS = true` and the route of `calculanf-paginas`, set to fail open in the Cloudflare panel; merged only with the owner's approval
 - [ ] 8.3 Check the live site on a phone and a computer: real ads in the slots, none over content, no policy violation that breaks the page, the European message shows from a European address, and Cloudflare Web Analytics still counts rewritten pages (otherwise the Worker adds its script with the nonce)
 - [ ] 8.4 Owner: run Lighthouse on a phone with ads on; record the numbers in `docs/anuncios.md`
@@ -77,7 +77,7 @@ Drafts cite the law for every statement and are published only after the owner a
 ## 10. Donations page
 
 - [x] 10.1 `/apoie` with GitHub Sponsors, Buy Me a Coffee and Pix (QR code and copy button), linked from the footer, the phone menu and "Sobre"; no ads on it; unit test of the Pix code, and e2e for the links and the copy button; axe and the security policy pass
-- [ ] 10.2 Owner: pay R$ 1 with the QR code on the live page and confirm that it arrives
+- [x] 10.2 Owner: pay R$ 1 with the QR code on the live page and confirm that it arrives
 
 ## 9. Quality gates (#176)
 

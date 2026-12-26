@@ -123,18 +123,27 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
-      - run: npm run build
-      # The browser cannot read the zipped release on GitHub, so the official database of the
-      # latest data release is served from the site's own origin (comparison design, decision 9).
-      - name: Official data on the site's origin
+      # The guides' numbers come from the same database the site serves; a changed number lists its
+      # guides in a warning, for a new review (docs/guias.md).
+      - name: Official data and the guides' numbers
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag=$(gh release list --limit 50 --json tagName,createdAt -q '[.[] | select(.tagName | startswith("data-"))] | sort_by(.createdAt) | last | .tagName')
           test -n "$tag"
-          mkdir -p "dist/dados/$tag" release-data
+          mkdir -p release-data/banco
           gh release download "$tag" -p calculadora.db.zip -p version.json -D release-data
-          unzip -q release-data/calculadora.db.zip -d "dist/dados/$tag"
+          unzip -q release-data/calculadora.db.zip -d release-data/banco
+          node scripts/numeros-guias.ts release-data/banco/calculadora.db --gravar
+          echo "DATA_TAG=$tag" >> "$GITHUB_ENV"
+      - run: npm run build
+      # The browser cannot read the zipped release on GitHub, so the official database of the
+      # latest data release is served from the site's own origin (comparison design, decision 9).
+      - name: Official data on the site's origin
+        run: |
+          tag="$DATA_TAG"
+          mkdir -p "dist/dados/$tag"
+          cp release-data/banco/calculadora.db "dist/dados/$tag/"
           cp node_modules/sql.js/dist/sql-wasm.wasm "dist/dados/$tag/"
           # The browser checks the database against this checksum, so it must describe the bytes
           # served here. A release whose version.json was replaced by another build once made every
