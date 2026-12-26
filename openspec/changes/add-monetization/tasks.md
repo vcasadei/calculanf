@@ -21,22 +21,22 @@ Groups 1 to 5 can ship while ads are off (`ANUNCIOS_ATIVOS = false`). Groups 7 a
 - [x] 2.6 e2e covering scenarios: Ad request inspected, Shared link opened (typed values, CNPJ and fragment absent from every request to the ad network, in the four calculators)
 - [x] 2.7 Create `docs/anuncios.md`: slots, notice, flag, how to turn ads off
 
-- [ ] 2.8 Owner's decision of 26/12/2026: ads for everyone. Remove the choice, its cookie and the country check (they replace 2.1, 2.2 and part of 2.5); one line with the reason and the link to `/apoie`; e2e covering scenario: First visit
+- [x] 2.8 Owner's decision of 26/12/2026: ads for everyone. Remove the choice, its cookie and the country check (they replace 2.1, 2.2 and part of 2.5); one line with the reason and the link to `/apoie`; e2e covering scenario: First visit
 
 ## 3. Worker and security policy (#170)
 
 - [x] 3.1 `workers/lib/paginas.ts`: pure function that decides whether to rewrite (flag, page with a slot) and swaps the `<meta>` policy and adds the nonce to every script; tests covering ads off, page without a slot, and a different nonce per response
 - [x] 3.2 `workers/paginas.ts` and `wrangler.paginas.toml` (`calculanf-paginas`), `Cache-Control: private, no-store` on rewritten pages, nothing logged; `npx wrangler deploy --dry-run -c wrangler.paginas.toml` passes
 - [x] 3.3 Add it to the `worker` job of `ci.yml`, keeping the current steps; the route is created only in 8.2
-- [ ] 3.4 e2e serving pages through the rewrite function: the four calculators work with the strict policy (islands, engine worker, sql.js, CNPJ lookup), and `e2e/csp.spec.ts` still passes unchanged for everyone else
+- [x] 3.4 e2e serving pages through the rewrite function: the four calculators work with the strict policy (islands, engine worker, sql.js, CNPJ lookup), and `e2e/csp.spec.ts` still passes unchanged for everyone else
 - [x] 3.5 Owner: turn off Rocket Loader (Speed > Optimization > Content Optimization); verify that the live HTML no longer has `rocket-loader`
 - [x] 3.6 Update `docs/seguranca.md`: the two policies, who gets each, what protection is lost and how to roll back
 
 ## 4. Honest texts (#171)
 
-- [ ] 4.1 Texts that change with `ANUNCIOS_ATIVOS`: privacy, cookies, terms, home, footer, menu and the introductions of the calculators (they say "sem coleta de dados" or that values never leave the browser). They state that Google uses cookies and that its script runs in the page; link to Google's policy
-- [ ] 4.2 Test: with the flag on, no page has the old phrases, and the cookies page lists the ad network's cookies; with it off, the texts stay as today
-- [ ] 4.3 Owner approves the new texts of the privacy, cookies and terms pages
+- [x] 4.1 Texts that change with `ANUNCIOS_ATIVOS`: privacy, cookies, terms, home, footer, menu and the introductions of the calculators (they say "sem coleta de dados" or that values never leave the browser). They state that Google uses cookies and that its script runs in the page; link to Google's policy
+- [x] 4.2 Test: with the flag on, no page has the old phrases, and the cookies page lists the ad network's cookies; with it off, the texts stay as today
+- [x] 4.3 Owner approves the new texts of the privacy, cookies and terms pages
 - [ ] 4.4 In the activation PR (8.1): update Continha's reviewed `privacidade` answer (`src/assistente/base.json`) to the new "Como calculamos" text, approved by the owner
 
 ## 5. Guide pages (#172)
@@ -76,7 +76,7 @@ Drafts cite the law for every statement and are published only after the owner a
 
 ## 10. Donations page
 
-- [ ] 10.1 `/apoie` with GitHub Sponsors, Buy Me a Coffee and Pix (QR code and copy button), linked from the footer, the phone menu and "Sobre"; no ads on it; unit test of the Pix code, and e2e for the links and the copy button; axe and the security policy pass
+- [x] 10.1 `/apoie` with GitHub Sponsors, Buy Me a Coffee and Pix (QR code and copy button), linked from the footer, the phone menu and "Sobre"; no ads on it; unit test of the Pix code, and e2e for the links and the copy button; axe and the security policy pass
 - [ ] 10.2 Owner: pay R$ 1 with the QR code on the live page and confirm that it arrives
 
 ## 9. Quality gates (#176)
