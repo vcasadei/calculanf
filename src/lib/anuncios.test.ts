@@ -14,7 +14,7 @@ describe('where ads may appear', () => {
     for (const p of ['/glossario/', '/glossario/cbs', '/como-calculamos']) expect(posicoesDaPagina(p)).toEqual(['fim']);
   });
   it('none on contact, institutional, legal, assistant and unknown pages', () => {
-    for (const p of ['/contato/', '/sobre', '/termos', '/privacidade', '/cookies', '/licencas', '/assistente', '/guias', '/404', '/404.html', '/outra/']) expect(posicoesDaPagina(p)).toEqual([]);
+    for (const p of ['/contato/', '/sobre', '/termos', '/privacidade', '/cookies', '/licencas', '/apoie', '/assistente', '/guias', '/404', '/404.html', '/outra/']) expect(posicoesDaPagina(p)).toEqual([]);
   });
 });
 
