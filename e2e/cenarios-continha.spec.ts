@@ -7,6 +7,7 @@
 import { mkdirSync } from 'node:fs';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { CENARIOS, type Cenario } from './cenarios-continha.ts';
+import { respostasGuardadas } from './respostas.ts';
 
 const CAPTURAR = process.env['CAPTURAR'] === '1';
 const PASTA = 'docs/imagens/cenarios';
@@ -88,9 +89,9 @@ async function percorrer(page: Page, c: Cenario, capturar: boolean): Promise<voi
   const antes = page.url();
   await recibo(page).getByRole('button', { name: 'Preencher' }).click();
 
-  if (c.pagina === '/') await page.waitForURL((u) => u.href !== antes && u.hash.length > 1);
+  if (c.pagina === '/') await page.waitForURL((u) => u.href !== antes && u.pathname !== '/');
   else await expect(painel(page)).toContainText('Pronto, preenchi o formulário.');
-  const resposta = (id: string): string | null => new URLSearchParams(new URL(page.url()).hash.slice(1)).get(id);
+  const resposta = async (id: string): Promise<string | null> => new URLSearchParams(await respostasGuardadas(page)).get(id);
   for (const [id, valor] of Object.entries(c.preenche ?? {})) await expect.poll(() => resposta(id), { message: id }).toBe(valor);
 
   if (c.texto !== undefined) await expect(page.locator('#conteudo')).toContainText(c.texto);

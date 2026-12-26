@@ -26,6 +26,15 @@ No Simples Nacional, o passo a passo mostra o anexo da tabela oficial e o fator 
 | `perguntas.ts` | As perguntas, as suposições do "Não sei" e a conversão das respostas |
 | `texto.ts` | Frase de conclusão e resumo para compartilhar |
 
+## Onde ficam as respostas
+
+| Situação | O que acontece (`src/lib/endereco.ts`) |
+| --- | --- |
+| Enquanto a pessoa preenche | As respostas ficam no histórico da aba (`history.state`), nunca no endereço |
+| Recarregar ou voltar | As respostas continuam; somem ao fechar a aba |
+| Compartilhar | Só pelo botão "Copiar link", que põe as respostas depois do `#` |
+| Abrir um link com respostas | A página preenche o formulário e limpa o endereço |
+
 ## As duas leituras
 
 | Leitura | Pergunta que responde | Como calcula |

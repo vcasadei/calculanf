@@ -15,12 +15,12 @@ No advertising script, cookie or identifier MUST be loaded or set before the vis
 - **THEN** no request goes to advertising domains and no advertising cookie exists
 
 ### Requirement: Balanced choice
-The consent banner SHALL offer "Aceitar", "Recusar" and "Personalizar" with equal prominence, in plain Portuguese, explaining that values typed in the simulators are never shared, and MUST NOT block the use of the site while unanswered.
+The consent banner SHALL offer "Aceitar", "Recusar" and "Personalizar" with equal prominence, in plain Portuguese, explaining that CalculaNF does not send the values typed in the simulators to the ad network, and MUST NOT block the use of the site while unanswered.
 
 #### Scenario: Visitor rejects
 - **AS A** visitor
 - **WHEN** they choose "Recusar"
-- **THEN** no advertising cookie is set, ads that need consent are not shown or are shown in the non-personalized form the network allows without cookies, and the site works fully
+- **THEN** no advertising cookie is set, no ad is shown, and the site works fully
 
 #### Scenario: Banner ignored
 - **AS A** visitor who scrolls past the banner
@@ -35,10 +35,15 @@ The visitor's choice MUST be stored on the device for a stated period, and the v
 - **WHEN** they withdraw consent from the footer link
 - **THEN** from the next page view no advertising script is loaded and existing advertising cookies set by the site are removed where the browser allows
 
-### Requirement: Certified for visitors from regions that require it
-For visitors from the regions where the ad network requires a certified consent platform, the banner MUST be provided by a certified platform with the regional legal texts.
+### Requirement: No ads where a certified platform is required
+Visitors from the regions where the ad network requires a certified consent platform (European Economic Area, United Kingdom and Switzerland), and visitors whose country is unknown, MUST NOT see ads, and no advertising script, cookie or identifier MUST be loaded for them.
 
 #### Scenario: Visitor from Europe
 - **AS A** visitor browsing from Portugal
 - **WHEN** they open the site
-- **THEN** they see the certified consent message required in their region before any ad loads
+- **THEN** no ad and no advertising notice appears, no request goes to advertising domains, and the site works fully
+
+#### Scenario: Country unknown
+- **AS A** visitor whose country cannot be determined
+- **WHEN** they open the site
+- **THEN** no advertising script is loaded

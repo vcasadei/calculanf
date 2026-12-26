@@ -35,6 +35,7 @@ export default function Compartilhar({ texto, link, assunto }: { texto: string; 
       <a class="botao-sec" href={`mailto:?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(texto)}`} onClick={() => { medir('email'); }}>E-mail</a>
       <button type="button" class="botao-sec" onClick={() => { medir('salvar'); salvar(); }}>Salvar .txt</button>
       <button type="button" class="botao-sec" onClick={() => { medir('link'); void copiar(link, 'Link copiado: quem abrir vê o mesmo cálculo.'); }}>Copiar link</button>
+      <p class="compartilhar__dica">Use "Copiar link" para compartilhar: o endereço no navegador não leva as suas respostas.</p>
       <p role="status" class="compartilhar__status">{status}</p>
     </div>
   );

@@ -15,6 +15,7 @@ import { posicionarErros, type ErrosPosicionados } from '../../itens/erros.ts';
 import { adicionarItem, definirCampo, duplicarItem, itensDe, lerCampo, novaOperacao, paraTexto, removerItem, valorDigitado, type Caminho, type ObjetoJson } from '../../itens/estado.ts';
 import { faixaDeItens } from '../../itens/resultado.ts';
 import type { ListaDeCodigos } from '../../itens/trabalho.ts';
+import { guardarRespostas, lerRespostas, linkDaSimulacao, vigiarLinkColado } from '../../lib/endereco.ts';
 import { folha } from '../../lib/folha.ts';
 import { registrar } from '../../lib/medicao.ts';
 import type { Opcao } from '../../lib/simulador.ts';
@@ -55,7 +56,7 @@ export default function CalculadoraItens(): JSX.Element {
   const [aviso, setAviso] = useState<string | null>(null);
   const [linkGrande, setLinkGrande] = useState(false);
   // Continha may open the page with a product search (`#busca=`), read once on arrival.
-  const [buscaInicial] = useState(() => (typeof location === 'undefined' ? null : lerBusca(location.hash)));
+  const [buscaInicial] = useState(() => (typeof location === 'undefined' ? null : lerBusca(lerRespostas())));
   const [detalhes, setDetalhes] = useState<Map<string, DetalheClassificacao>>(new Map());
   const trabalhador = useRef<Worker | null>(null);
   const pendentes = useRef(new Map<number, (r: Resposta) => void>());
@@ -91,13 +92,17 @@ export default function CalculadoraItens(): JSX.Element {
   };
 
   useEffect(() => {
-    void lerFragmento(location.hash).then((r) => {
-      if (r === null) return;
-      if (r.ok) setOp(r.operacao);
+    const receber = async (respostas: string): Promise<void> => {
+      const r = await lerFragmento(respostas);
+      // Not an operation (a search from Continha): what is on screen stays, and is kept again.
+      if (r === null) setOp((atual) => ({ ...atual }));
+      else if (r.ok) setOp(r.operacao);
       else setAviso(r.mensagem);
-    });
+    };
+    void receber(lerRespostas());
+    const pararDeVigiar = vigiarLinkColado((r) => { void receber(r); });
     iniciar();
-    return () => { trabalhador.current?.terminate(); };
+    return () => { pararDeVigiar(); trabalhador.current?.terminate(); };
   }, []);
 
   // The share link follows the request.
@@ -105,7 +110,7 @@ export default function CalculadoraItens(): JSX.Element {
     const espera = setTimeout(() => {
       void fragmentoDoLink(op).then((f) => {
         setLinkGrande(f === null);
-        history.replaceState(null, '', `${location.pathname}${location.search}${f === null ? '' : `#${f}`}`);
+        guardarRespostas(f ?? '');
       });
     }, 300);
     return () => { clearTimeout(espera); };
@@ -165,10 +170,10 @@ export default function CalculadoraItens(): JSX.Element {
 
   const copiarLink = async (): Promise<void> => {
     try {
-      await navigator.clipboard.writeText(location.href);
+      await navigator.clipboard.writeText(linkDaSimulacao());
       setAviso('Link copiado. Quem abrir verá esta mesma operação; os valores ficam só no link.');
     } catch {
-      setAviso('Não foi possível copiar. Copie o endereço da barra do navegador.');
+      setAviso('Não foi possível copiar. Use "Exportar requisição" para enviar o arquivo.');
     }
   };
 
@@ -196,6 +201,7 @@ export default function CalculadoraItens(): JSX.Element {
             <button type="button" class="botao-sec" onClick={() => { exportar('requisicao'); }}>Exportar requisição</button>
             <button type="button" class="botao-sec" disabled={linkGrande} onClick={() => { void copiarLink(); }}>Copiar link</button>
           </div>
+          {!linkGrande && <p class="campo__padrao">Use "Copiar link" para compartilhar: o endereço no navegador não leva esta operação.</p>}
           {linkGrande && <p class="campo__padrao">Esta operação é grande demais para caber num link. Use "Exportar requisição" para enviar o arquivo.</p>}
           {aviso !== null && <p class="fita" role="status">{aviso}</p>}
           <div class="itens__grade">

@@ -11,6 +11,7 @@ import initSqlJs from 'sql.js';
 import { createEngine } from '../src/engine/index.ts';
 import { formatarDecimal } from '../src/itens/leitura.ts';
 import { linhasDoResultado, totaisDoResultado } from '../src/itens/resultado.ts';
+import { copiarLink, respostasGuardadas } from './respostas.ts';
 
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const FIXTURE = 'tests/parity/fixtures/calculo/ano_2030_varios.json';
@@ -139,11 +140,12 @@ test.describe('calculadora de itens', () => {
 
   test('the share link restores the operation', async ({ page }) => {
     await abrir(page);
-    await expect.poll(() => new URL(page.url()).hash).toMatch(/^#op=/);
-    const vazio = new URL(page.url()).hash;
+    await expect.poll(() => respostasGuardadas(page)).toMatch(/^op=/);
+    const vazio = await respostasGuardadas(page);
     await importar(page, REQUISICAO);
-    await expect.poll(() => new URL(page.url()).hash).not.toBe(vazio);
-    const link = page.url();
+    await expect.poll(() => respostasGuardadas(page)).not.toBe(vazio);
+    const link = await copiarLink(page);
+    expect(new URL(link).hash).toMatch(/^#op=/);
     await page.goto('about:blank');
     await page.goto(link);
     await expect(page.getByRole('region', { name: 'Item 2' }).getByLabel('cClassTrib (classificação tributária)')).toHaveValue('200032', { timeout: 30_000 });

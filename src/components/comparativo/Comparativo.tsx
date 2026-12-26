@@ -1,8 +1,8 @@
 /**
  * The comparison page's island. The official database and engine live in a Web Worker
  * (`motor.worker.ts`), so the page stays responsive; this component keeps the answers, asks the
- * worker to recalculate as the visitor answers and shows the result. The answers live in the URL
- * fragment only, so the share link restores them and nothing reaches a server.
+ * worker to recalculate as the visitor answers and shows the result. The answers stay out of
+ * the address (`src/lib/endereco.ts`); only the share link carries them, after the `#`.
  */
 import type { JSX } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
@@ -11,6 +11,7 @@ import { dadosOficiais } from '../../comparativo/dados/index.ts';
 import { perguntasComparativo } from '../../comparativo/perguntas.ts';
 import type { AtividadeSimples } from '../../data/lookups/atividades-simples.ts';
 import { folha } from '../../lib/folha.ts';
+import { guardarRespostas, lerRespostas, vigiarLinkColado } from '../../lib/endereco.ts';
 import { registrarSimulacao } from '../../lib/medicao.ts';
 import { desserializar } from '../../lib/serializar.ts';
 import { codificarRespostas, decodificarRespostas, type Opcao, type Respostas } from '../../lib/simulador.ts';
@@ -62,13 +63,15 @@ export default function Comparativo(): JSX.Element {
 
   useEffect(() => {
     // The answers are read from the link once, when the page opens.
-    setRespostas(decodificarRespostas(location.hash, perguntas));
+    const receber = (r: string): void => { setRespostas(decodificarRespostas(r, perguntas)); };
+    receber(lerRespostas());
+    const pararDeVigiar = vigiarLinkColado(receber);
     iniciar();
-    return () => { trabalhador.current?.terminate(); };
+    return () => { pararDeVigiar(); trabalhador.current?.terminate(); };
   }, []);
 
   useEffect(() => {
-    history.replaceState(null, '', `${location.pathname}${location.search}#${codificarRespostas(respostas)}`);
+    guardarRespostas(codificarRespostas(respostas));
     if (estado.tipo !== 'pronto') return;
     if (espera.current !== null) clearTimeout(espera.current);
     espera.current = setTimeout(() => {

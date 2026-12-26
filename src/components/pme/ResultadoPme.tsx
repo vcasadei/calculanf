@@ -11,6 +11,7 @@ import { AVISO_EDUCATIVO, moeda, percentual, type Versoes } from '../../comparat
 import { NOMES_OPCOES, type Avaliacao, type OpcaoId } from '../../pme/opcoes.ts';
 import type { OpcaoRanqueada, ResultadoSimulacao } from '../../pme/simular.ts';
 import { AVISOS_PME, destaqueProlabore, explicarDivisao, MOTIVOS_LINHA, resumoTextoPme, textoExclusao } from '../../pme/texto.ts';
+import { linkDaSimulacao } from '../../lib/endereco.ts';
 import Compartilhar from '../Compartilhar.tsx';
 
 const DOZE = Big(12);
@@ -102,7 +103,7 @@ function Destaque({ rec }: { rec: NonNullable<ResultadoSimulacao['principal']['r
 
 /** The result. */
 export default function ResultadoPme({ r, suposicoes, versoes }: Props): JSX.Element {
-  const link = typeof location === 'undefined' ? 'https://calculanf.com.br/simulador-pme' : location.href;
+  const link = typeof location === 'undefined' ? 'https://calculanf.com.br/simulador-pme' : linkDaSimulacao();
   const p = r.principal;
   const rec = p.recomendacao;
   const avisos = [...new Set(p.ranking.flatMap((o) => o.divisao.melhor.avisos))];

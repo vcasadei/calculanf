@@ -22,6 +22,15 @@ Página [`/simulador-pme`](https://calculanf.com.br/simulador-pme/). Compara o M
 | `cnpj.ts` | Dígitos do CNPJ (numérico e alfanumérico), consulta opcional à BrasilAPI e leitura só dos dados da empresa |
 | `texto.ts` | Avisos, exclusões, explicação da divisão e resumo para compartilhar |
 
+## Onde ficam as respostas
+
+| Situação | O que acontece (`src/lib/endereco.ts`) |
+| --- | --- |
+| Enquanto a pessoa preenche | As respostas ficam no histórico da aba (`history.state`), nunca no endereço |
+| Recarregar ou voltar | As respostas continuam; somem ao fechar a aba |
+| Compartilhar | Só pelo botão "Copiar link", que põe as respostas depois do `#` |
+| Abrir um link com respostas | A página preenche o formulário e limpa o endereço |
+
 ## Fórmulas
 
 | Parte | Cálculo |

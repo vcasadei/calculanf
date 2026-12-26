@@ -12,12 +12,13 @@ personal data collected by CalculaNF, and ads only with consent.
 ## What Changes
 
 - Consent banner for advertising cookies, with "accept", "reject" and
-  "customize" equally easy, and consent stored on the device; using Google's
-  free consent tool (Privacy & messaging), which is certified for European
-  visitors as Google requires.
-- Google AdSense ads in fixed, reserved slots: top and bottom of screens,
-  between sections of guides, and an anchored banner at the bottom on phones;
-  never inside results, wizard questions or next to buttons.
+  "customize" equally easy, and consent stored on the device. Visitors from
+  Europe, where Google requires a certified consent tool, see no ads.
+- Google AdSense ads in fixed, reserved slots in the page flow, calculators
+  included: near the top, at the end, and between sections of guides; never
+  over content, inside results or wizard questions, or next to buttons.
+- Calculators no longer keep the answers in the page address, so the ad script
+  does not receive them; share links keep working.
 - A guides section with original, plain-language content (per profile, per
   common question, per activity), built as static pages, needed both for search
   traffic and for AdSense approval.
@@ -39,10 +40,11 @@ No **BREAKING** changes.
 - **Personal data (LGPD):** the ad network may use cookies and identifiers
   after consent; CalculaNF still collects nothing itself. Privacy and cookies
   pages must list the ad network's cookies and link to its policy.
-- **Third-party services:** Google AdSense and its consent tool (free).
+- **Third-party services:** Google AdSense, and one more Cloudflare Worker
+  (free plan) that adapts the security policy for visitors who accepted ads.
   Affiliate offers come later, in `add-partner-offers`.
-- **Content Security Policy:** ad and consent domains added, loaded only after
-  consent.
+- **Content Security Policy:** the strict nonce-based policy Google requires,
+  only for visitors who accepted ads; unchanged for everyone else.
 - **Performance:** ad slots reserve their space so the layout does not shift;
   ads load after the main content.
 - **Business:** AdSense requires the custom domain, the privacy page and enough
@@ -60,5 +62,13 @@ No **BREAKING** changes.
    publication (owner, 22/12/2026).
 4. Apply to AdSense after at least 10 original guides are published, plus the
    simulators (owner, 22/12/2026).
+
+5. Ads never cover content; the anchored banner on phones is removed (owner,
+   26/12/2026).
+6. AdSense on every page type with content, calculators included, with the
+   answers taken out of the address (owner, 26/12/2026).
+
+7. No ads for visitors from Europe, and no ads at all for those who refuse
+   (owner, 26/12/2026).
 
 There are no open questions left for this change.

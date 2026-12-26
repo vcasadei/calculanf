@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
+import { copiarLink } from './respostas.ts';
 
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 
@@ -144,7 +145,7 @@ test.describe('comparativo', () => {
     await abrir(page);
     for (const [r, v] of RESPOSTAS) await responder(page, r, v);
     await expect(titulo(page)).toHaveText(CONCLUSAO);
-    const link = page.url();
+    const link = await copiarLink(page);
     expect(link).toContain('#atividade=servicos-geral');
     const outra = await page.context().newPage();
     await outra.goto(link);

@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
+import { copiarLink, respostasGuardadas } from './respostas.ts';
 
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 
@@ -61,7 +62,7 @@ test.describe('simulador PME', () => {
     await expect(page.getByText('Ver outras divisões').first()).toBeVisible();
     const linhas = page.getByRole('region', { name: /Tabela ano a ano/ }).locator('tbody tr');
     await expect(linhas.locator('th')).toHaveText(['2026', '2027', '2028', '2029', '2030', '2031', '2032', '2033']);
-    expect(new URL(page.url()).hash).toContain('perfil=tech');
+    expect(new URL(await copiarLink(page)).hash).toContain('perfil=tech');
   });
 
   test('User completes the guided assistant: same answers, same result as the form', async ({ page }) => {
@@ -114,7 +115,9 @@ test.describe('simulador PME', () => {
     await page.getByRole('button', { name: 'Usar estes dados' }).click();
     await expect(page.getByLabel('Em que estado fica a empresa?', { exact: true })).toHaveValue('SP');
     await expect(page.getByLabel('Como sua empresa paga impostos hoje?', { exact: true })).toHaveValue('simples');
-    expect(new URL(page.url()).hash).not.toContain('11222333000181');
+    await expect.poll(() => respostasGuardadas(page)).toContain('uf=SP');
+    expect(await respostasGuardadas(page)).not.toContain('11222333000181');
+    expect(page.url()).not.toContain('11222333000181');
     const guardado = await page.evaluate(() => [localStorage, sessionStorage].flatMap((s) => Array.from({ length: s.length }, (_, i) => { const k = s.key(i) ?? ''; return `${k}=${s.getItem(k) ?? ''}`; })).join('\n'));
     for (const proibido of ['FULANA', '11222333000181', 'RUA EXEMPLO']) expect(guardado).not.toContain(proibido);
   });

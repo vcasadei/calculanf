@@ -30,6 +30,15 @@ A diferença vem só do IRPJ e da CSLL. A tela marca "igual nos dois" nessas lin
 | Textos | `src/empresa/texto.ts` | Frase do resultado, de onde vem a diferença, o que não consideramos, resumo para compartilhar |
 | Tela | `src/components/empresa/` | Ilha com o motor num Web Worker, como no PME |
 
+## Onde ficam as respostas
+
+| Situação | O que acontece (`src/lib/endereco.ts`) |
+| --- | --- |
+| Enquanto a pessoa preenche | As respostas ficam no histórico da aba (`history.state`), nunca no endereço |
+| Recarregar ou voltar | As respostas continuam; somem ao fechar a aba |
+| Compartilhar | Só pelo botão "Copiar link", que põe as respostas depois do `#` |
+| Abrir um link com respostas | A página preenche o formulário e limpa o endereço |
+
 ## Margem de equilíbrio
 
 Quando a pessoa não sabe o lucro, o simulador procura a margem (lucro ÷ receita) em que os dois

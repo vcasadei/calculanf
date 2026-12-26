@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
+import { respostasGuardadas } from './respostas.ts';
 
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const titulo = (page: Page) => page.locator('#resultado-titulo');
@@ -53,7 +54,7 @@ test.describe('simulador de empresas', () => {
     await abrir(page);
     await page.getByLabel('O que a empresa vende principalmente?', { exact: true }).selectOption({ label: 'Venda de mercadorias em geral' });
     await page.getByLabel('Quanto a empresa fatura por ano?', { exact: true }).fill('8.000.000,00');
-    await expect.poll(() => new URL(page.url()).hash).toContain('receita=8.000.000');
+    await expect.poll(() => respostasGuardadas(page)).toContain('receita=8.000.000');
   });
 
   for (const tema of ['light', 'dark'] as const) {
