@@ -1,0 +1,35 @@
+/* Ad spaces: outside the paper sheets and labeled, so no ad looks like a result. */
+.anuncio { display: none; }
+
+[data-anuncios="sim"] .anuncio {
+  display: block;
+  margin: var(--space-2xl) auto;
+  padding: var(--space-sm) 0;
+  border-block: 1.5px dashed var(--linha);
+  text-align: center;
+}
+
+.anuncio__rotulo {
+  display: block;
+  margin-bottom: var(--space-sm);
+  font: 500 var(--size-xs) var(--font-mono);
+  color: var(--tinta-suave);
+}
+
+.anuncio__bloco { height: 100px; overflow: hidden; }
+.anuncio--fim .anuncio__bloco { height: 250px; }
+
+/* The same width that picks the 728 × 90 format in `medidaDoAnuncio`: 728 + the page padding. */
+@media (min-width: 792px) {
+  .anuncio--topo .anuncio__bloco,
+  .anuncio--meio .anuncio__bloco { height: 90px; }
+}
+
+/* Continha never covers an ad: her button gives way, and an open panel hides the ads behind it. */
+[data-continha-sobre-anuncio] .continha:not(.continha--aberta) { visibility: hidden; }
+html:has(.continha--aberta) .anuncio__bloco { visibility: hidden; }
+
+@media print {
+  .anuncio,
+  .aviso-anuncios { display: none !important; }
+}

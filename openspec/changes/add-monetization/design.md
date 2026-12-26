@@ -49,7 +49,7 @@ Fixed units placed by hand, never Google's automatic placement.
 - The choice is a first-party cookie, `calculanf-anuncios`, valid for 6 months: `personalizados`, `nao-personalizados` or `recusado`. The footer link "Preferências de anúncios" reopens the notice.
 - "Recusar" means no ads at all, because non-personalized ads also use cookies.
 - After accepting on a page with no answers typed, the page reloads once so the ads can load. Otherwise they start on the next page view.
-- Visitors from the EEA, the United Kingdom and Switzerland see no ads and no notice. Before showing the notice, the page reads the country from Cloudflare's own `/cdn-cgi/trace` on our domain; the Worker of decision 4 checks it again (`request.cf.country`). It is not stored. Unknown country: no notice and no ads.
+- Visitors from the EEA, the United Kingdom and Switzerland see no ads and no notice. The notice shows before the first paint, so the page does not move, to visitors whose time zone is in the Americas; others are not asked and see no ads. The page then reads the country from Cloudflare's own `/cdn-cgi/trace` on our domain, hides the notice if it is not allowed, and does not accept a choice without it; the Worker of decision 4 checks it again (`request.cf.country`). It is not stored. Unknown country: no notice and no ads.
 
 *Alternative:* Google's certified message for Europe, as in the first proposal. Rejected: it loads a Google script before consent, against our own "Nothing before consent", for an audience that is almost entirely Brazilian.
 
@@ -60,7 +60,7 @@ Fixed units placed by hand, never Google's automatic placement.
 - "Copiar link" builds the full link at click time. Shared links, Continha's prefill and the error report's "Incluir minhas respostas" keep working; they read from the module instead of `location.hash`.
 - Visible change: copying the address from the browser bar no longer shares the simulation. The calculators say "Use Copiar link para compartilhar".
 - **Guaranteed and tested:** no request to the ad network contains a typed value or the original fragment. **Not guaranteed:** Google's script runs in the page and could technically read the fields. The privacy page says this plainly, and the phrases "sem coleta de dados" (footer) and "nada do que você digita sai daqui" (home) are rewritten.
-- First task of the implementation: check in Chromium, Firefox and WebKit whether the original address survives in `performance.getEntriesByType('navigation')`. If it does, a page opened with answers in the link shows no ads in that view.
+- Checked on 26/12/2026 in the CI: Chromium keeps the original address, answers included, in `performance.getEntriesByType('navigation')` after the cleanup. So a page opened with answers in the link shows no ads in that view, in every browser. This includes simulators opened by Continha; a reload or another page shows ads again.
 
 *Alternative:* no ads on the calculators. The owner chose ads on every page on 26/12/2026.
 

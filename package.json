@@ -19,7 +19,7 @@
     "data:fetch": "node scripts/fetch-data.ts",
     "ported:update": "node scripts/update-ported-files.ts",
     "dev": "astro dev",
-    "test:e2e": "node scripts/dados-no-site.ts && playwright test"
+    "test:e2e": "node scripts/dados-no-site.ts && node scripts/build-anuncios.ts && playwright test"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",

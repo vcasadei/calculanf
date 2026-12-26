@@ -1,0 +1,40 @@
+---
+/**
+ * The advertising notice (change add-monetization, design decision 2), in the page flow so it
+ * covers nothing. It is static and hidden; the inline script shows it before the first paint, so
+ * the page does not move, and `anuncios.ts` confirms the country and handles the buttons.
+ */
+import './AvisoAnuncios.css';
+---
+
+<script is:inline>
+  (function () {
+    var e = document.documentElement;
+    var c = /(?:^|; )calculanf-anuncios=(personalizados|nao-personalizados|recusado)(?:;|$)/.exec(document.cookie);
+    if (c === null) {
+      var fuso = '';
+      try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (x) {}
+      if (fuso.indexOf('America/') === 0) e.setAttribute('data-aviso-anuncios', '');
+    } else if (c[1] !== 'recusado' && location.hash.indexOf('=') < 0) e.setAttribute('data-anuncios', 'sim');
+  })();
+</script>
+<section class="aviso-anuncios" aria-labelledby="aviso-anuncios-titulo">
+  <h2 id="aviso-anuncios-titulo" tabindex="-1">Podemos mostrar anúncios?</h2>
+  <p>Os anúncios ajudam a manter a CalculaNF gratuita. Se você aceitar, o Google pode usar cookies para mostrá-los. A CalculaNF não envia ao Google os valores que você digita. Se recusar, o site funciona igual, sem anúncios. <a href="/cookies">Saiba mais</a>.</p>
+  <div class="aviso-anuncios__botoes">
+    <button type="button" class="botao-sec" data-escolha="personalizados">Aceitar</button>
+    <button type="button" class="botao-sec" data-escolha="recusado">Recusar</button>
+    <button type="button" class="botao-sec" id="aviso-personalizar" aria-expanded="false" aria-controls="aviso-opcoes">Personalizar</button>
+  </div>
+  <fieldset id="aviso-opcoes" hidden>
+    <legend>Que tipo de anúncio?</legend>
+    <label><input type="radio" name="tipo-anuncio" value="nao-personalizados" checked /> Não personalizados: escolhidos pelo assunto da página. O Google ainda usa cookies, por exemplo contra fraude.</label>
+    <label><input type="radio" name="tipo-anuncio" value="personalizados" /> Personalizados: escolhidos também pelos seus interesses.</label>
+    <button type="button" class="botao-sec" id="aviso-salvar">Salvar escolha</button>
+  </fieldset>
+</section>
+<p class="aviso-anuncios-estado" id="aviso-anuncios-estado" role="status"></p>
+
+<script>
+  import './anuncios.ts';
+</script>

@@ -4,6 +4,7 @@
  * Task 9.4.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ANUNCIOS_ATIVOS } from '../lib/anuncios.ts';
 
 const title = 'Cookies — CalculaNF';
 const description = 'Política de cookies do CalculaNF. Apenas cookies essenciais.';
@@ -39,4 +40,5 @@ const description = 'Política de cookies do CalculaNF. Apenas cookies essenciai
   <h2>3. Desativar cookies</h2>
   <p>Você pode desativar cookies nas configurações do seu navegador.
   Note que isso pode afetar a funcionalidade do site.</p>
+  {ANUNCIOS_ATIVOS && <p>Para rever a sua escolha sobre anúncios: <button type="button" class="preferencias-anuncios" data-preferencias-anuncios>Preferências de anúncios</button></p>}
 </BaseLayout>
