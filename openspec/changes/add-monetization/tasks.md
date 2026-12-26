@@ -13,13 +13,13 @@ Groups 1 to 5 can ship while ads are off (`ANUNCIOS_ATIVOS = false`). Groups 7 a
 
 ## 2. Notice and slots (#169)
 
-- [ ] 2.1 `src/lib/anuncios.ts`: `ANUNCIOS_ATIVOS = false`, the slots per page type (design, decision 1), reading and writing the `calculanf-anuncios` cookie for 6 months, allowed countries; unit tests, including an unknown country and an invalid cookie
-- [ ] 2.2 `AvisoAnuncios.astro`: notice in the page flow with "Aceitar", "Recusar" and "Personalizar" of equal weight, reload after accepting only when nothing was typed, and "Preferências de anúncios" in the footer; axe passes in both themes; e2e covering scenarios: Visitor rejects, Banner ignored, Withdraw consent (existing advertising cookies removed where the browser allows)
-- [ ] 2.3 `Anuncio.astro` and the loader: reserved height, "Publicidade" label, 32 px from buttons, loaded after the main content, non-personalized when chosen; placed on the pages of decision 1; Continha hides while over an ad
-- [ ] 2.4 Test over every page of `dist/`: at most two slots, none on the pages without ads, none inside a calculator island; covers scenario: Long guide
-- [ ] 2.5 e2e with a fake ad script covering scenarios: First visit, Slow ad network, Ad blocked (no layout shift), Result screen on a phone, Scrolling on a phone, Moving between pages, Printing, Visitor from Europe, Country unknown
-- [ ] 2.6 e2e covering scenarios: Ad request inspected, Shared link opened (typed values, CNPJ and fragment absent from every request to the ad network, in the four calculators)
-- [ ] 2.7 Create `docs/anuncios.md`: slots, notice, flag, how to turn ads off
+- [x] 2.1 `src/lib/anuncios.ts`: `ANUNCIOS_ATIVOS = false`, the slots per page type (design, decision 1), reading and writing the `calculanf-anuncios` cookie for 6 months, allowed countries; unit tests, including an unknown country and an invalid cookie
+- [x] 2.2 `AvisoAnuncios.astro`: notice in the page flow with "Aceitar", "Recusar" and "Personalizar" of equal weight, reload after accepting only when nothing was typed, and "Preferências de anúncios" in the footer; axe passes in both themes; e2e covering scenarios: Visitor rejects, Banner ignored, Withdraw consent (existing advertising cookies removed where the browser allows)
+- [x] 2.3 `Anuncio.astro` and the loader: reserved height, "Publicidade" label, 32 px from buttons, loaded after the main content, non-personalized when chosen; placed on the pages of decision 1; Continha hides while over an ad
+- [x] 2.4 Test over every page of `dist/`: at most two slots, none on the pages without ads, none inside a calculator island; covers scenario: Long guide
+- [x] 2.5 e2e with a fake ad script covering scenarios: First visit, Slow ad network, Ad blocked (no layout shift), Result screen on a phone, Scrolling on a phone, Moving between pages, Printing, Visitor from Europe, Country unknown
+- [x] 2.6 e2e covering scenarios: Ad request inspected, Shared link opened (typed values, CNPJ and fragment absent from every request to the ad network, in the four calculators)
+- [x] 2.7 Create `docs/anuncios.md`: slots, notice, flag, how to turn ads off
 
 ## 3. Worker and security policy (#170)
 
