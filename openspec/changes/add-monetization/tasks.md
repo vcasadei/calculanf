@@ -57,7 +57,7 @@ Drafts cite the law for every statement and are published only after the owner a
 - [x] 6.3 Profiles: PJ de tecnologia; MEI; médicos e profissionais de saúde
 - [x] 6.4 Questions: "O que é o fator R?"; "Simples com CBS e IBS dentro ou fora do DAS?"; "O que muda em cada ano, de 2026 a 2033?"
 - [x] 6.5 Activities: restaurante; salão de beleza (only if the official tables have what 5.5 requires; otherwise propose another)
-- [ ] 6.6 Owner approves each guide; ten published on the live site
+- [x] 6.6 Owner approves each guide; ten published on the live site
 
 ## 7. AdSense application (#174)
 
