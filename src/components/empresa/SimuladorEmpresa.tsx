@@ -5,6 +5,7 @@
 import type { JSX } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { dadosOficiais } from '../../comparativo/dados/index.ts';
+import { guardarRespostas, lerRespostas, vigiarLinkColado } from '../../lib/endereco.ts';
 import { folha } from '../../lib/folha.ts';
 import { desserializar } from '../../lib/serializar.ts';
 import { codificarRespostas, decodificarRespostas, type Opcao, type Respostas } from '../../lib/simulador.ts';
@@ -56,13 +57,15 @@ export default function SimuladorEmpresa(): JSX.Element {
   };
 
   useEffect(() => {
-    setRespostas(decodificarRespostas(location.hash, perguntas));
+    const receber = (r: string): void => { setRespostas(decodificarRespostas(r, perguntas)); };
+    receber(lerRespostas());
+    const pararDeVigiar = vigiarLinkColado(receber);
     iniciar();
-    return () => { trabalhador.current?.terminate(); };
+    return () => { pararDeVigiar(); trabalhador.current?.terminate(); };
   }, []);
 
   useEffect(() => {
-    history.replaceState(null, '', `${location.pathname}${location.search}#${codificarRespostas(respostas)}`);
+    guardarRespostas(codificarRespostas(respostas));
     if (estado.tipo !== 'pronto') return;
     if (espera.current !== null) clearTimeout(espera.current);
     espera.current = setTimeout(() => {

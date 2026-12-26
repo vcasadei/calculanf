@@ -11,6 +11,7 @@ import { passosDoAno, passosDoSimples, type Passo } from '../../comparativo/pass
 import { NAO_CONSIDERADO_LEGADO, type AvisoLegado } from '../../comparativo/legado.ts';
 import { rotuloAliquota } from '../../comparativo/transicao.ts';
 import { AVISO_EDUCATIVO, fraseConclusao, moeda, resumoTexto, type Versoes } from '../../comparativo/texto.ts';
+import { linkDaSimulacao } from '../../lib/endereco.ts';
 import Compartilhar from '../Compartilhar.tsx';
 import Grafico from './Grafico.tsx';
 
@@ -46,7 +47,7 @@ function ListaPassos({ passos }: { passos: Passo[] }): JSX.Element {
 
 /** The result. */
 export default function Resultado({ r, suposicoes, versoes }: Props): JSX.Element {
-  const link = typeof location === 'undefined' ? 'https://calculanf.com.br/comparativo' : location.href;
+  const link = typeof location === 'undefined' ? 'https://calculanf.com.br/comparativo' : linkDaSimulacao();
   const texto = resumoTexto(r, suposicoes, versoes, link);
   const credito2033 = r.anos[r.anos.length - 1]?.creditoCliente ?? null;
   const creditoHoje = r.anos[0]?.creditoCliente ?? null;

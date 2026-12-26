@@ -5,6 +5,7 @@
  * box, and personal data is removed.
  */
 import type { JSX } from 'preact';
+import { lerRespostas } from '../lib/endereco.ts';
 import { registrar } from '../lib/medicao.ts';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { carregarTurnstile, TURNSTILE_SITE_KEY } from '../lib/turnstile.ts';
@@ -38,7 +39,7 @@ export default function RelatarErro(): JSX.Element {
     if (document.getElementById('fechar-menu') !== null && document.getElementById('sumario')?.hasAttribute('hidden') === false) {
       document.getElementById('fechar-menu')?.click();
     }
-    setTemRespostas(location.hash.length > 1);
+    setTemRespostas(lerRespostas() !== '');
     setAberto(true);
     dialogo.current?.showModal();
     document.documentElement.classList.add('relato-aberto');
@@ -117,7 +118,7 @@ export default function RelatarErro(): JSX.Element {
         body: JSON.stringify({
           acao: 'erro', token,
           problema: removerDadosPessoais(problema).texto, esperado: removerDadosPessoais(esperado).texto,
-          caminho: location.pathname, respostas: incluir ? location.hash.slice(1) : '',
+          caminho: location.pathname, respostas: incluir ? lerRespostas() : '',
           tema: document.documentElement.getAttribute('data-theme') === 'dark' ? 'escuro' : 'claro',
           largura: window.innerWidth, versao: VERSAO,
         }),

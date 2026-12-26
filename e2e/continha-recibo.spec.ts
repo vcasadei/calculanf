@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
+import { respostasGuardadas } from './respostas.ts';
 
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const PME = '/simulador-pme/#perfil=tech&receita=10.000%2C00&uf=SP&regimeAtual=simples&prolabore=1.621%2C00&folha=0';
@@ -44,10 +45,11 @@ test.describe('Continha fills the forms', () => {
     await expect(recibo(page).getByText('de: “15k”')).toBeVisible();
     await expect(recibo(page).getByLabel('Em que município?', { exact: true })).toHaveValue('4205407');
     await recibo(page).getByRole('button', { name: 'Preencher' }).click();
-    await page.waitForURL(/\/simulador-pme\?modo=assistente#/);
-    expect(decodeURIComponent(new URL(page.url()).hash)).toContain('perfil=tech');
-    expect(decodeURIComponent(new URL(page.url()).hash)).toContain('receita=15.000,00');
-    expect(decodeURIComponent(new URL(page.url()).hash)).toContain('municipio=4205407');
+    await page.waitForURL(/\/simulador-pme\?modo=assistente$/);
+    const guardadas = async (): Promise<string> => decodeURIComponent(await respostasGuardadas(page));
+    await expect.poll(guardadas).toContain('perfil=tech');
+    await expect.poll(guardadas).toContain('receita=15.000,00');
+    await expect.poll(guardadas).toContain('municipio=4205407');
     await expect(page.locator('.simulador__modos').getByRole('button', { name: 'Uma pergunta por vez' })).toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -55,7 +57,7 @@ test.describe('Continha fills the forms', () => {
     await abrir(page, '/');
     await dizer(page, 'sou desenvolvedor PJ, ganho 15 mil por mês de faturamento');
     await recibo(page).getByRole('button', { name: 'Preencher' }).click();
-    await page.waitForURL(/\/simulador-pme\?modo=assistente#/);
+    await page.waitForURL(/\/simulador-pme\?modo=assistente$/);
     const guiado = page.locator('.simulador__assistente');
     const proxima = guiado.getByRole('button', { name: 'Próxima' });
     await expect(guiado.locator('.campo__exigida')).toHaveText('obrigatória');
@@ -93,9 +95,9 @@ test.describe('Continha fills the forms', () => {
     await recibo(page).getByRole('button', { name: 'Tirar Em que município?' }).click();
     await recibo(page).getByRole('button', { name: 'Preencher' }).click();
     await page.waitForURL(/\/simulador-pme/);
-    const hash = decodeURIComponent(new URL(page.url()).hash);
-    expect(hash).toContain('receita=32.500,00');
-    expect(hash).not.toContain('municipio=');
+    const guardadas = async (): Promise<string> => decodeURIComponent(await respostasGuardadas(page));
+    await expect.poll(guardadas).toContain('receita=32.500,00');
+    expect(await guardadas()).not.toContain('municipio=');
   });
 
   test('a value the simulator rejects keeps the receipt open with its message', async ({ page }) => {
@@ -154,6 +156,7 @@ test.describe('Continha fills the forms', () => {
     await page.waitForURL(/\/simulador-pme/);
     await page.waitForTimeout(300);
     expect(page.url()).not.toContain('zqmarcador');
+    expect(await respostasGuardadas(page)).not.toContain('zqmarcador');
     const guardado = await page.evaluate(() => JSON.stringify(Object.entries(localStorage)) + JSON.stringify(Object.entries(sessionStorage)));
     expect(guardado).not.toContain('zqmarcador');
     expect(pedidos.filter((p) => p.includes('zqmarcador'))).toEqual([]);

@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
+import { respostasGuardadas } from './respostas.ts';
 
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 
@@ -21,7 +22,8 @@ test.describe('assistente', () => {
     await page.getByLabel('Quanto a empresa fatura num mês típico?').fill('15.000,00');
     await page.getByRole('button', { name: 'Continuar' }).click();
     await page.getByRole('link', { name: 'Abrir o simulador PME' }).click();
-    await expect(page).toHaveURL(/\/simulador-pme\/?\?modo=assistente#perfil=tech&receita=15.000%2C00$/);
+    await expect(page).toHaveURL(/\/simulador-pme\/?\?modo=assistente$/);
+    await expect.poll(() => respostasGuardadas(page)).toBe('perfil=tech&receita=15.000%2C00');
     await expect(page.getByRole('button', { name: 'Uma pergunta por vez' })).toHaveAttribute('aria-pressed', 'true');
   });
 

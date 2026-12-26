@@ -9,6 +9,7 @@ import { useEffect } from 'preact/hooks';
 import { AVISO_EDUCATIVO, moeda, percentual, type Versoes } from '../../comparativo/texto.ts';
 import { NOMES_REGIMES, type AnoEmpresa, type AvaliacaoEmpresa, type ResultadoEmpresa as Resultado } from '../../empresa/simular.ts';
 import { explicarDiferenca, fraseEmpresa, fraseEquilibrio, NAO_CONSIDERADO_EMPRESA, NOMES_FORNECEDORES, resumoTextoEmpresa } from '../../empresa/texto.ts';
+import { linkDaSimulacao } from '../../lib/endereco.ts';
 import Compartilhar from '../Compartilhar.tsx';
 
 interface Props {
@@ -66,7 +67,7 @@ function Creditos({ v }: { v: AvaliacaoEmpresa }): JSX.Element | null {
 
 /** The result. */
 export default function ResultadoEmpresa({ r, semCredito, suposicoes, versoes }: Props): JSX.Element {
-  const link = typeof location === 'undefined' ? 'https://calculanf.com.br/simulador-empresa' : location.href;
+  const link = typeof location === 'undefined' ? 'https://calculanf.com.br/simulador-empresa' : linkDaSimulacao();
   const p = r.principal;
   useEffect(() => {
     const abrir = (): void => { for (const d of document.querySelectorAll<HTMLDetailsElement>('.resultado details')) d.open = true; };

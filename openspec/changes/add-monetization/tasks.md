@@ -2,16 +2,16 @@
 
 Groups 1 to 5 can ship while ads are off (`ANUNCIOS_ATIVOS = false`). Groups 7 and 8 depend on the owner and on Google.
 
-## 1. Answers out of the address
+## 1. Answers out of the address (#168)
 
 - [ ] 1.1 Check in Chromium, Firefox and WebKit whether the original fragment survives in `performance.getEntriesByType('navigation')` after `history.replaceState`; record the result in `design.md`, decision 3. If it survives, a view opened with answers in the link shows no ads (used in 2.3)
 - [ ] 1.2 `src/lib/endereco.ts`: read the fragment once, clean the address, keep the answers in `history.state`, build the share link; in-page anchors such as `#conteudo` stay untouched; unit tests
 - [ ] 1.3 Use it in `Comparativo.tsx`, `SimuladorPme.tsx`, `SimuladorEmpresa.tsx` and `CalculadoraItens.tsx`; "Copiar link" builds the full link and "Use Copiar link para compartilhar" shows next to it; verify that reload and back restore the answers and that the CNPJ is not in `history.state` (e2e)
 - [ ] 1.4 `RelatarErro.tsx` takes the answers from `endereco.ts`; the existing "Incluir minhas respostas" e2e passes
-- [ ] 1.5 Move the e2e checks that read answers from `page.url()` to the copied link, without loosening what they check; old links still open (e2e for the four calculators and Continha's prefill)
+- [ ] 1.5 Move the e2e checks that read answers from `page.url()` to the copied link or, before a result, to `history.state`, without loosening what they check; old links still open (e2e for the four calculators and Continha's prefill)
 - [ ] 1.6 Update `docs/comparativo.md`, `docs/simulador-pme.md`, `docs/simulador-empresa.md` and `docs/calculadora-itens.md`: where the answers live and how to share
 
-## 2. Notice and slots
+## 2. Notice and slots (#169)
 
 - [ ] 2.1 `src/lib/anuncios.ts`: `ANUNCIOS_ATIVOS = false`, the slots per page type (design, decision 1), reading and writing the `calculanf-anuncios` cookie for 6 months, allowed countries; unit tests, including an unknown country and an invalid cookie
 - [ ] 2.2 `AvisoAnuncios.tsx`: notice in the page flow with "Aceitar", "Recusar" and "Personalizar" of equal weight, reload after accepting only when nothing was typed, and "Preferências de anúncios" in the footer; axe passes in both themes; e2e covering scenarios: Visitor rejects, Banner ignored, Withdraw consent (existing advertising cookies removed where the browser allows)
@@ -21,7 +21,7 @@ Groups 1 to 5 can ship while ads are off (`ANUNCIOS_ATIVOS = false`). Groups 7 a
 - [ ] 2.6 e2e covering scenarios: Ad request inspected, Shared link opened (typed values, CNPJ and fragment absent from every request to the ad network, in the four calculators)
 - [ ] 2.7 Create `docs/anuncios.md`: slots, notice, flag, how to turn ads off
 
-## 3. Worker and security policy
+## 3. Worker and security policy (#170)
 
 - [ ] 3.1 `workers/lib/paginas.ts`: pure function that decides whether to rewrite (flag, cookie, country, page with a slot) and swaps the `<meta>` policy and adds the nonce to every script; tests covering accepted, refused, no cookie, Europe, unknown country, page without a slot, and a different nonce per response
 - [ ] 3.2 `workers/paginas.ts` and `wrangler.paginas.toml` (`calculanf-paginas`), `Cache-Control: private, no-store` on rewritten pages, nothing logged; `npx wrangler deploy --dry-run -c wrangler.paginas.toml` passes
@@ -30,13 +30,13 @@ Groups 1 to 5 can ship while ads are off (`ANUNCIOS_ATIVOS = false`). Groups 7 a
 - [ ] 3.5 Owner: turn off Rocket Loader (Speed > Optimization > Content Optimization); verify that the live HTML no longer has `rocket-loader`
 - [ ] 3.6 Update `docs/seguranca.md`: the two policies, who gets each, what protection is lost and how to roll back
 
-## 4. Honest texts
+## 4. Honest texts (#171)
 
 - [ ] 4.1 Texts that change with `ANUNCIOS_ATIVOS`: privacy, cookies, terms, home, footer, menu and the introductions of the calculators (they say "sem coleta de dados" or that values never leave the browser). They state that Google may use cookies after consent and that its script runs in the page; link to Google's policy
 - [ ] 4.2 Test: with the flag on, no page has the old phrases, and the cookies page lists `calculanf-anuncios` and the ad network's cookies; with it off, the texts stay as today
 - [ ] 4.3 Owner approves the new texts of the privacy, cookies and terms pages
 
-## 5. Guide pages
+## 5. Guide pages (#172)
 
 - [ ] 5.1 Guide fields in `src/content.config.ts`: group (profile, question or activity), publication and last-review dates, data version, sources, simulator link; `guia/[slug].astro` shows them with the educational disclaimer; the build fails without them; test covering scenario: Guide metadata
 - [ ] 5.2 `guias.astro` built from the collection, by group (today the list is written by hand)
@@ -45,7 +45,7 @@ Groups 1 to 5 can ship while ads are off (`ANUNCIOS_ATIVOS = false`). Groups 7 a
 - [ ] 5.5 Activity guides need rate treatment, worked example and legal basis, or are not generated; test covering scenario: Activity page from data
 - [ ] 5.6 Create `docs/guias.md`: how to write, review and publish a guide
 
-## 6. Guide texts
+## 6. Guide texts (#173)
 
 Drafts cite the law for every statement and are published only after the owner approves each one. The list is a proposal for the owner to confirm.
 
@@ -56,13 +56,13 @@ Drafts cite the law for every statement and are published only after the owner a
 - [ ] 6.5 Activities: restaurante; salão de beleza (only if the official tables have what 5.5 requires; otherwise propose another)
 - [ ] 6.6 Owner approves each guide; ten published on the live site
 
-## 7. AdSense application
+## 7. AdSense application (#174)
 
 - [ ] 7.1 Owner: create the AdSense account, send the publisher ID, and turn off Auto ads and the anchor, vignette and side rail formats
 - [ ] 7.2 `public/ads.txt` and the `google-adsense-account` meta tag; test that both have the same publisher ID and that no Google script loads
 - [ ] 7.3 Owner: ask for approval, after 6.6; record the date and the answer in `docs/proximos-passos.md`
 
-## 8. Turning ads on
+## 8. Turning ads on (#175)
 
 - [ ] 8.1 Owner: create the ad units with the sizes of decision 1 and send their IDs; put them in `src/lib/anuncios.ts`
 - [ ] 8.2 PR with `ANUNCIOS_ATIVOS = true` and the route of `calculanf-paginas`, set to fail open in the Cloudflare panel; merged only with the owner's approval
@@ -70,7 +70,7 @@ Drafts cite the law for every statement and are published only after the owner a
 - [ ] 8.4 Owner: run Lighthouse on a phone with ads accepted; record the numbers in `docs/anuncios.md`
 - [ ] 8.5 Remove `ANUNCIOS_ATIVOS` after 30 days without a rollback, and update `docs/anuncios.md`
 
-## 9. Quality gates
+## 9. Quality gates (#176)
 
 Run on the PR of every group.
 

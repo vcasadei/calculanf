@@ -156,6 +156,12 @@
   margin-top: var(--space-lg);
 }
 
+.compartilhar__dica {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 14px;
+}
+
 .compartilhar__status {
   flex-basis: 100%;
   min-height: 1.4em;
