@@ -53,6 +53,19 @@ Como os anúncios funcionam no site (change `add-monetization`). **Hoje estão d
 | `scripts/build-anuncios.ts` | Monta em `dist-anuncios/` uma cópia só de teste, com anúncios ligados e editor falso |
 | `e2e/anuncios.spec.ts` | Testes no navegador, com um Google falso |
 
+## Textos de privacidade
+
+Os textos mudam junto com a chave dos anúncios. Com ela desligada, o site mostra os de sempre.
+
+| Texto | Onde editar |
+| --- | --- |
+| Frases curtas (capa, calculadoras, rodapé, menu, Sobre, Como calculamos, Continha) | `src/lib/textos-privacidade.ts` |
+| Privacidade, cookies e termos | As próprias páginas em `src/pages/`, nos trechos com `ANUNCIOS_ATIVOS` |
+| Resposta da Continha sobre privacidade | `src/assistente/base.json`: muda no PR que liga os anúncios, com aprovação do dono |
+
+O teste `e2e/anuncios-textos.spec.ts` lê as páginas prontas e falha se, com anúncios, sobrar uma
+promessa que deixou de valer.
+
 ## Ligar e desligar
 
 `SITE.ligados`, em `src/lib/anuncios.ts`. Para ligar, também é preciso preencher os blocos em `ADSENSE` e ativar as rotas de `wrangler.paginas.toml`: sem o Worker, a política de segurança do site bloqueia o Google. Para desligar tudo, volte para `false` e publique.

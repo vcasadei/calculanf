@@ -7,15 +7,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { ANUNCIOS_ATIVOS } from '../lib/anuncios-estado.ts';
 
 const title = 'Cookies — CalculaNF';
-const description = 'Política de cookies do CalculaNF. Apenas cookies essenciais.';
+const description = ANUNCIOS_ATIVOS
+  ? 'Política de cookies do CalculaNF: os essenciais e os de anúncio, que só existem se você aceitar.'
+  : 'Política de cookies do CalculaNF. Apenas cookies essenciais.';
 ---
 
 <BaseLayout title={title} description={description}>
   <h1>Política de Cookies</h1>
 
   <h2>1. O que são cookies</h2>
-  <p>Cookies são pequenos arquivos de texto armazenados no seu navegador.
-  O CalculaNF usa apenas cookies essenciais.</p>
+  <p>Cookies são pequenos arquivos de texto armazenados no seu navegador.{' '}
+  {ANUNCIOS_ATIVOS ? 'O CalculaNF usa cookies essenciais e, só se você aceitar, cookies de anúncio do Google.' : 'O CalculaNF usa apenas cookies essenciais.'}</p>
 
   <h2>2. Cookies usados</h2>
   <table>
@@ -32,13 +34,36 @@ const description = 'Política de cookies do CalculaNF. Apenas cookies essenciai
         <td>Preferência de tema (claro/escuro)</td>
         <td>Indefinida (<code>localStorage</code>)</td>
       </tr>
+      {ANUNCIOS_ATIVOS && (
+        <tr>
+          <td><code>calculanf-anuncios</code></td>
+          <td>A sua escolha sobre anúncios, para não perguntar de novo</td>
+          <td>6 meses</td>
+        </tr>
+      )}
     </tbody>
   </table>
+
+  {ANUNCIOS_ATIVOS && (
+    <>
+      <h3>Cookies de anúncio do Google, só se você aceitar</h3>
+      <table>
+        <thead><tr><th>Nome</th><th>Finalidade</th><th>Duração</th></tr></thead>
+        <tbody>
+          <tr><td><code>__gads</code> e <code>__gpi</code></td><td>Mostrar e medir anúncios e evitar fraude</td><td>13 meses</td></tr>
+          <tr><td><code>__eoi</code></td><td>Segurança dos anúncios</td><td>Definida pelo Google</td></tr>
+          <tr><td><code>IDE</code> (em doubleclick.net)</td><td>Mostrar e medir anúncios, inclusive personalizados</td><td>Até 24 meses</td></tr>
+          <tr><td><code>test_cookie</code> (em doubleclick.net)</td><td>Saber se o navegador aceita cookies</td><td>15 minutos</td></tr>
+        </tbody>
+      </table>
+      <p>O Google pode mudar essa lista. A versão atual está em <a href="https://business.safety.google/adscookies/" rel="noopener">cookies de anúncio e medição do Google</a> (em inglês).</p>
+    </>
+  )}
 
   <p>A medição de uso anônima (Cloudflare Web Analytics e Umami Cloud) não usa cookies nem guarda nada no seu navegador. Veja a <a href="/privacidade">política de privacidade</a>.</p>
 
   <h2>3. Desativar cookies</h2>
   <p>Você pode desativar cookies nas configurações do seu navegador.
   Note que isso pode afetar a funcionalidade do site.</p>
-  {ANUNCIOS_ATIVOS && <p>Para rever a sua escolha sobre anúncios: <button type="button" class="preferencias-anuncios" data-preferencias-anuncios>Preferências de anúncios</button></p>}
+  {ANUNCIOS_ATIVOS && <p>Para rever a sua escolha sobre anúncios, a qualquer momento: <button type="button" class="preferencias-anuncios" data-preferencias-anuncios>Preferências de anúncios</button></p>}
 </BaseLayout>

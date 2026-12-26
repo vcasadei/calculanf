@@ -5,6 +5,7 @@
  * binder tabs, the theme choice and the institutional links (docs/brand/guia.md, "Menu do
  * celular"). Behaviour in `menu.ts` and `tema.ts`. Task 2.2.
  */
+import { PROMESSAS } from '../lib/anuncios-estado.ts';
 import './Navigation.css';
 import Logo from './Logo.astro';
 
@@ -81,7 +82,7 @@ const eAtual = (href: string): boolean => atual === href || atual.startsWith(`${
       <button type="button" data-tema="auto" aria-pressed="false">Auto</button>
     </div>
     <span class="sumario__links"><button type="button" class="sumario__relatar" data-relatar>Encontrou um problema?</button><a href="/contato">Contato</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a></span>
-    <span class="sumario__nota">calculanf.com.br · sem cadastro, sem coleta de dados</span>
+    <span class="sumario__nota">calculanf.com.br · sem cadastro, {PROMESSAS.rodape}</span>
   </div>
 </div>
 

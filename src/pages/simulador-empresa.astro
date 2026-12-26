@@ -6,6 +6,7 @@ import SimuladorEmpresa from '../components/empresa/SimuladorEmpresa.tsx';
 import Anuncio from '../components/Anuncio.astro';
 import Folha from '../components/Folha.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROMESSAS } from '../lib/anuncios-estado.ts';
 ---
 
 <BaseLayout
@@ -16,7 +17,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <Folha class="pagina" semente="/simulador-empresa/">
     <span class="rotulo">Simulador</span>
     <h1>Simulador de empresas: <em>Lucro Presumido ou Lucro Real?</em></h1>
-    <p>Compare os dois regimes com a CBS e o IBS da reforma, os créditos das compras por tipo de fornecedor e o IRPJ e a CSLL. O cálculo roda no seu navegador: os valores que você digita não saem do seu computador.</p>
+    <p>Compare os dois regimes com a CBS e o IBS da reforma, os créditos das compras por tipo de fornecedor e o IRPJ e a CSLL. {PROMESSAS.calculadora}</p>
   </Folha>
   <Anuncio posicao="topo" />
   <SimuladorEmpresa client:load />

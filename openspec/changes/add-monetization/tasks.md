@@ -35,6 +35,7 @@ Groups 1 to 5 can ship while ads are off (`ANUNCIOS_ATIVOS = false`). Groups 7 a
 - [ ] 4.1 Texts that change with `ANUNCIOS_ATIVOS`: privacy, cookies, terms, home, footer, menu and the introductions of the calculators (they say "sem coleta de dados" or that values never leave the browser). They state that Google may use cookies after consent and that its script runs in the page; link to Google's policy
 - [ ] 4.2 Test: with the flag on, no page has the old phrases, and the cookies page lists `calculanf-anuncios` and the ad network's cookies; with it off, the texts stay as today
 - [ ] 4.3 Owner approves the new texts of the privacy, cookies and terms pages
+- [ ] 4.4 In the activation PR (8.1): update Continha's reviewed `privacidade` answer (`src/assistente/base.json`) to the new "Como calculamos" text, approved by the owner
 
 ## 5. Guide pages (#172)
 

@@ -5,7 +5,7 @@
  */
 import './Footer.css';
 import Logo from './Logo.astro';
-import { ANUNCIOS_ATIVOS } from '../lib/anuncios-estado.ts';
+import { ANUNCIOS_ATIVOS, PROMESSAS } from '../lib/anuncios-estado.ts';
 
 const links = [
   { label: 'Sobre', href: '/sobre' },
@@ -32,7 +32,7 @@ const links = [
     </nav>
     <p class="footer__fonte">
       Cálculos com as tabelas oficiais da <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" rel="noopener">calculadora RTC da Receita Federal</a>.
-      calculanf.com.br · sem cadastro, sem coleta de dados.
+      calculanf.com.br · sem cadastro, {PROMESSAS.rodape}.
     </p>
   </div>
 </footer>
