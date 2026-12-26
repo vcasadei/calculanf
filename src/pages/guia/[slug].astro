@@ -20,7 +20,7 @@ export async function getStaticPaths() {
 const { guia } = Astro.props;
 const g = guia.data;
 const numeros: NumerosGuias = dados;
-const [inicio, resto] = partirGuia(preencherNumeros(guia.rendered?.html ?? '', numeros.guias[guia.id] ?? {}));
+const [inicio, resto] = partirGuia(preencherNumeros(guia.rendered?.html ?? '', numeros.guias[guia.id] ?? {}).replaceAll('<table>', '<table class="tabela-simples">'));
 const tratamento = g.atividade === undefined ? undefined : numeros.atividades[g.atividade];
 const simulador = `${g.simulador.pagina}${g.simulador.respostas === undefined ? '' : `#${g.simulador.respostas}`}`;
 ---

@@ -24,6 +24,14 @@ describe('reviewed base', () => {
     expect(BASE).toHaveLength(base.entradas.length);
   });
 
+  it('quotes sentences that are in the guide it cites', () => {
+    const limpo = (t: string): string => t.replace(/\]\[\w+\]|[*[\]]/g, '').replace(/\s+/g, ' ');
+    for (const e of base.entradas) {
+      const guia = /^\/guia\/([\w-]+)/.exec(e.fonte.url)?.[1];
+      if (guia !== undefined) expect(limpo(readFileSync(`src/content/guides/${guia}.md`, 'utf8')), e.id).toContain(limpo(e.trecho));
+    }
+  });
+
   it('cites a source and adds nothing to its excerpt', () => {
     for (const e of base.entradas as Entrada[]) confere(e);
   });

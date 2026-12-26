@@ -7,7 +7,7 @@ import { decodificarRespostas, validar, type Pergunta } from '../lib/simulador.t
 import { perguntasPme } from '../pme/perguntas.ts';
 import { esquemaGuia } from './esquema.ts';
 import snapshot from './numeros.json' with { type: 'json' };
-import { ATIVIDADES_GUIAS, guiasMudados, preencherNumeros, type NumerosGuias } from './numeros.ts';
+import { ATIVIDADES_GUIAS, guiasMudados, preencherNumeros, soUsados, type NumerosGuias } from './numeros.ts';
 import { dataBr, publicado } from './publicados.ts';
 
 const NUMEROS: NumerosGuias = snapshot;
@@ -45,6 +45,10 @@ describe('numbers', () => {
     expect(() => preencherNumeros('{{nada}}', {})).toThrow('nada');
     expect(() => preencherNumeros('{{constructor}}', {})).toThrow('constructor');
   });
+  it('only the numbers written in the guide are kept', () => {
+    const n: NumerosGuias = { ...NUMEROS, guias: { a: { x: '1', y: '2' }, b: { x: '1' } } };
+    expect(soUsados(n, { a: 'vale {{ x }}' }).guias).toEqual({ a: { x: '1' }, b: {} });
+  });
   it('a changed rate lists its guide for review', () => {
     const novo = structuredClone(NUMEROS);
     (novo.guias['reforma-tributaria'] ?? {}).cbs2027 = '9%';
@@ -70,6 +74,12 @@ describe('the guides in the repository', () => {
       expect(topo).not.toBe('');
       expect(/R\$\s*\d|\d\s*%/.exec(corpo)?.[0]).toBeUndefined();
       expect(() => preencherNumeros(corpo, NUMEROS.guias[arquivo.replace('.md', '')] ?? {})).not.toThrow();
+    });
+    it(`${arquivo}: is a full text, with its own numbers and every source used in it linked`, () => {
+      expect(corpo.split(/\s+/).length).toBeGreaterThanOrEqual(600);
+      expect(NUMEROS.guias).toHaveProperty([arquivo.replace('.md', '')]);
+      const fontes = [...topo.matchAll(/^ {4}url: '([^']+)'$/gm)].map((m) => m[1]);
+      for (const [, url] of corpo.matchAll(/^\[[\w-]+\]: (\S+)$/gm)) expect(fontes).toContain(url);
     });
     it(`${arquivo}: the simulator understands the answers of its link`, () => {
       const pagina = /^ {2}pagina: (\S+)$/m.exec(topo)?.[1] ?? '';

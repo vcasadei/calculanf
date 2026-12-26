@@ -27,3 +27,15 @@ test('a guide link with the profile opens the simulator with it selected', async
   await page.goto('/comparativo/#atividade=saude');
   await expect(page.locator('#conteudo').locator('#campo-atividade')).toHaveValue('saude');
 });
+
+test('the ten approved guides are listed and open', async ({ page }) => {
+  await page.goto('/guias/');
+  const enderecos = await page.locator('#conteudo a[href^="/guia/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
+  expect(enderecos).toHaveLength(10);
+  for (const e of enderecos) {
+    await page.goto(e);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect(page.locator('#conteudo')).not.toContainText('{{');
+    await expect(page.getByRole('link', { name: 'Simular para o meu caso' })).toBeVisible();
+  }
+});

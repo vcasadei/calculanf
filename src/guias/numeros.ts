@@ -11,9 +11,11 @@ import { anoDaTransicao, ULTIMO_ANO } from '../comparativo/transicao.ts';
 import type { BancoDados } from '../data/db.ts';
 import type { Engine } from '../engine/index.ts';
 import { listasDaData } from '../itens/consultas.ts';
+import type { DadosPme } from '../pme/dados.ts';
+import { criarContexto } from '../pme/opcoes.ts';
+import { calcularExemplos, type Numeros } from './exemplos.ts';
 
-/** Named texts, ready to show. */
-export type Numeros = Record<string, string>;
+export type { Numeros } from './exemplos.ts';
 
 /** How the official tables treat an activity, with a worked example. */
 export interface TratamentoAtividade {
@@ -36,7 +38,7 @@ export interface NumerosGuias {
 /** What the calculation needs. */
 export interface FontesNumeros {
   comparativo: DadosComparativo;
-  versaoPme: string;
+  pme: DadosPme;
   motor: Engine;
   banco: BancoDados;
 }
@@ -77,19 +79,14 @@ function tratar(f: FontesNumeros, a: Atividade): TratamentoAtividade | null {
  * @returns The content of `numeros.json`; activities without everything a guide needs are absent.
  */
 export function calcularNumeros(f: FontesNumeros): NumerosGuias {
-  const em = (ano: number): { cbs: string; ibs: string } => {
-    const a = anoDaTransicao(f.comparativo, ano).aliquotas;
-    if (a === null) throw new RangeError(`sem alíquotas em ${String(ano)}`);
-    return { cbs: percentual(a.cbs.valor, 2), ibs: percentual(a.ibsEstadual.valor.add(a.ibsMunicipal.valor), 2) };
-  };
   const atividades: Record<string, TratamentoAtividade> = {};
   for (const [id, a] of Object.entries(ATIVIDADES_GUIAS)) {
     const t = tratar(f, a);
     if (t !== null) atividades[id] = t;
   }
   return {
-    versoes: { comparativo: f.comparativo.versao, pme: f.versaoPme, tabelas: f.motor.versaoDados ?? '' },
-    guias: { 'reforma-tributaria': { cbs2027: em(2027).cbs, ibs2027: em(2027).ibs } },
+    versoes: { comparativo: f.comparativo.versao, pme: f.pme.versao, tabelas: f.motor.versaoDados ?? '' },
+    guias: calcularExemplos(criarContexto(f.comparativo, f.pme, criarCalculoNovo(f.motor)), ATIVIDADES_GUIAS),
     atividades,
   };
 }
@@ -106,6 +103,22 @@ export function guiasMudados(antes: NumerosGuias, agora: NumerosGuias): string[]
   return [...new Set([...mudou(antes.guias, agora.guias), ...mudou(antes.atividades, agora.atividades)])].sort();
 }
 
+const MARCA = /\{\{\s*([\w-]+)\s*\}\}/g;
+
+/**
+ * Keeps only the numbers a guide writes, so a change in the others does not ask for its review.
+ * @param n - The calculated numbers.
+ * @param textos - The guides, by file name.
+ * @returns The same numbers, without the unused ones.
+ */
+export function soUsados(n: NumerosGuias, textos: Readonly<Record<string, string>>): NumerosGuias {
+  const guias = Object.fromEntries(Object.entries(n.guias).map(([id, numeros]) => {
+    const usados = new Set([...(textos[id] ?? '').matchAll(MARCA)].map((m) => m[1]));
+    return [id, Object.fromEntries(Object.entries(numeros).filter(([nome]) => usados.has(nome)))];
+  }));
+  return { ...n, guias };
+}
+
 /**
  * Puts the numbers in a guide's HTML.
  * @param html - The guide, with `{{nome}}` marks.
@@ -114,7 +127,7 @@ export function guiasMudados(antes: NumerosGuias, agora: NumerosGuias): string[]
  * @throws {Error} When a mark has no number, so the build fails.
  */
 export function preencherNumeros(html: string, numeros: Numeros): string {
-  return html.replace(/\{\{\s*([\w-]+)\s*\}\}/g, (_t, nome: string) => {
+  return html.replace(MARCA, (_t, nome: string) => {
     const v = Object.hasOwn(numeros, nome) ? numeros[nome] : undefined;
     if (v === undefined) throw new Error(`número desconhecido no guia: ${nome}`);
     return v;
