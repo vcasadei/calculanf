@@ -32,7 +32,8 @@ Estado em 26/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Doações | `/apoie` na `main` (PR #181). No ar, com o Pix testado pelo dono |
 | AdSense | Conta criada; editor `pub-6668472485599713` em `ads.txt` e na página. Ainda sem pedido de análise |
 | Próximo passo | O dono pede a análise ao AdSense (7.3) e publica a mensagem europeia (7.4). Depois, grupo 8: três blocos de anúncio responsivos |
-| A corrigir | O Simulador PME não avisa que a escolha de CBS e IBS por fora para o 1º semestre de 2027 terminou em 30/10/2026, e não tem a redução de 40% dos restaurantes |
+| Simulador PME | Corrigido: avisa que o prazo de CBS e IBS por fora para o 1º semestre de 2027 terminou em 30/10/2026, e tem o perfil de restaurante com a redução de 40% ([`simulador-pme.md`](simulador-pme.md)) |
+| Ainda falta | O comparativo e o Simulador Empresa não têm a opção de restaurante |
 
 ## 24/12/2026: perguntas obrigatórias no modo "uma pergunta por vez"
 

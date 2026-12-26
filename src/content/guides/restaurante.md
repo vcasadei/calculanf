@@ -23,7 +23,7 @@ fontes:
     url: 'https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm'
 simulador:
   pagina: /simulador-pme
-  respostas: perfil=comercio
+  respostas: perfil=restaurante
 ---
 
 # Restaurante, bar e lanchonete: o que muda?
@@ -82,14 +82,13 @@ Para a maioria dos restaurantes, há menos motivos do que em outros negócios:
 
 Faça a conta se você tem muitas compras com imposto cheio. A escolha é feita em março ou em setembro e vale por semestre ([LC 123/2006, art. 13, § 10, na redação da LC 227/2026][227]).
 
-## Um aviso sobre o simulador
+## Como simular o seu caso
 
-O nosso Simulador PME ainda não tem o desconto dos restaurantes. Use o perfil **Comércio**, e olhe assim:
+No nosso Simulador PME, escolha o perfil **Restaurante, bar ou lanchonete**. Ele já usa a redução de {{reducao}} nas opções **por fora** e **Lucro Presumido**.
 
-- o resultado do **Simples com tudo dentro do DAS** vale para o seu caso;
-- as opções **por fora** e **Lucro Presumido** aparecem com imposto maior do que o seu, porque a conta usa a alíquota normal.
+A conta trata toda a venda como comida ou bebida sem álcool preparada na casa. Se você vende muita bebida alcoólica ou produto comprado pronto, o imposto nessas duas opções será maior do que o mostrado. O resultado do Simples com tudo dentro do DAS não muda por causa disso.
 
-Para calcular uma venda com o desconto, use a [calculadora de itens](/calculadora-itens) com a classificação que está na tabela no fim desta página.
+Para calcular uma venda só, use a [calculadora de itens](/calculadora-itens) com a classificação que está na tabela no fim desta página.
 
 ## O que fazer
 

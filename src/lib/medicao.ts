@@ -19,7 +19,7 @@ const CALCULADORAS = ['comparativo', 'pme', 'empresa'] as const;
 export const PERMITIDOS = {
   'simulacao': {
     calculadora: CALCULADORAS,
-    perfil: ['tech', 'mei', 'saude', 'profissoes', 'comercio', 'servicos', 'nenhum'],
+    perfil: ['tech', 'mei', 'saude', 'profissoes', 'comercio', 'restaurante', 'servicos', 'nenhum'],
     modo: ['formulario', 'assistente'],
     categoria: ['mei', 'simples-dentro', 'simples-fora', 'presumido', 'real', 'sobe', 'desce', 'igual', 'nenhuma'],
   },

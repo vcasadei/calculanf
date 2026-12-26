@@ -241,6 +241,8 @@ export function creditoCliente(dados: DadosComparativo, e: EntradaComparacao, an
       const cofins = valorObrigatorio(dados.legado.cofinsNaoCumulativo, data, 'COFINS').valor.valor;
       credito = credito.add(centavos(t.valorOperacao.multiply(pis.add(cofins))));
     }
+    // A served meal is neither resold nor gives CBS/IBS credit to the customer.
+    if (e.atividade.semCreditoCliente === true) return { credito, custoLiquido: t.preco.subtract(credito), regimeSuposto: e.regimeCliente === null, supoeRevenda };
     if (e.atividade.tipo === 'mercadorias') {
       const icms = t.das === null ? (t.legado?.parcelas.find((p) => p.tributo === 'ICMS')?.debito ?? ZERO) : (t.das.tributos.ICMS ?? ZERO);
       if (icms.compareTo(ZERO) > 0) supoeRevenda = true;

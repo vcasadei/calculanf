@@ -71,12 +71,25 @@ The result SHALL show the ranking for each year from 2026 to 2033 using the tran
 - **THEN** 2029 is highlighted as the year the recommendation changes
 
 ### Requirement: Profiles drive the questions
-The simulator SHALL adapt its questions and defaults to the chosen profile (tech PJ, MEI, doctors and health professionals, other regulated professionals, retail, general services), including the activity's Simples annex, whether the fator R applies, and the rate reductions of the new system that apply to that profession.
+The simulator SHALL adapt its questions and defaults to the chosen profile (tech PJ, MEI, doctors and health professionals, other regulated professionals, retail, restaurants, general services), including the activity's Simples annex, whether the fator R applies, and the rate reductions of the new system that apply to that profession.
 
 #### Scenario: Doctor profile
 - **AS A** doctor choosing the doctors profile
 - **WHEN** the questions appear
 - **THEN** the activity, the applicable rate reduction for health services and the fator R question are preset and explained
+
+#### Scenario: Restaurant profile
+- **AS A** restaurant owner choosing the restaurant profile
+- **WHEN** the result appears
+- **THEN** CBS/IBS outside the DAS and in Lucro Presumido use the 40% reduction, business customers get no credit for the meals, and the assumptions say that alcoholic drinks and ready-made items pay the full rate
+
+### Requirement: Deadline to pay CBS/IBS outside the DAS
+In 2027 results, the simulator SHALL say, next to the option that pays CBS/IBS outside the DAS and in the shared text, that the choice for the first semester of 2027 ended on 30/10/2026 and that the next one is in March 2027, effective in July.
+
+#### Scenario: Deadline already over
+- **AS A** visitor whose cheapest option is Simples with CBS/IBS outside the DAS
+- **WHEN** they read the recommendation
+- **THEN** the deadline appears right below it, before the amounts
 
 ### Requirement: Not advice
 The recommendation MUST be presented as a simulation, list the factors it does not consider (such as accounting fees, ancillary obligations, specific municipal regimes) and recommend confirming with an accountant before changing regime.

@@ -56,6 +56,7 @@ function CartaoOpcao({ o, primeira }: { o: OpcaoRanqueada; primeira: boolean }):
         {m.anexo !== null && <><dt>Anexo do Simples</dt><dd>{m.anexo}{m.fatorR !== null && ` (fator R ${percentual(m.fatorR)})`}</dd></>}
         {m.creditoClientes !== null && <><dt>Crédito dos clientes empresa</dt><dd>{moeda(m.creditoClientes)}</dd></>}
       </dl>
+      {!primeira && m.avisos.includes('prazo-por-fora') && <p>{AVISOS_PME['prazo-por-fora']}</p>}
       <p>{explicarDivisao(o.divisao)}</p>
       {o.divisao.atual !== null && o.divisao.atual.diferencaAnual.signum() > 0 && (
         <p>Com o seu pró-labore atual ({moeda(o.divisao.atual.avaliacao.prolabore)}), você paga {moeda(o.divisao.atual.diferencaAnual)} a mais por ano nesta opção.</p>
@@ -106,7 +107,8 @@ export default function ResultadoPme({ r, suposicoes, versoes }: Props): JSX.Ele
   const link = typeof location === 'undefined' ? 'https://calculanf.com.br/simulador-pme' : linkDaSimulacao();
   const p = r.principal;
   const rec = p.recomendacao;
-  const avisos = [...new Set(p.ranking.flatMap((o) => o.divisao.melhor.avisos))];
+  // The deadline is shown next to the option it is about, not in the list at the end.
+  const avisos = [...new Set(p.ranking.flatMap((o) => o.divisao.melhor.avisos))].filter((a) => a !== 'prazo-por-fora');
   const presentes = ORDEM.filter((op) => r.transicao.some((a) => a.totais[op] !== undefined));
   useEffect(() => {
     const abrir = (): void => { for (const d of document.querySelectorAll<HTMLDetailsElement>('.resultado details')) d.open = true; };
@@ -119,6 +121,7 @@ export default function ResultadoPme({ r, suposicoes, versoes }: Props): JSX.Ele
       {rec === null
         ? <h2 id="resultado-titulo">Nenhuma opção deste simulador vale para o seu faturamento.</h2>
         : <h2 id="resultado-titulo">{rec.frase}</h2>}
+      {rec?.melhor.divisao.melhor.avisos.includes('prazo-por-fora') === true && <p><strong>{AVISOS_PME['prazo-por-fora']}</strong></p>}
       {rec !== null && <Destaque rec={rec} />}
       <p class="pme__nota">Valores de {p.ano}, por mês, com o mesmo preço para o cliente em todas as opções. O total soma os impostos da empresa e os do sócio, na divisão entre pró-labore e lucro que custa menos em cada opção.</p>
       {p.ranking.map((o, i) => <CartaoOpcao key={o.opcao} o={o} primeira={i === 0} />)}

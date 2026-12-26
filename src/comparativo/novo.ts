@@ -18,6 +18,8 @@ export interface Atividade {
   /** A representative NCM (goods) or NBS (services) of the classification. */
   ncm?: string;
   nbs?: string;
+  /** The law forbids the customer's CBS/IBS credit (restaurants: LC 214/2025, art. 276). */
+  semCreditoCliente?: boolean;
 }
 
 /** The activities offered to the visitor (design decision 4). */
