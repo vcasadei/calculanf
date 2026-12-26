@@ -7,9 +7,9 @@ Como os anúncios funcionam no site (change `add-monetization`). **Hoje estão d
 | Regra | Como é garantida |
 | --- | --- |
 | No máximo 2 por página, nunca sobre o conteúdo | Espaços fixos no meio da página (`posicoesDaPagina`), conferidos em todas as páginas montadas |
-| Nada carrega antes da escolha | O script do Google só é criado para quem aceitou |
-| Quem recusa não vê anúncio | Inclusive os não personalizados, que também usam cookies |
-| Europa (EEE, Reino Unido e Suíça) e país desconhecido sem anúncio | O país vem de `/cdn-cgi/trace`, do Cloudflare, e não é guardado |
+| Todos veem anúncios, sem opção de recusar | Decisão do dono em 26/12/2026. Uma frase no topo explica o motivo e leva às doações |
+| Europa (EEE, Reino Unido e Suíça) | O Google mostra o aviso de consentimento dele, publicado no painel do AdSense. É a única coisa que pode cobrir a página |
+| Nunca pedir cliques em anúncios | O AdSense proíbe e pode encerrar a conta |
 | O que a pessoa digita não vai para o Google | As respostas ficam fora do endereço (`src/lib/endereco.ts`) |
 | Página aberta por link com respostas fica sem anúncio naquela visita | O Chrome guarda o endereço original em `performance`, mesmo depois de limpo (conferido em 26/12/2026) |
 | A Continha não cobre anúncio | O botão some enquanto está sobre um; com o painel aberto, os anúncios ficam ocultos |
@@ -28,28 +28,27 @@ Como os anúncios funcionam no site (change `add-monetization`). **Hoje estão d
 | Topo e meio | 320 × 100 | 728 × 90 |
 | Fim | 300 × 250 | 300 × 250 |
 
-## Aviso e escolha
+## Aviso e doações
 
 | Item | Como é |
 | --- | --- |
-| Onde | No topo da página, sem cobrir nada. Aparece antes da primeira pintura, para a página não pular |
-| Para quem | Fuso horário da América e, em seguida, país confirmado pelo Cloudflare |
-| Opções | "Aceitar", "Recusar" e "Personalizar", com o mesmo visual |
-| Cookie | `calculanf-anuncios`: `personalizados`, `nao-personalizados` ou `recusado`, por 6 meses |
-| Quando vale | Na hora, com uma recarga. Se a pessoa já digitou algo na página, a partir da próxima |
-| Mudar de ideia | "Preferências de anúncios", no rodapé e na página de cookies. Recusar apaga os cookies de anúncio do nosso domínio |
+| Aviso | "Usamos anúncios do Google, com cookies, para manter o projeto em pé", no topo das páginas com anúncio |
+| Doações | [`/apoie`](../src/pages/apoie.astro): Pix, GitHub Sponsors e Buy Me a Coffee. Links e código em `src/lib/apoio.ts` |
+| QR code do Pix | `public/pix-qr.svg`. Se a chave mudar, troque os dois e confira com um pagamento de teste |
+| Personalização | Ligada. A pessoa desliga nas configurações do Google (link em Privacidade) |
+| Risco aceito | O guia de cookies da ANPD recomenda consentimento para publicidade. A versão com escolha está no histórico (PR #178) |
 
 ## Peças
 
 | Arquivo | O que faz |
 | --- | --- |
-| `src/lib/anuncios.ts` | Liga e desliga, páginas, medidas, cookie e países (com testes) |
+| `src/lib/anuncios.ts` | Liga e desliga, páginas e medidas (com testes) |
 | `public/ads.txt` e a meta tag `google-adsense-account` | Dizem ao AdSense quem é o editor. Não carregam nada nem criam cookie |
 | `src/components/Anuncio.astro` | O espaço reservado, com o rótulo "Publicidade" |
-| `src/components/AvisoAnuncios.astro` | O aviso e a decisão antes da primeira pintura |
-| `src/components/anuncios.ts` | Botões do aviso, criação dos anúncios e a Continha |
+| `src/components/AvisoAnuncios.astro` | A frase no topo e a reserva do espaço antes da primeira pintura |
+| `src/components/anuncios.ts` | Criação dos anúncios e a Continha |
 | `src/lib/anuncios-estado.ts` | O que cada montagem usa: desligado, ligado ou editor falso de teste |
-| `workers/paginas.ts` | A política de segurança de quem aceitou ([`seguranca.md`](seguranca.md)). Ainda sem rotas, portanto sem tráfego |
+| `workers/paginas.ts` | A política de segurança das páginas com anúncio ([`seguranca.md`](seguranca.md)). Ainda sem rotas, portanto sem tráfego |
 | `scripts/build-anuncios.ts` | Monta em `dist-anuncios/` uma cópia só de teste, com anúncios ligados e editor falso |
 | `e2e/anuncios.spec.ts` | Testes no navegador, com um Google falso |
 

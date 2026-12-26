@@ -1,5 +1,5 @@
 /**
- * The security policy of visitors who accepted ads (change add-monetization, task group 3): pages go
+ * The security policy of the pages with ads (change add-monetization, task group 3): pages go
  * through the Worker's rewriting, and the policy is enforced (the other ads specs bypass it).
  */
 import { expect, test, type Page } from '@playwright/test';
@@ -11,7 +11,7 @@ test.use({ bypassCSP: false });
 const cheios = (page: Page) => page.locator('.anuncio-falso');
 
 /** Opens the fakes and records policy violations; with `worker`, pages are rewritten as in production. */
-async function abrir(page: Page, worker: boolean, o: Opcoes = { escolha: 'personalizados' }): Promise<{ pedidos: string[]; violacoes: string[] }> {
+async function abrir(page: Page, worker: boolean, o: Opcoes = {}): Promise<{ pedidos: string[]; violacoes: string[] }> {
   const violacoes: string[] = [];
   await page.exposeFunction('__violacao', (v: string) => { violacoes.push(v); });
   await page.addInitScript(() => {
@@ -35,7 +35,7 @@ const RESPOSTAS: [string, string][] = [
   ['/simulador-pme/', 'perfil=tech&receita=20.000%2C00&uf=SP&regimeAtual=simples&prolabore=1.621%2C00&folha=0&custos=2.000%2C00&compras=500%2C00&iss=2&clientes=empresas&regimeCliente=presumido'],
 ];
 
-test.describe('policy for visitors who accepted ads', () => {
+test.describe('policy of the pages with ads', () => {
   for (const [pagina, respostas] of RESPOSTAS) {
     test(`${pagina}: the engine and the ads work, with no violation`, async ({ page }) => {
       const { violacoes } = await abrir(page, true);

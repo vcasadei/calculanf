@@ -21,13 +21,13 @@ Estado em 26/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | --- | --- |
 | Decisões do dono | No máximo 2 anúncios por página, nunca cobrindo conteúdo; AdSense também nas calculadoras |
 | Specs e proposal | Ajustadas às decisões: saiu o banner fixo no celular |
-| Design | Aprovado pelo dono em 26/12/2026. Quem recusa e quem visita da Europa não vê anúncio |
+| Design | Aprovado pelo dono em 26/12/2026 e mudado no mesmo dia: anúncios personalizados para todos, sem opção de recusar; na Europa, o aviso do Google; página de doações `/apoie` |
 | Tasks | Aprovadas pelo dono em 26/12/2026; issues #168 a #176 (fora do quadro: o token do ambiente não tem acesso a projetos) |
 | Grupo 1 (#168) | Na `main` (PR #177): as respostas saem do endereço das calculadoras. CI completo verde (367 testes de navegador) |
-| Grupo 2 (#169) | Aviso e espaços prontos, desligados no site ([`anuncios.md`](anuncios.md)). CI completo verde (419 testes de navegador) |
+| Grupo 2 (#169) | Espaços prontos, desligados no site ([`anuncios.md`](anuncios.md)). CI completo verde (419 testes de navegador) |
 | Grupo 3 (#170) | Worker `calculanf-paginas` pronto, sem rotas (não recebe tráfego) |
 | AdSense | Conta criada; editor `pub-6668472485599713` em `ads.txt` e na página. Ainda sem pedido de análise |
-| Próximo passo | Merge dos PRs dos grupos 2 e 3 e, depois, o grupo 4 (textos). O pedido ao AdSense espera 10 guias; hoje há 2, com cerca de 130 palavras cada |
+| Próximo passo | Dono aprova os textos (4.3); depois, grupo 5 (guias). O pedido ao AdSense espera 10 guias; hoje há 2, com cerca de 130 palavras cada |
 
 ## 24/12/2026: perguntas obrigatórias no modo "uma pergunta por vez"
 

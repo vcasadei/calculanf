@@ -32,7 +32,7 @@ export function promessas(anuncios: boolean): Promessas {
     calculadora: 'O cálculo roda no seu navegador: a CalculaNF não recebe os valores que você digita.',
     capa: 'A conta roda no seu navegador: não recebemos o que você digita.',
     passo: 'O cálculo roda no navegador. Sem cadastro, e não recebemos os valores que você digita.',
-    rodape: 'anúncios só se você aceitar',
+    rodape: 'gratuito e mantido com anúncios',
     sobre: ': não recebemos os valores que você digita.',
     valores: 'Ficam no seu navegador. A CalculaNF não os envia a servidor algum, nem ao Google, que mostra os anúncios',
     conversa: 'a CalculaNF não recebe o que você digita',
@@ -48,4 +48,4 @@ export function promessas(anuncios: boolean): Promessas {
 }
 
 /** Phrases that stop being accurate with ads on, because Google's script runs in the page. */
-export const FRASES_SEM_ANUNCIOS = /sem coleta de dados|nunca saem do seu navegador|não saem do seu computador|sai do seu computador|nada do que você digita sai|nenhum valor sai|(?:apenas|só) cookies essenciais|nenhum dado pessoal é coletado|sem coleta de dados pessoais/i;
+export const FRASES_SEM_ANUNCIOS = /sem coleta de dados|nunca saem do seu navegador|não saem do seu computador|sai do seu computador|nada do que você digita sai|nenhum valor sai|(?:apenas|só) cookies essenciais|nenhum dado pessoal é coletado|se você aceitar|só para quem aceita|sem coleta de dados pessoais/i;

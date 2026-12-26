@@ -8,7 +8,7 @@ import { ANUNCIOS_ATIVOS } from '../lib/anuncios-estado.ts';
 
 const title = 'Cookies — CalculaNF';
 const description = ANUNCIOS_ATIVOS
-  ? 'Política de cookies do CalculaNF: os essenciais e os de anúncio, que só existem se você aceitar.'
+  ? 'Política de cookies do CalculaNF: os essenciais e os de anúncio do Google.'
   : 'Política de cookies do CalculaNF. Apenas cookies essenciais.';
 ---
 
@@ -17,7 +17,7 @@ const description = ANUNCIOS_ATIVOS
 
   <h2>1. O que são cookies</h2>
   <p>Cookies são pequenos arquivos de texto armazenados no seu navegador.{' '}
-  {ANUNCIOS_ATIVOS ? 'O CalculaNF usa cookies essenciais e, só se você aceitar, cookies de anúncio do Google.' : 'O CalculaNF usa apenas cookies essenciais.'}</p>
+  {ANUNCIOS_ATIVOS ? 'O CalculaNF usa cookies essenciais e cookies de anúncio do Google.' : 'O CalculaNF usa apenas cookies essenciais.'}</p>
 
   <h2>2. Cookies usados</h2>
   <table>
@@ -34,19 +34,12 @@ const description = ANUNCIOS_ATIVOS
         <td>Preferência de tema (claro/escuro)</td>
         <td>Indefinida (<code>localStorage</code>)</td>
       </tr>
-      {ANUNCIOS_ATIVOS && (
-        <tr>
-          <td><code>calculanf-anuncios</code></td>
-          <td>A sua escolha sobre anúncios, para não perguntar de novo</td>
-          <td>6 meses</td>
-        </tr>
-      )}
     </tbody>
   </table>
 
   {ANUNCIOS_ATIVOS && (
     <>
-      <h3>Cookies de anúncio do Google, só se você aceitar</h3>
+      <h3>Cookies de anúncio do Google</h3>
       <table>
         <thead><tr><th>Nome</th><th>Finalidade</th><th>Duração</th></tr></thead>
         <tbody>
@@ -65,5 +58,5 @@ const description = ANUNCIOS_ATIVOS
   <h2>3. Desativar cookies</h2>
   <p>Você pode desativar cookies nas configurações do seu navegador.
   Note que isso pode afetar a funcionalidade do site.</p>
-  {ANUNCIOS_ATIVOS && <p>Para rever a sua escolha sobre anúncios, a qualquer momento: <button type="button" class="preferencias-anuncios" data-preferencias-anuncios>Preferências de anúncios</button></p>}
+  {ANUNCIOS_ATIVOS && <p>Para ver anúncios sem personalização, use as <a href="https://adssettings.google.com" rel="noopener">configurações de anúncios do Google</a>.</p>}
 </BaseLayout>

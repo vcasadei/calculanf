@@ -19,6 +19,7 @@ import Folha from '../components/Folha.astro';
 import Anuncio from '../components/Anuncio.astro';
 import AvisoAnuncios from '../components/AvisoAnuncios.astro';
 import { ANUNCIOS_ATIVOS, EDITOR_ADSENSE } from '../lib/anuncios-estado.ts';
+import { posicoesDaPagina } from '../lib/anuncios.ts';
 import { generateParallaxSymbols, renderParallaxHTML } from '../lib/parallax.ts';
 
 interface Props {
@@ -100,7 +101,7 @@ const parallaxHTML = renderParallaxHTML(generateParallaxSymbols(42));
     <Navigation />
 
     <main class="main-content" id="conteudo">
-      {ANUNCIOS_ATIVOS && <AvisoAnuncios />}
+      {ANUNCIOS_ATIVOS && posicoesDaPagina(Astro.url.pathname).length > 0 && <AvisoAnuncios />}
       <NotaImpressao client:only="preact" />
       {emFolha ? <Folha class="pagina"><slot /></Folha> : <slot />}
       <Anuncio posicao="fim" />

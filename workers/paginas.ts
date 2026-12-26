@@ -1,27 +1,24 @@
 /**
  * Cloudflare Worker `calculanf-paginas`, in front of the pages with ad spaces (change
- * add-monetization, design decision 4). It rewrites the page only for visitors who accepted ads
- * and logs nothing. Any failure serves the original page, whose policy blocks the ad network.
+ * add-monetization, design decision 4). It rewrites the page's security
+ * policy and logs nothing. Any failure serves the original page, whose policy blocks the ad network.
  */
 import { SITE } from '../src/lib/anuncios.ts';
 import { deveTrocar, novoNonce, trocarPolitica } from './lib/paginas.ts';
 
-type PedidoCloudflare = Request & { cf?: { country?: string } };
-
 /** The Worker's request handler. */
 export default {
   /**
-   * Serves a page, rewritten when the visitor accepted ads.
-   * @param request - The request, with Cloudflare's country.
+   * Serves a page, rewritten when it has ads.
+   * @param request - The request.
    * @param _env - Unused.
    * @param ctx - Lets an exception fall back to the original page.
    * @returns The page.
    */
-  async fetch(request: PedidoCloudflare, _env: unknown, ctx: { passThroughOnException(): void }): Promise<Response> {
+  async fetch(request: Request, _env: unknown, ctx: { passThroughOnException(): void }): Promise<Response> {
     ctx.passThroughOnException();
     const trocar = deveTrocar({
       ligados: SITE.ligados, metodo: request.method, caminho: new URL(request.url).pathname,
-      cookies: request.headers.get('Cookie') ?? '', pais: request.cf?.country ?? null,
     });
     if (!trocar) return fetch(request);
     // Without these, the origin could answer "not modified" and the browser would reuse the page with the other policy.

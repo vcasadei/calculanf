@@ -24,16 +24,18 @@ test('with ads on, no page keeps a promise that ads would break', () => {
 });
 
 test('with ads on, the cookies and privacy pages list the cookies and link to Google', () => {
-  for (const c of ['calculanf-anuncios', '__gads', '__gpi', '__eoi', 'IDE', 'test_cookie']) expect(texto('dist-anuncios', 'cookies')).toContain(`<code>${c}</code>`);
+  for (const c of ['__gads', '__gpi', '__eoi', 'IDE', 'test_cookie']) expect(texto('dist-anuncios', 'cookies')).toContain(`<code>${c}</code>`);
   const privacidade = texto('dist-anuncios', 'privacidade');
   expect(privacidade).toContain('https://policies.google.com/technologies/partner-sites');
   expect(privacidade).toContain('https://adssettings.google.com');
   expect(privacidade).toContain('conseguiria ler o que está nela');
+  expect(privacidade).toContain('para manter o projeto em pé');
+  expect(privacidade).toContain('href="/apoie"');
 });
 
 test('while ads are off, the site keeps its texts', () => {
   test.skip(SITE.ligados, 'ads are on');
   expect(texto('dist', 'privacidade')).toContain('nunca saem do seu navegador');
   expect(texto('dist', 'cookies')).toContain('apenas cookies essenciais');
-  for (const [p, t] of paginas('dist')) expect(/AdSense(?!-)|calculanf-anuncios|Preferências de anúncios/.exec(t)?.[0], p).toBeUndefined();
+  for (const [p, t] of paginas('dist')) expect(/AdSense(?!-)|Usamos anúncios/.exec(t)?.[0], p).toBeUndefined();
 });

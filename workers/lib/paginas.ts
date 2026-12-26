@@ -1,9 +1,8 @@
 /**
  * The page rewriting of the `calculanf-paginas` Worker (change add-monetization, design decision
- * 4): visitors who accepted ads receive the strict policy Google supports; everyone else receives
- * the page untouched. No network here, so everything is tested.
+ * 4): pages with ads go out with the strict policy Google supports; the others are untouched. No network here, so everything is tested.
  */
-import { lerEscolha, paisPermitido, posicoesDaPagina } from '../../src/lib/anuncios.ts';
+import { posicoesDaPagina } from '../../src/lib/anuncios.ts';
 
 /** What decides whether a page is rewritten. */
 export interface Pedido {
@@ -11,21 +10,15 @@ export interface Pedido {
   ligados: boolean;
   metodo: string;
   caminho: string;
-  /** The `Cookie` header. */
-  cookies: string;
-  /** Country from Cloudflare, or `null` when unknown. */
-  pais: string | null;
 }
 
 /**
- * Whether this visitor receives the page with the ads policy.
+ * Whether this page goes out with the ads policy.
  * @param p - The request.
- * @returns True only with ads live, on a page with ad spaces, for a visitor of an allowed country who accepted.
+ * @returns True only with ads live, for a page view with ad spaces.
  */
 export function deveTrocar(p: Pedido): boolean {
-  if (!p.ligados || p.metodo !== 'GET' || posicoesDaPagina(p.caminho).length === 0) return false;
-  const escolha = lerEscolha(p.cookies);
-  return escolha !== null && escolha !== 'recusado' && paisPermitido(p.pais);
+  return p.ligados && p.metodo === 'GET' && posicoesDaPagina(p.caminho).length > 0;
 }
 
 /**

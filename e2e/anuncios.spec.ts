@@ -1,6 +1,6 @@
 /**
  * Ads and their notice (change add-monetization, task group 2), on the test build with ads on
- * (`scripts/build-anuncios.ts`). Google and Cloudflare's country lookup are replaced by fakes.
+ * (`scripts/build-anuncios.ts`). Google is replaced by a fake.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -11,134 +11,40 @@ import { preparar } from './anuncios-falsos.ts';
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const PME = 'perfil=tech&receita=23.456%2C00&uf=SP&regimeAtual=simples&prolabore=1.621%2C00&folha=0&custos=2.000%2C00&compras=500%2C00&iss=2&clientes=empresas&regimeCliente=presumido';
 
-const aviso = (page: Page) => page.getByRole('region', { name: 'Podemos mostrar anúncios?' });
+const aviso = (page: Page) => page.locator('.aviso-anuncios');
 const anuncios = (page: Page) => page.locator('[data-anuncio]:visible');
 const cheios = (page: Page) => page.locator('.anuncio-falso');
-const escolha = async (page: Page): Promise<string | undefined> => (await page.context().cookies()).find((c) => c.name === 'calculanf-anuncios')?.value;
 
 test.describe('the notice', () => {
-  test('First visit: nothing goes to the ad network and no cookie is set before the answer', async ({ page }) => {
+  test('First visit: two personalized ads, the reason for them and the way to donate', async ({ page }) => {
     const pedidos = await preparar(page);
     await page.goto('/');
-    await expect(aviso(page)).toBeVisible();
-    await page.waitForTimeout(1500);
-    expect(pedidos).toEqual([]);
-    expect(await page.context().cookies()).toEqual([]);
-    await expect(anuncios(page)).toHaveCount(0);
-  });
-
-  test('the three choices have the same look, and the notice covers nothing', async ({ page }) => {
-    await preparar(page);
-    await page.goto('/');
-    const estilos = await aviso(page).locator('.aviso-anuncios__botoes button').evaluateAll((bs) => bs.map((b) => {
-      const s = getComputedStyle(b);
-      return [s.backgroundColor, s.color, s.fontSize, s.fontWeight, String(b.getBoundingClientRect().height)].join('|');
-    }));
-    expect(estilos).toHaveLength(3);
-    expect(new Set(estilos).size).toBe(1);
+    await expect(cheios(page)).toHaveCount(2);
+    expect(pedidos.length).toBeGreaterThan(0);
+    await expect(aviso(page)).toContainText('para manter o projeto em pé');
     expect(await aviso(page).evaluate((e) => getComputedStyle(e).position)).toBe('static');
+    await aviso(page).getByRole('link', { name: 'Faça uma doação' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Apoie o projeto' })).toBeVisible();
+    await expect(page.locator('#conteudo')).toContainText('Usamos anúncios para manter o projeto em pé.');
   });
 
-  test('Visitor accepts: the page reloads with ads', async ({ page }) => {
+  test('pages without ads load nothing from the ad network', async ({ page }) => {
     const pedidos = await preparar(page);
-    await page.goto('/');
-    await aviso(page).getByRole('button', { name: 'Aceitar' }).click();
-    await expect(cheios(page)).toHaveCount(2);
-    await expect(aviso(page)).toBeHidden();
-    expect(await escolha(page)).toBe('personalizados');
-    expect(pedidos.some((p) => p.includes('npa=0'))).toBe(true);
-  });
-
-  test('"Personalizar" offers non-personalized ads', async ({ page }) => {
-    const pedidos = await preparar(page);
-    await page.goto('/');
-    await aviso(page).getByRole('button', { name: 'Personalizar' }).click();
-    await expect(aviso(page).getByRole('radio', { name: /^Não personalizados/ })).toBeChecked();
-    await aviso(page).getByRole('button', { name: 'Salvar escolha' }).click();
-    await expect(cheios(page)).toHaveCount(2);
-    expect(await escolha(page)).toBe('nao-personalizados');
-    expect(pedidos.filter((p) => p.includes('npa=')).every((p) => p.includes('npa=1'))).toBe(true);
-  });
-
-  test('Visitor rejects: no ad, no advertising cookie, and the notice does not come back', async ({ page }) => {
-    const pedidos = await preparar(page);
-    await page.goto('/');
-    await aviso(page).getByRole('button', { name: 'Recusar' }).click();
-    await expect(page.getByText('Escolha salva: sem anúncios.')).toBeVisible();
-    await page.goto('/comparativo/');
-    await expect(page.locator('.simulador')).toBeVisible();
-    await expect(aviso(page)).toBeHidden();
-    await expect(anuncios(page)).toHaveCount(0);
+    for (const p of ['/apoie/', '/contato/', '/privacidade/']) {
+      await page.goto(p);
+      await page.waitForLoadState('load');
+      await page.waitForTimeout(700);
+    }
     expect(pedidos).toEqual([]);
-    expect((await page.context().cookies()).map((c) => c.name)).toEqual(['calculanf-anuncios']);
+    await expect(aviso(page)).toHaveCount(0);
   });
-
-  test('Banner ignored: the simulator works and no cookie is set', async ({ page }) => {
-    const pedidos = await preparar(page);
-    await page.goto(`/simulador-pme/#${PME}`);
-    await expect(aviso(page)).toBeVisible();
-    await expect(page.locator('#resultado-titulo')).toBeVisible({ timeout: 30_000 });
-    expect(pedidos).toEqual([]);
-    expect(await page.context().cookies()).toEqual([]);
-  });
-
-  test('Accepting after typing does not reload: ads start on the next page', async ({ page }) => {
-    await preparar(page);
-    await page.goto('/contato/');
-    await page.getByLabel(/Nome/).first().fill('Fulana');
-    await aviso(page).getByRole('button', { name: 'Aceitar' }).click();
-    await expect(page.getByText('Ela vale a partir da próxima página.')).toBeVisible();
-    await expect(page.getByLabel(/Nome/).first()).toHaveValue('Fulana');
-    await page.goto('/');
-    await expect(cheios(page)).toHaveCount(2);
-  });
-
-  test('Withdraw consent: from the footer, no ads and the ad cookies are removed', async ({ page }) => {
-    const pedidos = await preparar(page, { escolha: 'personalizados' });
-    await page.goto('/');
-    await expect(cheios(page)).toHaveCount(2);
-    expect((await page.context().cookies()).map((c) => c.name)).toContain('__gads');
-    await page.locator('footer').getByRole('button', { name: 'Preferências de anúncios' }).click();
-    await expect(page.locator('#aviso-anuncios-titulo')).toBeFocused();
-    const recarga = page.waitForEvent('load');
-    await aviso(page).getByRole('button', { name: 'Recusar' }).click();
-    await recarga;
-    await expect(anuncios(page)).toHaveCount(0);
-    expect((await page.context().cookies()).map((c) => c.name)).toEqual(['calculanf-anuncios']);
-    const ate = pedidos.length;
-    await page.goto('/comparativo/');
-    await page.waitForTimeout(1000);
-    expect(pedidos.length).toBe(ate);
-  });
-
-  test('the cookies page also reopens the choice', async ({ page }) => {
-    await preparar(page, { escolha: 'recusado' });
-    await page.goto('/cookies/');
-    await page.locator('#conteudo').getByRole('button', { name: 'Preferências de anúncios' }).click();
-    await expect(aviso(page)).toBeVisible();
-  });
-
-  for (const [nome, pais] of [['Visitor from Europe', 'PT'], ['Country unknown', null]] as const) {
-    test(`${nome}: no notice and nothing loaded`, async ({ page }) => {
-      const pedidos = await preparar(page, { pais });
-      await page.goto('/');
-      await expect(aviso(page)).toBeHidden();
-      await page.waitForTimeout(1000);
-      await expect(anuncios(page)).toHaveCount(0);
-      expect(pedidos).toEqual([]);
-      await page.locator('footer').getByRole('button', { name: 'Preferências de anúncios' }).click();
-      await expect(page.getByText('Não mostramos anúncios na sua região.')).toBeVisible();
-    });
-  }
 
   for (const tema of ['light', 'dark'] as const) {
-    test(`axe: the notice open and the ad spaces (${tema})`, async ({ page }) => {
+    test(`axe: the notice and the ad spaces (${tema})`, async ({ page }) => {
       await page.addInitScript((t) => { localStorage.setItem('calculanf-theme', t); }, tema);
-      await preparar(page, { escolha: 'personalizados' });
+      await preparar(page);
       await page.goto('/');
       await expect(cheios(page)).toHaveCount(2);
-      await page.locator('footer').getByRole('button', { name: 'Preferências de anúncios' }).click();
-      await aviso(page).getByRole('button', { name: 'Personalizar' }).click();
       await page.evaluate(readFileSync(axePath, 'utf8'));
       const violacoes = await page.evaluate(async () => {
         const r = await (window as unknown as { axe: { run: (c: unknown, o: unknown) => Promise<{ violations: { id: string; nodes: { target: string[] }[] }[] }> } })
@@ -163,12 +69,12 @@ test.describe('the ads', () => {
       }, readFileSync(join(pasta, p), 'utf8'));
       expect(r.total, p).toBeLessThanOrEqual(2);
       expect(r.dentro, p).toBe(0);
-      if (/^(contato|sobre|termos|privacidade|cookies|licencas|assistente|404)/.test(p)) expect(r.total, p).toBe(0);
+      if (/^(contato|sobre|termos|privacidade|cookies|licencas|apoie|assistente|404)/.test(p)) expect(r.total, p).toBe(0);
     }
   });
 
   test('Slow ad network: the calculator is usable before any ad', async ({ page }) => {
-    await preparar(page, { escolha: 'personalizados', atraso: 15_000 });
+    await preparar(page, { atraso: 15_000 });
     await page.goto('/simulador-pme/');
     await page.locator('#conteudo').getByLabel('Quanto você fatura por mês?').fill('10.000,00');
     await expect(page.locator('#conteudo').getByLabel('Quanto você fatura por mês?')).toHaveValue('10.000,00');
@@ -179,7 +85,7 @@ test.describe('the ads', () => {
     test(`${nome}: the content does not move`, async ({ page }) => {
       const erros: string[] = [];
       page.on('pageerror', (e) => { erros.push(e.message); });
-      const pedidos = await preparar(page, { escolha: 'personalizados', script });
+      const pedidos = await preparar(page, { script });
       await page.goto('/');
       const alturas = (): Promise<number[]> => page.locator('[data-anuncio]').evaluateAll((es) => es.map((e) => e.getBoundingClientRect().height));
       const antes = await alturas();
@@ -192,8 +98,8 @@ test.describe('the ads', () => {
   }
 
   test('Result screen and scrolling: no ad is fixed, inside the result or near a button', async ({ page }) => {
-    await preparar(page, { escolha: 'personalizados' });
-    // A reload, as after accepting: the answers are kept and the address is clean.
+    await preparar(page);
+    // A reload: the answers are kept and the address is clean.
     await page.goto(`/simulador-pme/#${PME}`);
     await expect(page.locator('#resultado-titulo')).toBeVisible({ timeout: 30_000 });
     await page.reload();
@@ -213,7 +119,7 @@ test.describe('the ads', () => {
   });
 
   test('Continha is never over an ad', async ({ page }) => {
-    await preparar(page, { escolha: 'personalizados' });
+    await preparar(page);
     await page.goto('/');
     await page.locator('astro-island:not([ssr]) .continha__botao').waitFor({ state: 'attached' });
     const total = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -231,7 +137,7 @@ test.describe('the ads', () => {
   });
 
   test('Moving between pages: the next page opens directly', async ({ page }) => {
-    await preparar(page, { escolha: 'personalizados' });
+    await preparar(page);
     await page.goto('/');
     await expect(cheios(page)).toHaveCount(2);
     await page.locator('.ladrilhos a[href="/comparativo"]').click();
@@ -240,11 +146,12 @@ test.describe('the ads', () => {
   });
 
   test('Printing: no ads and no notice', async ({ page }) => {
-    await preparar(page, { escolha: 'personalizados' });
+    await preparar(page);
     await page.goto('/');
     await expect(cheios(page)).toHaveCount(2);
     await page.emulateMedia({ media: 'print' });
     await expect(anuncios(page)).toHaveCount(0);
+    await expect(aviso(page)).toBeHidden();
   });
 });
 
@@ -259,7 +166,7 @@ test.describe('nothing typed reaches the ad network', () => {
 
   for (const [pagina, respostas] of PAGINAS) {
     test(`Shared link opened: ${pagina} shows no ads in that view, and a reload shows them clean`, async ({ page }) => {
-      const pedidos = await preparar(page, { escolha: 'personalizados' });
+      const pedidos = await preparar(page);
       await page.goto(`${pagina}#${respostas}`);
       await expect.poll(() => new URL(page.url()).hash).toBe('');
       await page.waitForTimeout(1500);
@@ -273,7 +180,7 @@ test.describe('nothing typed reaches the ad network', () => {
   }
 
   test('Ad request inspected: amounts and CNPJ typed with ads on the page', async ({ page }) => {
-    const pedidos = await preparar(page, { escolha: 'personalizados' });
+    const pedidos = await preparar(page);
     await page.goto('/simulador-pme/');
     await expect(cheios(page)).toHaveCount(2);
     await page.locator('#conteudo').getByLabel('Quanto você fatura por mês?').fill('23.456,00');

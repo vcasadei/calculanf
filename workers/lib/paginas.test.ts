@@ -1,24 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { deveTrocar, novoNonce, politicaDeAnuncios, trocarPolitica, type Pedido } from './paginas.ts';
 
-const ACEITO: Pedido = { ligados: true, metodo: 'GET', caminho: '/simulador-pme/', cookies: 'a=1; calculanf-anuncios=personalizados', pais: 'BR' };
+const PEDIDO: Pedido = { ligados: true, metodo: 'GET', caminho: '/simulador-pme/' };
 
-describe('who receives the ads policy', () => {
-  it('a visitor from Brazil who accepted, on a page with ad spaces', () => {
-    expect(deveTrocar(ACEITO)).toBe(true);
-    expect(deveTrocar({ ...ACEITO, cookies: 'calculanf-anuncios=nao-personalizados' })).toBe(true);
+describe('which pages receive the ads policy', () => {
+  it('a page view with ad spaces', () => {
+    expect(deveTrocar(PEDIDO)).toBe(true);
   });
   const NEGADOS: [string, Partial<Pedido>][] = [
     ['ads are off', { ligados: false }],
-    ['the visitor refused', { cookies: 'calculanf-anuncios=recusado' }],
-    ['there is no choice yet', { cookies: '' }],
-    ['the cookie is invalid', { cookies: 'calculanf-anuncios=1' }],
-    ['the visitor is in Europe', { pais: 'PT' }],
-    ['the country is unknown', { pais: null }],
     ['the page has no ad space', { caminho: '/contato/' }],
     ['it is not a page view', { metodo: 'POST' }],
   ];
-  for (const [quando, mudanca] of NEGADOS) it(`not when ${quando}`, () => { expect(deveTrocar({ ...ACEITO, ...mudanca })).toBe(false); });
+  for (const [quando, mudanca] of NEGADOS) it(`not when ${quando}`, () => { expect(deveTrocar({ ...PEDIDO, ...mudanca })).toBe(false); });
 });
 
 describe('the rewritten page', () => {
