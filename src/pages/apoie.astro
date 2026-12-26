@@ -1,0 +1,57 @@
+---
+/**
+ * Apoie: the ways to support the project (change add-monetization, decision 8). With ads on, it
+ * says why the site has them; it never asks for clicks on ads, which AdSense forbids.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ANUNCIOS_ATIVOS } from '../lib/anuncios.ts';
+import { APOIO } from '../lib/apoio.ts';
+
+const title = 'Apoie o projeto — CalculaNF';
+const description = 'A CalculaNF é gratuita. Veja como ajudar a manter o projeto: Pix, GitHub Sponsors ou Buy Me a Coffee.';
+---
+
+<BaseLayout title={title} description={description}>
+  <h1>Apoie o projeto</h1>
+
+  <p>A CalculaNF é gratuita, sem cadastro e de código aberto. {ANUNCIOS_ATIVOS && 'Usamos anúncios para manter o projeto em pé. '}Se ela ajudou você, uma doação de qualquer valor ajuda a mantê-la no ar e atualizada.</p>
+
+  <h2>Pix</h2>
+  <div class="apoio-pix">
+    <img src="/pix-qr.svg" width="220" height="220" alt="QR code do Pix da CalculaNF. O mesmo código está escrito ao lado." />
+    <div>
+      <p>Aponte o aplicativo do seu banco para o QR code ou copie o código. Você escolhe o valor. O pagamento aparece em nome de Vitor Casadei.</p>
+      <p><strong>Chave aleatória:</strong> <code>{APOIO.chavePix}</code></p>
+      <p><strong>Pix copia e cola:</strong> <code id="pix-codigo">{APOIO.pixCopiaECola}</code></p>
+      <button type="button" class="botao" id="copiar-pix">Copiar código Pix</button>
+      <p id="pix-aviso" role="status"></p>
+    </div>
+  </div>
+
+  <h2>Cartão ou apoio mensal</h2>
+  <ul>
+    <li><a href={APOIO.github} rel="noopener">GitHub Sponsors</a>: apoio pelo GitHub. Precisa de uma conta lá.</li>
+    <li><a href={APOIO.cafe} rel="noopener">Buy Me a Coffee</a>: apoio pelo site Buy Me a Coffee.</li>
+  </ul>
+  <p>Esses pagamentos acontecem no banco ou nos sites acima. A CalculaNF não recebe os dados do seu cartão nem da sua conta.</p>
+
+  <h2>Sem gastar nada</h2>
+  <p>Mostre a CalculaNF a quem precisa dela, ou <a href="/contato">mande uma sugestão</a>.</p>
+</BaseLayout>
+
+<style>
+  .apoio-pix { display: flex; flex-wrap: wrap; gap: var(--space-xl); align-items: flex-start; }
+  .apoio-pix img { background: #fff; }
+  .apoio-pix > div { flex: 1 1 280px; min-width: 0; }
+  .apoio-pix code { font-family: var(--font-mono); overflow-wrap: anywhere; }
+</style>
+
+<script>
+  document.getElementById('copiar-pix')?.addEventListener('click', () => {
+    const aviso = document.getElementById('pix-aviso');
+    const avisar = (t: string): void => { if (aviso !== null) aviso.textContent = t; };
+    navigator.clipboard.writeText(document.getElementById('pix-codigo')?.textContent ?? '')
+      .then(() => { avisar('Código copiado. Cole no aplicativo do seu banco.'); })
+      .catch(() => { avisar('Não foi possível copiar. Selecione o código acima e copie.'); });
+  });
+</script>
