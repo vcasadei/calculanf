@@ -154,8 +154,9 @@ function checkPage(pagePath: string): void {
     const attrs = linkBlockMatch[1];
     const inner = linkBlockMatch[2];
     if (attrs && !hasAttr(attrs, 'aria-label')) {
-      // Strip nested tags and check for text content
-      const text = inner?.replace(/<[^>]*>/g, '').trim();
+      // Parse nested markup and extract text content safely
+      const parsed = new DOMParser().parseFromString(inner ?? '', 'text/html');
+      const text = (parsed.body.textContent ?? '').trim();
       if (!text || text.length === 0) {
         issues.push('Link missing text content and aria-label');
         break;
