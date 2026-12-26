@@ -10,7 +10,7 @@ import { expect, test, type Page } from '@playwright/test';
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const PAGINAS = [
   '/', '/comparativo/', '/simulador-pme/', '/simulador-empresa/', '/calculadora-itens/', '/como-calculamos/', '/guias/',
-  '/guia/reforma-tributaria/', '/glossario/', '/glossario/cbs/', '/sobre/', '/contato/', '/privacidade/', '/termos/', '/cookies/', '/licencas/',
+  '/guia/reforma-tributaria/', '/glossario/', '/glossario/cbs/', '/sobre/', '/contato/', '/privacidade/', '/termos/', '/cookies/', '/licencas/', '/apoie/',
 ];
 
 async function axe(page: Page): Promise<string[]> {

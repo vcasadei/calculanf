@@ -70,6 +70,11 @@ Drafts cite the law for every statement and are published only after the owner a
 - [ ] 8.4 Owner: run Lighthouse on a phone with ads accepted; record the numbers in `docs/anuncios.md`
 - [ ] 8.5 Remove `ANUNCIOS_ATIVOS` after 30 days without a rollback, and update `docs/anuncios.md`
 
+## 10. Donations page
+
+- [ ] 10.1 `/apoie` with GitHub Sponsors, Buy Me a Coffee and Pix (QR code and copy button), linked from the footer, the phone menu and "Sobre"; no ads on it; unit test of the Pix code, and e2e for the links and the copy button; axe and the security policy pass
+- [ ] 10.2 Owner: pay R$ 1 with the QR code on the live page and confirm that it arrives
+
 ## 9. Quality gates (#176)
 
 Run on the PR of every group.

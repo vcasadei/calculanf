@@ -71,4 +71,7 @@ No **BREAKING** changes.
 7. No ads for visitors from Europe, and no ads at all for those who refuse
    (owner, 26/12/2026).
 
+8. A donations page with GitHub Sponsors, Buy Me a Coffee and Pix, the same
+   ones of the owner's other project (owner, 26/12/2026).
+
 There are no open questions left for this change.

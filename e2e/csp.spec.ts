@@ -4,7 +4,7 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 
-const PAGINAS = ['/', '/guias/', '/glossario/', '/sobre/', '/contato/', '/privacidade/', '/simulador-empresa/', '/calculadora-itens/'];
+const PAGINAS = ['/', '/guias/', '/glossario/', '/sobre/', '/contato/', '/apoie/', '/privacidade/', '/simulador-empresa/', '/calculadora-itens/'];
 const FLUXOS: [string, string][] = [
   ['/comparativo/#atividade=servicos-geral&valor=10.000%2C00&uf=SP&regime=presumido&iss=5&clientes=consumidores', '#resultado-titulo'],
   ['/simulador-pme/#perfil=tech&receita=20.000%2C00&uf=SP&regimeAtual=simples&prolabore=1.621%2C00&folha=0&custos=2.000%2C00&compras=500%2C00&iss=2&clientes=empresas&regimeCliente=presumido', '#resultado-titulo'],
