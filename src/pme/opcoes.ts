@@ -98,7 +98,7 @@ export interface LinhaTributo {
 }
 
 /** Warnings an evaluation adds to the result. */
-export type AvisoOpcao = AvisoLucro | 'credito-compras' | 'valor-repetido' | 'aliquota-referencia';
+export type AvisoOpcao = AvisoLucro | 'credito-compras' | 'prazo-por-fora' | 'valor-repetido' | 'aliquota-referencia';
 
 /** One option in one year at one pró-labore. All amounts are per month. */
 export interface Avaliacao {
@@ -261,6 +261,7 @@ function avaliarSimples(ctx: Contexto, e: EntradaPme, opcao: 'simples-dentro' | 
   }
   const avisos: AvisoOpcao[] = [];
   if (das.valorRepetido) avisos.push('valor-repetido');
+  if (opcao === 'simples-fora' && ano.ano === 2027) avisos.push('prazo-por-fora');
   if (credito.compareTo(ZERO) > 0) avisos.push('credito-compras');
   if (ano.aliquotas !== null && [ano.aliquotas.cbs, ano.aliquotas.ibsEstadual, ano.aliquotas.ibsMunicipal].some((a) => a.tipo === 'referencia')) avisos.push('aliquota-referencia');
   return fechar(ctx, e, leitor, {

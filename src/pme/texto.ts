@@ -17,6 +17,7 @@ export const AVISOS_PME: Record<AvisoOpcao, string> = {
   'irpfm-possivel': 'Sua renda passa de R$ 600 mil por ano: pode haver o imposto mínimo anual sobre altas rendas (IRPFM). Este simulador não calcula esse imposto.',
   'prejuizo': 'Com esses valores, a empresa fecha o mês no prejuízo: não sobra lucro para distribuir.',
   'credito-compras': 'Nesta opção, a empresa recupera como crédito a CBS e o IBS das compras de empresas que emitem nota.',
+  'prazo-por-fora': 'Atenção ao prazo: para pagar CBS e IBS por fora no 1º semestre de 2027, a escolha terminou em 30/10/2026. Quem não escolheu fica com tudo dentro do DAS até junho. A próxima escolha é em março de 2027 e vale a partir de julho (LC 123/2006, art. 13, § 10; Resolução CGSN nº 194/2026).',
   'valor-repetido': 'Algum valor ainda não foi publicado para este ano: repetimos o último conhecido. Ele pode mudar.',
   'aliquota-referencia': 'As alíquotas de CBS e IBS a partir de 2029 ainda não foram fixadas: usamos as de referência, que você pode editar.',
 };
@@ -125,6 +126,7 @@ export function resumoTextoPme(r: ResultadoSimulacao, suposicoes: readonly strin
     linhas.push(p.recomendacao.frase, fraseDestaque(destaqueProlabore(p.recomendacao)), '', `Em ${String(p.ano)}, por mês (impostos da empresa e do sócio, na melhor divisão):`);
     for (const o of p.ranking) linhas.push(`- ${o.nome}: ${moeda(o.total)} (pró-labore de ${moeda(o.divisao.melhor.prolabore)}; ${moeda(o.total.multiply(DOZE))} por ano)`);
   }
+  if (p.ranking.some((o) => o.divisao.melhor.avisos.includes('prazo-por-fora'))) linhas.push('', AVISOS_PME['prazo-por-fora']);
   if (p.excluidas.length > 0) linhas.push('', 'Fora da comparação:', ...p.excluidas.map((x) => `- ${textoExclusao(x)}`));
   linhas.push('', 'A opção mais barata ano a ano:');
   for (const a of r.transicao) {

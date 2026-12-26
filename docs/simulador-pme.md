@@ -68,6 +68,24 @@ PJ de tecnologia em São Paulo, R$ 20.000,00 por mês, sem empregados, R$ 2.000,
 
 Nesse caso, o Simples por fora do DAS custa R$ 3.788,14, e o Lucro Presumido R$ 4.072,43. O teste e2e `e2e/simulador-pme.spec.ts` usa estas respostas.
 
+## Restaurantes
+
+| Regra | Como o simulador trata | Base legal |
+| --- | --- | --- |
+| Redução de 40% na CBS e no IBS | Classificação `200047`, por fora do DAS e no Lucro Presumido | LC 214/2025, arts. 273 e 275 |
+| Bebida com álcool e produto comprado pronto | Não têm a redução. O simulador supõe que não há essas vendas e avisa | LC 214/2025, art. 273 |
+| Crédito do cliente empresa | Zero de CBS, IBS e ICMS na refeição | LC 214/2025, art. 276 |
+| ICMS | Alíquota geral do estado, que a pessoa pode mudar | LC 87/1996, art. 2º, I |
+| Onde existe | Só no Simulador PME (`RESTAURANTE` em `perfis.ts`), não no comparativo nem no Simulador Empresa | |
+
+## Prazo para pagar CBS e IBS por fora
+
+| Item | Regra |
+| --- | --- |
+| 1º semestre de 2027 | A escolha terminou em 30/10/2026 (Resolução CGSN nº 194/2026) |
+| Próxima escolha | Março de 2027, para valer a partir de julho (LC 123/2006, art. 13, § 10) |
+| Onde o aviso aparece | Abaixo da recomendação ou no cartão da opção, e no texto compartilhado (`prazo-por-fora`), só em 2027 |
+
 ## Consulta de CNPJ
 
 | Regra | Como funciona |

@@ -65,6 +65,13 @@ test.describe('simulador PME', () => {
     expect(new URL(await copiarLink(page)).hash).toContain('perfil=tech');
   });
 
+  test('restaurant: the 40% reduction is stated and the deadline to pay outside the DAS appears once', async ({ page }) => {
+    await abrir(page, '#perfil=restaurante&meiPossivel=nao&receita=60.000%2C00&uf=SP&regimeAtual=simples&prolabore=1.621%2C00&folha=0&custos=20.000%2C00&compras=10.000%2C00&icms=18&clientes=consumidores');
+    await expect(titulo(page)).toContainText('Para você');
+    await expect(page.getByText('com redução de 40% na CBS e no IBS')).toHaveCount(1);
+    await expect(page.locator('.resultado').getByText('a escolha terminou em 30/10/2026')).toHaveCount(1);
+  });
+
   test('User completes the guided assistant: same answers, same result as the form', async ({ page }) => {
     await abrir(page, HASH);
     const esperado = await titulo(page).innerText();

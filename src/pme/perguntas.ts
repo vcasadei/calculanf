@@ -5,13 +5,12 @@
  */
 import { Big, RoundingMode, type BigDecimal } from 'bigdecimal.js';
 import type { DadosComparativo } from '../comparativo/dados.ts';
-import { ATIVIDADES, atividadePorId } from '../comparativo/novo.ts';
 import { formatarPontos, icmsPadrao, UFS } from '../comparativo/perguntas.ts';
 import type { Regime } from '../comparativo/legado.ts';
 import { aliquotasDasReferencias, referenciasPadrao } from '../comparativo/transicao.ts';
 import { lerDinheiro, lerPercentual, NAO_SEI, type Opcao, type Pergunta, type Respostas } from '../lib/simulador.ts';
 import type { Anexo, EntradaPme, OpcaoId } from './opcoes.ts';
-import { perfilPorId, PERFIS, PROFISSOES } from './perfis.ts';
+import { atividadeDoPme, perfilPorId, PERFIS, PROFISSOES, RESTAURANTE } from './perfis.ts';
 
 const SIM_NAO: Opcao[] = [{ valor: 'sim', rotulo: 'Sim' }, { valor: 'nao', rotulo: 'Não' }];
 const REGIMES_CLIENTE: Opcao[] = [
@@ -27,10 +26,13 @@ const ATUAL: Opcao[] = [
 ];
 const PARTE_EMPRESAS: Record<string, string> = { empresas: '1', metade: '0.5', consumidores: '0' };
 
+/** What the restaurant profile assumes (LC 214/2025, art. 273, § 2º). */
+const SUPOSICAO_RESTAURANTE = 'Restaurante: toda a venda foi tratada como comida ou bebida sem álcool preparada na casa, com redução de 40% na CBS e no IBS (LC 214/2025, arts. 273 e 275). Bebidas com álcool e produtos comprados prontos pagam a alíquota normal: se eles pesam no seu caso, o imposto por fora do DAS e no Lucro Presumido é maior. O seu cliente empresa não recupera crédito da refeição (art. 276).';
+
 const tipoDe = (r: Respostas): 'mercadorias' | 'servicos' | undefined => {
   const perfil = perfilPorId(r.perfil ?? '');
   const id = perfil?.atividade ?? r.atividadeMei;
-  return ATIVIDADES.find((a) => a.id === id)?.tipo;
+  return atividadeDoPme(id)?.tipo;
 };
 const temSocio = (r: Respostas): boolean => r.regimeAtual !== 'mei';
 
@@ -128,7 +130,7 @@ export function perguntasPme(municipios: (uf: string) => Opcao[], dados: DadosCo
         const p = icmsPadrao(dados, r.uf ?? '');
         return p === null ? null : { valor: formatarPontos(p.pontos), origem: `alíquota geral do estado (${p.norma})` };
       },
-      ajuda: 'Já vem preenchida com a alíquota geral do seu estado. Se o seu produto tem outra alíquota, digite a dela.',
+      ajuda: 'Já vem preenchida com a alíquota geral do seu estado. Se o seu produto ou o seu tipo de negócio tem outra alíquota, digite a dela.',
     },
     {
       id: 'clientes', rotulo: 'Quanto do seu faturamento vem de empresas?', tipo: 'escolha',
@@ -201,9 +203,9 @@ export function converterRespostasPme(perguntas: readonly Pergunta[], r: Respost
     anexo = prof.anexo;
     fatorR = prof.fatorR;
   }
-  const atividadeId = perfil.atividade ?? r.atividadeMei ?? '';
-  if (!ATIVIDADES.some((a) => a.id === atividadeId)) return nada();
-  const atividade = atividadePorId(atividadeId);
+  const atividade = atividadeDoPme(perfil.atividade ?? r.atividadeMei);
+  if (atividade === undefined) return nada();
+  if (atividade === RESTAURANTE) suposicoes.push(SUPOSICAO_RESTAURANTE);
   if (perfil.id === 'mei' && atividade.tipo === 'mercadorias') anexo = 'I';
 
   let podeMei = false;
