@@ -49,7 +49,7 @@ Fixed units placed by hand, never Google's automatic placement.
 - The choice is a first-party cookie, `calculanf-anuncios`, valid for 6 months: `personalizados`, `nao-personalizados` or `recusado`. The footer link "Preferências de anúncios" reopens the notice.
 - "Recusar" means no ads at all, because non-personalized ads also use cookies.
 - After accepting on a page with no answers typed, the page reloads once so the ads can load. Otherwise they start on the next page view.
-- Visitors from the EEA, the United Kingdom and Switzerland see no ads and no notice. The country comes from the Worker of decision 4 (`request.cf.country`), and is not stored. Unknown country: no ads.
+- Visitors from the EEA, the United Kingdom and Switzerland see no ads and no notice. Before showing the notice, the page reads the country from Cloudflare's own `/cdn-cgi/trace` on our domain; the Worker of decision 4 checks it again (`request.cf.country`). It is not stored. Unknown country: no notice and no ads.
 
 *Alternative:* Google's certified message for Europe, as in the first proposal. Rejected: it loads a Google script before consent, against our own "Nothing before consent", for an audience that is almost entirely Brazilian.
 
@@ -69,6 +69,9 @@ Fixed units placed by hand, never Google's automatic placement.
 - A new Worker, `calculanf-paginas`, in front of the HTML pages (free plan, 100,000 requests a day). It changes the page only when the cookie says ads are accepted, the country is allowed and the page has a slot. It then swaps the policy for the strict one Google supports and adds the nonce to every script.
 - Everyone else receives the page untouched, with today's policy, which blocks Google's domains even if our code fails.
 - For those who accepted, the policy no longer limits where the page can connect or load images and frames from, because Google does not publish a fixed list. This is a real loss of protection, limited to them.
+- The new policy replaces the one in the page's `<meta>` tag, not the response header: the Cloudflare rule "Cabeçalhos de segurança" sets that header and could overwrite the Worker's. The header and its weekly check stay as they are.
+- A rewritten page is sent with `Cache-Control: private, no-store`, so one visitor's page never reaches another.
+- Cloudflare's Rocket Loader rewrites scripts and must be turned off. The Web Analytics script, added by Cloudflare without a nonce, may be blocked on rewritten pages; if so, the Worker adds it with the nonce.
 - The route is configured to fail open: above the daily limit, pages are served without the Worker and without ads.
 - The swap is a pure function in `workers/lib/paginas.ts`, tested without network. Deployed by the existing `worker` job.
 

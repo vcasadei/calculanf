@@ -68,5 +68,7 @@ No **BREAKING** changes.
 6. AdSense on every page type with content, calculators included, with the
    answers taken out of the address (owner, 26/12/2026).
 
-Proposed in the design, waiting for the owner's review: no ads for visitors from
-Europe, and no ads at all for those who refuse.
+7. No ads for visitors from Europe, and no ads at all for those who refuse
+   (owner, 26/12/2026).
+
+There are no open questions left for this change.

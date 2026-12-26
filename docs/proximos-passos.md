@@ -21,8 +21,9 @@ Estado em 26/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | --- | --- |
 | Decisões do dono | No máximo 2 anúncios por página, nunca cobrindo conteúdo; AdSense também nas calculadoras |
 | Specs e proposal | Ajustadas às decisões: saiu o banner fixo no celular |
-| Design | Escrito, esperando a revisão do dono. Propõe não mostrar anúncio a quem recusa nem a visitantes da Europa |
-| Próximo passo | Depois da revisão: `tasks.md`, issues e implementação. O pedido ao AdSense espera 10 guias; hoje há 2, com cerca de 130 palavras cada |
+| Design | Aprovado pelo dono em 26/12/2026. Quem recusa e quem visita da Europa não vê anúncio |
+| Tasks | Escritas, esperando a revisão do dono |
+| Próximo passo | Depois da revisão das tasks: issues e grupo 1 (respostas fora do endereço). O pedido ao AdSense espera 10 guias; hoje há 2, com cerca de 130 palavras cada |
 
 ## 24/12/2026: perguntas obrigatórias no modo "uma pergunta por vez"
 
