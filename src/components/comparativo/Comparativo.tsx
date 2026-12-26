@@ -70,8 +70,11 @@ export default function Comparativo(): JSX.Element {
     return () => { pararDeVigiar(); trabalhador.current?.terminate(); };
   }, []);
 
+  const restaurado = useRef(false);
   useEffect(() => {
-    guardarRespostas(codificarRespostas(respostas));
+    // The first run still has the empty answers: writing them would erase the saved ones before they are restored.
+    if (restaurado.current) guardarRespostas(codificarRespostas(respostas));
+    restaurado.current = true;
     if (estado.tipo !== 'pronto') return;
     if (espera.current !== null) clearTimeout(espera.current);
     espera.current = setTimeout(() => {

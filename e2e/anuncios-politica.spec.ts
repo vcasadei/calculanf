@@ -52,7 +52,7 @@ test.describe('policy for visitors who accepted ads', () => {
     test(`${pagina}: the official data loads and the ads work, with no violation`, async ({ page }) => {
       const { violacoes } = await abrir(page, true);
       await page.goto(pagina);
-      await expect(page.locator('#conteudo').getByLabel(pronto, { exact: true }).locator('option[value="SP"]')).toBeAttached({ timeout: 30_000 });
+      await expect(page.locator('#conteudo').getByLabel(pronto, { exact: true }).locator('option').filter({ hasText: /^(SP|São Paulo)$/ })).toBeAttached({ timeout: 30_000 });
       await expect(page.getByText(/^Baixando os dados oficiais/)).toHaveCount(0, { timeout: 30_000 });
       await expect(cheios(page)).toHaveCount(2);
       expect(violacoes).toEqual([]);

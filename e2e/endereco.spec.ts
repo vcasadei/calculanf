@@ -39,6 +39,22 @@ test.describe('answers out of the address', () => {
     expect(new URL(page.url()).hash).toBe('');
   });
 
+  for (const [pagina, respostas] of CASOS.slice(0, 3)) {
+    test(`${pagina}: opening the page never writes empty answers over the saved ones`, async ({ page }) => {
+      await page.addInitScript(() => {
+        const w = window as unknown as { __gravadas: unknown[] };
+        w.__gravadas = [];
+        const original = history.replaceState.bind(history);
+        history.replaceState = (estado: { respostas?: unknown } | null, ...resto) => { w.__gravadas.push(estado?.respostas); original(estado, ...resto); };
+      });
+      await page.goto(`${pagina}#${respostas}`);
+      const gravadas = (): Promise<unknown[]> => page.evaluate(() => (window as unknown as { __gravadas: unknown[] }).__gravadas.filter((g) => g !== undefined));
+      // The first write takes the answers out of the address; the second is the page's own.
+      await expect.poll(async () => (await gravadas()).length).toBeGreaterThan(1);
+      expect(await gravadas()).not.toContain('');
+    });
+  }
+
   test('a link pasted over the open page replaces the answers and leaves the address', async ({ page }) => {
     await page.goto(`/simulador-pme/#${PME}`);
     await expect(receita(page)).toHaveValue('20.000,00');
