@@ -8,7 +8,7 @@ A receita de anúncio depende de tráfego (`receita ≈ visualizações ÷ 1000 
 
 | Fonte | Como funciona | Onde aparece | Potencial | Esforço |
 |---|---|---|---|---|
-| **Anúncios (Google AdSense)** | Pagamento por visualização e clique | Topo e rodapé das telas, entre seções dos guias, banner fixo no rodapé no celular | Baixo a médio; cresce com tráfego | Baixo |
+| **Anúncios (Google AdSense)** | Pagamento por visualização e clique | Perto do topo e no fim das páginas, calculadoras incluídas, e entre seções dos guias; nunca sobre o conteúdo | Baixo a médio; cresce com tráfego | Baixo |
 | **Afiliados de contabilidade online** | Comissão por cliente indicado | No resultado: "Quer ajuda para mudar de regime? Fale com um contador" | **O maior por visitante**: quem simula a melhor opção está prestes a contratar um contador | Médio |
 | **Afiliados de ferramentas** | Comissão por assinatura de emissor de nota, ERP, certificado digital, conta PJ | Guias e resultado do cálculo por item | Médio | Médio |
 | **Conteúdo para busca (SEO)** | Guias em linguagem simples e páginas por atividade ("imposto da reforma para padaria") geradas a partir do banco oficial | Seção Guias | Multiplica as fontes acima trazendo tráfego | Alto, contínuo |
@@ -18,6 +18,7 @@ Os programas de afiliados (contabilidades online, emissores, ERPs, bancos PJ) pr
 
 ## Regras para não atrapalhar o usuário
 
+- No máximo dois anúncios por página, e nenhum cobre o conteúdo: sem banner fixo, tela cheia ou janela (dono, 26/12/2026).
 - O resultado aparece primeiro; anúncio nunca empurra ou esconde o número.
 - Nenhum anúncio dentro do card de resultado nem colado em botões (também é regra do AdSense contra clique acidental).
 - No assistente, no máximo um anúncio por tela, fora da área da pergunta.
@@ -32,7 +33,7 @@ Os programas de afiliados (contabilidades online, emissores, ERPs, bancos PJ) pr
 | Política de privacidade e termos de uso | Exigidos pelo AdSense e pela LGPD |
 | Domínio próprio `.com.br` no GitHub Pages | O AdSense não aprova subdomínio `github.io` |
 | Conteúdo original suficiente antes de pedir aprovação | O AdSense recusa site com pouco conteúdo |
-| Valores da simulação nunca enviados a anúncio ou medição | Princípio do projeto: o que o usuário digita não sai do navegador |
+| Valores da simulação nunca enviados a anúncio ou medição | Princípio do projeto. Com AdSense nas calculadoras, as respostas saem do endereço da página antes de o anúncio carregar |
 
 ## Medição
 

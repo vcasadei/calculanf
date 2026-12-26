@@ -1,6 +1,6 @@
 # Próximos passos
 
-Estado em 24/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
+Estado em 26/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 
 ## Onde está o trabalho
 
@@ -14,6 +14,15 @@ Estado em 24/12/2026. Atualize este arquivo ao fim de cada sessão de trabalho.
 | Formulários | Worker `calculanf-forms` em `/api/forms`: Turnstile, limite de 10 envios por hora por e-mail (KV `calculanf-forms-limites`) e envio pelo binding `send_email` |
 | Calculadoras | `/comparativo`, `/simulador-pme`, `/simulador-empresa` e `/calculadora-itens` no ar |
 | Assistente | Continha flutuando em todas as páginas (PR #112). Base `assistente-2026.12.3` com 111 respostas revisadas (PR #121); 1 rascunho guardado (`sebrae-faq--aliquota-ibs-cbs`, estimativa de 26% a 28% superada pela alíquota fixada pelo Senado) |
+
+## 26/12/2026: anúncios (`add-monetization`)
+
+| Item | Estado |
+| --- | --- |
+| Decisões do dono | No máximo 2 anúncios por página, nunca cobrindo conteúdo; AdSense também nas calculadoras |
+| Specs e proposal | Ajustadas às decisões: saiu o banner fixo no celular |
+| Design | Escrito, esperando a revisão do dono. Propõe não mostrar anúncio a quem recusa nem a visitantes da Europa |
+| Próximo passo | Depois da revisão: `tasks.md`, issues e implementação. O pedido ao AdSense espera 10 guias; hoje há 2, com cerca de 130 palavras cada |
 
 ## 24/12/2026: perguntas obrigatórias no modo "uma pergunta por vez"
 
