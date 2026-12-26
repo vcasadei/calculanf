@@ -26,6 +26,6 @@ export default defineConfig({
   ],
   webServer: [
     { command: 'npx astro preview --host 127.0.0.1 --port 4330', url: 'http://127.0.0.1:4330/', reuseExistingServer: process.env.CI === undefined },
-    { command: 'npx astro preview --host 127.0.0.1 --port 4331 --outDir dist-anuncios', url: 'http://127.0.0.1:4331/', reuseExistingServer: process.env.CI === undefined },
+    { command: 'npx astro preview --host 127.0.0.1 --port 4331 --outDir dist-anuncios --ignore-lock', url: 'http://127.0.0.1:4331/', reuseExistingServer: process.env.CI === undefined },
   ],
 });
