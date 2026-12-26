@@ -53,10 +53,10 @@ Groups 1 to 5 can ship while ads are off (`ANUNCIOS_ATIVOS = false`). Groups 7 a
 Drafts cite the law for every statement and are published only after the owner approves each one. The list is a proposal for the owner to confirm.
 
 - [x] 6.1 Owner confirms the ten subjects
-- [ ] 6.2 Expand the two current guides: "O que é a reforma tributária?" and "Como usar a calculadora"
-- [ ] 6.3 Profiles: PJ de tecnologia; MEI; médicos e profissionais de saúde
-- [ ] 6.4 Questions: "O que é o fator R?"; "Simples com CBS e IBS dentro ou fora do DAS?"; "O que muda em cada ano, de 2026 a 2033?"
-- [ ] 6.5 Activities: restaurante; salão de beleza (only if the official tables have what 5.5 requires; otherwise propose another)
+- [x] 6.2 Expand the two current guides: "O que é a reforma tributária?" and "Como usar a calculadora"
+- [x] 6.3 Profiles: PJ de tecnologia; MEI; médicos e profissionais de saúde
+- [x] 6.4 Questions: "O que é o fator R?"; "Simples com CBS e IBS dentro ou fora do DAS?"; "O que muda em cada ano, de 2026 a 2033?"
+- [x] 6.5 Activities: restaurante; salão de beleza (only if the official tables have what 5.5 requires; otherwise propose another)
 - [ ] 6.6 Owner approves each guide; ten published on the live site
 
 ## 7. AdSense application (#174)
