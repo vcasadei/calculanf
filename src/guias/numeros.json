@@ -1,0 +1,47 @@
+{
+  "versoes": {
+    "comparativo": "comparativo-2026.12.2",
+    "pme": "pme-2026.12.2",
+    "tabelas": "V0074"
+  },
+  "guias": {
+    "reforma-tributaria": {
+      "cbs2027": "10,4%",
+      "ibs2027": "0,1%"
+    }
+  },
+  "atividades": {
+    "restaurante": {
+      "codigo": "200047",
+      "descricao": "Bares e Restaurantes",
+      "baseLegal": [
+        "Art. 275"
+      ],
+      "reducao": "40%",
+      "exemplo": {
+        "ano": 2033,
+        "valor": "R$ 1.000,00",
+        "cbs": "R$ 63,00",
+        "ibs": "R$ 96,00",
+        "total": "R$ 159,00",
+        "aliquota": "15,9%"
+      }
+    },
+    "salao-de-beleza": {
+      "codigo": "000001",
+      "descricao": "Situações tributadas integralmente pelo IBS e CBS.",
+      "baseLegal": [
+        "LC 214/2025"
+      ],
+      "reducao": "Nenhuma",
+      "exemplo": {
+        "ano": 2033,
+        "valor": "R$ 1.000,00",
+        "cbs": "R$ 105,00",
+        "ibs": "R$ 160,00",
+        "total": "R$ 265,00",
+        "aliquota": "26,5%"
+      }
+    }
+  }
+}

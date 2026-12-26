@@ -1,7 +1,18 @@
 ---
 title: 'O que é a Reforma Tributária?'
 description: 'Entenda os fundamentos da reforma tributária brasileira e como ela impacta seu bolso.'
-date: '2026-12-21'
+grupo: pergunta
+publicado: '2026-12-21'
+revisado: '2026-12-21'
+fontes:
+  - norma: 'EC 132/2023'
+    artigo: 'reforma tributária do consumo e transição até 2033'
+    url: 'https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm'
+  - norma: 'LC 214/2025'
+    artigo: 'regras do IBS, da CBS e do Imposto Seletivo'
+    url: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm'
+simulador:
+  pagina: /comparativo
 ---
 
 # O que é a Reforma Tributária?
