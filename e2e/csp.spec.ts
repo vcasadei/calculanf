@@ -39,6 +39,14 @@ test.describe('CSP', () => {
       expect(violacoes).toEqual([]);
     });
   }
+  test('the AdSense account tag is on the page, and no Google script loads', async ({ page }) => {
+    const google: string[] = [];
+    page.on('request', (r) => { if (/googlesyndication|doubleclick|google\.com/.test(r.url())) google.push(r.url()); });
+    await page.goto('/');
+    await expect(page.locator('meta[name="google-adsense-account"]')).toHaveAttribute('content', /^ca-pub-\d{16}$/);
+    await page.waitForTimeout(1500);
+    expect(google).toEqual([]);
+  });
   test('script-src keeps hashes and no unsafe-inline', async ({ page }) => {
     await page.goto('/');
     const politica = await page.locator('meta[http-equiv="content-security-policy"]').getAttribute('content') ?? '';

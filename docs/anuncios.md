@@ -44,6 +44,7 @@ Como os anúncios funcionam no site (change `add-monetization`). **Hoje estão d
 | Arquivo | O que faz |
 | --- | --- |
 | `src/lib/anuncios.ts` | Liga e desliga, páginas, medidas, cookie e países (com testes) |
+| `public/ads.txt` e a meta tag `google-adsense-account` | Dizem ao AdSense quem é o editor. Não carregam nada nem criam cookie |
 | `src/components/Anuncio.astro` | O espaço reservado, com o rótulo "Publicidade" |
 | `src/components/AvisoAnuncios.astro` | O aviso e a decisão antes da primeira pintura |
 | `src/components/anuncios.ts` | Botões do aviso, criação dos anúncios e a Continha |
@@ -52,4 +53,4 @@ Como os anúncios funcionam no site (change `add-monetization`). **Hoje estão d
 
 ## Ligar e desligar
 
-`SITE.ligados`, em `src/lib/anuncios.ts`. Para ligar, também é preciso preencher `ADSENSE` (editor e blocos) e publicar o Worker do grupo 3: sem ele, a política de segurança do site bloqueia o Google. Para desligar tudo, volte para `false` e publique.
+`SITE.ligados`, em `src/lib/anuncios.ts`. Para ligar, também é preciso preencher os blocos em `ADSENSE` e publicar o Worker do grupo 3: sem ele, a política de segurança do site bloqueia o Google. Para desligar tudo, volte para `false` e publique.

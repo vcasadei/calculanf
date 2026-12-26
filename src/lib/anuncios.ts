@@ -12,10 +12,13 @@ export const ANUNCIOS_ATIVOS: boolean = SITE.ligados || import.meta.env.PUBLIC_A
 /** Where in the page an ad goes: near the top, between two sections of a long guide, at the end. */
 export type Posicao = 'topo' | 'meio' | 'fim';
 
-/** The AdSense publisher and the ad unit of each position. Public values, sent by the owner (tasks 7.1 and 8.1). */
+/** The owner's AdSense publisher ID. Public: it is also in `public/ads.txt` and in every page. */
+export const EDITOR_ADSENSE = 'ca-pub-6668472485599713';
+
+/** The publisher and the ad unit of each position; the units are still missing (task 8.1). A fake publisher in tests. */
 export const ADSENSE: Readonly<{ editor: string; blocos: Readonly<Record<Posicao, string>> }> = import.meta.env.PUBLIC_ANUNCIOS_TESTE === 'sim'
   ? { editor: 'ca-pub-0000000000000000', blocos: { topo: '1', meio: '2', fim: '3' } }
-  : { editor: '', blocos: { topo: '', meio: '', fim: '' } };
+  : { editor: EDITOR_ADSENSE, blocos: { topo: '', meio: '', fim: '' } };
 
 const COM_DOIS = new Set(['/', '/comparativo/', '/simulador-pme/', '/simulador-empresa/', '/calculadora-itens/']);
 
