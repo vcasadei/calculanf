@@ -1,24 +1,14 @@
 /**
  * Rules of the ads (change add-monetization, design decisions 1 and 2): where they may appear, the
- * visitor's choice and the countries without ads. No browser access here, so everything is tested.
+ * visitor's choice and the countries without ads. No browser or build access
+ * here: the pages Worker and the tests import it too. The switch of each build is in `anuncios-estado.ts`.
  */
 
 /** Whether ads are live on the site. Turned on only after the AdSense approval (task 8.2). */
-const SITE: { ligados: boolean } = { ligados: false };
-
-/** True on the live site when ads are on, and in the test build (`scripts/build-anuncios.ts`). */
-export const ANUNCIOS_ATIVOS: boolean = SITE.ligados || import.meta.env.PUBLIC_ANUNCIOS_TESTE === 'sim';
+export const SITE: { readonly ligados: boolean } = { ligados: false };
 
 /** Where in the page an ad goes: near the top, between two sections of a long guide, at the end. */
 export type Posicao = 'topo' | 'meio' | 'fim';
-
-/** The owner's AdSense publisher ID. Public: it is also in `public/ads.txt` and in every page. */
-export const EDITOR_ADSENSE = 'ca-pub-6668472485599713';
-
-/** The publisher and the ad unit of each position; the units are still missing (task 8.1). A fake publisher in tests. */
-export const ADSENSE: Readonly<{ editor: string; blocos: Readonly<Record<Posicao, string>> }> = import.meta.env.PUBLIC_ANUNCIOS_TESTE === 'sim'
-  ? { editor: 'ca-pub-0000000000000000', blocos: { topo: '1', meio: '2', fim: '3' } }
-  : { editor: EDITOR_ADSENSE, blocos: { topo: '', meio: '', fim: '' } };
 
 const COM_DOIS = new Set(['/', '/comparativo/', '/simulador-pme/', '/simulador-empresa/', '/calculadora-itens/']);
 

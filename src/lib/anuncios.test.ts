@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  ADSENSE, ANUNCIOS_ATIVOS, EDITOR_ADSENSE, apagarCookiesDeAnuncio, cookieDaEscolha, lerEscolha, medidaDoAnuncio, paisDoTrace, paisPermitido, partirGuia, posicoesDaPagina,
+  apagarCookiesDeAnuncio, cookieDaEscolha, lerEscolha, medidaDoAnuncio, paisDoTrace, paisPermitido, partirGuia, posicoesDaPagina,
 } from './anuncios.ts';
+import { ADSENSE, ANUNCIOS_ATIVOS, EDITOR_ADSENSE } from './anuncios-estado.ts';
 
 describe('where ads may appear', () => {
   it('two on the home page and the calculators, with or without the final slash', () => {

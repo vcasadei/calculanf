@@ -5,8 +5,9 @@
  * when it was opened with answers in the address, which the browser keeps in its history.
  */
 import {
-  ADSENSE, apagarCookiesDeAnuncio, cookieDaEscolha, lerEscolha, medidaDoAnuncio, paisDoTrace, paisPermitido, type Escolha, type Posicao,
+  apagarCookiesDeAnuncio, cookieDaEscolha, lerEscolha, medidaDoAnuncio, paisDoTrace, paisPermitido, type Escolha, type Posicao,
 } from '../lib/anuncios.ts';
+import { ADSENSE } from '../lib/anuncios-estado.ts';
 
 type FilaAdsense = object[] & { requestNonPersonalizedAds?: 0 | 1 };
 

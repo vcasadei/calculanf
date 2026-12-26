@@ -48,9 +48,11 @@ Como os anúncios funcionam no site (change `add-monetization`). **Hoje estão d
 | `src/components/Anuncio.astro` | O espaço reservado, com o rótulo "Publicidade" |
 | `src/components/AvisoAnuncios.astro` | O aviso e a decisão antes da primeira pintura |
 | `src/components/anuncios.ts` | Botões do aviso, criação dos anúncios e a Continha |
+| `src/lib/anuncios-estado.ts` | O que cada montagem usa: desligado, ligado ou editor falso de teste |
+| `workers/paginas.ts` | A política de segurança de quem aceitou ([`seguranca.md`](seguranca.md)). Ainda sem rotas, portanto sem tráfego |
 | `scripts/build-anuncios.ts` | Monta em `dist-anuncios/` uma cópia só de teste, com anúncios ligados e editor falso |
 | `e2e/anuncios.spec.ts` | Testes no navegador, com um Google falso |
 
 ## Ligar e desligar
 
-`SITE.ligados`, em `src/lib/anuncios.ts`. Para ligar, também é preciso preencher os blocos em `ADSENSE` e publicar o Worker do grupo 3: sem ele, a política de segurança do site bloqueia o Google. Para desligar tudo, volte para `false` e publique.
+`SITE.ligados`, em `src/lib/anuncios.ts`. Para ligar, também é preciso preencher os blocos em `ADSENSE` e ativar as rotas de `wrangler.paginas.toml`: sem o Worker, a política de segurança do site bloqueia o Google. Para desligar tudo, volte para `false` e publique.

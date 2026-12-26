@@ -72,7 +72,8 @@ Fixed units placed by hand, never Google's automatic placement.
 - The new policy replaces the one in the page's `<meta>` tag, not the response header: the Cloudflare rule "Cabeçalhos de segurança" sets that header and could overwrite the Worker's. The header and its weekly check stay as they are.
 - A rewritten page is sent with `Cache-Control: private, no-store`, so one visitor's page never reaches another.
 - Cloudflare's Rocket Loader rewrites scripts and must be turned off. The Web Analytics script, added by Cloudflare without a nonce, may be blocked on rewritten pages; if so, the Worker adds it with the nonce.
-- The route is configured to fail open: above the daily limit, pages are served without the Worker and without ads.
+- It runs only on the pages with slots, listed one by one as routes, so scripts and images do not use the daily limit. The home page with a query string (`/?utm_source=…`) is not matched and shows no ads.
+- The routes are configured to fail open: above the daily limit, pages are served without the Worker and without ads.
 - The swap is a pure function in `workers/lib/paginas.ts`, tested without network. Deployed by the existing `worker` job.
 
 *Alternatives:* `script-src https: 'unsafe-inline'` for everyone (removes the protection of all visitors); a fixed nonce in the static page (has no security value).

@@ -18,6 +18,25 @@ Proteções do site e onde fica cada configuração. Decisões completas em `ope
 | Segredos antes do commit | O gitleaks confere as mudanças preparadas e recusa o commit se achar uma chave. Instale uma vez com `uv tool install pre-commit` e depois `pre-commit install` | `.pre-commit-config.yaml` |
 | Contato para falhas | `security.txt` apontando para a página de contato; teste falha 30 dias antes de vencer | `public/.well-known/security.txt` |
 
+## Política de quem aceitou anúncios
+
+Vale só quando os anúncios forem ligados ([`anuncios.md`](anuncios.md)). O Google aceita o AdSense apenas com uma política baseada em código de uso único (nonce), que um site estático não gera. O Worker `calculanf-paginas` (`workers/paginas.ts`, `wrangler.paginas.toml`) faz isso.
+
+| Quem | Política que recebe |
+| --- | --- |
+| Quem recusou, não respondeu, está na Europa ou em país desconhecido, e toda página sem anúncio | A de sempre, sem mudança. Ela bloqueia o Google |
+| Quem aceitou, em página com anúncio | Só rodam scripts com o nonce da resposta e os que eles carregarem |
+
+| Item | Como é |
+| --- | --- |
+| O que se perde, só para quem aceitou | A lista de endereços a que a página pode se conectar ou de onde carrega imagens e quadros, e o bloqueio de `eval`: o Google não publica uma lista fixa |
+| O que continua | Script injetado sem o nonce não roda; `object-src`, `base-uri` e `form-action` restritos; cabeçalhos do Cloudflare |
+| Cache | A página trocada sai com `private, no-store` |
+| Registro | O Worker não registra nada sobre a pessoa |
+| Falha ou limite diário | A página original é servida, sem anúncio ("Fail open" nas rotas) |
+| Desfazer | Tirar as rotas do Worker no Cloudflare, ou `SITE.ligados = false` |
+| Rocket Loader | Desligado em 26/12/2026. Precisa continuar assim: ele reescreve os scripts e quebra essa política |
+
 ## Checks obrigatórios da `main`
 
 | Check | Workflow |
@@ -30,6 +49,6 @@ Proteções do site e onde fica cada configuração. Decisões completas em `ope
 
 | Segredo | Para quê |
 | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | Publicar o Worker de formulários (modelo "Edit Cloudflare Workers", limitado à conta e à zona) |
+| `CLOUDFLARE_API_TOKEN` | Publicar os Workers de formulários e de páginas (modelo "Edit Cloudflare Workers", limitado à conta e à zona) |
 
 Nenhum segredo fica em arquivo; o gitleaks barra o PR que tentar.

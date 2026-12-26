@@ -1,0 +1,17 @@
+# Cloudflare Worker in front of the pages with ad spaces (workers/paginas.ts, change add-monetization).
+# Without routes it receives no traffic: they are enabled only when ads go live (task 8.2), and each
+# one is set to "Fail open" in the Cloudflare panel.
+name = "calculanf-paginas"
+main = "workers/paginas.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+# routes = [
+#   "calculanf.com.br/",
+#   "calculanf.com.br/comparativo*",
+#   "calculanf.com.br/simulador-pme*",
+#   "calculanf.com.br/simulador-empresa*",
+#   "calculanf.com.br/calculadora-itens*",
+#   "calculanf.com.br/como-calculamos*",
+#   "calculanf.com.br/glossario*",
+#   "calculanf.com.br/guia/*",
+# ]
