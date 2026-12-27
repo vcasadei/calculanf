@@ -1,3 +1,5 @@
+// @vitest-environment happy-dom
+
 /**
  * Accessibility — structural checks on built HTML files.
  *
