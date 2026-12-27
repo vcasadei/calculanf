@@ -11,7 +11,7 @@
  * No browser needed — reads the static output directly.
  */
 
-import { it } from 'vitest';
+import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -86,6 +86,22 @@ function hasAttr(tagAttrs: string, attr: string): boolean {
  * Run structural checks on a single page's HTML.
  * @param pagePath - Path relative to dist/.
  */
+/**
+ * The text of an HTML fragment: removes tags repeatedly, so that a tag made of the
+ * leftovers of another one is removed too.
+ * @param html - The fragment.
+ * @returns The fragment without any tag.
+ */
+function textoSemTags(html: string): string {
+  let antes: string;
+  let texto = html;
+  do {
+    antes = texto;
+    texto = texto.replace(/<[^>]*>/g, '');
+  } while (texto !== antes);
+  return texto;
+}
+
 function checkPage(pagePath: string): void {
   const html = readFileSync(join('dist', pagePath), 'utf-8');
   const issues: string[] = [];
@@ -154,8 +170,9 @@ function checkPage(pagePath: string): void {
     const attrs = linkBlockMatch[1];
     const inner = linkBlockMatch[2];
     if (attrs && !hasAttr(attrs, 'aria-label')) {
-      // Strip nested tags and check for text content
-      const text = inner?.replace(/<[^>]*>/g, '').trim();
+      // Strip nested tags until none is left: one pass can leave a tag behind ("<<b>i>"),
+      // which would count as text (CodeQL js/incomplete-multi-character-sanitization).
+      const text = textoSemTags(inner ?? '').trim();
       if (!text || text.length === 0) {
         issues.push('Link missing text content and aria-label');
         break;
@@ -174,3 +191,11 @@ for (const pagePath of PAGES) {
     checkPage(pagePath);
   });
 }
+
+it('the link text check removes every tag and keeps the text around them', () => {
+  expect(textoSemTags('<span class="x">Simular</span>')).toBe('Simular');
+  expect(textoSemTags('<<b>i>')).toBe('i>');
+  expect(textoSemTags('<sc<b>ript>')).toBe('ript>');
+  expect(textoSemTags('<a><<b>>')).toBe('>');
+  expect(textoSemTags('<svg><path d="M0"/></svg>')).toBe('');
+});
