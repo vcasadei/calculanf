@@ -114,7 +114,7 @@ jobs:
         run: node scripts/check-parity.ts data/references | tee parity.txt
       - run: npm run build
       - run: npm run test:coverage
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: parity-${{ needs.resolve.outputs.commit }}
