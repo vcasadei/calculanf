@@ -24,7 +24,7 @@
   "dependencies": {
     "@astrojs/preact": "^6.1.7",
     "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "bigdecimal.js": "1.7.2",
     "preact": "^11.3.0",
     "sql.js": "1.17.0"
