@@ -170,7 +170,7 @@ jobs:
         with:
           path: dist/
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # Forms Worker (security design, decision 11) and pages Worker (add-monetization, decision 4):
   # pull requests only bundle them (no token); main deploys them when their files changed, or on a
